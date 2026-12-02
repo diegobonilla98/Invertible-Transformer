@@ -31,12 +31,13 @@ REFERENCES = {"dense_fused": "dense_coupling", "linear_fused": "linear_coupling"
               "pair_polar_reference": "fused_two_torus"}
 
 
-def build_radial_primitive(features, level):
-    return CompactPairRadialTransport(
+def build_radial_primitive(features, level, *, chart=CompactPairRadialTransport, mean_query=False):
+    return chart(
         features, heads=2, width=TIME_CONFIG["radial_width"], bins=TIME_CONFIG["pair_bins"],
         inner=TIME_CONFIG["radial_inner"], outer=TIME_CONFIG["radial_outer"],
         max_deviation=TIME_CONFIG["pair_max_deviation"], positional=TIME_CONFIG["pair_positional"],
-        shift=level // 2, readout_scale=TIME_CONFIG["radial_readout_scale"], spline_builder=fused_quadratic_spline,
+        mean_query=mean_query, shift=level // 2, readout_scale=TIME_CONFIG["radial_readout_scale"],
+        spline_builder=fused_quadratic_spline,
     )
 
 
