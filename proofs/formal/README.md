@@ -37,3 +37,9 @@ lean proofs/formal/GuardedFibre.lean
 ~~~powershell
 lean proofs/formal/ConflictMatching.lean
 ~~~
+
+[WalshHeads.lean](WalshHeads.lean) checks that the two- and four-head integer sign charts square to \(H I\). Lean 4.3.0 compiled both identities without axioms. The result verifies the fixed coefficient tables for the Walsh right inverse. The continuous Jacobian, adaptive weighting and floating-point implementation use conventional proofs and independent numerical audits. [Overlapping head proof](../derivations/overlapping_character_heads.md)
+
+~~~powershell
+lean proofs/formal/WalshHeads.lean
+~~~

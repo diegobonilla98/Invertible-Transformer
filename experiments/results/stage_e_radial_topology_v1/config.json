@@ -1,0 +1,42 @@
+{
+  "config": {
+    "seeds": [
+      967,
+      971,
+      977
+    ],
+    "levels": [
+      1,
+      2,
+      3
+    ],
+    "train_tokens": 32,
+    "transfer_tokens": 64,
+    "train_examples": 10240,
+    "selection_examples": 2048,
+    "held_examples": 4096,
+    "batch": 96,
+    "steps": 360,
+    "lr": 0.013,
+    "heads": 2,
+    "width": 5,
+    "phase_limit": 0.9,
+    "scales": [
+      0.53,
+      0.68,
+      0.83,
+      1.04,
+      1.42
+    ],
+    "collar": 0.055,
+    "initial_threshold": 0.46,
+    "teacher_threshold_min": 0.42,
+    "teacher_threshold_max": 0.5,
+    "strengths": [
+      0.76,
+      0.82
+    ]
+  },
+  "torch": "2.11.0+cu130",
+  "device": "cpu"
+}

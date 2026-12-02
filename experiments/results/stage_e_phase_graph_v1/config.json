@@ -1,0 +1,99 @@
+{
+  "config": {
+    "seeds": [
+      941,
+      947,
+      953
+    ],
+    "train_tokens": 32,
+    "transfer_tokens": 64,
+    "stride": 8,
+    "train_examples": 10240,
+    "held_examples": 4096,
+    "batch": 96,
+    "steps": 500,
+    "lr": 0.012,
+    "teacher_strength": 0.82,
+    "heads": 2,
+    "width": 5,
+    "phase_limit": 0.9,
+    "device": "cpu",
+    "dense_width": 6,
+    "dense_layers": 4
+  },
+  "models": {
+    "direct_second": {
+      "levels": [
+        3
+      ],
+      "topology": "butterfly",
+      "order": 2
+    },
+    "direct_first": {
+      "levels": [
+        3
+      ],
+      "topology": "butterfly",
+      "order": 1
+    },
+    "direct_local": {
+      "levels": [
+        3
+      ],
+      "topology": "butterfly",
+      "order": 2,
+      "conditioning": "local"
+    },
+    "angle_coupling": {
+      "levels": [
+        3
+      ],
+      "topology": "butterfly",
+      "order": 2,
+      "coupling": true
+    },
+    "disconnected": {
+      "levels": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "topology": "butterfly",
+      "order": 2
+    },
+    "connected": {
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "topology": "butterfly",
+      "order": 2
+    },
+    "adjacent_four": {
+      "levels": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "topology": "adjacent",
+      "order": 2
+    },
+    "adjacent_five": {
+      "levels": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "topology": "adjacent",
+      "order": 2
+    },
+    "dense_coupling": null
+  },
+  "torch": "2.11.0+cu130"
+}

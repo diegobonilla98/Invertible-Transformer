@@ -1,0 +1,44 @@
+{
+  "dense_fused": {
+    "seeds": 3,
+    "parameters": 14400,
+    "mean_development_bpd": 3.5622231869167753,
+    "sd_development_bpd": 0.011853136419120544,
+    "mean_training_seconds": 15.0133473666671
+  },
+  "pair_polar_reference": {
+    "seeds": 3,
+    "parameters": 16812,
+    "mean_development_bpd": 3.6681156565348307,
+    "sd_development_bpd": 0.00668622551616629,
+    "mean_training_seconds": 15.024346233331016
+  },
+  "radial_only": {
+    "seeds": 3,
+    "parameters": 9696,
+    "mean_development_bpd": 3.7050353342692057,
+    "sd_development_bpd": 0.01018117973660626,
+    "mean_training_seconds": 15.020392233333647
+  },
+  "harmonic_first": {
+    "seeds": 3,
+    "parameters": 12192,
+    "mean_development_bpd": 3.724249052259657,
+    "sd_development_bpd": 0.008029581085701645,
+    "mean_training_seconds": 15.020593666665567
+  },
+  "harmonic_alternating": {
+    "seeds": 3,
+    "parameters": 12192,
+    "mean_development_bpd": 3.7226355124579533,
+    "sd_development_bpd": 0.00256839297923456,
+    "mean_training_seconds": 15.029148966665767
+  },
+  "harmonic_radial": {
+    "seeds": 3,
+    "parameters": 12248,
+    "mean_development_bpd": 3.7224917831420896,
+    "sd_development_bpd": 0.0050087288455976835,
+    "mean_training_seconds": 15.026450599999711
+  }
+}

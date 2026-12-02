@@ -1,0 +1,902 @@
+{
+  "config": {
+    "seeds": [
+      1009,
+      1013,
+      1019
+    ],
+    "train_tokens": 32,
+    "transfer_tokens": [
+      96,
+      256
+    ],
+    "train_examples": 10240,
+    "held_examples": 4096,
+    "batch": 96,
+    "steps": 500,
+    "lr": 0.015,
+    "damping": 0.15,
+    "limit": 0.87,
+    "strength": [
+      0.73,
+      0.67
+    ],
+    "scales": [
+      0.55,
+      1.65
+    ],
+    "models": [
+      "joint_hadamard",
+      "one_global",
+      "serial_two"
+    ]
+  },
+  "torch": "2.11.0+cu130",
+  "numpy": "1.26.4",
+  "rows": [
+    {
+      "seed": 1009,
+      "model": "joint_hadamard",
+      "phase_axes": [
+        1.4153104408241068,
+        1.1196548790362941
+      ],
+      "parameters": 116,
+      "seconds": 1.6178378999975394,
+      "heldout": {
+        "32": {
+          "oracle_excess_nats_per_sequence": 0.010751012427704272,
+          "excess_standard_error": 0.0022910279132079647,
+          "teacher_gain_nats_per_sequence": 0.14071412764857893,
+          "fit_gain_nats_per_sequence": 0.12996311522087467,
+          "per_head_expected_gain": [
+            0.07885395709797371,
+            0.06534124089032692
+          ],
+          "analytic_signed_moments": [
+            0.248550436315628,
+            0.2297367946194124
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.20764602624231063,
+              0.08463631909996343
+            ],
+            [
+              0.09830071254115878,
+              0.224413310106174
+            ]
+          ],
+          "common_guard_mean": 0.451260420842141,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "logdet_closure_max": 4.76837158203125e-07
+        },
+        "96": {
+          "oracle_excess_nats_per_sequence": 0.012125063338107256,
+          "excess_standard_error": 0.0021391173981084367,
+          "teacher_gain_nats_per_sequence": 0.14752350254675042,
+          "fit_gain_nats_per_sequence": 0.13539843920864314,
+          "per_head_expected_gain": [
+            0.07989931407873144,
+            0.06576484604553327
+          ],
+          "analytic_signed_moments": [
+            0.258154444350777,
+            0.23664978508094464
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.2286482005809614,
+              0.06031866869887771
+            ],
+            [
+              0.08743741876261295,
+              0.22144842614238372
+            ]
+          ],
+          "common_guard_mean": 0.45410118532004307,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "logdet_closure_max": 5.960464477539062e-07
+        },
+        "256": {
+          "oracle_excess_nats_per_sequence": 0.006938149011976211,
+          "excess_standard_error": 0.002006124518996039,
+          "teacher_gain_nats_per_sequence": 0.14579781837258943,
+          "fit_gain_nats_per_sequence": 0.13885966936061322,
+          "per_head_expected_gain": [
+            0.08164418326057755,
+            0.06844622797170895
+          ],
+          "analytic_signed_moments": [
+            0.2614838209397826,
+            0.2421238516322012
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.21694540006108134,
+              0.09446326158431506
+            ],
+            [
+              0.09207706881930385,
+              0.24642215752551092
+            ]
+          ],
+          "common_guard_mean": 0.45853321585936946,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "logdet_closure_max": 1.0728836059570312e-06
+        }
+      }
+    },
+    {
+      "seed": 1009,
+      "model": "one_global",
+      "phase_axes": [
+        1.4153104408241068,
+        1.1196548790362941
+      ],
+      "parameters": 226,
+      "seconds": 1.226230200001737,
+      "heldout": {
+        "32": {
+          "oracle_excess_nats_per_sequence": 0.0689738567881194,
+          "excess_standard_error": 0.0059515241099578585,
+          "teacher_gain_nats_per_sequence": 0.14071412764857893,
+          "fit_gain_nats_per_sequence": 0.07174027086045953,
+          "per_head_expected_gain": [
+            0.07885395709797371,
+            0.06534124089032692
+          ],
+          "analytic_signed_moments": [
+            0.248550436315628,
+            0.2297367946194124
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.2468644810586088,
+              0.04024516761803142
+            ],
+            [
+              0.018347375219163825,
+              -0.0015273894187955639
+            ]
+          ],
+          "common_guard_mean": 0.451260420842141,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "independent_inverse_forward_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 3.334134817123413e-07
+        },
+        "96": {
+          "oracle_excess_nats_per_sequence": 0.07465101293100307,
+          "excess_standard_error": 0.005977223527871171,
+          "teacher_gain_nats_per_sequence": 0.14752350254675042,
+          "fit_gain_nats_per_sequence": 0.07287248961574733,
+          "per_head_expected_gain": [
+            0.07989931407873144,
+            0.06576484604553327
+          ],
+          "analytic_signed_moments": [
+            0.258154444350777,
+            0.23664978508094464
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.2658785292098197,
+              0.012266589733532073
+            ],
+            [
+              -0.0029135886564454778,
+              -0.012412507247572936
+            ]
+          ],
+          "common_guard_mean": 0.45410118532004307,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "independent_inverse_forward_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 5.364418029785156e-07
+        },
+        "256": {
+          "oracle_excess_nats_per_sequence": 0.07196936389371823,
+          "excess_standard_error": 0.006001740790889154,
+          "teacher_gain_nats_per_sequence": 0.14579781837258943,
+          "fit_gain_nats_per_sequence": 0.07382845447887121,
+          "per_head_expected_gain": [
+            0.08164418326057755,
+            0.06844622797170895
+          ],
+          "analytic_signed_moments": [
+            0.2614838209397826,
+            0.2421238516322012
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.2527413094066802,
+              0.044083955021028444
+            ],
+            [
+              -0.005827092082972587,
+              0.006501099778584832
+            ]
+          ],
+          "common_guard_mean": 0.45853321585936946,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "logdet_closure_max": 9.387731552124023e-07
+        }
+      }
+    },
+    {
+      "seed": 1009,
+      "model": "serial_two",
+      "phase_axes": [
+        1.4153104408241068,
+        1.1196548790362941
+      ],
+      "parameters": 452,
+      "seconds": 2.983776000000944,
+      "heldout": {
+        "32": {
+          "oracle_excess_nats_per_sequence": 0.030551940235881266,
+          "excess_standard_error": 0.004099107264594835,
+          "teacher_gain_nats_per_sequence": 0.14071412764857893,
+          "fit_gain_nats_per_sequence": 0.11016218741269768,
+          "per_head_expected_gain": [
+            0.07885395709797371,
+            0.06534124089032692
+          ],
+          "analytic_signed_moments": [
+            0.248550436315628,
+            0.2297367946194124
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.2467551741501978,
+              0.03985652259287005
+            ],
+            [
+              0.12868091897614425,
+              0.11000522762424148
+            ]
+          ],
+          "common_guard_mean": 0.451260420842141,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "independent_inverse_forward_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 4.76837158203125e-07
+        },
+        "96": {
+          "oracle_excess_nats_per_sequence": 0.0351481273763915,
+          "excess_standard_error": 0.00395695193649799,
+          "teacher_gain_nats_per_sequence": 0.14752350254675042,
+          "fit_gain_nats_per_sequence": 0.1123753751703589,
+          "per_head_expected_gain": [
+            0.07989931407873144,
+            0.06576484604553327
+          ],
+          "analytic_signed_moments": [
+            0.258154444350777,
+            0.23664978508094464
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.2631676990398882,
+              0.011040129859630238
+            ],
+            [
+              0.1095310346466996,
+              0.0996370471855119
+            ]
+          ],
+          "common_guard_mean": 0.45410118532004307,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "independent_inverse_forward_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 7.450580596923828e-07
+        },
+        "256": {
+          "oracle_excess_nats_per_sequence": 0.027869487503526587,
+          "excess_standard_error": 0.003911422924720384,
+          "teacher_gain_nats_per_sequence": 0.14579781837258943,
+          "fit_gain_nats_per_sequence": 0.11792833086906285,
+          "per_head_expected_gain": [
+            0.08164418326057755,
+            0.06844622797170895
+          ],
+          "analytic_signed_moments": [
+            0.2614838209397826,
+            0.2421238516322012
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.2499049032299671,
+              0.04126505271299076
+            ],
+            [
+              0.10964929787008987,
+              0.12422877955902735
+            ]
+          ],
+          "common_guard_mean": 0.45853321585936946,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "independent_inverse_forward_max": 5.960464477539063e-08,
+          "logdet_closure_max": 9.611248970031738e-07
+        }
+      }
+    },
+    {
+      "seed": 1013,
+      "model": "joint_hadamard",
+      "phase_axes": [
+        -0.5572015271090551,
+        -0.4709149088443354
+      ],
+      "parameters": 116,
+      "seconds": 1.52830030000041,
+      "heldout": {
+        "32": {
+          "oracle_excess_nats_per_sequence": 0.011599045998711371,
+          "excess_standard_error": 0.002372838796674101,
+          "teacher_gain_nats_per_sequence": 0.15791600572591985,
+          "fit_gain_nats_per_sequence": 0.14631695972720848,
+          "per_head_expected_gain": [
+            0.07807873042913994,
+            0.06440048478810034
+          ],
+          "analytic_signed_moments": [
+            0.2489561837463868,
+            0.23014774069601396
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.23254325463694556,
+              0.07027533714833697
+            ],
+            [
+              0.09321621372090276,
+              0.20322889553394854
+            ]
+          ],
+          "common_guard_mean": 0.4527543666597124,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "logdet_closure_max": 5.364418029785156e-07
+        },
+        "96": {
+          "oracle_excess_nats_per_sequence": 0.008266993893352217,
+          "excess_standard_error": 0.002144830904427368,
+          "teacher_gain_nats_per_sequence": 0.154346433376867,
+          "fit_gain_nats_per_sequence": 0.14607943948351476,
+          "per_head_expected_gain": [
+            0.080566516570669,
+            0.06751909986393051
+          ],
+          "analytic_signed_moments": [
+            0.25774646676243873,
+            0.23860960375832801
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.25549571797840337,
+              0.08624161996709469
+            ],
+            [
+              0.10333943655369988,
+              0.1938401033602981
+            ]
+          ],
+          "common_guard_mean": 0.45616250183635176,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "logdet_closure_max": 8.344650268554688e-07
+        },
+        "256": {
+          "oracle_excess_nats_per_sequence": 0.009303047708346283,
+          "excess_standard_error": 0.0022002093972670954,
+          "teacher_gain_nats_per_sequence": 0.14845304912406082,
+          "fit_gain_nats_per_sequence": 0.13915000141571454,
+          "per_head_expected_gain": [
+            0.08186336048974438,
+            0.06944257159948182
+          ],
+          "analytic_signed_moments": [
+            0.265679780170765,
+            0.2436597729877614
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.2456884776918616,
+              0.10792889482414085
+            ],
+            [
+              0.09785686690631733,
+              0.22141604823031769
+            ]
+          ],
+          "common_guard_mean": 0.4612912320097553,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "independent_inverse_forward_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 1.1920928955078125e-06
+        }
+      }
+    },
+    {
+      "seed": 1013,
+      "model": "one_global",
+      "phase_axes": [
+        -0.5572015271090551,
+        -0.4709149088443354
+      ],
+      "parameters": 226,
+      "seconds": 1.216246100004355,
+      "heldout": {
+        "32": {
+          "oracle_excess_nats_per_sequence": 0.08071988226407395,
+          "excess_standard_error": 0.005955575730122635,
+          "teacher_gain_nats_per_sequence": 0.15791600572591985,
+          "fit_gain_nats_per_sequence": 0.0771961234618459,
+          "per_head_expected_gain": [
+            0.07807873042913994,
+            0.06440048478810034
+          ],
+          "analytic_signed_moments": [
+            0.2489561837463868,
+            0.23014774069601396
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.2512458955589483,
+              0.025075358425674658
+            ],
+            [
+              0.013291005813773191,
+              0.008628617841817014
+            ]
+          ],
+          "common_guard_mean": 0.4527543666597124,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "independent_inverse_forward_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 2.8312206268310547e-07
+        },
+        "96": {
+          "oracle_excess_nats_per_sequence": 0.07772811138215177,
+          "excess_standard_error": 0.0060350993894309835,
+          "teacher_gain_nats_per_sequence": 0.154346433376867,
+          "fit_gain_nats_per_sequence": 0.07661832199471519,
+          "per_head_expected_gain": [
+            0.080566516570669,
+            0.06751909986393051
+          ],
+          "analytic_signed_moments": [
+            0.25774646676243873,
+            0.23860960375832801
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.26971638173916845,
+              0.03944228759627214
+            ],
+            [
+              0.011430217512835576,
+              -0.01910285601454961
+            ]
+          ],
+          "common_guard_mean": 0.45616250183635176,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "independent_inverse_forward_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 4.3213367462158203e-07
+        },
+        "256": {
+          "oracle_excess_nats_per_sequence": 0.07787281788815253,
+          "excess_standard_error": 0.00602043817466945,
+          "teacher_gain_nats_per_sequence": 0.14845304912406082,
+          "fit_gain_nats_per_sequence": 0.07058023123590829,
+          "per_head_expected_gain": [
+            0.08186336048974438,
+            0.06944257159948182
+          ],
+          "analytic_signed_moments": [
+            0.265679780170765,
+            0.2436597729877614
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.25542795788280204,
+              0.060685362476327144
+            ],
+            [
+              -0.006726348428902356,
+              0.008515753815216411
+            ]
+          ],
+          "common_guard_mean": 0.4612912320097553,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "independent_inverse_forward_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 8.344650268554688e-07
+        }
+      }
+    },
+    {
+      "seed": 1013,
+      "model": "serial_two",
+      "phase_axes": [
+        -0.5572015271090551,
+        -0.4709149088443354
+      ],
+      "parameters": 452,
+      "seconds": 2.9989257999986876,
+      "heldout": {
+        "32": {
+          "oracle_excess_nats_per_sequence": 0.03891051337822343,
+          "excess_standard_error": 0.004166013873450778,
+          "teacher_gain_nats_per_sequence": 0.15791600572591985,
+          "fit_gain_nats_per_sequence": 0.11900549234769642,
+          "per_head_expected_gain": [
+            0.07807873042913994,
+            0.06440048478810034
+          ],
+          "analytic_signed_moments": [
+            0.2489561837463868,
+            0.23014774069601396
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.2482445314928221,
+              0.02233480989448178
+            ],
+            [
+              0.12858868207462654,
+              0.12379792948206146
+            ]
+          ],
+          "common_guard_mean": 0.4527543666597124,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "independent_inverse_forward_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 3.8743019104003906e-07
+        },
+        "96": {
+          "oracle_excess_nats_per_sequence": 0.03585089448471894,
+          "excess_standard_error": 0.003989040084876485,
+          "teacher_gain_nats_per_sequence": 0.154346433376867,
+          "fit_gain_nats_per_sequence": 0.11849553889214803,
+          "per_head_expected_gain": [
+            0.080566516570669,
+            0.06751909986393051
+          ],
+          "analytic_signed_moments": [
+            0.25774646676243873,
+            0.23860960375832801
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.26605471295702765,
+              0.0353330626003845
+            ],
+            [
+              0.13338790306543116,
+              0.10455467224227849
+            ]
+          ],
+          "common_guard_mean": 0.45616250183635176,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "independent_inverse_forward_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 6.258487701416016e-07
+        },
+        "256": {
+          "oracle_excess_nats_per_sequence": 0.029969156174462663,
+          "excess_standard_error": 0.003991630094358504,
+          "teacher_gain_nats_per_sequence": 0.14845304912406082,
+          "fit_gain_nats_per_sequence": 0.11848389294959816,
+          "per_head_expected_gain": [
+            0.08186336048974438,
+            0.06944257159948182
+          ],
+          "analytic_signed_moments": [
+            0.265679780170765,
+            0.2436597729877614
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.2509146438028907,
+              0.06023460352193899
+            ],
+            [
+              0.11986226584582983,
+              0.13598893738466034
+            ]
+          ],
+          "common_guard_mean": 0.4612912320097553,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "independent_inverse_forward_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 8.344650268554688e-07
+        }
+      }
+    },
+    {
+      "seed": 1019,
+      "model": "joint_hadamard",
+      "phase_axes": [
+        1.7233959725822503,
+        2.7365107533773525
+      ],
+      "parameters": 116,
+      "seconds": 1.6055940000005648,
+      "heldout": {
+        "32": {
+          "oracle_excess_nats_per_sequence": 0.0069500088499694634,
+          "excess_standard_error": 0.0022043566823014373,
+          "teacher_gain_nats_per_sequence": 0.13753631468085817,
+          "fit_gain_nats_per_sequence": 0.1305863058308887,
+          "per_head_expected_gain": [
+            0.08008492706936018,
+            0.06563665364075794
+          ],
+          "analytic_signed_moments": [
+            0.24936354159236235,
+            0.23028039122911392
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.24908362154744962,
+              0.07599661425502535
+            ],
+            [
+              0.0899045147327592,
+              0.22121326393373617
+            ]
+          ],
+          "common_guard_mean": 0.45594203833876806,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "logdet_closure_max": 4.76837158203125e-07
+        },
+        "96": {
+          "oracle_excess_nats_per_sequence": 0.004410364309631295,
+          "excess_standard_error": 0.002036746544143375,
+          "teacher_gain_nats_per_sequence": 0.14085668177316882,
+          "fit_gain_nats_per_sequence": 0.13644631746353753,
+          "per_head_expected_gain": [
+            0.07896381775477483,
+            0.06569780483903855
+          ],
+          "analytic_signed_moments": [
+            0.2569473265369562,
+            0.2389320896730796
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.2331144371459336,
+              0.08065925878300356
+            ],
+            [
+              0.09354316076236435,
+              0.2143927066945276
+            ]
+          ],
+          "common_guard_mean": 0.4520161238258723,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "logdet_closure_max": 7.748603820800781e-07
+        },
+        "256": {
+          "oracle_excess_nats_per_sequence": 0.0023282511805223626,
+          "excess_standard_error": 0.0018754063503846792,
+          "teacher_gain_nats_per_sequence": 0.14397878458736843,
+          "fit_gain_nats_per_sequence": 0.14165053340684608,
+          "per_head_expected_gain": [
+            0.08112582734530438,
+            0.06770613562458684
+          ],
+          "analytic_signed_moments": [
+            0.26190159477293246,
+            0.2412646216810138
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.25705096065580985,
+              0.08438279576527748
+            ],
+            [
+              0.10211810642405621,
+              0.21836487969711005
+            ]
+          ],
+          "common_guard_mean": 0.4581480443935336,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "logdet_closure_max": 1.2516975402832031e-06
+        }
+      }
+    },
+    {
+      "seed": 1019,
+      "model": "one_global",
+      "phase_axes": [
+        1.7233959725822503,
+        2.7365107533773525
+      ],
+      "parameters": 226,
+      "seconds": 1.198426399998425,
+      "heldout": {
+        "32": {
+          "oracle_excess_nats_per_sequence": 0.07806697252308939,
+          "excess_standard_error": 0.005882801192950374,
+          "teacher_gain_nats_per_sequence": 0.13753631468085817,
+          "fit_gain_nats_per_sequence": 0.05946934215776878,
+          "per_head_expected_gain": [
+            0.08008492706936018,
+            0.06563665364075794
+          ],
+          "analytic_signed_moments": [
+            0.24936354159236235,
+            0.23028039122911392
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.2745004692810941,
+              0.03941409551262724
+            ],
+            [
+              0.012308252866028112,
+              0.010028372360023447
+            ]
+          ],
+          "common_guard_mean": 0.45594203833876806,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "independent_inverse_forward_max": 5.960464477539063e-08,
+          "logdet_closure_max": 2.980232238769531e-07
+        },
+        "96": {
+          "oracle_excess_nats_per_sequence": 0.056513991728063845,
+          "excess_standard_error": 0.005958678813519306,
+          "teacher_gain_nats_per_sequence": 0.14085668177316882,
+          "fit_gain_nats_per_sequence": 0.08434269004510497,
+          "per_head_expected_gain": [
+            0.07896381775477483,
+            0.06569780483903855
+          ],
+          "analytic_signed_moments": [
+            0.2569473265369562,
+            0.2389320896730796
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.25370108085084364,
+              0.04227771587179607
+            ],
+            [
+              0.007059383170917701,
+              -0.009080853678955957
+            ]
+          ],
+          "common_guard_mean": 0.4520161238258723,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "independent_inverse_forward_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 4.76837158203125e-07
+        },
+        "256": {
+          "oracle_excess_nats_per_sequence": 0.07309885070287013,
+          "excess_standard_error": 0.005886508017250172,
+          "teacher_gain_nats_per_sequence": 0.14397878458736843,
+          "fit_gain_nats_per_sequence": 0.07087993388449831,
+          "per_head_expected_gain": [
+            0.08112582734530438,
+            0.06770613562458684
+          ],
+          "analytic_signed_moments": [
+            0.26190159477293246,
+            0.2412646216810138
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.2765555450823803,
+              0.044907704516922636
+            ],
+            [
+              0.013094037869319862,
+              -0.00694265483890678
+            ]
+          ],
+          "common_guard_mean": 0.4581480443935336,
+          "forward_inverse_max": 5.960464477539063e-08,
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "logdet_closure_max": 8.642673492431641e-07
+        }
+      }
+    },
+    {
+      "seed": 1019,
+      "model": "serial_two",
+      "phase_axes": [
+        1.7233959725822503,
+        2.7365107533773525
+      ],
+      "parameters": 452,
+      "seconds": 3.0383952999982284,
+      "heldout": {
+        "32": {
+          "oracle_excess_nats_per_sequence": 0.034704690585442705,
+          "excess_standard_error": 0.004130345805652711,
+          "teacher_gain_nats_per_sequence": 0.13753631468085817,
+          "fit_gain_nats_per_sequence": 0.10283162409541546,
+          "per_head_expected_gain": [
+            0.08008492706936018,
+            0.06563665364075794
+          ],
+          "analytic_signed_moments": [
+            0.24936354159236235,
+            0.23028039122911392
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.26916549475352014,
+              0.033188476128362815
+            ],
+            [
+              0.1374857984194095,
+              0.13450842893729853
+            ]
+          ],
+          "common_guard_mean": 0.45594203833876806,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "logdet_closure_max": 5.066394805908203e-07
+        },
+        "96": {
+          "oracle_excess_nats_per_sequence": 0.031206508953385198,
+          "excess_standard_error": 0.004104885053846114,
+          "teacher_gain_nats_per_sequence": 0.14085668177316882,
+          "fit_gain_nats_per_sequence": 0.10965017281978362,
+          "per_head_expected_gain": [
+            0.07896381775477483,
+            0.06569780483903855
+          ],
+          "analytic_signed_moments": [
+            0.2569473265369562,
+            0.2389320896730796
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.24928455142395856,
+              0.03908132610119102
+            ],
+            [
+              0.13263359660137022,
+              0.12405897135052198
+            ]
+          ],
+          "common_guard_mean": 0.4520161238258723,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "logdet_closure_max": 6.854534149169922e-07
+        },
+        "256": {
+          "oracle_excess_nats_per_sequence": 0.028094677917004027,
+          "excess_standard_error": 0.003954945659759661,
+          "teacher_gain_nats_per_sequence": 0.14397878458736843,
+          "fit_gain_nats_per_sequence": 0.11588410667036442,
+          "per_head_expected_gain": [
+            0.08112582734530438,
+            0.06770613562458684
+          ],
+          "analytic_signed_moments": [
+            0.26190159477293246,
+            0.2412646216810138
+          ],
+          "sampled_signed_moment_matrix": [
+            [
+              0.26976538501028097,
+              0.03953606586469625
+            ],
+            [
+              0.13809202342956753,
+              0.11842084665318486
+            ]
+          ],
+          "common_guard_mean": 0.4581480443935336,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "logdet_closure_max": 1.043081283569336e-06
+        }
+      }
+    }
+  ]
+}

@@ -47,6 +47,7 @@ COMPLETE_STUDIES = {
     "stage_d_compact_radial_queries_update_v1": 9,
     "stage_d_compact_radial_queries_time_v1": 9,
     "stage_d_periodic_phase_time_v1": 15,
+    "stage_d_harmonic_feature_edges_time_v1": 18,
     "stage_d_grouped_chamber_update_v1": 15,
     "stage_d_grouped_chamber_time_v1": 15,
     "stage_e_butterfly_density_v1": 15,
@@ -328,6 +329,77 @@ def verify_radial_and_anisotropic():
     return sum(counts) + len(periodic_fit["rows"])
 
 
+def verify_phase_depth_and_hyperedges():
+    graph = load_json(RESULTS / "harmonic_graph_checks.json")
+    assert_finite(graph)
+    assert len(graph["jacobians"]) == 8 and graph["matching"]["fixtures"] == 272
+    for row in graph["jacobians"].values():
+        assert row["independent_inverse_logdet_error"] < 1e-10
+        assert row["inverse_jacobian_product"] < 1e-10
+    assert graph["seam"][0]["displacement"] == graph["seam"][0]["derivative_residual"] == 0
+    assert graph["context"]["remote_phase_only_effect"] < 1e-10
+    assert graph["context"]["remote_radius_effect"] > 1e-5
+    depth = load_json(RESULTS / "phase_graph_depth_checks.json")
+    assert_finite(depth)
+    assert depth["schedules"]["disjoint_cones_checked"] >= 25000
+    initialization = load_json(RESULTS / "phase_initialization_checks.json")
+    assert_finite(initialization)
+    for case in initialization["cases"]:
+        assert abs(case["rows"][-1]["effective_signal_order"] - case["distance"]) < 0.05
+        assert abs(case["removed_edge_signal"]) < 1e-10
+    radial_field = load_json(RESULTS / "radial_parameter_phase_checks.json")
+    assert_finite(radial_field)
+    assert radial_field["module"]["max_ambient_logdet_error"] < 1e-10
+    ambient = load_json(RESULTS / "annular_ambient_control_checks.json")
+    assert_finite(ambient)
+    assert ambient["inversion"]["both_roundtrip_max_abs"] < 1e-10
+    assert ambient["inversion"]["both_logdet_max_abs"] < 1e-10
+    adaptive = load_json(RESULTS / "adaptive_hyperedge_phase_checks.json")
+    overlap = load_json(RESULTS / "adaptive_hadamard_hyperedge_checks.json")
+    for source, field in ((adaptive, "widths"), (overlap, "ambient")):
+        assert_finite(source)
+        assert max(case["planes"] for case in source[field]) == 256
+        for case in source[field]:
+            assert case["audit"]["independent_inverse_logdet_error"] < 1e-10
+            assert case["audit"]["forward_logdet_error"] < 1e-10
+    for record in overlap["quotient_separation"]:
+        assert record["unchanged_character_error"] < 1e-10 and record["planes_moved"] == record["planes"]
+    phase_rows = [json.loads(line) for line in (RESULTS / "stage_e_phase_graph_v1/runs.jsonl").read_text(
+        encoding="utf-8").splitlines()]
+    assert len({(row["seed"], row["model"]) for row in phase_rows}) == len(phase_rows) == 27
+    assert_finite(phase_rows)
+    for row in phase_rows:
+        for tokens, metrics in row["heldout"].items():
+            assert metrics["independent_inverse_forward_max"] < 1e-4
+            if row["model"] in ("disconnected", "adjacent_four"):
+                assert metrics["scope"]["covered_teacher_edges"] == 0
+            if row["model"] in ("direct_second", "connected", "adjacent_five"):
+                assert metrics["scope"]["covered_teacher_edges"] == int(tokens) // 2
+            if row["model"] in ("direct_second", "connected"):
+                assert metrics["oracle_excess_nats_per_plane"] < 0.003
+    dynamic_rows = [json.loads(line) for line in (RESULTS / "stage_e_radial_topology_v1/runs.jsonl").read_text(
+        encoding="utf-8").splitlines()]
+    assert len({(row["seed"], row["family"]) for row in dynamic_rows}) == len(dynamic_rows) == 9
+    assert_finite(dynamic_rows)
+    for row in dynamic_rows:
+        if row["family"] == "dynamic":
+            assert row["levels"] == row["teacher_levels"]
+            assert row["heldout"]["64"]["graph_accuracy"] > 0.98
+        assert row["heldout"]["64"]["independent_inverse_forward_max"] < 1e-4
+    for file, count, candidate in (("stage_e_adaptive_hyperedge_v1.json", 6, "adaptive"),
+                                    ("stage_e_overlapping_phase_heads_v1.json", 9, "joint_hadamard")):
+        fit = load_json(RESULTS / file)
+        assert_finite(fit)
+        assert len({(row["seed"], row["model"]) for row in fit["rows"]}) == len(fit["rows"]) == count
+        for row in fit["rows"]:
+            transfer = row["heldout"]["256"]
+            assert transfer["independent_inverse_forward_max"] < 1e-4
+            assert transfer["forward_inverse_max"] < 1e-4
+            if row["model"] == candidate:
+                assert transfer["oracle_excess_nats_per_sequence"] < 0.02
+    return len(phase_rows) + len(dynamic_rows) + 6 + 9
+
+
 def main():
     count = 0
     for folder, expected_count in COMPLETE_STUDIES.items():
@@ -433,13 +505,14 @@ def main():
         ("benchmark_spectral_factorizations_cuda_20261202T183551Z.json", 8, 24),
         ("benchmark_fit_stacks_cuda_20261202T190950Z.json", 20, 60),
         ("benchmark_pair_polar_stacks_cuda_20261202T201559Z.json", 16, 48),
+        ("benchmark_harmonic_feature_edges_cuda_v1.json", 16, 48),
     )
     for filename, expected_shapes, expected_paths in timings:
         records = load_json(RESULTS / filename)["records"]
         assert len(records) == expected_shapes
         assert sum(len(row["measurements"]) for row in records) == expected_paths
         assert_finite(records)
-        if filename.startswith("benchmark_pair_polar_stacks"):
+        if filename.startswith(("benchmark_pair_polar_stacks", "benchmark_harmonic_feature_edges")):
             assert len({(row["implementation"], row["batch"], row["tokens"], row["features"]) for row in records}) == 16
             for row in records:
                 assert set(row["measurements"]) == {"forward", "inverse", "forward_backward"}
@@ -467,6 +540,7 @@ def main():
     verify_new_audits()
     verify_routing_and_fusion()
     count += verify_radial_and_anisotropic()
+    count += verify_phase_depth_and_hyperedges()
     print(f"{count} complete study rows, {len(candidates)} candidate entries and {len(ids)} requirement rows")
     print(f"{sum(row[1] for row in timings)} GPU model-shape cases, {sum(row[2] for row in timings)} timed paths, "
           f"{len(audit)} additional shape-matched numerical audits")

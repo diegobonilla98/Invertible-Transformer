@@ -222,6 +222,24 @@
       "limit": "Learned-weight centering and the reciprocal shear formula reduce certificate slack. Exact centered and headwise context-heavy fits were similar. Heavier context allocation improves the independent inverse receiver error over equal allocation in this comparison, while equal allocation has better logdet fit. The fixed-angle reference lacks the same uniform whole-stack cap."
     },
     {
+      "objective": "Recover a learned graph switch from unpaired densities",
+      "candidate": "radial_topology_switch",
+      "evidence": "experiments/results/stage_e_radial_topology_v1/summary.json",
+      "limit": "Known radial statistic and collar, finite hypothesis bank, fixed tiling rule. The independent all-pair diagnostic recovers more general matching support only under the teacher's moment law."
+    },
+    {
+      "objective": "Single-step high-order conditional density with a width-uniform guard",
+      "candidate": "adaptive_hyperedge_phase",
+      "evidence": "experiments/results/stage_e_adaptive_hyperedge_v1.json",
+      "limit": "Sign pattern supplied and only one complete wrapped density factor per sequence."
+    },
+    {
+      "objective": "Simultaneous learned responses in overlapping global phase heads",
+      "candidate": "overlapping_character_heads",
+      "evidence": "experiments/results/stage_e_overlapping_phase_heads_v1.json",
+      "limit": "Finite fixed dictionary and fixed head count. The two-head fit has stronger intended responses but excess cross-response compared with the analytical teacher."
+    },
+    {
       "objective": "Likelihood at fixed wall time with a common positional spline shell and optimized execution",
       "candidate": "attention_coupling_baseline",
       "evidence": "experiments/results/stage_d_kmnist_v1/summary.json",

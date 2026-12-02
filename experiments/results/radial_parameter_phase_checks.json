@@ -1,0 +1,163 @@
+{
+  "torch": "2.11.0+cu130",
+  "numpy": "1.26.4",
+  "sympy": "1.14.0",
+  "symbolic": {
+    "cancelled_edge_coefficient": "2*b",
+    "weighted_carrier_coefficient": "2*b*h_i*h_j",
+    "zero_frequency_radial_coefficient": "h_i**2*h_j*h_k**3"
+  },
+  "reciprocals": {
+    "radius_box": [
+      0.35,
+      2.2
+    ],
+    "value_slope": 0.35,
+    "rows": [
+      {
+        "degree_per_coordinate": 2,
+        "local_value_residual": 0.07455890438989343,
+        "local_radial_derivative_residual": 2.3360389096343743,
+        "edge_value_residual": 0.15383751950632552,
+        "edge_radial_derivative_residual": 1.3727494168713412
+      },
+      {
+        "degree_per_coordinate": 4,
+        "local_value_residual": 0.01189018211644588,
+        "local_radial_derivative_residual": 0.9836319128495794,
+        "edge_value_residual": 0.028668374972434796,
+        "edge_radial_derivative_residual": 0.6209766629521887
+      },
+      {
+        "degree_per_coordinate": 8,
+        "local_value_residual": 0.00034760671733014004,
+        "local_radial_derivative_residual": 0.09088301236218488,
+        "edge_value_residual": 0.0010512474132551297,
+        "edge_radial_derivative_residual": 0.07039130180450925
+      },
+      {
+        "degree_per_coordinate": 12,
+        "local_value_residual": 1.1055021017392086e-05,
+        "local_radial_derivative_residual": 0.0059900839870516975,
+        "edge_value_residual": 4.1177944251513665e-05,
+        "edge_radial_derivative_residual": 0.005679328411905438
+      },
+      {
+        "degree_per_coordinate": 16,
+        "local_value_residual": 3.66350863201248e-07,
+        "local_radial_derivative_residual": 0.00033851794163552995,
+        "edge_value_residual": 1.671771889921736e-06,
+        "edge_radial_derivative_residual": 0.0003920729424704561
+      }
+    ]
+  },
+  "module": {
+    "fixtures": 4,
+    "field_rows": [
+      {
+        "feature": 0,
+        "axis": 0,
+        "value_read": false,
+        "tangent_max_abs_error": 7.351719233383847e-11
+      },
+      {
+        "feature": 0,
+        "axis": 0,
+        "value_read": true,
+        "tangent_max_abs_error": 6.175462918811547e-12
+      },
+      {
+        "feature": 0,
+        "axis": 1,
+        "value_read": false,
+        "tangent_max_abs_error": 4.310662937712095e-11
+      },
+      {
+        "feature": 0,
+        "axis": 1,
+        "value_read": true,
+        "tangent_max_abs_error": 8.380428295762243e-12
+      },
+      {
+        "feature": 1,
+        "axis": 0,
+        "value_read": false,
+        "tangent_max_abs_error": 9.100209474866006e-11
+      },
+      {
+        "feature": 1,
+        "axis": 0,
+        "value_read": true,
+        "tangent_max_abs_error": 5.865821717243591e-12
+      },
+      {
+        "feature": 1,
+        "axis": 1,
+        "value_read": false,
+        "tangent_max_abs_error": 7.35405070173556e-11
+      },
+      {
+        "feature": 1,
+        "axis": 1,
+        "value_read": true,
+        "tangent_max_abs_error": 4.333200465111986e-12
+      },
+      {
+        "feature": 2,
+        "axis": 0,
+        "value_read": false,
+        "tangent_max_abs_error": 9.136424949929278e-11
+      },
+      {
+        "feature": 2,
+        "axis": 0,
+        "value_read": true,
+        "tangent_max_abs_error": 4.142713949661925e-12
+      },
+      {
+        "feature": 2,
+        "axis": 1,
+        "value_read": false,
+        "tangent_max_abs_error": 6.739342417461103e-11
+      },
+      {
+        "feature": 2,
+        "axis": 1,
+        "value_read": true,
+        "tangent_max_abs_error": 5.405564884597425e-12
+      }
+    ],
+    "max_forward_inverse_state_error": 1.1102230246251565e-16,
+    "max_ambient_logdet_error": 3.608224830031759e-16
+  },
+  "weighted_commutator": [
+    {
+      "step": 0.02,
+      "weighted_radial_drift_residual": 0.00434864030163451,
+      "other_phases_residual": 0.0,
+      "smallest_predicted_drift": 0.009633644804610398,
+      "largest_predicted_drift": 0.31020519378225136
+    },
+    {
+      "step": 0.01,
+      "weighted_radial_drift_residual": 0.002178553229317315,
+      "other_phases_residual": 0.0,
+      "smallest_predicted_drift": 0.009633644804610398,
+      "largest_predicted_drift": 0.31020519378225136
+    },
+    {
+      "step": 0.005,
+      "weighted_radial_drift_residual": 0.0010902759456491995,
+      "other_phases_residual": 0.0,
+      "smallest_predicted_drift": 0.009633644804610398,
+      "largest_predicted_drift": 0.31020519378225136
+    },
+    {
+      "step": 0.0025,
+      "weighted_radial_drift_residual": 0.0005453804641019633,
+      "other_phases_residual": 0.0,
+      "smallest_predicted_drift": 0.009633644804610398,
+      "largest_predicted_drift": 0.31020519378225136
+    }
+  ]
+}

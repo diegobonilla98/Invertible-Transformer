@@ -399,6 +399,66 @@
       "decision": "Retain for independent contextual angular volume changes, one-circle harmonic expressivity and a matched synthetic likelihood gain. Fixed pairing with radius-only control does not generate conditional phase dependence across planes."
     },
     {
+      "id": "harmonic_phase_edges",
+      "parent": "periodic_mobius",
+      "source": "src/candidates/harmonic_phase_edges.py",
+      "definition": "Move both matched Cartesian planes using a lifted relative harmonic with an amplitude chosen from global recoverable radii",
+      "inverse": "Recover the same matched radii and attenuated context, evaluate the harmonic at negative amplitude, and apply both endpoint rotations",
+      "invariants": ["both plane radii", "balanced pair phase sum", "fixed matching"],
+      "proof": "proofs/derivations/harmonic_phase_edges.md",
+      "evidence": "experiments/results/harmonic_graph_checks.json",
+      "related_evidence": ["experiments/results/stage_e_phase_graph_v1/runs.jsonl"],
+      "decision": "Retain for exact direct long-edge density transport with comparable angular coupling likelihood and two active endpoints. A nearest-neighbor stack may be outside the reachable temporal scope or lack low-order training signal."
+    },
+    {
+      "id": "radial_topology_switch",
+      "parent": "harmonic_phase_edges",
+      "source": "src/candidates/radial_topology_switch.py",
+      "definition": "Select one butterfly matching from the mean normalized radius and taper to identity at a learned threshold",
+      "inverse": "Recompute the threshold route from the unchanged radii and apply the negative phase fields within that matching",
+      "invariants": ["all plane radii", "radius regime and guard", "selected matching"],
+      "proof": "proofs/derivations/harmonic_phase_edges.md",
+      "evidence": "experiments/results/stage_e_radial_topology_v1/summary.json",
+      "related_evidence": ["experiments/results/radial_topology_moment_checks.json"],
+      "decision": "Retain for a globally smooth learned choice between supplied sparse graph options. Both graphs and the threshold are identifiable in a designed teacher. Free graph learning and unrelated real distributions remain open."
+    },
+    {
+      "id": "harmonic_feature_edges",
+      "parent": "harmonic_phase_edges",
+      "source": "src/candidates/harmonic_feature_edges.py",
+      "definition": "Jointly condition distinct physical phase planes on the radii of every matched feature using factored noncausal attention",
+      "inverse": "Read invariant radius features in the same fixed matching and reverse the separately addressed phase updates",
+      "invariants": ["per-plane radii within layer", "balanced pair phase sums in every physical plane"],
+      "proof": "proofs/derivations/harmonic_phase_edges.md",
+      "evidence": "experiments/results/benchmark_harmonic_feature_edges_cuda_v1.json",
+      "related_evidence": ["experiments/results/stage_d_harmonic_feature_edges_time_v1/summary.json"],
+      "decision": "Retain as an exact multi-plane trainable layer with a long-sequence timing crossover. The tested full image stacks trailed both coupling and pair-polar at equal time."
+    },
+    {
+      "id": "adaptive_hyperedge_phase",
+      "parent": "harmonic_phase_edges",
+      "source": "src/candidates/adaptive_hyperedge_phase.py",
+      "definition": "Warp the complete signed phase product and distribute its correction proportional to inverse-square radii with a non-product guard",
+      "inverse": "Recover the radii, weights and signed phase product and apply the negative wrapped-Cauchy center",
+      "invariants": ["all plane radii", "angular combinations orthogonal to the allocated correction at fixed radii"],
+      "proof": "proofs/derivations/phase_graph_depth.md",
+      "evidence": "experiments/results/adaptive_hyperedge_phase_checks.json",
+      "related_evidence": ["experiments/results/stage_e_adaptive_hyperedge_v1.json"],
+      "decision": "Retain for a length-uniform single-layer bound and transfer of a supplied high-order interaction through 256 planes. A single global phase factor gives an order-one gain per example."
+    },
+    {
+      "id": "overlapping_character_heads",
+      "parent": "adaptive_hyperedge_phase",
+      "source": "src/candidates/adaptive_hadamard_hyperedge.py",
+      "definition": "Apply independent wrapped-circle updates to overlapping integer phase characters via a radius-weighted right inverse",
+      "inverse": "Rebuild all characters and guards from output, invert the circle shifts simultaneously, then lift with the same right inverse",
+      "invariants": ["all plane radii", "fixed character dictionary", "angular motions transverse to the radius-weighted lift"],
+      "proof": "proofs/derivations/overlapping_character_heads.md",
+      "evidence": "experiments/results/adaptive_hadamard_hyperedge_checks.json",
+      "related_evidence": ["experiments/results/stage_e_overlapping_phase_heads_v1.json"],
+      "decision": "Retain for truly overlapping independently invertible heads with an explicit product determinant. Joint fits beat serial controls on the supplied two-character family. General learned characters and image competitiveness remain unresolved."
+    },
+    {
       "id": "arithmetic_head_average",
       "parent": "exponential_seed",
       "source": "experiments/discovery.py",

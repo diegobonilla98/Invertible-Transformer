@@ -1,0 +1,23 @@
+{
+  "dynamic": {
+    "runs": 3,
+    "mean_transfer_gap": 0.0033435732856784734,
+    "transfer_gap_seed_sd": 0.0002393907536083362,
+    "mean_selected_fit_seconds": 2.219736233331787,
+    "mean_search_seconds": 13.780253633332904
+  },
+  "single": {
+    "runs": 3,
+    "mean_transfer_gap": 0.027117467984804734,
+    "transfer_gap_seed_sd": 0.0024969887633494,
+    "mean_selected_fit_seconds": 2.2313558666670965,
+    "mean_search_seconds": 6.593019700005243
+  },
+  "double": {
+    "runs": 3,
+    "mean_transfer_gap": 0.009511318159359267,
+    "transfer_gap_seed_sd": 0.0004190687371912578,
+    "mean_selected_fit_seconds": 4.360186900000069,
+    "mean_search_seconds": 26.662239600004494
+  }
+}

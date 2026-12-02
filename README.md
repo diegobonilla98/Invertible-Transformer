@@ -76,6 +76,13 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.periodic_mobius_checks
 & $python -m experiments.joint_phase_controllability_checks
 & $python -m experiments.joint_phase_module_checks
+& $python -m experiments.phase_graph_depth_checks
+& $python -m experiments.phase_initialization_checks
+& $python -m experiments.harmonic_graph_checks
+& $python -m experiments.radial_parameter_phase_checks
+& $python -m experiments.annular_ambient_control_checks
+& $python -m experiments.adaptive_hyperedge_phase_checks
+& $python -m experiments.adaptive_hadamard_hyperedge_checks
 & $python -m experiments.signed_factor_attention_checks
 & $python -m experiments.stage_b_budgeted_flow
 & $python -m experiments.stage_b_budgeted_context
@@ -117,6 +124,13 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.stage_e_hidden_source_chamber_likelihood
 & $python -m experiments.stage_e_noncompact_quadrant_likelihood
 & $python -m experiments.stage_e_periodic_phase
+& $python -m experiments.phase_graph_teacher_checks
+& $python -m experiments.stage_e_phase_graph
+& $python -m experiments.stage_e_radial_topology
+& $python -m experiments.radial_topology_moment_checks
+& $python -m experiments.stage_e_adaptive_hyperedge
+& $python -m experiments.stage_e_overlapping_phase_heads
+& $python -m experiments.overlapping_phase_diagnostics
 & $python -m experiments.stage_d_mnist
 & $python -m experiments.stage_d_mnist_extension
 & $python -m experiments.stage_d_mnist_spectral
@@ -141,10 +155,12 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.stage_d_radial_phase
 & $python -m experiments.stage_d_compact_radial_queries
 & $python -m experiments.stage_d_periodic_phase
+& $python -m experiments.stage_d_harmonic_feature_edges
 & $python -m experiments.stage_d_grouped_chamber
 & $python -m experiments.grouped_chamber_image_diagnostics
 & $python -m experiments.plot_chamber_progress
 & $python -m experiments.plot_anisotropic_likelihood
+& $python -m experiments.plot_phase_depth_and_hyperedges
 & $python -m experiments.trained_pair_polar_precision
 & $python -m experiments.plot_pair_polar_comparison
 & $python -m experiments.trained_extension_jacobians
@@ -164,6 +180,7 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.feature_rqs_offline_compile
 & $python -m experiments.benchmark_fused_feature_rqs
 & $python -m experiments.benchmark_pair_polar_stacks
+& $python -m experiments.benchmark_harmonic_feature_edges
 & $python -m experiments.verify_artifacts
 ```
 

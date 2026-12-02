@@ -1,0 +1,123 @@
+{
+  "torch": "2.11.0+cu130",
+  "seed": 7553,
+  "jacobians": {
+    "pair-1-False": {
+      "forward_inverse_max": 0.0,
+      "independent_inverse_forward_max": 2.7755575615628914e-16,
+      "logdet_closure_max": 1.6653345369377348e-16,
+      "forward_logdet_error": 4.996003610813204e-16,
+      "independent_inverse_logdet_error": 5.551115123125783e-16,
+      "inverse_jacobian_product": 2.220446049250313e-16,
+      "condition": 1.8348486215779558
+    },
+    "pair-1-True": {
+      "forward_inverse_max": 3.3306690738754696e-16,
+      "independent_inverse_forward_max": 2.220446049250313e-16,
+      "logdet_closure_max": 1.6653345369377348e-16,
+      "forward_logdet_error": 6.938893903907228e-17,
+      "independent_inverse_logdet_error": 1.1102230246251565e-16,
+      "inverse_jacobian_product": 6.661338147750939e-16,
+      "condition": 2.910527168623221
+    },
+    "feature-1": {
+      "forward_inverse_max": 2.220446049250313e-16,
+      "independent_inverse_forward_max": 2.220446049250313e-16,
+      "logdet_closure_max": 6.661338147750939e-16,
+      "forward_logdet_error": 7.771561172376096e-16,
+      "independent_inverse_logdet_error": 6.38378239159465e-16,
+      "inverse_jacobian_product": 4.440892098500626e-16,
+      "condition": 1.9268534531280108
+    },
+    "pair-2-False": {
+      "forward_inverse_max": 8.326672684688674e-17,
+      "independent_inverse_forward_max": 5.551115123125783e-17,
+      "logdet_closure_max": 1.1102230246251565e-16,
+      "forward_logdet_error": 0.0,
+      "independent_inverse_logdet_error": 6.661338147750939e-16,
+      "inverse_jacobian_product": 2.220446049250313e-16,
+      "condition": 1.7563950882317132
+    },
+    "pair-2-True": {
+      "forward_inverse_max": 2.7755575615628914e-17,
+      "independent_inverse_forward_max": 1.1102230246251565e-16,
+      "logdet_closure_max": 1.3877787807814457e-16,
+      "forward_logdet_error": 5.551115123125783e-17,
+      "independent_inverse_logdet_error": 4.440892098500626e-16,
+      "inverse_jacobian_product": 2.220446049250313e-16,
+      "condition": 1.3073281873148719
+    },
+    "feature-2": {
+      "forward_inverse_max": 5.551115123125783e-17,
+      "independent_inverse_forward_max": 1.1102230246251565e-16,
+      "logdet_closure_max": 4.440892098500626e-16,
+      "forward_logdet_error": 9.43689570931383e-16,
+      "independent_inverse_logdet_error": 0.0,
+      "inverse_jacobian_product": 3.3306690738754696e-16,
+      "condition": 3.472685155529838
+    },
+    "route-0.35": {
+      "forward_inverse_max": 6.938893903907228e-18,
+      "independent_inverse_forward_max": 1.3877787807814457e-17,
+      "logdet_closure_max": 5.273559366969494e-16,
+      "forward_logdet_error": 2.636779683484747e-16,
+      "independent_inverse_logdet_error": 3.469446951953614e-16,
+      "inverse_jacobian_product": 4.440892098500626e-16,
+      "condition": 1.12773993324176
+    },
+    "route-2.0": {
+      "forward_inverse_max": 2.220446049250313e-16,
+      "independent_inverse_forward_max": 1.1102230246251565e-16,
+      "logdet_closure_max": 2.220446049250313e-16,
+      "forward_logdet_error": 1.1102230246251565e-16,
+      "independent_inverse_logdet_error": 4.996003610813204e-16,
+      "inverse_jacobian_product": 4.440892098500626e-16,
+      "condition": 1.9301070918809347
+    }
+  },
+  "seam": [
+    {
+      "perturbation": 0.0,
+      "upper_route": false,
+      "displacement": 0.0,
+      "derivative_residual": 0.0,
+      "logdet_abs": 0.0
+    },
+    {
+      "perturbation": -1e-07,
+      "upper_route": false,
+      "displacement": 2.356564630088978e-13,
+      "derivative_residual": 5.891411959443455e-07,
+      "logdet_abs": 3.4283687000426373e-12
+    },
+    {
+      "perturbation": 1e-07,
+      "upper_route": true,
+      "displacement": 2.35656463474616e-13,
+      "derivative_residual": 5.891413746999718e-07,
+      "logdet_abs": 3.4283687000426373e-12
+    },
+    {
+      "perturbation": -1e-05,
+      "upper_route": false,
+      "displacement": 2.3565649086642023e-09,
+      "derivative_residual": 5.8914502868835926e-05,
+      "logdet_abs": 3.428852403547324e-08
+    },
+    {
+      "perturbation": 1e-05,
+      "upper_route": true,
+      "displacement": 2.356564290235591e-09,
+      "derivative_residual": 5.8916276801021424e-05,
+      "logdet_abs": 3.4287852572587226e-08
+    }
+  ],
+  "context": {
+    "remote_phase_only_effect": 0.0,
+    "remote_radius_effect": 0.0017297668842592984
+  },
+  "matching": {
+    "fixtures": 272,
+    "matched_edges": 1236
+  }
+}
