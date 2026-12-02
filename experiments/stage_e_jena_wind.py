@@ -138,9 +138,9 @@ def score(model, data, preprocessor):
         "logdet_closure_max": max(float((inverse + forward).abs().max()), float((direct + reverse).abs().max()))}
 
 
-def fit(name, seed, data, preprocessor, evaluation, device):
+def fit(name, seed, data, preprocessor, evaluation, device, model_factory=build_model):
     torch.manual_seed(seed)
-    model = build_model(name).to(device)
+    model = model_factory(name).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=CONFIG["lr"])
     random = torch.Generator(device=device).manual_seed(seed + 6553)
     seconds, updates = 0.0, 0
