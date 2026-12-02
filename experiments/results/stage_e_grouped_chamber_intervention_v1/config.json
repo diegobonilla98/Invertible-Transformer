@@ -1,0 +1,27 @@
+{
+  "seeds": [
+    137,
+    211,
+    353
+  ],
+  "models": [
+    "positive_pooled",
+    "positive_full",
+    "signed_full"
+  ],
+  "threads": 2,
+  "tokens": 16,
+  "transfer_tokens": 32,
+  "train_examples": 3072,
+  "heldout_examples": 512,
+  "steps": 520,
+  "batch_size": 80,
+  "learning_rate": 0.009,
+  "heads": 2,
+  "width": 12,
+  "context_limit": 2.8,
+  "phasor_weight": 0.9,
+  "logdet_weight": 0.12,
+  "device": "cpu",
+  "torch": "2.11.0+cu130"
+}

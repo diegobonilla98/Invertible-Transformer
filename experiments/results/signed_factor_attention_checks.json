@@ -1,0 +1,194 @@
+[
+  {
+    "dtype": "torch.float32",
+    "tokens": 1,
+    "rho": 0.0,
+    "min_weight": 1.0,
+    "state_error": 0.0,
+    "vjp_error": 0.0
+  },
+  {
+    "dtype": "torch.float32",
+    "tokens": 1,
+    "rho": 0.8,
+    "min_weight": 0.4269285798072815,
+    "state_error": 1.7881393432617188e-07,
+    "vjp_error": 2.384185791015625e-07
+  },
+  {
+    "dtype": "torch.float32",
+    "tokens": 1,
+    "rho": 0.97,
+    "min_weight": 0.4104173183441162,
+    "state_error": 1.1920928955078125e-07,
+    "vjp_error": 1.1920928955078125e-07
+  },
+  {
+    "dtype": "torch.float32",
+    "tokens": 7,
+    "rho": 0.0,
+    "min_weight": 1.0,
+    "state_error": 8.940696716308594e-08,
+    "vjp_error": 1.1920928955078125e-07
+  },
+  {
+    "dtype": "torch.float32",
+    "tokens": 7,
+    "rho": 0.8,
+    "min_weight": 0.2472984790802002,
+    "state_error": 1.1920928955078125e-07,
+    "vjp_error": 2.384185791015625e-07
+  },
+  {
+    "dtype": "torch.float32",
+    "tokens": 7,
+    "rho": 0.97,
+    "min_weight": 0.057788193225860596,
+    "state_error": 1.7881393432617188e-07,
+    "vjp_error": 1.1920928955078125e-07
+  },
+  {
+    "dtype": "torch.float32",
+    "tokens": 37,
+    "rho": 0.0,
+    "min_weight": 1.0,
+    "state_error": 2.9802322387695312e-08,
+    "vjp_error": 4.470348358154297e-08
+  },
+  {
+    "dtype": "torch.float32",
+    "tokens": 37,
+    "rho": 0.8,
+    "min_weight": 0.2090250849723816,
+    "state_error": 7.450580596923828e-08,
+    "vjp_error": 8.940696716308594e-08
+  },
+  {
+    "dtype": "torch.float32",
+    "tokens": 37,
+    "rho": 0.97,
+    "min_weight": 0.04792487621307373,
+    "state_error": 5.960464477539063e-08,
+    "vjp_error": 1.1920928955078125e-07
+  },
+  {
+    "dtype": "torch.float32",
+    "tokens": 111,
+    "rho": 0.0,
+    "min_weight": 1.0,
+    "state_error": 3.3527612686157227e-08,
+    "vjp_error": 3.259629011154175e-08
+  },
+  {
+    "dtype": "torch.float32",
+    "tokens": 111,
+    "rho": 0.8,
+    "min_weight": 0.203097403049469,
+    "state_error": 5.960464477539063e-08,
+    "vjp_error": 8.940696716308594e-08
+  },
+  {
+    "dtype": "torch.float32",
+    "tokens": 111,
+    "rho": 0.97,
+    "min_weight": 0.03876906633377075,
+    "state_error": 5.587935447692871e-08,
+    "vjp_error": 5.960464477539063e-08
+  },
+  {
+    "dtype": "torch.float64",
+    "tokens": 1,
+    "rho": 0.0,
+    "min_weight": 1.0,
+    "state_error": 0.0,
+    "vjp_error": 0.0
+  },
+  {
+    "dtype": "torch.float64",
+    "tokens": 1,
+    "rho": 0.8,
+    "min_weight": 0.39593376195965224,
+    "state_error": 1.1102230246251565e-16,
+    "vjp_error": 4.440892098500626e-16
+  },
+  {
+    "dtype": "torch.float64",
+    "tokens": 1,
+    "rho": 0.97,
+    "min_weight": 0.2325114826921143,
+    "state_error": 2.7755575615628914e-16,
+    "vjp_error": 4.440892098500626e-16
+  },
+  {
+    "dtype": "torch.float64",
+    "tokens": 7,
+    "rho": 0.0,
+    "min_weight": 1.0,
+    "state_error": 1.1102230246251565e-16,
+    "vjp_error": 2.220446049250313e-16
+  },
+  {
+    "dtype": "torch.float64",
+    "tokens": 7,
+    "rho": 0.8,
+    "min_weight": 0.27168103890533757,
+    "state_error": 2.220446049250313e-16,
+    "vjp_error": 2.220446049250313e-16
+  },
+  {
+    "dtype": "torch.float64",
+    "tokens": 7,
+    "rho": 0.97,
+    "min_weight": 0.09532656754064994,
+    "state_error": 3.3306690738754696e-16,
+    "vjp_error": 3.3306690738754696e-16
+  },
+  {
+    "dtype": "torch.float64",
+    "tokens": 37,
+    "rho": 0.0,
+    "min_weight": 1.0,
+    "state_error": 1.1102230246251565e-16,
+    "vjp_error": 1.1102230246251565e-16
+  },
+  {
+    "dtype": "torch.float64",
+    "tokens": 37,
+    "rho": 0.8,
+    "min_weight": 0.21329495332434834,
+    "state_error": 1.3877787807814457e-16,
+    "vjp_error": 2.220446049250313e-16
+  },
+  {
+    "dtype": "torch.float64",
+    "tokens": 37,
+    "rho": 0.97,
+    "min_weight": 0.038886306288139494,
+    "state_error": 1.942890293094024e-16,
+    "vjp_error": 2.437286483747414e-16
+  },
+  {
+    "dtype": "torch.float64",
+    "tokens": 111,
+    "rho": 0.0,
+    "min_weight": 1.0,
+    "state_error": 1.1102230246251565e-16,
+    "vjp_error": 8.326672684688674e-17
+  },
+  {
+    "dtype": "torch.float64",
+    "tokens": 111,
+    "rho": 0.8,
+    "min_weight": 0.2034421837522591,
+    "state_error": 1.249000902703301e-16,
+    "vjp_error": 1.3877787807814457e-16
+  },
+  {
+    "dtype": "torch.float64",
+    "tokens": 111,
+    "rho": 0.97,
+    "min_weight": 0.036590059018166476,
+    "state_error": 1.942890293094024e-16,
+    "vjp_error": 1.942890293094024e-16
+  }
+]

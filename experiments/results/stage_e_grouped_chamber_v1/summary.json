@@ -1,0 +1,522 @@
+{
+  "map": {
+    "known_attention": {
+      "test": {
+        "forward_relative_mse": 0.01342730037868023,
+        "independent_inverse_relative_mse": 0.013998587615787983,
+        "forward_logdet_rmse_per_token": 0.020330389961600304,
+        "inverse_logdet_rmse_per_token": 0.018614090358217556,
+        "excess_nats_per_coordinate": 0.0002561764946828286,
+        "gaussian_excess_nats_per_coordinate": 0.011654853820800781,
+        "donor_recall": 1.0,
+        "donor_precision": 1.0,
+        "target_active_fraction": 0.7206217447916666,
+        "model_active_fraction": 0.7206217447916666,
+        "max_forward_inverse_relative": 5.64489990514024e-06,
+        "max_independent_inverse_forward_relative": 5.361701975440762e-06,
+        "max_logdet_closure": 2.9464562733968098e-05
+      },
+      "longer": {
+        "forward_relative_mse": 0.0065339007414877415,
+        "independent_inverse_relative_mse": 0.006641515841086705,
+        "forward_logdet_rmse_per_token": 0.007568666401008765,
+        "inverse_logdet_rmse_per_token": 0.00803128924841682,
+        "excess_nats_per_coordinate": 0.00012184788162509601,
+        "gaussian_excess_nats_per_coordinate": 0.009688040862480799,
+        "donor_recall": 1.0,
+        "donor_precision": 1.0,
+        "target_active_fraction": 0.7180989583333334,
+        "model_active_fraction": 0.7180989583333334,
+        "max_forward_inverse_relative": 3.584932528610807e-06,
+        "max_independent_inverse_forward_relative": 3.0793632201190726e-06,
+        "max_logdet_closure": 3.449122111002604e-05
+      },
+      "intervention": {
+        "exact_donor_switch_fraction": 1.0,
+        "donor_switch_relative_mse": 0.006935246754437685,
+        "donor_switch_teacher_rms": 0.3333662748336792,
+        "donor_switch_model_rms": 0.34694626927375793,
+        "remote_only_relative_mse": 0.5397071043650309,
+        "remote_only_teacher_rms": 0.11260503778855006,
+        "remote_only_model_rms": 0.03174059217174848
+      },
+      "trained_key_error_degrees": 0.010901473730265055,
+      "seeds": 3
+    },
+    "known_pooled": {
+      "test": {
+        "forward_relative_mse": 0.013431943332155546,
+        "independent_inverse_relative_mse": 0.014003066656490168,
+        "forward_logdet_rmse_per_token": 0.020333118736743927,
+        "inverse_logdet_rmse_per_token": 0.018618268892169,
+        "excess_nats_per_coordinate": 0.0002561879809945822,
+        "gaussian_excess_nats_per_coordinate": 0.011654853820800781,
+        "donor_recall": 1.0,
+        "donor_precision": 1.0,
+        "target_active_fraction": 0.7206217447916666,
+        "model_active_fraction": 0.7206217447916666,
+        "max_forward_inverse_relative": 4.505578469130948e-06,
+        "max_independent_inverse_forward_relative": 4.012332586474561e-06,
+        "max_logdet_closure": 2.372264862060547e-05
+      },
+      "longer": {
+        "forward_relative_mse": 0.006533932716896136,
+        "independent_inverse_relative_mse": 0.006641413550823927,
+        "forward_logdet_rmse_per_token": 0.0075668529607355595,
+        "inverse_logdet_rmse_per_token": 0.008030026375005642,
+        "excess_nats_per_coordinate": 0.00012179526189963023,
+        "gaussian_excess_nats_per_coordinate": 0.009688040862480799,
+        "donor_recall": 1.0,
+        "donor_precision": 1.0,
+        "target_active_fraction": 0.7180989583333334,
+        "model_active_fraction": 0.7180989583333334,
+        "max_forward_inverse_relative": 3.461981577856932e-06,
+        "max_independent_inverse_forward_relative": 2.59433985168774e-06,
+        "max_logdet_closure": 3.107388814290365e-05
+      },
+      "intervention": {
+        "exact_donor_switch_fraction": 1.0,
+        "donor_switch_relative_mse": 0.006938456557691097,
+        "donor_switch_teacher_rms": 0.3333662748336792,
+        "donor_switch_model_rms": 0.34694692492485046,
+        "remote_only_relative_mse": 0.5398609638214111,
+        "remote_only_teacher_rms": 0.11260503778855006,
+        "remote_only_model_rms": 0.03172833224137624
+      },
+      "trained_key_error_degrees": 0.010901473730265055,
+      "seeds": 3
+    },
+    "static_attention": {
+      "test": {
+        "forward_relative_mse": 0.7559314171473185,
+        "independent_inverse_relative_mse": 0.7633993029594421,
+        "forward_logdet_rmse_per_token": 0.1348766287167867,
+        "inverse_logdet_rmse_per_token": 0.13844589392344156,
+        "excess_nats_per_coordinate": 0.010486351326107979,
+        "gaussian_excess_nats_per_coordinate": 0.011654853820800781,
+        "donor_recall": 0.5053884387016296,
+        "donor_precision": 0.3805360694726308,
+        "target_active_fraction": 0.7206217447916666,
+        "model_active_fraction": 0.95703125,
+        "max_forward_inverse_relative": 3.221612056828841e-06,
+        "max_independent_inverse_forward_relative": 2.261217408279966e-06,
+        "max_logdet_closure": 1.1116266250610352e-05
+      },
+      "longer": {
+        "forward_relative_mse": 0.7675556540489197,
+        "independent_inverse_relative_mse": 0.7668409546216329,
+        "forward_logdet_rmse_per_token": 0.07053270190954208,
+        "inverse_logdet_rmse_per_token": 0.07503938674926758,
+        "excess_nats_per_coordinate": 0.009029948152601719,
+        "gaussian_excess_nats_per_coordinate": 0.009688040862480799,
+        "donor_recall": 0.4956350525220235,
+        "donor_precision": 0.372119019428889,
+        "target_active_fraction": 0.7180989583333334,
+        "model_active_fraction": 0.9564615885416666,
+        "max_forward_inverse_relative": 1.7375908403967817e-06,
+        "max_independent_inverse_forward_relative": 1.7285506146436092e-06,
+        "max_logdet_closure": 2.002716064453125e-05
+      },
+      "intervention": {
+        "exact_donor_switch_fraction": 0.0,
+        "donor_switch_relative_mse": 0.99994428952535,
+        "donor_switch_teacher_rms": 0.3333662748336792,
+        "donor_switch_model_rms": 0.0005916272866670624,
+        "remote_only_relative_mse": 0.9360652367273966,
+        "remote_only_teacher_rms": 0.11260503778855006,
+        "remote_only_model_rms": 0.004903454488764207
+      },
+      "trained_key_error_degrees": 0.010901473730265055,
+      "seeds": 3
+    },
+    "gradient": {
+      "test": {
+        "forward_relative_mse": 0.016651182745893795,
+        "independent_inverse_relative_mse": 0.017211994777123134,
+        "forward_logdet_rmse_per_token": 0.021833734586834908,
+        "inverse_logdet_rmse_per_token": 0.02016286427776019,
+        "excess_nats_per_coordinate": 0.00027546837615470093,
+        "gaussian_excess_nats_per_coordinate": 0.011654853820800781,
+        "donor_recall": 0.9993234078089396,
+        "donor_precision": 0.9987585345904032,
+        "target_active_fraction": 0.7206217447916666,
+        "model_active_fraction": 0.7210286458333334,
+        "max_forward_inverse_relative": 5.4415930511216475e-06,
+        "max_independent_inverse_forward_relative": 4.510371278835616e-06,
+        "max_logdet_closure": 2.6146570841471355e-05
+      },
+      "longer": {
+        "forward_relative_mse": 0.007594906880209844,
+        "independent_inverse_relative_mse": 0.007794279294709365,
+        "forward_logdet_rmse_per_token": 0.00778949772939086,
+        "inverse_logdet_rmse_per_token": 0.008165355150898298,
+        "excess_nats_per_coordinate": 0.00011764063189427058,
+        "gaussian_excess_nats_per_coordinate": 0.009688040862480799,
+        "donor_recall": 0.9993208646774292,
+        "donor_precision": 0.9980781277020773,
+        "target_active_fraction": 0.7180989583333334,
+        "model_active_fraction": 0.718994140625,
+        "max_forward_inverse_relative": 2.8761401154042687e-06,
+        "max_independent_inverse_forward_relative": 3.1775221790060946e-06,
+        "max_logdet_closure": 3.025929133097331e-05
+      },
+      "intervention": {
+        "exact_donor_switch_fraction": 1.0,
+        "donor_switch_relative_mse": 0.007096699283768733,
+        "donor_switch_teacher_rms": 0.3333662748336792,
+        "donor_switch_model_rms": 0.3471238414446513,
+        "remote_only_relative_mse": 0.94377201795578,
+        "remote_only_teacher_rms": 0.11260503778855006,
+        "remote_only_model_rms": 0.0033464578446000814
+      },
+      "trained_key_error_degrees": 0.04004813202005278,
+      "seeds": 3
+    },
+    "random_search": {
+      "test": {
+        "forward_relative_mse": 0.013160892141362032,
+        "independent_inverse_relative_mse": 0.013665561253825823,
+        "forward_logdet_rmse_per_token": 0.020186079666018486,
+        "inverse_logdet_rmse_per_token": 0.01842002694805463,
+        "excess_nats_per_coordinate": 0.00024072080850601196,
+        "gaussian_excess_nats_per_coordinate": 0.011654853820800781,
+        "donor_recall": 0.9993223945299784,
+        "donor_precision": 0.9990945061047872,
+        "target_active_fraction": 0.7206217447916666,
+        "model_active_fraction": 0.7207845052083334,
+        "max_forward_inverse_relative": 6.198398750711931e-06,
+        "max_independent_inverse_forward_relative": 5.754471506710009e-06,
+        "max_logdet_closure": 3.0835469563802086e-05
+      },
+      "longer": {
+        "forward_relative_mse": 0.006499725083510081,
+        "independent_inverse_relative_mse": 0.0066147856414318085,
+        "forward_logdet_rmse_per_token": 0.007433658931404352,
+        "inverse_logdet_rmse_per_token": 0.007961852786441645,
+        "excess_nats_per_coordinate": 0.00011830807973941167,
+        "gaussian_excess_nats_per_coordinate": 0.009688040862480799,
+        "donor_recall": 0.9994896054267883,
+        "donor_precision": 0.9980778495470682,
+        "target_active_fraction": 0.7180989583333334,
+        "model_active_fraction": 0.7191162109375,
+        "max_forward_inverse_relative": 2.5145616670367113e-06,
+        "max_independent_inverse_forward_relative": 2.958094986145928e-06,
+        "max_logdet_closure": 3.1789143880208336e-05
+      },
+      "intervention": {
+        "exact_donor_switch_fraction": 1.0,
+        "donor_switch_relative_mse": 0.00689301189656059,
+        "donor_switch_teacher_rms": 0.3333662748336792,
+        "donor_switch_model_rms": 0.34685054421424866,
+        "remote_only_relative_mse": 0.4946690499782562,
+        "remote_only_teacher_rms": 0.11260503778855006,
+        "remote_only_model_rms": 0.035641362269719444
+      },
+      "trained_key_error_degrees": 0.05668000509890954,
+      "seeds": 3
+    },
+    "moment_search": {
+      "test": {
+        "forward_relative_mse": 0.013680048907796541,
+        "independent_inverse_relative_mse": 0.01419070828706026,
+        "forward_logdet_rmse_per_token": 0.02074480118850867,
+        "inverse_logdet_rmse_per_token": 0.018776767576734226,
+        "excess_nats_per_coordinate": 0.0002605520033588012,
+        "gaussian_excess_nats_per_coordinate": 0.011654853820800781,
+        "donor_recall": 0.9983084400494894,
+        "donor_precision": 0.9969543218612671,
+        "target_active_fraction": 0.7206217447916666,
+        "model_active_fraction": 0.7215983072916666,
+        "max_forward_inverse_relative": 4.835036709967729e-06,
+        "max_independent_inverse_forward_relative": 4.8012754329344416e-06,
+        "max_logdet_closure": 2.392133076985677e-05
+      },
+      "longer": {
+        "forward_relative_mse": 0.00683350224668781,
+        "independent_inverse_relative_mse": 0.00695837630579869,
+        "forward_logdet_rmse_per_token": 0.007836668441692987,
+        "inverse_logdet_rmse_per_token": 0.008366348842779795,
+        "excess_nats_per_coordinate": 0.0001256613371272882,
+        "gaussian_excess_nats_per_coordinate": 0.009688040862480799,
+        "donor_recall": 0.9984139402707418,
+        "donor_precision": 0.996046225229899,
+        "target_active_fraction": 0.7180989583333334,
+        "model_active_fraction": 0.7198079427083334,
+        "max_forward_inverse_relative": 2.5876615836750716e-06,
+        "max_independent_inverse_forward_relative": 3.761628022402874e-06,
+        "max_logdet_closure": 3.4332275390625e-05
+      },
+      "intervention": {
+        "exact_donor_switch_fraction": 1.0,
+        "donor_switch_relative_mse": 0.006901173386722803,
+        "donor_switch_teacher_rms": 0.3333662748336792,
+        "donor_switch_model_rms": 0.3468487858772278,
+        "remote_only_relative_mse": 0.5153516232967377,
+        "remote_only_teacher_rms": 0.11260503778855006,
+        "remote_only_model_rms": 0.033787271628777184
+      },
+      "trained_key_error_degrees": 0.12100532258894806,
+      "seeds": 3
+    }
+  },
+  "density": {
+    "known_attention": {
+      "test": {
+        "forward_relative_mse": 0.02273403729001681,
+        "independent_inverse_relative_mse": 0.023024888709187508,
+        "forward_logdet_rmse_per_token": 0.02274276688694954,
+        "inverse_logdet_rmse_per_token": 0.021193537240227062,
+        "excess_nats_per_coordinate": 0.0002512474699566762,
+        "gaussian_excess_nats_per_coordinate": 0.011654853820800781,
+        "donor_recall": 1.0,
+        "donor_precision": 1.0,
+        "target_active_fraction": 0.7206217447916666,
+        "model_active_fraction": 0.7206217447916666,
+        "max_forward_inverse_relative": 7.259374039373749e-06,
+        "max_independent_inverse_forward_relative": 5.233423886844927e-06,
+        "max_logdet_closure": 3.494819005330404e-05
+      },
+      "longer": {
+        "forward_relative_mse": 0.013726926408708096,
+        "independent_inverse_relative_mse": 0.013882712461054325,
+        "forward_logdet_rmse_per_token": 0.007906208590914806,
+        "inverse_logdet_rmse_per_token": 0.008008809915433327,
+        "excess_nats_per_coordinate": 7.871988539894421e-05,
+        "gaussian_excess_nats_per_coordinate": 0.009688040862480799,
+        "donor_recall": 1.0,
+        "donor_precision": 1.0,
+        "target_active_fraction": 0.7180989583333334,
+        "model_active_fraction": 0.7180989583333334,
+        "max_forward_inverse_relative": 3.62403943654499e-06,
+        "max_independent_inverse_forward_relative": 3.374629689763727e-06,
+        "max_logdet_closure": 3.532568613688151e-05
+      },
+      "intervention": {
+        "exact_donor_switch_fraction": 1.0,
+        "donor_switch_relative_mse": 0.004993985562274854,
+        "donor_switch_teacher_rms": 0.3333662748336792,
+        "donor_switch_model_rms": 0.33088812232017517,
+        "remote_only_relative_mse": 0.951752225557963,
+        "remote_only_teacher_rms": 0.11260503778855006,
+        "remote_only_model_rms": 0.003003357967827469
+      },
+      "trained_key_error_degrees": 0.010901473730265055,
+      "seeds": 3
+    },
+    "known_pooled": {
+      "test": {
+        "forward_relative_mse": 0.022734138493736584,
+        "independent_inverse_relative_mse": 0.023025041446089745,
+        "forward_logdet_rmse_per_token": 0.02274285505215327,
+        "inverse_logdet_rmse_per_token": 0.02119365893304348,
+        "excess_nats_per_coordinate": 0.00025124560731152695,
+        "gaussian_excess_nats_per_coordinate": 0.011654853820800781,
+        "donor_recall": 1.0,
+        "donor_precision": 1.0,
+        "target_active_fraction": 0.7206217447916666,
+        "model_active_fraction": 0.7206217447916666,
+        "max_forward_inverse_relative": 6.120787171918589e-06,
+        "max_independent_inverse_forward_relative": 5.445142733151442e-06,
+        "max_logdet_closure": 2.69015630086263e-05
+      },
+      "longer": {
+        "forward_relative_mse": 0.01372718500594298,
+        "independent_inverse_relative_mse": 0.013882962055504322,
+        "forward_logdet_rmse_per_token": 0.007906229235231876,
+        "inverse_logdet_rmse_per_token": 0.00800885787854592,
+        "excess_nats_per_coordinate": 7.872143760323524e-05,
+        "gaussian_excess_nats_per_coordinate": 0.009688040862480799,
+        "donor_recall": 1.0,
+        "donor_precision": 1.0,
+        "target_active_fraction": 0.7180989583333334,
+        "model_active_fraction": 0.7180989583333334,
+        "max_forward_inverse_relative": 3.887779712385964e-06,
+        "max_independent_inverse_forward_relative": 3.216722006982309e-06,
+        "max_logdet_closure": 4.084904988606771e-05
+      },
+      "intervention": {
+        "exact_donor_switch_fraction": 1.0,
+        "donor_switch_relative_mse": 0.004994054790586233,
+        "donor_switch_teacher_rms": 0.3333662748336792,
+        "donor_switch_model_rms": 0.33088695009549457,
+        "remote_only_relative_mse": 0.9517507354418436,
+        "remote_only_teacher_rms": 0.11260503778855006,
+        "remote_only_model_rms": 0.0030034590357293687
+      },
+      "trained_key_error_degrees": 0.010901473730265055,
+      "seeds": 3
+    },
+    "static_attention": {
+      "test": {
+        "forward_relative_mse": 0.8036291201909384,
+        "independent_inverse_relative_mse": 0.8107227881749471,
+        "forward_logdet_rmse_per_token": 0.1395634412765503,
+        "inverse_logdet_rmse_per_token": 0.14106099804242453,
+        "excess_nats_per_coordinate": 0.010632187128067017,
+        "gaussian_excess_nats_per_coordinate": 0.011654853820800781,
+        "donor_recall": 0.5053884387016296,
+        "donor_precision": 0.3805360694726308,
+        "target_active_fraction": 0.7206217447916666,
+        "model_active_fraction": 0.95703125,
+        "max_forward_inverse_relative": 3.281778087208901e-06,
+        "max_independent_inverse_forward_relative": 2.195265021024776e-06,
+        "max_logdet_closure": 1.3977289199829102e-05
+      },
+      "longer": {
+        "forward_relative_mse": 0.8149658441543579,
+        "independent_inverse_relative_mse": 0.8128368655840555,
+        "forward_logdet_rmse_per_token": 0.07445472727219264,
+        "inverse_logdet_rmse_per_token": 0.07686260839303334,
+        "excess_nats_per_coordinate": 0.00886149238795042,
+        "gaussian_excess_nats_per_coordinate": 0.009688040862480799,
+        "donor_recall": 0.4956350525220235,
+        "donor_precision": 0.372119019428889,
+        "target_active_fraction": 0.7180989583333334,
+        "model_active_fraction": 0.9564615885416666,
+        "max_forward_inverse_relative": 1.5844993868086021e-06,
+        "max_independent_inverse_forward_relative": 1.791667349001121e-06,
+        "max_logdet_closure": 1.8020470937093098e-05
+      },
+      "intervention": {
+        "exact_donor_switch_fraction": 0.0,
+        "donor_switch_relative_mse": 0.9970674514770508,
+        "donor_switch_teacher_rms": 0.3333662748336792,
+        "donor_switch_model_rms": 0.0011579396959859878,
+        "remote_only_relative_mse": 1.0005380709966023,
+        "remote_only_teacher_rms": 0.11260503778855006,
+        "remote_only_model_rms": 0.0007067149660239617
+      },
+      "trained_key_error_degrees": 0.010901473730265055,
+      "seeds": 3
+    },
+    "gradient": {
+      "test": {
+        "forward_relative_mse": 0.9746509591738383,
+        "independent_inverse_relative_mse": 0.971944789091746,
+        "forward_logdet_rmse_per_token": 0.1595738629500071,
+        "inverse_logdet_rmse_per_token": 0.1544419825077057,
+        "excess_nats_per_coordinate": 0.011679911985993385,
+        "gaussian_excess_nats_per_coordinate": 0.011654853820800781,
+        "donor_recall": 0.37614824374516803,
+        "donor_precision": 0.37574665745099384,
+        "target_active_fraction": 0.7206217447916666,
+        "model_active_fraction": 0.7203776041666666,
+        "max_forward_inverse_relative": 2.2671111802689362e-07,
+        "max_independent_inverse_forward_relative": 2.1135636056139143e-07,
+        "max_logdet_closure": 1.3485550880432129e-06
+      },
+      "longer": {
+        "forward_relative_mse": 0.972165028254191,
+        "independent_inverse_relative_mse": 0.9726523558298746,
+        "forward_logdet_rmse_per_token": 0.08655244608720143,
+        "inverse_logdet_rmse_per_token": 0.08455804983774821,
+        "excess_nats_per_coordinate": 0.009714510602255663,
+        "gaussian_excess_nats_per_coordinate": 0.009688040862480799,
+        "donor_recall": 0.3802086412906647,
+        "donor_precision": 0.38151682416598004,
+        "target_active_fraction": 0.7180989583333334,
+        "model_active_fraction": 0.7164713541666666,
+        "max_forward_inverse_relative": 1.5115735389296484e-07,
+        "max_independent_inverse_forward_relative": 1.0782708178188234e-07,
+        "max_logdet_closure": 2.2004048029581704e-06
+      },
+      "intervention": {
+        "exact_donor_switch_fraction": 0.5651041666666666,
+        "donor_switch_relative_mse": 0.755126972993215,
+        "donor_switch_teacher_rms": 0.3333662748336792,
+        "donor_switch_model_rms": 0.09298800180355708,
+        "remote_only_relative_mse": 1.001406232515971,
+        "remote_only_teacher_rms": 0.11260503778855006,
+        "remote_only_model_rms": 0.003498232069735726
+      },
+      "trained_key_error_degrees": 62.426461147330656,
+      "seeds": 3
+    },
+    "random_search": {
+      "test": {
+        "forward_relative_mse": 0.025318985804915428,
+        "independent_inverse_relative_mse": 0.02506735051671664,
+        "forward_logdet_rmse_per_token": 0.027671245237191517,
+        "inverse_logdet_rmse_per_token": 0.02432040497660637,
+        "excess_nats_per_coordinate": 0.00046080024912953377,
+        "gaussian_excess_nats_per_coordinate": 0.011654853820800781,
+        "donor_recall": 0.9917459090550741,
+        "donor_precision": 0.9921943545341492,
+        "target_active_fraction": 0.7206217447916666,
+        "model_active_fraction": 0.7202962239583334,
+        "max_forward_inverse_relative": 5.578287982643815e-06,
+        "max_independent_inverse_forward_relative": 3.6593440502959615e-06,
+        "max_logdet_closure": 2.666314442952474e-05
+      },
+      "longer": {
+        "forward_relative_mse": 0.015187764540314674,
+        "independent_inverse_relative_mse": 0.015343958822389444,
+        "forward_logdet_rmse_per_token": 0.010610180906951427,
+        "inverse_logdet_rmse_per_token": 0.010370333368579546,
+        "excess_nats_per_coordinate": 0.0003139789526661237,
+        "gaussian_excess_nats_per_coordinate": 0.009688040862480799,
+        "donor_recall": 0.9905385772387186,
+        "donor_precision": 0.9902602235476176,
+        "target_active_fraction": 0.7180989583333334,
+        "model_active_fraction": 0.7183024088541666,
+        "max_forward_inverse_relative": 2.635487210985351e-06,
+        "max_independent_inverse_forward_relative": 3.345972572788014e-06,
+        "max_logdet_closure": 2.7894973754882812e-05
+      },
+      "intervention": {
+        "exact_donor_switch_fraction": 1.0,
+        "donor_switch_relative_mse": 0.005152828215310971,
+        "donor_switch_teacher_rms": 0.3333662748336792,
+        "donor_switch_model_rms": 0.33703286449114483,
+        "remote_only_relative_mse": 0.9549350142478943,
+        "remote_only_teacher_rms": 0.11260503778855006,
+        "remote_only_model_rms": 0.002749618909244115
+      },
+      "trained_key_error_degrees": 0.42737824848803163,
+      "seeds": 3
+    },
+    "moment_search": {
+      "test": {
+        "forward_relative_mse": 0.026065707827607792,
+        "independent_inverse_relative_mse": 0.0260851855079333,
+        "forward_logdet_rmse_per_token": 0.02845362387597561,
+        "inverse_logdet_rmse_per_token": 0.02562163583934307,
+        "excess_nats_per_coordinate": 0.0005091718242814144,
+        "gaussian_excess_nats_per_coordinate": 0.011654853820800781,
+        "donor_recall": 0.9910769462585449,
+        "donor_precision": 0.9899592796961466,
+        "target_active_fraction": 0.7206217447916666,
+        "model_active_fraction": 0.721435546875,
+        "max_forward_inverse_relative": 5.741275648081985e-06,
+        "max_independent_inverse_forward_relative": 4.855510724155465e-06,
+        "max_logdet_closure": 3.0120213826497395e-05
+      },
+      "longer": {
+        "forward_relative_mse": 0.015652352944016457,
+        "independent_inverse_relative_mse": 0.01639073124776284,
+        "forward_logdet_rmse_per_token": 0.010687756973008314,
+        "inverse_logdet_rmse_per_token": 0.010836232453584671,
+        "excess_nats_per_coordinate": 0.00032070884481072426,
+        "gaussian_excess_nats_per_coordinate": 0.009688040862480799,
+        "donor_recall": 0.9901325305302938,
+        "donor_precision": 0.989067554473877,
+        "target_active_fraction": 0.7180989583333334,
+        "model_active_fraction": 0.7188720703125,
+        "max_forward_inverse_relative": 3.856673705134502e-06,
+        "max_independent_inverse_forward_relative": 2.749924078671029e-06,
+        "max_logdet_closure": 3.572305043538412e-05
+      },
+      "intervention": {
+        "exact_donor_switch_fraction": 1.0,
+        "donor_switch_relative_mse": 0.005195449572056532,
+        "donor_switch_teacher_rms": 0.3333662748336792,
+        "donor_switch_model_rms": 0.3373429973920186,
+        "remote_only_relative_mse": 0.9584380586942037,
+        "remote_only_teacher_rms": 0.11260503778855006,
+        "remote_only_model_rms": 0.0025303469543966153
+      },
+      "trained_key_error_degrees": 0.4734832872116385,
+      "seeds": 3
+    }
+  }
+}

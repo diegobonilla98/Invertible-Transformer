@@ -1,0 +1,37 @@
+{
+  "dense_coupling": {
+    "seeds": 3,
+    "parameters": 14400,
+    "mean_development_bpd": 3.5874788682725693,
+    "sd_development_bpd": 0.004549018142360256,
+    "mean_training_seconds": 15.01765646666657
+  },
+  "linear_coupling": {
+    "seeds": 3,
+    "parameters": 14400,
+    "mean_development_bpd": 3.623577360365126,
+    "sd_development_bpd": 0.008965425120461668,
+    "mean_training_seconds": 15.027676866666297
+  },
+  "fused_four_torus": {
+    "seeds": 3,
+    "parameters": 18948,
+    "mean_development_bpd": 3.7073327534993488,
+    "sd_development_bpd": 0.017954734584808035,
+    "mean_training_seconds": 15.051673966666081
+  },
+  "fused_two_torus": {
+    "seeds": 3,
+    "parameters": 16812,
+    "mean_development_bpd": 3.6898251554701065,
+    "sd_development_bpd": 0.014279672481184265,
+    "mean_training_seconds": 15.04555363333202
+  },
+  "fused_no_torus": {
+    "seeds": 3,
+    "parameters": 13644,
+    "mean_development_bpd": 3.7102546327379016,
+    "sd_development_bpd": 0.0038449433865141787,
+    "mean_training_seconds": 15.024251499999082
+  }
+}

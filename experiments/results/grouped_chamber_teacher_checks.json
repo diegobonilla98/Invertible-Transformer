@@ -1,0 +1,304 @@
+{
+  "configuration": {
+    "seed": 60637,
+    "threads": 2,
+    "features": 4,
+    "tokens": [
+      16,
+      32,
+      35
+    ],
+    "n": 2048,
+    "base_scale": 0.9
+  },
+  "key": [
+    0.51,
+    -0.47,
+    0.58,
+    0.41
+  ],
+  "checks": {
+    "nominal": {
+      "inverse_forward_relative": 2.4560938949254404e-16,
+      "forward_inverse_independent_relative": 1.8781613913634667e-16,
+      "forward_logdet_error": 1.3600232051658168e-15,
+      "inverse_logdet_error": 9.298117831235686e-16,
+      "inverse_jacobian_product_error": 3.3653938536070616e-16,
+      "condition": 1.1984137309600236
+    },
+    "near_sign_wall": {
+      "inverse_forward_relative": 0.0,
+      "forward_inverse_independent_relative": 2.3060235004943275e-16,
+      "forward_logdet_error": 0.0,
+      "inverse_logdet_error": 0.0,
+      "inverse_jacobian_product_error": 0.0,
+      "condition": 1.0
+    },
+    "ragged_length": {
+      "inverse_forward_relative": 2.8547010109092296e-16,
+      "forward_inverse_independent_relative": 4.998307670479774e-16,
+      "forward_logdet_error": 1.7416623698807143e-15,
+      "inverse_logdet_error": 2.456368441983159e-15,
+      "inverse_jacobian_product_error": 3.364681949875533e-16,
+      "condition": 1.6075952566052603
+    }
+  },
+  "distribution": [
+    {
+      "tokens": 16,
+      "active_fraction": 0.71673583984375,
+      "teacher_density_max_disagreement": 2.4158453015843406e-13,
+      "mean_absolute_teacher_logdet_per_coordinate": 0.03773919633472635,
+      "gaussian_excess_nats_per_coordinate": 0.013540377410469637,
+      "preserved_teacher_key_error_floor": 0.15613571160913048,
+      "best_any_preserved_linear_key_error_floor": 0.1561149067685661,
+      "baselines": {
+        "static": {
+          "active_directed_recall": 0.49825426936149597,
+          "active_fraction": 0.9566650390625,
+          "relative_forward_displacement_mse": 0.8866770209374389,
+          "relative_independent_inverse_displacement_mse": 0.8838725144193782,
+          "excess_nats_per_coordinate": 0.013972063831193298
+        },
+        "same_route_preserved_key": {
+          "active_directed_recall": 1.0,
+          "active_fraction": 0.71673583984375,
+          "relative_forward_displacement_mse": 0.15613571160913048,
+          "relative_independent_inverse_displacement_mse": 0.15896309459938612,
+          "excess_nats_per_coordinate": 0.013540377410469727
+        },
+        "continuous_sort": {
+          "active_directed_recall": 0.30068978667259216,
+          "active_fraction": 0.871826171875,
+          "relative_forward_displacement_mse": 1.3067142442835415,
+          "relative_independent_inverse_displacement_mse": 1.305501076314657,
+          "excess_nats_per_coordinate": 0.013540377410469748
+        }
+      }
+    },
+    {
+      "tokens": 32,
+      "active_fraction": 0.71978759765625,
+      "teacher_density_max_disagreement": 1.4210854715202004e-13,
+      "mean_absolute_teacher_logdet_per_coordinate": 0.029966516026731813,
+      "gaussian_excess_nats_per_coordinate": 0.014378607362373945,
+      "preserved_teacher_key_error_floor": 0.15638995108411943,
+      "best_any_preserved_linear_key_error_floor": 0.15634133652687876,
+      "baselines": {
+        "static": {
+          "active_directed_recall": 0.5051301717758179,
+          "active_fraction": 0.95733642578125,
+          "relative_forward_displacement_mse": 0.877039441881877,
+          "relative_independent_inverse_displacement_mse": 0.8691097041711113,
+          "excess_nats_per_coordinate": 0.014291200148121748
+        },
+        "same_route_preserved_key": {
+          "active_directed_recall": 1.0,
+          "active_fraction": 0.71978759765625,
+          "relative_forward_displacement_mse": 0.15638995108411938,
+          "relative_independent_inverse_displacement_mse": 0.15467050082787204,
+          "excess_nats_per_coordinate": 0.014378607362374037
+        },
+        "continuous_sort": {
+          "active_directed_recall": 0.31060799956321716,
+          "active_fraction": 0.8720703125,
+          "relative_forward_displacement_mse": 1.2961565276170863,
+          "relative_independent_inverse_displacement_mse": 1.3016945093008445,
+          "excess_nats_per_coordinate": 0.014378607362374052
+        }
+      }
+    },
+    {
+      "tokens": 35,
+      "active_fraction": 0.712109375,
+      "teacher_density_max_disagreement": 1.4210854715202004e-13,
+      "mean_absolute_teacher_logdet_per_coordinate": 0.02892026393656147,
+      "gaussian_excess_nats_per_coordinate": 0.01497165964160927,
+      "preserved_teacher_key_error_floor": 0.15672011345340928,
+      "best_any_preserved_linear_key_error_floor": 0.1567051204454761,
+      "baselines": {
+        "static": {
+          "active_directed_recall": 0.4988245368003845,
+          "active_fraction": 0.9331473214285714,
+          "relative_forward_displacement_mse": 0.8796234173285109,
+          "relative_independent_inverse_displacement_mse": 0.8783577304808765,
+          "excess_nats_per_coordinate": 0.014701847354827421
+        },
+        "same_route_preserved_key": {
+          "active_directed_recall": 1.0,
+          "active_fraction": 0.712109375,
+          "relative_forward_displacement_mse": 0.15672011345340928,
+          "relative_independent_inverse_displacement_mse": 0.15775982912123732,
+          "excess_nats_per_coordinate": 0.014971659641609356
+        },
+        "continuous_sort": {
+          "active_directed_recall": 0.298448383808136,
+          "active_fraction": 0.8511439732142857,
+          "relative_forward_displacement_mse": 1.2987972347122207,
+          "relative_independent_inverse_displacement_mse": 1.305123654771168,
+          "excess_nats_per_coordinate": 0.014971659641609368
+        }
+      }
+    }
+  ],
+  "interventions": {
+    "initial_receiver_donor": 1,
+    "sign_flipped_receiver_donor": 2,
+    "receiver_shift_under_sign_flip": 0.36999829241188853,
+    "new_donor_intervention_receiver_shift": 0.3086942201038898,
+    "old_donor_intervention_receiver_shift": 0.0,
+    "new_donor_min_cross_jacobian_singular_value": 0.999966176934715,
+    "old_donor_cross_jacobian_norm": 0.0,
+    "wall_identity_in_first_group": true,
+    "wall_other_group_output_unchanged": true
+  },
+  "static_ceiling": {
+    "pure_static_perfect_matchings_directed_ceiling": 0.5,
+    "values": [
+      0.5,
+      0.25,
+      0.25
+    ],
+    "weighting": "uniform sign patterns, pooled over active routed receivers"
+  },
+  "gradient_and_prior": {
+    "key_perturbation": 1e-05,
+    "routing_invariant_at_both_perturbed_keys": true,
+    "minimum_projection_margin": 0.7048521831769438,
+    "nonzero_map_parameter_gradient_norm": 0.5581476948887222,
+    "directional_derivative_error": 1.1613848771574453e-11,
+    "key_sign_ambiguity_map_max_difference": 3.3306690738754696e-16,
+    "key_aligned_chart_gaussian_density_max_difference": 1.4210854715202004e-14,
+    "key_aligned_chart_gaussian_state_relative_displacement": 0.9406679304535635
+  },
+  "global_angle": {
+    "angle_scale": 1.0,
+    "remote_receiver_shift_norm": 0.19874665947605313,
+    "remote_receiver_pair_angle_shifts_radians": [
+      0.11263037817229696,
+      0.20338507224803837
+    ],
+    "local_control_remote_response": 0.0,
+    "first_group_equal_across_foreign_collar_sign_crossing": true,
+    "jacobian": {
+      "inverse_forward_relative": 2.61604929846341e-16,
+      "forward_inverse_independent_relative": 2.5458804844475576e-16,
+      "forward_logdet_error": 4.773959005888173e-15,
+      "inverse_logdet_error": 5.995204332975845e-15,
+      "inverse_jacobian_product_error": 4.579753434770924e-16,
+      "condition": 3.1126060656859678
+    },
+    "length_transfer": [
+      {
+        "tokens": 16,
+        "relative_local_global_difference": 0.23695440902237044,
+        "relative_roundtrip": 1.4742956471049812e-15,
+        "gaussian_excess_nats_per_coordinate": 0.012495063912731051
+      },
+      {
+        "tokens": 32,
+        "relative_local_global_difference": 0.23851980779609813,
+        "relative_roundtrip": 1.6925793604212938e-15,
+        "gaussian_excess_nats_per_coordinate": 0.013138724006810938
+      },
+      {
+        "tokens": 35,
+        "relative_local_global_difference": 0.2459980034320961,
+        "relative_roundtrip": 1.4730261958546498e-15,
+        "gaussian_excess_nats_per_coordinate": 0.013036370259360153
+      }
+    ]
+  },
+  "moment_initialization": [
+    {
+      "mode": "local",
+      "offset": 0,
+      "covariance_eigenvalues": [
+        0.7999274385720706,
+        0.806942202797266,
+        0.8091581562821871,
+        1.0270234025217106
+      ],
+      "projective_angle_from_unlabelled_covariance_deg": 5.941309188001061,
+      "projective_angle_from_paired_gram_intersection_deg": 0.0,
+      "paired_unchanged_orthogonal_gram_disagreement_max": 1.2323475573339238e-14,
+      "empirical_projection_variance_change": 0.21385000710951696,
+      "directed_recall_unlabelled_axis_at_35": 0.8999999761581421
+    },
+    {
+      "mode": "local",
+      "offset": 1,
+      "covariance_eigenvalues": [
+        0.7973121135112315,
+        0.8186413308731264,
+        0.834582207832646,
+        1.0270132812746526
+      ],
+      "projective_angle_from_unlabelled_covariance_deg": 2.08694878096058,
+      "projective_angle_from_paired_gram_intersection_deg": 0.0,
+      "paired_unchanged_orthogonal_gram_disagreement_max": 1.609823385706477e-14,
+      "empirical_projection_variance_change": 0.2274044483217852,
+      "directed_recall_unlabelled_axis_at_35": 0.9629042744636536
+    },
+    {
+      "mode": "local",
+      "offset": 2,
+      "covariance_eigenvalues": [
+        0.8000091901439602,
+        0.8038595487204239,
+        0.8149116081183316,
+        1.0242528251628713
+      ],
+      "projective_angle_from_unlabelled_covariance_deg": 1.7981574487506202,
+      "projective_angle_from_paired_gram_intersection_deg": 1.4787793334710982e-06,
+      "paired_unchanged_orthogonal_gram_disagreement_max": 1.2989609388114332e-14,
+      "empirical_projection_variance_change": 0.21906256175760108,
+      "directed_recall_unlabelled_axis_at_35": 0.9657437801361084
+    },
+    {
+      "mode": "global",
+      "offset": 0,
+      "covariance_eigenvalues": [
+        0.7997582410263745,
+        0.8068220178718202,
+        0.8091458513360135,
+        0.9908840207021624
+      ],
+      "projective_angle_from_unlabelled_covariance_deg": 6.875416923424033,
+      "projective_angle_from_paired_gram_intersection_deg": 0.0,
+      "paired_unchanged_orthogonal_gram_disagreement_max": 1.3211653993039363e-14,
+      "empirical_projection_variance_change": 0.17740893787265322,
+      "directed_recall_unlabelled_axis_at_35": 0.8902361989021301
+    },
+    {
+      "mode": "global",
+      "offset": 1,
+      "covariance_eigenvalues": [
+        0.7974182699420245,
+        0.8185526862360823,
+        0.8345634347701268,
+        0.992763827222727
+      ],
+      "projective_angle_from_unlabelled_covariance_deg": 2.3326889296609616,
+      "projective_angle_from_paired_gram_intersection_deg": 0.0,
+      "paired_unchanged_orthogonal_gram_disagreement_max": 1.5765166949677223e-14,
+      "empirical_projection_variance_change": 0.1931537330010874,
+      "directed_recall_unlabelled_axis_at_35": 0.9600507020950317
+    },
+    {
+      "mode": "global",
+      "offset": 2,
+      "covariance_eigenvalues": [
+        0.7999689549006661,
+        0.803860132154365,
+        0.8148969946676222,
+        0.9885437844326943
+      ],
+      "projective_angle_from_unlabelled_covariance_deg": 2.193661546020208,
+      "projective_angle_from_paired_gram_intersection_deg": 0.0,
+      "paired_unchanged_orthogonal_gram_disagreement_max": 1.504352198367087e-14,
+      "empirical_projection_variance_change": 0.18329925576735961,
+      "directed_recall_unlabelled_axis_at_35": 0.961676836013794
+    }
+  ]
+}

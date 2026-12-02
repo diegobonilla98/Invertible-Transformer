@@ -64,6 +64,12 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.stage_b_banded_pair_polar
 & $python -m experiments.guarded_additive_radius_checks
 & $python -m experiments.discrete_chamber_matching_checks
+& $python -m experiments.grouped_chamber_checks
+& $python -m experiments.grouped_chamber_scaling
+& $python -m experiments.localized_chamber_transport_checks
+& $python -m experiments.localized_chamber_global_context_checks
+& $python -m experiments.localized_multiscale_checks
+& $python -m experiments.signed_factor_attention_checks
 & $python -m experiments.stage_b_budgeted_flow
 & $python -m experiments.stage_b_budgeted_context
 & $python -m experiments.precision_paths
@@ -94,6 +100,11 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.phase_routing_calibration
 & $python -m experiments.stage_e_joint_mixed_keys
 & $python -m experiments.joint_mixed_orientation_audit
+& $python -m experiments.grouped_chamber_teacher_checks
+& $python -m experiments.stage_e_grouped_chamber
+& $python -m experiments.stage_e_grouped_chamber_intervention
+& $python -m experiments.grouped_chamber_signed_ablation
+& $python -m experiments.stage_e_chamber_joint_likelihood
 & $python -m experiments.stage_d_mnist
 & $python -m experiments.stage_d_mnist_extension
 & $python -m experiments.stage_d_mnist_spectral
@@ -111,6 +122,10 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.stage_d_kmnist
 & $python -m experiments.stage_d_banded_pair_polar
 & $python -m experiments.banded_image_diagnostics
+& $python -m experiments.stage_d_fused_direct
+& $python -m experiments.stage_d_grouped_chamber
+& $python -m experiments.grouped_chamber_image_diagnostics
+& $python -m experiments.plot_chamber_progress
 & $python -m experiments.trained_pair_polar_precision
 & $python -m experiments.plot_pair_polar_comparison
 & $python -m experiments.trained_extension_jacobians
@@ -125,6 +140,10 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.benchmark_fit_stacks
 & $python -m experiments.benchmark_captured_training
 & $python -m experiments.benchmark_fused_knots
+& $python -m experiments.benchmark_fused_quadratic
+& $python -m experiments.feature_rqs_vjp_checks
+& $python -m experiments.feature_rqs_offline_compile
+& $python -m experiments.benchmark_fused_feature_rqs
 & $python -m experiments.benchmark_pair_polar_stacks
 & $python -m experiments.verify_artifacts
 ```

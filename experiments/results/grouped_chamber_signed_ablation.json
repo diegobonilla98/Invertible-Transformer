@@ -1,0 +1,1570 @@
+{
+  "config": {
+    "seeds": [
+      137,
+      211,
+      353
+    ],
+    "models": [
+      "positive_pooled",
+      "positive_full",
+      "signed_full"
+    ],
+    "threads": 2,
+    "tokens": 16,
+    "transfer_tokens": 32,
+    "train_examples": 3072,
+    "heldout_examples": 512,
+    "steps": 520,
+    "batch_size": 80,
+    "learning_rate": 0.009,
+    "heads": 2,
+    "width": 12,
+    "context_limit": 2.8,
+    "phasor_weight": 0.9,
+    "logdet_weight": 0.12
+  },
+  "device": "cpu",
+  "torch": "2.11.0+cu130",
+  "primary_sha256": {
+    "config.json": "95c8b645a53c7e8bda8954c6e199948e1e44c89a484e11779bb92460b1237339",
+    "checks.json": "18a3ddedb2744b9e011c80e1f141f6804315922b8b4206c74ae0548bf62fa776",
+    "runs.jsonl": "088aa24cdbd01fb9e1c525e449dfc1865322614128231d7aacb05dd975fb211d",
+    "summary.json": "54dcf4e0026be397dd56c7731f2e054f50e9e9762ef151c3d641609de991c498"
+  },
+  "replay_tolerance": 2e-06,
+  "rows": [
+    {
+      "seed": 137,
+      "trainable_parameters": 601,
+      "trained_pooled_seconds": 6.710500399996818,
+      "signed_full_replay_seconds": 6.283462400002463,
+      "original_replay_max_metric_error": 0.0,
+      "signed_pooled": {
+        "test_forward": {
+          "relative_contextual_cartesian_mse": 0.9914649724960327,
+          "relative_total_cartesian_mse": 0.2684883177280426,
+          "receiver_phase_risk_relative_zero_response": 1.0000001192092896,
+          "teacher_receiver_angle_abs_mean_rad": 1.1499958038330078,
+          "model_receiver_angle_abs_mean_rad": 3.203812639185344e-06,
+          "mix_contrast_mean_ratio": 7.113246658363437e-10,
+          "mean_teacher_mix_contrast_radians": 2.2999918460845947,
+          "max_paired_receiver_difference_rad": 2.8132393481428153e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0,
+          "logdet_rmse_per_coordinate": 0.008811995387077332,
+          "roundtrip_max_relative": 2.1001970651468582e-07,
+          "logdet_closure_max": 1.6689300537109375e-06
+        },
+        "test_inverse": {
+          "relative_contextual_cartesian_mse": 0.9913328886032104,
+          "relative_total_cartesian_mse": 0.26899221539497375,
+          "receiver_phase_risk_relative_zero_response": 0.9999998807907104,
+          "teacher_receiver_angle_abs_mean_rad": 1.152105689048767,
+          "model_receiver_angle_abs_mean_rad": 2.90916204903624e-06,
+          "mix_contrast_mean_ratio": -1.0569345398891983e-09,
+          "mean_teacher_mix_contrast_radians": -2.304211378097534,
+          "max_paired_receiver_difference_rad": 2.725450940488372e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 0.9999999403953552,
+          "logdet_rmse_per_coordinate": 0.00852115172892809,
+          "roundtrip_max_relative": 2.2779785524562612e-07,
+          "logdet_closure_max": 1.7583370208740234e-06
+        },
+        "transfer_forward": {
+          "relative_contextual_cartesian_mse": 0.9914398789405823,
+          "relative_total_cartesian_mse": 0.26815155148506165,
+          "receiver_phase_risk_relative_zero_response": 1.0,
+          "teacher_receiver_angle_abs_mean_rad": 1.1496976613998413,
+          "model_receiver_angle_abs_mean_rad": 2.2310837266559247e-06,
+          "mix_contrast_mean_ratio": 1.2530289028589436e-09,
+          "mean_teacher_mix_contrast_radians": 2.2993950843811035,
+          "max_paired_receiver_difference_rad": 2.631643383210758e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 0.9999999403953552,
+          "logdet_rmse_per_coordinate": 0.006002120673656464,
+          "roundtrip_max_relative": 1.8393222944723675e-07,
+          "logdet_closure_max": 2.6226043701171875e-06
+        },
+        "transfer_inverse": {
+          "relative_contextual_cartesian_mse": 0.9915221333503723,
+          "relative_total_cartesian_mse": 0.2685931921005249,
+          "receiver_phase_risk_relative_zero_response": 1.0000001192092896,
+          "teacher_receiver_angle_abs_mean_rad": 1.149950623512268,
+          "model_receiver_angle_abs_mean_rad": 2.280261242049164e-06,
+          "mix_contrast_mean_ratio": -3.5845021395530807e-10,
+          "mean_teacher_mix_contrast_radians": -2.299901247024536,
+          "max_paired_receiver_difference_rad": 2.8610816116270144e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0000001192092896,
+          "logdet_rmse_per_coordinate": 0.006121511571109295,
+          "roundtrip_max_relative": 1.9046441934733593e-07,
+          "logdet_closure_max": 2.5033950805664062e-06
+        },
+        "source_fraction_shift_forward": {
+          "relative_contextual_cartesian_mse": 1.0095891952514648,
+          "relative_total_cartesian_mse": 0.08350955694913864,
+          "receiver_phase_risk_relative_zero_response": 1.0,
+          "teacher_receiver_angle_abs_mean_rad": 0.5749443173408508,
+          "model_receiver_angle_abs_mean_rad": 1.4570588291462627e-06,
+          "mix_contrast_mean_ratio": -1.434297902669357e-09,
+          "mean_teacher_mix_contrast_radians": 1.1498887538909912,
+          "max_paired_receiver_difference_rad": 2.9869556783523876e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 0.9999998807907104,
+          "logdet_rmse_per_coordinate": 0.002907693386077881,
+          "roundtrip_max_relative": 1.9612706125826662e-07,
+          "logdet_closure_max": 2.384185791015625e-06
+        }
+      },
+      "signed_full": {
+        "test_forward": {
+          "relative_contextual_cartesian_mse": 0.3627721667289734,
+          "relative_total_cartesian_mse": 0.09823856502771378,
+          "receiver_phase_risk_relative_zero_response": 0.752109169960022,
+          "teacher_receiver_angle_abs_mean_rad": 1.1499958038330078,
+          "model_receiver_angle_abs_mean_rad": 0.3290734887123108,
+          "mix_contrast_mean_ratio": 0.1766974776983261,
+          "mean_teacher_mix_contrast_radians": 2.2999918460845947,
+          "max_paired_receiver_difference_rad": 1.546053409576416,
+          "correct_direction_with_angle_margin": 0.748046875,
+          "relative_sine_shape_error": 0.7347121834754944,
+          "logdet_rmse_per_coordinate": 0.00425758957862854,
+          "roundtrip_max_relative": 3.192630231296789e-07,
+          "logdet_closure_max": 1.7285346984863281e-06
+        },
+        "test_inverse": {
+          "relative_contextual_cartesian_mse": 0.3663477301597595,
+          "relative_total_cartesian_mse": 0.09940624982118607,
+          "receiver_phase_risk_relative_zero_response": 0.7645249962806702,
+          "teacher_receiver_angle_abs_mean_rad": 1.152105689048767,
+          "model_receiver_angle_abs_mean_rad": 0.3113248944282532,
+          "mix_contrast_mean_ratio": 0.16653785109519958,
+          "mean_teacher_mix_contrast_radians": -2.304211378097534,
+          "max_paired_receiver_difference_rad": 1.7280046939849854,
+          "correct_direction_with_angle_margin": 0.76171875,
+          "relative_sine_shape_error": 0.7453150153160095,
+          "logdet_rmse_per_coordinate": 0.004175138659775257,
+          "roundtrip_max_relative": 3.6206333220434317e-07,
+          "logdet_closure_max": 1.9073486328125e-06
+        },
+        "transfer_forward": {
+          "relative_contextual_cartesian_mse": 0.3435588479042053,
+          "relative_total_cartesian_mse": 0.09292125701904297,
+          "receiver_phase_risk_relative_zero_response": 0.7385013103485107,
+          "teacher_receiver_angle_abs_mean_rad": 1.1496976613998413,
+          "model_receiver_angle_abs_mean_rad": 0.23855753242969513,
+          "mix_contrast_mean_ratio": 0.16868989169597626,
+          "mean_teacher_mix_contrast_radians": 2.2993950843811035,
+          "max_paired_receiver_difference_rad": 1.5155000686645508,
+          "correct_direction_with_angle_margin": 0.6875,
+          "relative_sine_shape_error": 0.6835941672325134,
+          "logdet_rmse_per_coordinate": 0.0028026909567415714,
+          "roundtrip_max_relative": 2.6968857014253445e-07,
+          "logdet_closure_max": 2.5331974029541016e-06
+        },
+        "transfer_inverse": {
+          "relative_contextual_cartesian_mse": 0.34076693654060364,
+          "relative_total_cartesian_mse": 0.09231027960777283,
+          "receiver_phase_risk_relative_zero_response": 0.7340232133865356,
+          "teacher_receiver_angle_abs_mean_rad": 1.149950623512268,
+          "model_receiver_angle_abs_mean_rad": 0.2406836450099945,
+          "mix_contrast_mean_ratio": 0.1724293977022171,
+          "mean_teacher_mix_contrast_radians": -2.299901247024536,
+          "max_paired_receiver_difference_rad": 1.6617072820663452,
+          "correct_direction_with_angle_margin": 0.6875,
+          "relative_sine_shape_error": 0.6793302297592163,
+          "logdet_rmse_per_coordinate": 0.0029191484209150076,
+          "roundtrip_max_relative": 2.925397666331264e-07,
+          "logdet_closure_max": 2.1457672119140625e-06
+        },
+        "source_fraction_shift_forward": {
+          "relative_contextual_cartesian_mse": 0.7587864398956299,
+          "relative_total_cartesian_mse": 0.06276406347751617,
+          "receiver_phase_risk_relative_zero_response": 0.7839769721031189,
+          "teacher_receiver_angle_abs_mean_rad": 0.5749443173408508,
+          "model_receiver_angle_abs_mean_rad": 0.1524917036294937,
+          "mix_contrast_mean_ratio": 0.15496774017810822,
+          "mean_teacher_mix_contrast_radians": 1.1498887538909912,
+          "max_paired_receiver_difference_rad": 0.824327826499939,
+          "correct_direction_with_angle_margin": 0.6427409052848816,
+          "relative_sine_shape_error": 0.780082106590271,
+          "logdet_rmse_per_coordinate": 0.0022491279523819685,
+          "roundtrip_max_relative": 2.813030732795596e-07,
+          "logdet_closure_max": 2.1457672119140625e-06
+        }
+      },
+      "signed_full_evaluation_mean_query": {
+        "test_forward": {
+          "relative_contextual_cartesian_mse": 0.9955364465713501,
+          "relative_total_cartesian_mse": 0.2695908844470978,
+          "receiver_phase_risk_relative_zero_response": 1.0000007152557373,
+          "teacher_receiver_angle_abs_mean_rad": 1.1499958038330078,
+          "model_receiver_angle_abs_mean_rad": 0.0013722708681598306,
+          "mix_contrast_mean_ratio": 3.3831840107190203e-10,
+          "mean_teacher_mix_contrast_radians": 2.2999918460845947,
+          "max_paired_receiver_difference_rad": 2.7741771191358566e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0000025033950806,
+          "logdet_rmse_per_coordinate": 0.00858792569488287,
+          "roundtrip_max_relative": 2.6704168476499035e-07,
+          "logdet_closure_max": 1.7285346984863281e-06
+        },
+        "test_inverse": {
+          "relative_contextual_cartesian_mse": 0.9954864382743835,
+          "relative_total_cartesian_mse": 0.27011924982070923,
+          "receiver_phase_risk_relative_zero_response": 1.0000005960464478,
+          "teacher_receiver_angle_abs_mean_rad": 1.152105689048767,
+          "model_receiver_angle_abs_mean_rad": 0.0013576386263594031,
+          "mix_contrast_mean_ratio": 8.102157833533852e-10,
+          "mean_teacher_mix_contrast_radians": -2.304211378097534,
+          "max_paired_receiver_difference_rad": 2.3725442588329315e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.000002384185791,
+          "logdet_rmse_per_coordinate": 0.008276320062577724,
+          "roundtrip_max_relative": 2.542425932006154e-07,
+          "logdet_closure_max": 1.6689300537109375e-06
+        },
+        "transfer_forward": {
+          "relative_contextual_cartesian_mse": 0.9955148100852966,
+          "relative_total_cartesian_mse": 0.269253671169281,
+          "receiver_phase_risk_relative_zero_response": 1.0000005960464478,
+          "teacher_receiver_angle_abs_mean_rad": 1.1496976613998413,
+          "model_receiver_angle_abs_mean_rad": 0.001354570034891367,
+          "mix_contrast_mean_ratio": 4.535567754704317e-10,
+          "mean_teacher_mix_contrast_radians": 2.2993950843811035,
+          "max_paired_receiver_difference_rad": 2.5704503059387207e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0000022649765015,
+          "logdet_rmse_per_coordinate": 0.005845342762768269,
+          "roundtrip_max_relative": 2.6051958457173896e-07,
+          "logdet_closure_max": 2.294778823852539e-06
+        },
+        "transfer_inverse": {
+          "relative_contextual_cartesian_mse": 0.9955662488937378,
+          "relative_total_cartesian_mse": 0.2696887254714966,
+          "receiver_phase_risk_relative_zero_response": 1.0000007152557373,
+          "teacher_receiver_angle_abs_mean_rad": 1.149950623512268,
+          "model_receiver_angle_abs_mean_rad": 0.0013727725017815828,
+          "mix_contrast_mean_ratio": 3.5592923053329173e-10,
+          "mean_teacher_mix_contrast_radians": -2.299901247024536,
+          "max_paired_receiver_difference_rad": 2.5890767574310303e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.000002384185791,
+          "logdet_rmse_per_coordinate": 0.005957978777587414,
+          "roundtrip_max_relative": 2.0582658066814474e-07,
+          "logdet_closure_max": 2.5033950805664062e-06
+        },
+        "source_fraction_shift_forward": {
+          "relative_contextual_cartesian_mse": 0.9983329772949219,
+          "relative_total_cartesian_mse": 0.08257848769426346,
+          "receiver_phase_risk_relative_zero_response": 1.0000009536743164,
+          "teacher_receiver_angle_abs_mean_rad": 0.5749443173408508,
+          "model_receiver_angle_abs_mean_rad": 0.0006108175148256123,
+          "mix_contrast_mean_ratio": -1.7943413421761534e-09,
+          "mean_teacher_mix_contrast_radians": 1.1498887538909912,
+          "max_paired_receiver_difference_rad": 2.8026988729834557e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0000011920928955,
+          "logdet_rmse_per_coordinate": 0.002805806929245591,
+          "roundtrip_max_relative": 2.0032040026762843e-07,
+          "logdet_closure_max": 3.5762786865234375e-06
+        }
+      }
+    },
+    {
+      "seed": 211,
+      "trainable_parameters": 601,
+      "trained_pooled_seconds": 5.843477700000221,
+      "signed_full_replay_seconds": 6.391892200001166,
+      "original_replay_max_metric_error": 0.0,
+      "signed_pooled": {
+        "test_forward": {
+          "relative_contextual_cartesian_mse": 0.9929055571556091,
+          "relative_total_cartesian_mse": 0.26896733045578003,
+          "receiver_phase_risk_relative_zero_response": 1.0000001192092896,
+          "teacher_receiver_angle_abs_mean_rad": 1.1498222351074219,
+          "model_receiver_angle_abs_mean_rad": 2.5817192295107816e-07,
+          "mix_contrast_mean_ratio": 1.1023629786777178e-09,
+          "mean_teacher_mix_contrast_radians": 2.299644708633423,
+          "max_paired_receiver_difference_rad": 2.5160866812257154e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0,
+          "logdet_rmse_per_coordinate": 0.008205876685678959,
+          "roundtrip_max_relative": 2.459751442529523e-07,
+          "logdet_closure_max": 2.086162567138672e-06
+        },
+        "test_inverse": {
+          "relative_contextual_cartesian_mse": 0.9927879571914673,
+          "relative_total_cartesian_mse": 0.26950886845588684,
+          "receiver_phase_risk_relative_zero_response": 1.0,
+          "teacher_receiver_angle_abs_mean_rad": 1.1520140171051025,
+          "model_receiver_angle_abs_mean_rad": 2.830273047038645e-07,
+          "mix_contrast_mean_ratio": 1.6062372543146353e-09,
+          "mean_teacher_mix_contrast_radians": -2.304028272628784,
+          "max_paired_receiver_difference_rad": 2.583421121471474e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0000001192092896,
+          "logdet_rmse_per_coordinate": 0.008818620815873146,
+          "roundtrip_max_relative": 2.0735238592806127e-07,
+          "logdet_closure_max": 1.430511474609375e-06
+        },
+        "transfer_forward": {
+          "relative_contextual_cartesian_mse": 0.9928644895553589,
+          "relative_total_cartesian_mse": 0.26933813095092773,
+          "receiver_phase_risk_relative_zero_response": 1.0,
+          "teacher_receiver_angle_abs_mean_rad": 1.1509425640106201,
+          "model_receiver_angle_abs_mean_rad": 1.893395307206447e-07,
+          "mix_contrast_mean_ratio": 2.467464566002775e-10,
+          "mean_teacher_mix_contrast_radians": 2.3018851280212402,
+          "max_paired_receiver_difference_rad": 2.659184872300102e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0,
+          "logdet_rmse_per_coordinate": 0.0059096114709973335,
+          "roundtrip_max_relative": 1.9510518711740588e-07,
+          "logdet_closure_max": 2.384185791015625e-06
+        },
+        "transfer_inverse": {
+          "relative_contextual_cartesian_mse": 0.992769181728363,
+          "relative_total_cartesian_mse": 0.2688453495502472,
+          "receiver_phase_risk_relative_zero_response": 0.9999998807907104,
+          "teacher_receiver_angle_abs_mean_rad": 1.150363802909851,
+          "model_receiver_angle_abs_mean_rad": 2.1184112597438798e-07,
+          "mix_contrast_mean_ratio": 3.098668543977112e-10,
+          "mean_teacher_mix_contrast_radians": -2.3007278442382812,
+          "max_paired_receiver_difference_rad": 2.342215026374106e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 0.9999999403953552,
+          "logdet_rmse_per_coordinate": 0.005911970045417547,
+          "roundtrip_max_relative": 1.9208310675367102e-07,
+          "logdet_closure_max": 2.5331974029541016e-06
+        },
+        "source_fraction_shift_forward": {
+          "relative_contextual_cartesian_mse": 1.0016100406646729,
+          "relative_total_cartesian_mse": 0.0829276293516159,
+          "receiver_phase_risk_relative_zero_response": 1.0,
+          "teacher_receiver_angle_abs_mean_rad": 0.5752283930778503,
+          "model_receiver_angle_abs_mean_rad": 1.3768939766123367e-07,
+          "mix_contrast_mean_ratio": -1.2197607368591434e-09,
+          "mean_teacher_mix_contrast_radians": 1.1504567861557007,
+          "max_paired_receiver_difference_rad": 2.3732684439892182e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0,
+          "logdet_rmse_per_coordinate": 0.00269501400180161,
+          "roundtrip_max_relative": 1.9203572776405053e-07,
+          "logdet_closure_max": 2.384185791015625e-06
+        }
+      },
+      "signed_full": {
+        "test_forward": {
+          "relative_contextual_cartesian_mse": 0.24324114620685577,
+          "relative_total_cartesian_mse": 0.06589138507843018,
+          "receiver_phase_risk_relative_zero_response": 0.5163365602493286,
+          "teacher_receiver_angle_abs_mean_rad": 1.1498222351074219,
+          "model_receiver_angle_abs_mean_rad": 0.3751004636287689,
+          "mix_contrast_mean_ratio": 0.32614660263061523,
+          "mean_teacher_mix_contrast_radians": 2.299644708633423,
+          "max_paired_receiver_difference_rad": 1.8760058879852295,
+          "correct_direction_with_angle_margin": 0.7548828125,
+          "relative_sine_shape_error": 0.4286178648471832,
+          "logdet_rmse_per_coordinate": 0.0032293288968503475,
+          "roundtrip_max_relative": 3.262628922584554e-07,
+          "logdet_closure_max": 1.5795230865478516e-06
+        },
+        "test_inverse": {
+          "relative_contextual_cartesian_mse": 0.23823784291744232,
+          "relative_total_cartesian_mse": 0.06467363983392715,
+          "receiver_phase_risk_relative_zero_response": 0.504564642906189,
+          "teacher_receiver_angle_abs_mean_rad": 1.1520140171051025,
+          "model_receiver_angle_abs_mean_rad": 0.3909279704093933,
+          "mix_contrast_mean_ratio": 0.33932387828826904,
+          "mean_teacher_mix_contrast_radians": -2.304028272628784,
+          "max_paired_receiver_difference_rad": 1.9518406391143799,
+          "correct_direction_with_angle_margin": 0.7431640625,
+          "relative_sine_shape_error": 0.4207381308078766,
+          "logdet_rmse_per_coordinate": 0.0034179340582340956,
+          "roundtrip_max_relative": 3.429795754072984e-07,
+          "logdet_closure_max": 1.9073486328125e-06
+        },
+        "transfer_forward": {
+          "relative_contextual_cartesian_mse": 0.22523437440395355,
+          "relative_total_cartesian_mse": 0.06110018864274025,
+          "receiver_phase_risk_relative_zero_response": 0.48940977454185486,
+          "teacher_receiver_angle_abs_mean_rad": 1.1509425640106201,
+          "model_receiver_angle_abs_mean_rad": 0.3844797611236572,
+          "mix_contrast_mean_ratio": 0.33405646681785583,
+          "mean_teacher_mix_contrast_radians": 2.3018851280212402,
+          "max_paired_receiver_difference_rad": 1.7815837860107422,
+          "correct_direction_with_angle_margin": 0.94384765625,
+          "relative_sine_shape_error": 0.38324683904647827,
+          "logdet_rmse_per_coordinate": 0.002279935171827674,
+          "roundtrip_max_relative": 2.6159392518820823e-07,
+          "logdet_closure_max": 2.6226043701171875e-06
+        },
+        "transfer_inverse": {
+          "relative_contextual_cartesian_mse": 0.22592368721961975,
+          "relative_total_cartesian_mse": 0.061180923134088516,
+          "receiver_phase_risk_relative_zero_response": 0.4901939928531647,
+          "teacher_receiver_angle_abs_mean_rad": 1.150363802909851,
+          "model_receiver_angle_abs_mean_rad": 0.3861411213874817,
+          "mix_contrast_mean_ratio": 0.3356686234474182,
+          "mean_teacher_mix_contrast_radians": -2.3007278442382812,
+          "max_paired_receiver_difference_rad": 1.8526288270950317,
+          "correct_direction_with_angle_margin": 0.93994140625,
+          "relative_sine_shape_error": 0.38678213953971863,
+          "logdet_rmse_per_coordinate": 0.002342574531212449,
+          "roundtrip_max_relative": 2.570404831203632e-07,
+          "logdet_closure_max": 2.5033950805664062e-06
+        },
+        "source_fraction_shift_forward": {
+          "relative_contextual_cartesian_mse": 0.42875319719314575,
+          "relative_total_cartesian_mse": 0.035498328506946564,
+          "receiver_phase_risk_relative_zero_response": 0.4895671308040619,
+          "teacher_receiver_angle_abs_mean_rad": 0.5752283930778503,
+          "model_receiver_angle_abs_mean_rad": 0.19437526166439056,
+          "mix_contrast_mean_ratio": 0.3378666341304779,
+          "mean_teacher_mix_contrast_radians": 1.1504567861557007,
+          "max_paired_receiver_difference_rad": 1.0061898231506348,
+          "correct_direction_with_angle_margin": 0.751953125,
+          "relative_sine_shape_error": 0.4692309498786926,
+          "logdet_rmse_per_coordinate": 0.0017910248134285212,
+          "roundtrip_max_relative": 2.6717498258221895e-07,
+          "logdet_closure_max": 2.384185791015625e-06
+        }
+      },
+      "signed_full_evaluation_mean_query": {
+        "test_forward": {
+          "relative_contextual_cartesian_mse": 1.0040148496627808,
+          "relative_total_cartesian_mse": 0.2719767093658447,
+          "receiver_phase_risk_relative_zero_response": 1.0000008344650269,
+          "teacher_receiver_angle_abs_mean_rad": 1.1498222351074219,
+          "model_receiver_angle_abs_mean_rad": 0.0011733161518350244,
+          "mix_contrast_mean_ratio": 1.484685707708877e-09,
+          "mean_teacher_mix_contrast_radians": 2.299644708633423,
+          "max_paired_receiver_difference_rad": 2.577435225248337e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.000002384185791,
+          "logdet_rmse_per_coordinate": 0.007855803705751896,
+          "roundtrip_max_relative": 3.097227931903035e-07,
+          "logdet_closure_max": 1.5497207641601562e-06
+        },
+        "test_inverse": {
+          "relative_contextual_cartesian_mse": 1.0040411949157715,
+          "relative_total_cartesian_mse": 0.27256375551223755,
+          "receiver_phase_risk_relative_zero_response": 1.0000007152557373,
+          "teacher_receiver_angle_abs_mean_rad": 1.1520140171051025,
+          "model_receiver_angle_abs_mean_rad": 0.001232427079230547,
+          "mix_contrast_mean_ratio": -1.3813057364586712e-09,
+          "mean_teacher_mix_contrast_radians": -2.304028272628784,
+          "max_paired_receiver_difference_rad": 2.1792948246002197e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0000027418136597,
+          "logdet_rmse_per_coordinate": 0.008455893024802208,
+          "roundtrip_max_relative": 3.065488840547914e-07,
+          "logdet_closure_max": 1.4901161193847656e-06
+        },
+        "transfer_forward": {
+          "relative_contextual_cartesian_mse": 1.0040109157562256,
+          "relative_total_cartesian_mse": 0.2723618745803833,
+          "receiver_phase_risk_relative_zero_response": 1.0000005960464478,
+          "teacher_receiver_angle_abs_mean_rad": 1.1509425640106201,
+          "model_receiver_angle_abs_mean_rad": 0.0011399611830711365,
+          "mix_contrast_mean_ratio": 8.152860608845458e-10,
+          "mean_teacher_mix_contrast_radians": 2.3018851280212402,
+          "max_paired_receiver_difference_rad": 2.8335489332675934e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0000020265579224,
+          "logdet_rmse_per_coordinate": 0.005664351396262646,
+          "roundtrip_max_relative": 2.1991424148382066e-07,
+          "logdet_closure_max": 2.4437904357910156e-06
+        },
+        "transfer_inverse": {
+          "relative_contextual_cartesian_mse": 1.0040550231933594,
+          "relative_total_cartesian_mse": 0.27190160751342773,
+          "receiver_phase_risk_relative_zero_response": 1.0000005960464478,
+          "teacher_receiver_angle_abs_mean_rad": 1.150363802909851,
+          "model_receiver_angle_abs_mean_rad": 0.0011547624599188566,
+          "mix_contrast_mean_ratio": 3.764993872223954e-11,
+          "mean_teacher_mix_contrast_radians": -2.3007278442382812,
+          "max_paired_receiver_difference_rad": 3.9295991882681847e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.000002145767212,
+          "logdet_rmse_per_coordinate": 0.005639585666358471,
+          "roundtrip_max_relative": 2.245873531592224e-07,
+          "logdet_closure_max": 2.384185791015625e-06
+        },
+        "source_fraction_shift_forward": {
+          "relative_contextual_cartesian_mse": 1.0054492950439453,
+          "relative_total_cartesian_mse": 0.08324548602104187,
+          "receiver_phase_risk_relative_zero_response": 1.0000011920928955,
+          "teacher_receiver_angle_abs_mean_rad": 0.5752283930778503,
+          "model_receiver_angle_abs_mean_rad": 0.0005522238207049668,
+          "mix_contrast_mean_ratio": 4.944298304110362e-10,
+          "mean_teacher_mix_contrast_radians": 1.1504567861557007,
+          "max_paired_receiver_difference_rad": 3.31259798258543e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0000015497207642,
+          "logdet_rmse_per_coordinate": 0.0025332740042358637,
+          "roundtrip_max_relative": 2.575367830104369e-07,
+          "logdet_closure_max": 2.6226043701171875e-06
+        }
+      }
+    },
+    {
+      "seed": 353,
+      "trainable_parameters": 601,
+      "trained_pooled_seconds": 6.511153999999806,
+      "signed_full_replay_seconds": 7.186774299996614,
+      "original_replay_max_metric_error": 0.0,
+      "signed_pooled": {
+        "test_forward": {
+          "relative_contextual_cartesian_mse": 0.9929676651954651,
+          "relative_total_cartesian_mse": 0.2687821090221405,
+          "receiver_phase_risk_relative_zero_response": 1.0000001192092896,
+          "teacher_receiver_angle_abs_mean_rad": 1.1500352621078491,
+          "model_receiver_angle_abs_mean_rad": 9.27567725739209e-06,
+          "mix_contrast_mean_ratio": 5.716631057417487e-10,
+          "mean_teacher_mix_contrast_radians": 2.30007004737854,
+          "max_paired_receiver_difference_rad": 2.494252839824185e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0,
+          "logdet_rmse_per_coordinate": 0.008489806205034256,
+          "roundtrip_max_relative": 2.400368828148203e-07,
+          "logdet_closure_max": 1.4901161193847656e-06
+        },
+        "test_inverse": {
+          "relative_contextual_cartesian_mse": 0.9929444789886475,
+          "relative_total_cartesian_mse": 0.26951947808265686,
+          "receiver_phase_risk_relative_zero_response": 1.0,
+          "teacher_receiver_angle_abs_mean_rad": 1.1513015031814575,
+          "model_receiver_angle_abs_mean_rad": 9.341938493889757e-06,
+          "mix_contrast_mean_ratio": -1.1666155541600887e-10,
+          "mean_teacher_mix_contrast_radians": -2.302603006362915,
+          "max_paired_receiver_difference_rad": 2.6737961889011785e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0,
+          "logdet_rmse_per_coordinate": 0.008383074775338173,
+          "roundtrip_max_relative": 2.302442965174123e-07,
+          "logdet_closure_max": 1.6689300537109375e-06
+        },
+        "transfer_forward": {
+          "relative_contextual_cartesian_mse": 0.9929826259613037,
+          "relative_total_cartesian_mse": 0.26917654275894165,
+          "receiver_phase_risk_relative_zero_response": 1.0,
+          "teacher_receiver_angle_abs_mean_rad": 1.1508383750915527,
+          "model_receiver_angle_abs_mean_rad": 6.779184332117438e-06,
+          "mix_contrast_mean_ratio": 3.424020789122295e-10,
+          "mean_teacher_mix_contrast_radians": 2.3016765117645264,
+          "max_paired_receiver_difference_rad": 2.599499566713348e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0,
+          "logdet_rmse_per_coordinate": 0.006128703709691763,
+          "roundtrip_max_relative": 1.880720503777411e-07,
+          "logdet_closure_max": 2.562999725341797e-06
+        },
+        "transfer_inverse": {
+          "relative_contextual_cartesian_mse": 0.9930016994476318,
+          "relative_total_cartesian_mse": 0.26942670345306396,
+          "receiver_phase_risk_relative_zero_response": 1.0,
+          "teacher_receiver_angle_abs_mean_rad": 1.1512999534606934,
+          "model_receiver_angle_abs_mean_rad": 6.792075510020368e-06,
+          "mix_contrast_mean_ratio": -1.1590217674495307e-09,
+          "mean_teacher_mix_contrast_radians": -2.3025999069213867,
+          "max_paired_receiver_difference_rad": 3.2386947168561164e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0000001192092896,
+          "logdet_rmse_per_coordinate": 0.006006060168147087,
+          "roundtrip_max_relative": 1.889385146114364e-07,
+          "logdet_closure_max": 2.384185791015625e-06
+        },
+        "source_fraction_shift_forward": {
+          "relative_contextual_cartesian_mse": 1.0011461973190308,
+          "relative_total_cartesian_mse": 0.08286387473344803,
+          "receiver_phase_risk_relative_zero_response": 1.000000238418579,
+          "teacher_receiver_angle_abs_mean_rad": 0.5751650929450989,
+          "model_receiver_angle_abs_mean_rad": 4.351529696577927e-06,
+          "mix_contrast_mean_ratio": 1.377731262408588e-09,
+          "mean_teacher_mix_contrast_radians": 1.1503301858901978,
+          "max_paired_receiver_difference_rad": 3.383368039067136e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 0.9999998807907104,
+          "logdet_rmse_per_coordinate": 0.00268572592176497,
+          "roundtrip_max_relative": 1.7936478968749725e-07,
+          "logdet_closure_max": 2.2649765014648438e-06
+        }
+      },
+      "signed_full": {
+        "test_forward": {
+          "relative_contextual_cartesian_mse": 0.2660975754261017,
+          "relative_total_cartesian_mse": 0.07202879339456558,
+          "receiver_phase_risk_relative_zero_response": 0.5429857969284058,
+          "teacher_receiver_angle_abs_mean_rad": 1.1500352621078491,
+          "model_receiver_angle_abs_mean_rad": 0.3505534827709198,
+          "mix_contrast_mean_ratio": 0.30430006980895996,
+          "mean_teacher_mix_contrast_radians": 2.30007004737854,
+          "max_paired_receiver_difference_rad": 1.7458038330078125,
+          "correct_direction_with_angle_margin": 0.76171875,
+          "relative_sine_shape_error": 0.4548652470111847,
+          "logdet_rmse_per_coordinate": 0.003690734738484025,
+          "roundtrip_max_relative": 3.481229384760809e-07,
+          "logdet_closure_max": 1.7881393432617188e-06
+        },
+        "test_inverse": {
+          "relative_contextual_cartesian_mse": 0.2630123794078827,
+          "relative_total_cartesian_mse": 0.07139065861701965,
+          "receiver_phase_risk_relative_zero_response": 0.5395132899284363,
+          "teacher_receiver_angle_abs_mean_rad": 1.1513015031814575,
+          "model_receiver_angle_abs_mean_rad": 0.3537991940975189,
+          "mix_contrast_mean_ratio": 0.3069016933441162,
+          "mean_teacher_mix_contrast_radians": -2.302603006362915,
+          "max_paired_receiver_difference_rad": 1.7323601245880127,
+          "correct_direction_with_angle_margin": 0.76171875,
+          "relative_sine_shape_error": 0.4508119523525238,
+          "logdet_rmse_per_coordinate": 0.00369340181350708,
+          "roundtrip_max_relative": 3.676868232105335e-07,
+          "logdet_closure_max": 1.6093254089355469e-06
+        },
+        "transfer_forward": {
+          "relative_contextual_cartesian_mse": 0.24564775824546814,
+          "relative_total_cartesian_mse": 0.06658989936113358,
+          "receiver_phase_risk_relative_zero_response": 0.5260543823242188,
+          "teacher_receiver_angle_abs_mean_rad": 1.1508383750915527,
+          "model_receiver_angle_abs_mean_rad": 0.3512045443058014,
+          "mix_contrast_mean_ratio": 0.3051544427871704,
+          "mean_teacher_mix_contrast_radians": 2.3016765117645264,
+          "max_paired_receiver_difference_rad": 1.6479995250701904,
+          "correct_direction_with_angle_margin": 0.9453125,
+          "relative_sine_shape_error": 0.4198575019836426,
+          "logdet_rmse_per_coordinate": 0.0024478831328451633,
+          "roundtrip_max_relative": 2.787488995181775e-07,
+          "logdet_closure_max": 2.1457672119140625e-06
+        },
+        "transfer_inverse": {
+          "relative_contextual_cartesian_mse": 0.2500077486038208,
+          "relative_total_cartesian_mse": 0.06783348321914673,
+          "receiver_phase_risk_relative_zero_response": 0.5350139141082764,
+          "teacher_receiver_angle_abs_mean_rad": 1.1512999534606934,
+          "model_receiver_angle_abs_mean_rad": 0.34468409419059753,
+          "mix_contrast_mean_ratio": 0.29938188195228577,
+          "mean_teacher_mix_contrast_radians": -2.3025999069213867,
+          "max_paired_receiver_difference_rad": 1.637608289718628,
+          "correct_direction_with_angle_margin": 0.947265625,
+          "relative_sine_shape_error": 0.4303470253944397,
+          "logdet_rmse_per_coordinate": 0.002533035585656762,
+          "roundtrip_max_relative": 2.5575945983291604e-07,
+          "logdet_closure_max": 2.384185791015625e-06
+        },
+        "source_fraction_shift_forward": {
+          "relative_contextual_cartesian_mse": 0.4660811126232147,
+          "relative_total_cartesian_mse": 0.03857706859707832,
+          "receiver_phase_risk_relative_zero_response": 0.5339493155479431,
+          "teacher_receiver_angle_abs_mean_rad": 0.5751650929450989,
+          "model_receiver_angle_abs_mean_rad": 0.17165875434875488,
+          "mix_contrast_mean_ratio": 0.29794979095458984,
+          "mean_teacher_mix_contrast_radians": 1.1503301858901978,
+          "max_paired_receiver_difference_rad": 0.8789403438568115,
+          "correct_direction_with_angle_margin": 0.767578125,
+          "relative_sine_shape_error": 0.5128220319747925,
+          "logdet_rmse_per_coordinate": 0.001715160091407597,
+          "roundtrip_max_relative": 2.928887283815129e-07,
+          "logdet_closure_max": 2.205371856689453e-06
+        }
+      },
+      "signed_full_evaluation_mean_query": {
+        "test_forward": {
+          "relative_contextual_cartesian_mse": 0.9973016977310181,
+          "relative_total_cartesian_mse": 0.26995527744293213,
+          "receiver_phase_risk_relative_zero_response": 1.0000003576278687,
+          "teacher_receiver_angle_abs_mean_rad": 1.1500352621078491,
+          "model_receiver_angle_abs_mean_rad": 0.0010891411220654845,
+          "mix_contrast_mean_ratio": 5.796914059885694e-10,
+          "mean_teacher_mix_contrast_radians": 2.30007004737854,
+          "max_paired_receiver_difference_rad": 2.953456714749336e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0000014305114746,
+          "logdet_rmse_per_coordinate": 0.008313951082527637,
+          "roundtrip_max_relative": 3.07091795548331e-07,
+          "logdet_closure_max": 1.5497207641601562e-06
+        },
+        "test_inverse": {
+          "relative_contextual_cartesian_mse": 0.9973587989807129,
+          "relative_total_cartesian_mse": 0.27071768045425415,
+          "receiver_phase_risk_relative_zero_response": 1.0000004768371582,
+          "teacher_receiver_angle_abs_mean_rad": 1.1513015031814575,
+          "model_receiver_angle_abs_mean_rad": 0.0010928817791864276,
+          "mix_contrast_mean_ratio": -2.3545437821681503e-10,
+          "mean_teacher_mix_contrast_radians": -2.302603006362915,
+          "max_paired_receiver_difference_rad": 2.733104338403791e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0000015497207642,
+          "logdet_rmse_per_coordinate": 0.008218814618885517,
+          "roundtrip_max_relative": 2.713246374241862e-07,
+          "logdet_closure_max": 1.4901161193847656e-06
+        },
+        "transfer_forward": {
+          "relative_contextual_cartesian_mse": 0.9972767233848572,
+          "relative_total_cartesian_mse": 0.27034059166908264,
+          "receiver_phase_risk_relative_zero_response": 1.0000003576278687,
+          "teacher_receiver_angle_abs_mean_rad": 1.1508383750915527,
+          "model_receiver_angle_abs_mean_rad": 0.001088436576537788,
+          "mix_contrast_mean_ratio": 7.138994256861153e-11,
+          "mean_teacher_mix_contrast_radians": 2.3016765117645264,
+          "max_paired_receiver_difference_rad": 3.2957177609205246e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0000015497207642,
+          "logdet_rmse_per_coordinate": 0.00600445969030261,
+          "roundtrip_max_relative": 2.3318185071730113e-07,
+          "logdet_closure_max": 2.562999725341797e-06
+        },
+        "transfer_inverse": {
+          "relative_contextual_cartesian_mse": 0.9973399639129639,
+          "relative_total_cartesian_mse": 0.2706037759780884,
+          "receiver_phase_risk_relative_zero_response": 1.0000004768371582,
+          "teacher_receiver_angle_abs_mean_rad": 1.1512999534606934,
+          "model_receiver_angle_abs_mean_rad": 0.0010894123697653413,
+          "mix_contrast_mean_ratio": -3.0340044365750884e-10,
+          "mean_teacher_mix_contrast_radians": -2.3025999069213867,
+          "max_paired_receiver_difference_rad": 2.6938505470752716e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0000015497207642,
+          "logdet_rmse_per_coordinate": 0.005876997485756874,
+          "roundtrip_max_relative": 2.867023738417629e-07,
+          "logdet_closure_max": 2.2649765014648438e-06
+        },
+        "source_fraction_shift_forward": {
+          "relative_contextual_cartesian_mse": 0.9980434775352478,
+          "relative_total_cartesian_mse": 0.08260706067085266,
+          "receiver_phase_risk_relative_zero_response": 1.0000007152557373,
+          "teacher_receiver_angle_abs_mean_rad": 0.5751650929450989,
+          "model_receiver_angle_abs_mean_rad": 0.00039177757571451366,
+          "mix_contrast_mean_ratio": 4.080817073148779e-10,
+          "mean_teacher_mix_contrast_radians": 1.1503301858901978,
+          "max_paired_receiver_difference_rad": 3.425811883062124e-07,
+          "correct_direction_with_angle_margin": 0.0,
+          "relative_sine_shape_error": 1.0000005960464478,
+          "logdet_rmse_per_coordinate": 0.002607174916192889,
+          "roundtrip_max_relative": 2.3679017147060222e-07,
+          "logdet_closure_max": 2.1457672119140625e-06
+        }
+      }
+    }
+  ],
+  "summary": {
+    "signed_pooled": {
+      "test_forward": {
+        "relative_contextual_cartesian_mse": {
+          "mean": 0.9924460649490356,
+          "sample_sd": 0.0008502182973555478
+        },
+        "relative_total_cartesian_mse": {
+          "mean": 0.26874591906865436,
+          "sample_sd": 0.0002415483034169531
+        },
+        "receiver_phase_risk_relative_zero_response": {
+          "mean": 1.0000001192092896,
+          "sample_sd": 0.0
+        },
+        "teacher_receiver_angle_abs_mean_rad": {
+          "mean": 1.1499511003494263,
+          "sample_sd": 0.00011333104963337028
+        },
+        "model_receiver_angle_abs_mean_rad": {
+          "mean": 4.24588727317617e-06,
+          "sample_sd": 4.598183366425633e-06
+        },
+        "mix_contrast_mean_ratio": {
+          "mean": 7.951169167519367e-10,
+          "sample_sd": 2.7509352004125744e-10
+        },
+        "mean_teacher_mix_contrast_radians": {
+          "mean": 2.2999022006988525,
+          "sample_sd": 0.00022639673896307594
+        },
+        "max_paired_receiver_difference_rad": {
+          "mean": 2.6078596230642387e-07,
+          "sample_sd": 1.7819877317928044e-08
+        },
+        "correct_direction_with_angle_margin": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "relative_sine_shape_error": {
+          "mean": 1.0,
+          "sample_sd": 0.0
+        },
+        "logdet_rmse_per_coordinate": {
+          "mean": 0.008502559425930182,
+          "sample_sd": 0.00030326053737442926
+        },
+        "roundtrip_max_relative": {
+          "mean": 2.3201057786081947e-07,
+          "sample_sd": 1.9274712816240682e-08
+        },
+        "logdet_closure_max": {
+          "mean": 1.7484029134114583e-06,
+          "sample_sd": 3.0586728092711473e-07
+        }
+      },
+      "test_inverse": {
+        "relative_contextual_cartesian_mse": {
+          "mean": 0.9923551082611084,
+          "sample_sd": 0.0008887207322848265
+        },
+        "relative_total_cartesian_mse": {
+          "mean": 0.2693401873111725,
+          "sample_sd": 0.0003013992068541522
+        },
+        "receiver_phase_risk_relative_zero_response": {
+          "mean": 0.9999999602635702,
+          "sample_sd": 6.882551541204759e-08
+        },
+        "teacher_receiver_angle_abs_mean_rad": {
+          "mean": 1.1518070697784424,
+          "sample_sd": 0.00044022621946443685
+        },
+        "model_receiver_angle_abs_mean_rad": {
+          "mean": 4.17804261587662e-06,
+          "sample_sd": 4.660848785690028e-06
+        },
+        "mix_contrast_mean_ratio": {
+          "mean": 1.4421371966980937e-10,
+          "sample_sd": 1.3506157607639718e-09
+        },
+        "mean_teacher_mix_contrast_radians": {
+          "mean": -2.3036142190297446,
+          "sample_sd": 0.0008805084873746254
+        },
+        "max_paired_receiver_difference_rad": {
+          "mean": 2.660889416953675e-07,
+          "sample_sd": 7.1889192122820784e-09
+        },
+        "correct_direction_with_angle_margin": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "relative_sine_shape_error": {
+          "mean": 1.0000000198682149,
+          "sample_sd": 9.104759881806056e-08
+        },
+        "logdet_rmse_per_coordinate": {
+          "mean": 0.008574282440046469,
+          "sample_sd": 0.00022258086778602893
+        },
+        "roundtrip_max_relative": {
+          "mean": 2.2179817923036657e-07,
+          "sample_sd": 1.2570082610061521e-08
+        },
+        "logdet_closure_max": {
+          "mean": 1.619259516398112e-06,
+          "sample_sd": 1.6946317860714575e-07
+        }
+      },
+      "transfer_forward": {
+        "relative_contextual_cartesian_mse": {
+          "mean": 0.9924289981524149,
+          "sample_sd": 0.000858636514489554
+        },
+        "relative_total_cartesian_mse": {
+          "mean": 0.2688887417316437,
+          "sample_sd": 0.0006435175061248062
+        },
+        "receiver_phase_risk_relative_zero_response": {
+          "mean": 1.0,
+          "sample_sd": 0.0
+        },
+        "teacher_receiver_angle_abs_mean_rad": {
+          "mean": 1.1504928668340046,
+          "sample_sd": 0.0006906356453343341
+        },
+        "model_receiver_angle_abs_mean_rad": {
+          "mean": 3.066535863164669e-06,
+          "sample_sd": 3.3734253854089994e-06
+        },
+        "mix_contrast_mean_ratio": {
+          "mean": 6.140591461238168e-10,
+          "sample_sd": 5.55427098759668e-10
+        },
+        "mean_teacher_mix_contrast_radians": {
+          "mean": 2.30098557472229,
+          "sample_sd": 0.0013813489167104176
+        },
+        "max_paired_receiver_difference_rad": {
+          "mean": 2.630109274074736e-07,
+          "sample_sd": 2.9872211901313477e-09
+        },
+        "correct_direction_with_angle_margin": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "relative_sine_shape_error": {
+          "mean": 0.999999980131785,
+          "sample_sd": 3.4412757706023796e-08
+        },
+        "logdet_rmse_per_coordinate": {
+          "mean": 0.006013478618115187,
+          "sample_sd": 0.00010998683757968398
+        },
+        "roundtrip_max_relative": {
+          "mean": 1.8903648898079459e-07,
+          "sample_sd": 5.6485708050039145e-09
+        },
+        "logdet_closure_max": {
+          "mean": 2.5232632954915366e-06,
+          "sample_sd": 1.2407696243918733e-07
+        }
+      },
+      "transfer_inverse": {
+        "relative_contextual_cartesian_mse": {
+          "mean": 0.9924310048421224,
+          "sample_sd": 0.0007956454385154889
+        },
+        "relative_total_cartesian_mse": {
+          "mean": 0.2689550817012787,
+          "sample_sd": 0.00042745309968506874
+        },
+        "receiver_phase_risk_relative_zero_response": {
+          "mean": 1.0,
+          "sample_sd": 1.1920928955078125e-07
+        },
+        "teacher_receiver_angle_abs_mean_rad": {
+          "mean": 1.1505381266276042,
+          "sample_sd": 0.0006913496918042242
+        },
+        "model_receiver_angle_abs_mean_rad": {
+          "mean": 3.0947259593479734e-06,
+          "sample_sd": 3.364875290265408e-06
+        },
+        "mix_contrast_mean_ratio": {
+          "mean": -4.025350423357092e-10,
+          "sample_sd": 7.354359590869006e-10
+        },
+        "mean_teacher_mix_contrast_radians": {
+          "mean": -2.301076332728068,
+          "sample_sd": 0.0013826693315297078
+        },
+        "max_paired_receiver_difference_rad": {
+          "mean": 2.8139971182857454e-07,
+          "sample_sd": 4.500907364038759e-08
+        },
+        "correct_direction_with_angle_margin": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "relative_sine_shape_error": {
+          "mean": 1.0000000596046448,
+          "sample_sd": 1.0323827311807139e-07
+        },
+        "logdet_rmse_per_coordinate": {
+          "mean": 0.00601318059489131,
+          "sample_sd": 0.0001049520752775819
+        },
+        "roundtrip_max_relative": {
+          "mean": 1.904953469041478e-07,
+          "sample_sd": 1.572524187597343e-09
+        },
+        "logdet_closure_max": {
+          "mean": 2.473592758178711e-06,
+          "sample_sd": 7.884953353001448e-08
+        }
+      },
+      "source_fraction_shift_forward": {
+        "relative_contextual_cartesian_mse": {
+          "mean": 1.004115144411723,
+          "sample_sd": 0.004746336704173481
+        },
+        "relative_total_cartesian_mse": {
+          "mean": 0.08310035367806752,
+          "sample_sd": 0.00035581125702527876
+        },
+        "receiver_phase_risk_relative_zero_response": {
+          "mean": 1.0000000794728596,
+          "sample_sd": 1.3765103082409519e-07
+        },
+        "teacher_receiver_angle_abs_mean_rad": {
+          "mean": 0.5751126011212667,
+          "sample_sd": 0.00014913517279594544
+        },
+        "model_receiver_angle_abs_mean_rad": {
+          "mean": 1.9820926411284745e-06,
+          "sample_sd": 2.155425223473784e-06
+        },
+        "mix_contrast_mean_ratio": {
+          "mean": -4.254424590399708e-10,
+          "sample_sd": 1.5652741456915634e-09
+        },
+        "mean_teacher_mix_contrast_radians": {
+          "mean": 1.1502252419789631,
+          "sample_sd": 0.00029820308820775987
+        },
+        "max_paired_receiver_difference_rad": {
+          "mean": 2.914530720469581e-07,
+          "sample_sd": 5.089295912868382e-08
+        },
+        "correct_direction_with_angle_margin": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "relative_sine_shape_error": {
+          "mean": 0.9999999205271403,
+          "sample_sd": 6.882551541204759e-08
+        },
+        "logdet_rmse_per_coordinate": {
+          "mean": 0.0027628111032148204,
+          "sample_sd": 0.00012555765218974388
+        },
+        "roundtrip_max_relative": {
+          "mean": 1.8917585956993813e-07,
+          "sample_sd": 8.739426275152594e-09
+        },
+        "logdet_closure_max": {
+          "mean": 2.3444493611653647e-06,
+          "sample_sd": 6.882551541204759e-08
+        }
+      }
+    },
+    "signed_full": {
+      "test_forward": {
+        "relative_contextual_cartesian_mse": {
+          "mean": 0.29070362945397693,
+          "sample_sd": 0.06345084426453097
+        },
+        "relative_total_cartesian_mse": {
+          "mean": 0.07871958116690318,
+          "sample_sd": 0.017180220994756745
+        },
+        "receiver_phase_risk_relative_zero_response": {
+          "mean": 0.6038105090459188,
+          "sample_sd": 0.12911977027388752
+        },
+        "teacher_receiver_angle_abs_mean_rad": {
+          "mean": 1.1499511003494263,
+          "sample_sd": 0.00011333104963337028
+        },
+        "model_receiver_angle_abs_mean_rad": {
+          "mean": 0.3515758117039998,
+          "sample_sd": 0.023030511768643482
+        },
+        "mix_contrast_mean_ratio": {
+          "mean": 0.2690480500459671,
+          "sample_sd": 0.08072043674797956
+        },
+        "mean_teacher_mix_contrast_radians": {
+          "mean": 2.2999022006988525,
+          "sample_sd": 0.00022639673896307594
+        },
+        "max_paired_receiver_difference_rad": {
+          "mean": 1.7226210435231526,
+          "sample_sd": 0.1661933837378828
+        },
+        "correct_direction_with_angle_margin": {
+          "mean": 0.7548828125,
+          "sample_sd": 0.0068359375
+        },
+        "relative_sine_shape_error": {
+          "mean": 0.5393984317779541,
+          "sample_sd": 0.16965502488650933
+        },
+        "logdet_rmse_per_coordinate": {
+          "mean": 0.003725884404654304,
+          "sample_sd": 0.0005150307094694936
+        },
+        "roundtrip_max_relative": {
+          "mean": 3.3121628462140507e-07,
+          "sample_sd": 1.5054094140012816e-08
+        },
+        "logdet_closure_max": {
+          "mean": 1.6987323760986328e-06,
+          "sample_sd": 1.0745380149674383e-07
+        }
+      },
+      "test_inverse": {
+        "relative_contextual_cartesian_mse": {
+          "mean": 0.2891993174950282,
+          "sample_sd": 0.06795110445824115
+        },
+        "relative_total_cartesian_mse": {
+          "mean": 0.07849018275737762,
+          "sample_sd": 0.018422567177144546
+        },
+        "receiver_phase_risk_relative_zero_response": {
+          "mean": 0.6028676430384318,
+          "sample_sd": 0.14108570755089186
+        },
+        "teacher_receiver_angle_abs_mean_rad": {
+          "mean": 1.1518070697784424,
+          "sample_sd": 0.00044022621946443685
+        },
+        "model_receiver_angle_abs_mean_rad": {
+          "mean": 0.3520173529783885,
+          "sample_sd": 0.0398314404051016
+        },
+        "mix_contrast_mean_ratio": {
+          "mean": 0.27092114090919495,
+          "sample_sd": 0.09184063868153697
+        },
+        "mean_teacher_mix_contrast_radians": {
+          "mean": -2.3036142190297446,
+          "sample_sd": 0.0008805084873746254
+        },
+        "max_paired_receiver_difference_rad": {
+          "mean": 1.8040684858957927,
+          "sample_sd": 0.12799296618985617
+        },
+        "correct_direction_with_angle_margin": {
+          "mean": 0.7555338541666666,
+          "sample_sd": 0.010712553822854385
+        },
+        "relative_sine_shape_error": {
+          "mean": 0.53895503282547,
+          "sample_sd": 0.17934447431046396
+        },
+        "logdet_rmse_per_coordinate": {
+          "mean": 0.0037621581771721444,
+          "sample_sd": 0.0003832561549500663
+        },
+        "roundtrip_max_relative": {
+          "mean": 3.5757657694072503e-07,
+          "sample_sd": 1.2950299344004372e-08
+        },
+        "logdet_closure_max": {
+          "mean": 1.8080075581868489e-06,
+          "sample_sd": 1.7206378853011898e-07
+        }
+      },
+      "transfer_forward": {
+        "relative_contextual_cartesian_mse": {
+          "mean": 0.271480326851209,
+          "sample_sd": 0.06325078227070143
+        },
+        "relative_total_cartesian_mse": {
+          "mean": 0.07353711500763893,
+          "sample_sd": 0.017010083835231966
+        },
+        "receiver_phase_risk_relative_zero_response": {
+          "mean": 0.5846551557381948,
+          "sample_sd": 0.13448861024698988
+        },
+        "teacher_receiver_angle_abs_mean_rad": {
+          "mean": 1.1504928668340046,
+          "sample_sd": 0.0006906356453343341
+        },
+        "model_receiver_angle_abs_mean_rad": {
+          "mean": 0.3247472792863846,
+          "sample_sd": 0.07647427254301924
+        },
+        "mix_contrast_mean_ratio": {
+          "mean": 0.26930026710033417,
+          "sample_sd": 0.08832138742978367
+        },
+        "mean_teacher_mix_contrast_radians": {
+          "mean": 2.30098557472229,
+          "sample_sd": 0.0013813489167104176
+        },
+        "max_paired_receiver_difference_rad": {
+          "mean": 1.6483611265818279,
+          "sample_sd": 0.1330422272285453
+        },
+        "correct_direction_with_angle_margin": {
+          "mean": 0.85888671875,
+          "sample_sd": 0.1484270594087267
+        },
+        "relative_sine_shape_error": {
+          "mean": 0.4955661694208781,
+          "sample_sd": 0.16386268986857233
+        },
+        "logdet_rmse_per_coordinate": {
+          "mean": 0.002510169753804803,
+          "sample_sd": 0.00026688596821145097
+        },
+        "roundtrip_max_relative": {
+          "mean": 2.7001046494964004e-07,
+          "sample_sd": 8.582015979104634e-09
+        },
+        "logdet_closure_max": {
+          "mean": 2.4338563283284507e-06,
+          "sample_sd": 2.5346578801022117e-07
+        }
+      },
+      "transfer_inverse": {
+        "relative_contextual_cartesian_mse": {
+          "mean": 0.2722327907880147,
+          "sample_sd": 0.06056159966280049
+        },
+        "relative_total_cartesian_mse": {
+          "mean": 0.07377489532033603,
+          "sample_sd": 0.016393123312338827
+        },
+        "receiver_phase_risk_relative_zero_response": {
+          "mean": 0.5864103734493256,
+          "sample_sd": 0.1297858590951838
+        },
+        "teacher_receiver_angle_abs_mean_rad": {
+          "mean": 1.1505381266276042,
+          "sample_sd": 0.0006913496918042242
+        },
+        "model_receiver_angle_abs_mean_rad": {
+          "mean": 0.3238362868626912,
+          "sample_sd": 0.07493625732122561
+        },
+        "mix_contrast_mean_ratio": {
+          "mean": 0.2691599677006404,
+          "sample_sd": 0.0857133844930215
+        },
+        "mean_teacher_mix_contrast_radians": {
+          "mean": -2.301076332728068,
+          "sample_sd": 0.0013826693315297078
+        },
+        "max_paired_receiver_difference_rad": {
+          "mean": 1.7173147996266682,
+          "sample_sd": 0.11780324647617144
+        },
+        "correct_direction_with_angle_margin": {
+          "mean": 0.8582356770833334,
+          "sample_sd": 0.14790677677815398
+        },
+        "relative_sine_shape_error": {
+          "mean": 0.4988197982311249,
+          "sample_sd": 0.1578368991640645
+        },
+        "logdet_rmse_per_coordinate": {
+          "mean": 0.002598252845928073,
+          "sample_sd": 0.00029376747752203006
+        },
+        "roundtrip_max_relative": {
+          "mean": 2.684465698621352e-07,
+          "sample_sd": 2.087514917671299e-08
+        },
+        "logdet_closure_max": {
+          "mean": 2.3444493611653647e-06,
+          "sample_sd": 1.8209519763612112e-07
+        }
+      },
+      "source_fraction_shift_forward": {
+        "relative_contextual_cartesian_mse": {
+          "mean": 0.5512069165706635,
+          "sample_sd": 0.1807354065905566
+        },
+        "relative_total_cartesian_mse": {
+          "mean": 0.04561315352718035,
+          "sample_sd": 0.014932680410061763
+        },
+        "receiver_phase_risk_relative_zero_response": {
+          "mean": 0.602497806151708,
+          "sample_sd": 0.1587244793233697
+        },
+        "teacher_receiver_angle_abs_mean_rad": {
+          "mean": 0.5751126011212667,
+          "sample_sd": 0.00014913517279594544
+        },
+        "model_receiver_angle_abs_mean_rad": {
+          "mean": 0.1728419065475464,
+          "sample_sd": 0.020966830834910934
+        },
+        "mix_contrast_mean_ratio": {
+          "mean": 0.26359472175439197,
+          "sample_sd": 0.09616758516809513
+        },
+        "mean_teacher_mix_contrast_radians": {
+          "mean": 1.1502252419789631,
+          "sample_sd": 0.00029820308820775987
+        },
+        "max_paired_receiver_difference_rad": {
+          "mean": 0.9031526645024618,
+          "sample_sd": 0.09331732856083193
+        },
+        "correct_direction_with_angle_margin": {
+          "mean": 0.7207573850949606,
+          "sample_sd": 0.06801443595088723
+        },
+        "relative_sine_shape_error": {
+          "mean": 0.5873783628145853,
+          "sample_sd": 0.16830358064655385
+        },
+        "logdet_rmse_per_coordinate": {
+          "mean": 0.0019184376190726955,
+          "sample_sd": 0.00028888741132139447
+        },
+        "roundtrip_max_relative": {
+          "mean": 2.804555947477638e-07,
+          "sample_sd": 1.2877804380175535e-08
+        },
+        "logdet_closure_max": {
+          "mean": 2.2451082865397134e-06,
+          "sample_sd": 1.2407696243918733e-07
+        }
+      }
+    },
+    "signed_full_evaluation_mean_query": {
+      "test_forward": {
+        "relative_contextual_cartesian_mse": {
+          "mean": 0.9989509979883829,
+          "sample_sd": 0.004473362633344543
+        },
+        "relative_total_cartesian_mse": {
+          "mean": 0.2705076237519582,
+          "sample_sd": 0.0012852451009630508
+        },
+        "receiver_phase_risk_relative_zero_response": {
+          "mean": 1.0000006357828777,
+          "sample_sd": 2.4815392487837465e-07
+        },
+        "teacher_receiver_angle_abs_mean_rad": {
+          "mean": 1.1499511003494263,
+          "sample_sd": 0.00011333104963337028
+        },
+        "model_receiver_angle_abs_mean_rad": {
+          "mean": 0.0012115760473534465,
+          "sample_sd": 0.00014539077682120227
+        },
+        "mix_contrast_mean_ratio": {
+          "mean": 8.008985049231162e-10,
+          "sample_sd": 6.043500110828218e-10
+        },
+        "mean_teacher_mix_contrast_radians": {
+          "mean": 2.2999022006988525,
+          "sample_sd": 0.00022639673896307594
+        },
+        "max_paired_receiver_difference_rad": {
+          "mean": 2.76835635304451e-07,
+          "sample_sd": 1.880783111633428e-08
+        },
+        "correct_direction_with_angle_margin": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "relative_sine_shape_error": {
+          "mean": 1.000002106030782,
+          "sample_sd": 5.880454614539441e-07
+        },
+        "logdet_rmse_per_coordinate": {
+          "mean": 0.008252560161054134,
+          "sample_sd": 0.0003699017243428284
+        },
+        "roundtrip_max_relative": {
+          "mean": 2.946187578345416e-07,
+          "sample_sd": 2.3918648717277973e-08
+        },
+        "logdet_closure_max": {
+          "mean": 1.6093254089355469e-06,
+          "sample_sd": 1.0323827311807139e-07
+        }
+      },
+      "test_inverse": {
+        "relative_contextual_cartesian_mse": {
+          "mean": 0.9989621440569559,
+          "sample_sd": 0.004497110391515586
+        },
+        "relative_total_cartesian_mse": {
+          "mean": 0.27113356192906696,
+          "sample_sd": 0.0012742135102870146
+        },
+        "receiver_phase_risk_relative_zero_response": {
+          "mean": 1.0000005960464478,
+          "sample_sd": 1.1920928955078125e-07
+        },
+        "teacher_receiver_angle_abs_mean_rad": {
+          "mean": 1.1518070697784424,
+          "sample_sd": 0.00044022621946443685
+        },
+        "model_receiver_angle_abs_mean_rad": {
+          "mean": 0.001227649161592126,
+          "sample_sd": 0.00013244307608917589
+        },
+        "mix_contrast_mean_ratio": {
+          "mean": -2.6884811044070034e-10,
+          "sample_sd": 1.0961423260524689e-09
+        },
+        "mean_teacher_mix_contrast_radians": {
+          "mean": -2.3036142190297446,
+          "sample_sd": 0.0008805084873746254
+        },
+        "max_paired_receiver_difference_rad": {
+          "mean": 2.4283144739456475e-07,
+          "sample_sd": 2.8108536437375393e-08
+        },
+        "correct_direction_with_angle_margin": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "relative_sine_shape_error": {
+          "mean": 1.0000022252400715,
+          "sample_sd": 6.117345618542295e-07
+        },
+        "logdet_rmse_per_coordinate": {
+          "mean": 0.008317009235421816,
+          "sample_sd": 0.00012366587737954276
+        },
+        "roundtrip_max_relative": {
+          "mean": 2.77372038226531e-07,
+          "sample_sd": 2.66723697499597e-08
+        },
+        "logdet_closure_max": {
+          "mean": 1.5497207641601562e-06,
+          "sample_sd": 1.0323827311807139e-07
+        }
+      },
+      "transfer_forward": {
+        "relative_contextual_cartesian_mse": {
+          "mean": 0.9989341497421265,
+          "sample_sd": 0.004483999274110779
+        },
+        "relative_total_cartesian_mse": {
+          "mean": 0.27065204580624896,
+          "sample_sd": 0.0015773347364670279
+        },
+        "receiver_phase_risk_relative_zero_response": {
+          "mean": 1.0000005165735881,
+          "sample_sd": 1.3765103082409519e-07
+        },
+        "teacher_receiver_angle_abs_mean_rad": {
+          "mean": 1.1504928668340046,
+          "sample_sd": 0.0006906356453343341
+        },
+        "model_receiver_angle_abs_mean_rad": {
+          "mean": 0.0011943225981667638,
+          "sample_sd": 0.00014114930748044204
+        },
+        "mix_contrast_mean_ratio": {
+          "mean": 4.4674425964119635e-10,
+          "sample_sd": 3.71994847397543e-10
+        },
+        "mean_teacher_mix_contrast_radians": {
+          "mean": 2.30098557472229,
+          "sample_sd": 0.0013813489167104176
+        },
+        "max_paired_receiver_difference_rad": {
+          "mean": 2.899905666708946e-07,
+          "sample_sd": 3.67158865300432e-08
+        },
+        "correct_direction_with_angle_margin": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "relative_sine_shape_error": {
+          "mean": 1.0000019470850627,
+          "sample_sd": 3.6419039527224225e-07
+        },
+        "logdet_rmse_per_coordinate": {
+          "mean": 0.005838051283111175,
+          "sample_sd": 0.00017017134651693312
+        },
+        "roundtrip_max_relative": {
+          "mean": 2.3787189225762026e-07,
+          "sample_sd": 2.070497136098787e-08
+        },
+        "logdet_closure_max": {
+          "mean": 2.4338563283284507e-06,
+          "sample_sd": 1.343861148602633e-07
+        }
+      },
+      "transfer_inverse": {
+        "relative_contextual_cartesian_mse": {
+          "mean": 0.998987078666687,
+          "sample_sd": 0.004477673786289965
+        },
+        "relative_total_cartesian_mse": {
+          "mean": 0.2707313696543376,
+          "sample_sd": 0.001111945071727661
+        },
+        "receiver_phase_risk_relative_zero_response": {
+          "mean": 1.0000005960464478,
+          "sample_sd": 1.1920928955078125e-07
+        },
+        "teacher_receiver_angle_abs_mean_rad": {
+          "mean": 1.1505381266276042,
+          "sample_sd": 0.0006913496918042242
+        },
+        "model_receiver_angle_abs_mean_rad": {
+          "mean": 0.0012056491104885936,
+          "sample_sd": 0.00014837563650653817
+        },
+        "mix_contrast_mean_ratio": {
+          "mean": 3.0059575199340806e-11,
+          "sample_sd": 3.2973036716527055e-10
+        },
+        "mean_teacher_mix_contrast_radians": {
+          "mean": -2.301076332728068,
+          "sample_sd": 0.0013826693315297078
+        },
+        "max_paired_receiver_difference_rad": {
+          "mean": 3.0708421642581624e-07,
+          "sample_sd": 7.455481919125125e-08
+        },
+        "correct_direction_with_angle_margin": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "relative_sine_shape_error": {
+          "mean": 1.0000020265579224,
+          "sample_sd": 4.2981520598697533e-07
+        },
+        "logdet_rmse_per_coordinate": {
+          "mean": 0.005824853976567586,
+          "sample_sd": 0.0001654773473392703
+        },
+        "roundtrip_max_relative": {
+          "mean": 2.3903876922304335e-07,
+          "sample_sd": 4.2330320693950706e-08
+        },
+        "logdet_closure_max": {
+          "mean": 2.384185791015625e-06,
+          "sample_sd": 1.1920928955078125e-07
+        }
+      },
+      "source_fraction_shift_forward": {
+        "relative_contextual_cartesian_mse": {
+          "mean": 1.0006085832913716,
+          "sample_sd": 0.0041946776075571434
+        },
+        "relative_total_cartesian_mse": {
+          "mean": 0.082810344795386,
+          "sample_sd": 0.0003771140655647356
+        },
+        "receiver_phase_risk_relative_zero_response": {
+          "mean": 1.0000009536743164,
+          "sample_sd": 2.384185791015625e-07
+        },
+        "teacher_receiver_angle_abs_mean_rad": {
+          "mean": 0.5751126011212667,
+          "sample_sd": 0.00014913517279594544
+        },
+        "model_receiver_angle_abs_mean_rad": {
+          "mean": 0.000518272970415031,
+          "sample_sd": 0.00011339805513325914
+        },
+        "mix_contrast_mean_ratio": {
+          "mean": -2.972766014834131e-10,
+          "sample_sd": 1.2972147578406682e-09
+        },
+        "mean_teacher_mix_contrast_radians": {
+          "mean": 1.1502252419789631,
+          "sample_sd": 0.00029820308820775987
+        },
+        "max_paired_receiver_difference_rad": {
+          "mean": 3.18036957954367e-07,
+          "sample_sd": 3.319348110104684e-08
+        },
+        "correct_direction_with_angle_margin": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        "relative_sine_shape_error": {
+          "mean": 1.0000011126200359,
+          "sample_sd": 4.817786078843332e-07
+        },
+        "logdet_rmse_per_coordinate": {
+          "mean": 0.002648751949891448,
+          "sample_sd": 0.00014094337906396228
+        },
+        "roundtrip_max_relative": {
+          "mean": 2.3154911824955585e-07,
+          "sample_sd": 2.896601616881874e-08
+        },
+        "logdet_closure_max": {
+          "mean": 2.781550089518229e-06,
+          "sample_sd": 7.283807905444845e-07
+        }
+      }
+    }
+  }
+}

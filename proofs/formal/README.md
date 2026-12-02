@@ -31,3 +31,9 @@ lean proofs/formal/SharedSummary.lean
 ~~~powershell
 lean proofs/formal/GuardedFibre.lean
 ~~~
+
+[ConflictMatching.lean](ConflictMatching.lean) checks that two distinct local winners under an asymmetric score comparison cannot share an endpoint, and that two frozen pair actions on disjoint supports commute pointwise. Lean 4.3.0 compiled both. The disjointness theorem has no axioms. The function equality uses the standard Lean classical and quotient axioms reported by the file. The validity of the smooth gates, their invariance and the ambient determinant use the separate conventional proof. [Local competition derivation](../derivations/localized_chamber_transport.md)
+
+~~~powershell
+lean proofs/formal/ConflictMatching.lean
+~~~

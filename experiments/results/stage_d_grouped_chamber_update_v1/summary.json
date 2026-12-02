@@ -1,0 +1,37 @@
+{
+  "dense_coupling": {
+    "seeds": 3,
+    "parameters": 14400,
+    "mean_development_bpd": 3.7868772939046225,
+    "sd_development_bpd": 0.01110156465482297,
+    "mean_training_seconds": 1.918921566667753
+  },
+  "fused_two_torus": {
+    "seeds": 3,
+    "parameters": 16812,
+    "mean_development_bpd": 3.8199938083224825,
+    "sd_development_bpd": 0.03640028524305521,
+    "mean_training_seconds": 4.42036896666832
+  },
+  "spatial_shell": {
+    "seeds": 3,
+    "parameters": 3264,
+    "mean_development_bpd": 3.9471668565538196,
+    "sd_development_bpd": 0.02257770671151674,
+    "mean_training_seconds": 1.3255951999987399
+  },
+  "chamber_static": {
+    "seeds": 3,
+    "parameters": 13904,
+    "mean_development_bpd": 3.94064951578776,
+    "sd_development_bpd": 0.03924165128596457,
+    "mean_training_seconds": 3.2314699000004716
+  },
+  "chamber_sign": {
+    "seeds": 3,
+    "parameters": 13904,
+    "mean_development_bpd": 3.9318799150254993,
+    "sd_development_bpd": 0.021799431757722827,
+    "mean_training_seconds": 3.3652510000004745
+  }
+}

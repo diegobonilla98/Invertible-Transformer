@@ -260,6 +260,30 @@
       "decision": "Retain as a full-rank content-dependent routing existence result with an audited smooth ambient inverse. A fixed global collar has vanishing activity as length grows. An expanding quarter-turn plateau forces unbounded derivative norms in the class of half-line charts analyzed, and groupwise collars limit direct dynamic exchange to the supplied groups."
     },
     {
+      "id": "grouped_chamber_matching",
+      "parent": "discrete_chamber_matching",
+      "source": "src/candidates/grouped_chamber.py",
+      "definition": "Run output-recoverable sign pairing in shifted fixed-size groups after a learnable orthogonal sign projection. Condition symmetric pair rotations on fully tapered local descriptors using positive factored attention.",
+      "inverse": "Recover the group signs and pairs, recompute every tapered pair descriptor, negate the selected angles, and reverse the orthogonal sign chart.",
+      "invariants": ["group chart energy", "token chamber labels", "selected pair chart Gram with fixed projection"],
+      "proof": "proofs/derivations/discrete_chamber_matching.md",
+      "evidence": "experiments/results/grouped_chamber_checks.json",
+      "related_evidence": ["experiments/results/grouped_chamber_scaling.json", "experiments/results/stage_e_grouped_chamber_v1/summary.json", "experiments/results/grouped_chamber_signed_ablation.json", "experiments/results/stage_d_grouped_chamber_time_v1/summary.json"],
+      "decision": "Retain as a trainable exact routing model on controlled sequence data. Likelihood search acquired nearly all active donors at unseen length whereas gradient-only likelihood training failed. The signed factored kernel passed a receiver-specific intervention that mean queries cannot fit. The image flow lost to the spatial shell at equal time, and activity and conditioning depend on the input regime."
+    },
+    {
+      "id": "localized_chamber_matching",
+      "parent": "grouped_chamber_matching",
+      "source": "src/candidates/localized_chamber_transport.py",
+      "definition": "Form a disjoint matching by strictly separated local competitions over compatible plateau labels on a fixed candidate graph. Use separately tapered pair chart energies and optional factored attention, and alternate the candidate strides in a stack.",
+      "inverse": "Recover the invariant label vector and all conflict margins, reconstruct the fixed-slot tapered pair summaries, and reverse every selected angle in the same local chart.",
+      "invariants": ["smooth plateau label vector", "local competition gates", "supported pair chart energy and Gram"],
+      "proof": "proofs/derivations/localized_chamber_transport.md",
+      "evidence": "experiments/results/localized_chamber_transport_checks.json",
+      "related_evidence": ["experiments/results/localized_chamber_global_context_checks.json", "experiments/results/localized_multiscale_checks.json"],
+      "decision": "Lead mathematical routing candidate. Local conflicts allow content-dependent full-rank exchange without fixed disjoint groups or a sequence-wide collar. Dyadic strides switched a full-rank donor at length 256. Arbitrarily tight bilateral budgets are possible in extreme support geometry, and the sharp radial twist lower bound helps explain the radius cost. Independent training utility for the localized graph remains untested."
+    },
+    {
       "id": "contextual_moving_fibre_spline",
       "parent": "moving_fibre_spline",
       "source": "src/candidates/contextual_moving_fibre_spline.py",

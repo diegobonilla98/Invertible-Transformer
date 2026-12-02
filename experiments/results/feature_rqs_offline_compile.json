@@ -1,0 +1,64 @@
+{
+  "triton": "3.4.0",
+  "target": "cuda:sm89",
+  "bins": 8,
+  "device_launch": false,
+  "records": [
+    {
+      "kernel": "_rqs_forward",
+      "dtype": "fp32",
+      "inverse": false,
+      "ptx_bytes": 26747,
+      "cubin_bytes": 17776
+    },
+    {
+      "kernel": "_rqs_forward",
+      "dtype": "fp32",
+      "inverse": true,
+      "ptx_bytes": 28570,
+      "cubin_bytes": 18432
+    },
+    {
+      "kernel": "_rqs_forward",
+      "dtype": "fp64",
+      "inverse": false,
+      "ptx_bytes": 32325,
+      "cubin_bytes": 27688
+    },
+    {
+      "kernel": "_rqs_forward",
+      "dtype": "fp64",
+      "inverse": true,
+      "ptx_bytes": 34005,
+      "cubin_bytes": 29992
+    },
+    {
+      "kernel": "_rqs_backward",
+      "dtype": "fp32",
+      "inverse": false,
+      "ptx_bytes": 109359,
+      "cubin_bytes": 58976
+    },
+    {
+      "kernel": "_rqs_backward",
+      "dtype": "fp32",
+      "inverse": true,
+      "ptx_bytes": 112608,
+      "cubin_bytes": 61248
+    },
+    {
+      "kernel": "_rqs_backward",
+      "dtype": "fp64",
+      "inverse": false,
+      "ptx_bytes": 169630,
+      "cubin_bytes": 129248
+    },
+    {
+      "kernel": "_rqs_backward",
+      "dtype": "fp64",
+      "inverse": true,
+      "ptx_bytes": 172662,
+      "cubin_bytes": 132960
+    }
+  ]
+}

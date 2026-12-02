@@ -1,0 +1,58 @@
+{
+  "seed": 64042,
+  "device": "cpu",
+  "torch": "2.11.0+cu130",
+  "controlled_context": {
+    "noncausal_blocks": [
+      {
+        "receiver": 1,
+        "donor": 6,
+        "block_norm": 0.00045436160350582016,
+        "local_block_norm": 0.0
+      },
+      {
+        "receiver": 6,
+        "donor": 1,
+        "block_norm": 0.00021647242008909973,
+        "local_block_norm": 0.0
+      }
+    ],
+    "query_ablation_max_output_difference": 4.179613798394044e-07,
+    "query_ablation_logdet_difference": 0.0,
+    "losing_edge_feature_change": 500,
+    "output_difference_outside_losing_vertex": 0.0,
+    "checked_full_jacobians": {
+      "forward_inverse": 6.530723674265627e-17,
+      "independent_inverse_forward": 1.9031307204590994e-16,
+      "forward_logdet": 7.159111882281506e-17,
+      "inverse_logdet": 7.159111882281506e-17,
+      "independent_inverse_logdet": 2.9697229902364436e-17,
+      "logdet_closure": 1.6543612251060553e-24,
+      "jacobian_product": 1.1102230246251565e-16,
+      "sampled_condition": 1.0038836058254164
+    }
+  },
+  "positional_guard_transition": {
+    "checked_full_jacobians": {
+      "forward_inverse": 1.669749202849494e-16,
+      "independent_inverse_forward": 4.1069998611363096e-17,
+      "forward_logdet": 1.6132928326584306e-15,
+      "inverse_logdet": 5.551115123125783e-17,
+      "independent_inverse_logdet": 1.1657341758564144e-15,
+      "logdet_closure": 6.938893903907228e-18,
+      "jacobian_product": 9.769962243173727e-15,
+      "sampled_condition": 463.42093660873076
+    },
+    "directional_derivatives": {
+      "forward": {
+        "input_relative_discrepancy": 6.4554223341802745e-09,
+        "parameter_relative_discrepancy": 1.026833477063068e-10
+      },
+      "inverse": {
+        "input_relative_discrepancy": 1.8250351487406097e-09,
+        "parameter_relative_discrepancy": 6.115534271385826e-10
+      }
+    },
+    "batched_roundtrip_error": 8.881784197001252e-16
+  }
+}

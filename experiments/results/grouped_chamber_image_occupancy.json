@@ -1,0 +1,46 @@
+{
+  "split_sha256": "a4196de09cc90a674455896808933e4fd859a7c9b75b0991f79f578cc91f35eb",
+  "examples": 512,
+  "rows": [
+    {
+      "model": "chamber_static",
+      "block": 0,
+      "active_token_fraction": 0.6420599222183228
+    },
+    {
+      "model": "chamber_static",
+      "block": 1,
+      "active_token_fraction": 0.6382334232330322
+    },
+    {
+      "model": "chamber_static",
+      "block": 2,
+      "active_token_fraction": 0.6405453085899353
+    },
+    {
+      "model": "chamber_static",
+      "block": 3,
+      "active_token_fraction": 0.6378348469734192
+    },
+    {
+      "model": "chamber_sign",
+      "block": 0,
+      "active_token_fraction": 0.6420599222183228
+    },
+    {
+      "model": "chamber_sign",
+      "block": 1,
+      "active_token_fraction": 0.6382334232330322
+    },
+    {
+      "model": "chamber_sign",
+      "block": 2,
+      "active_token_fraction": 0.6405453085899353
+    },
+    {
+      "model": "chamber_sign",
+      "block": 3,
+      "active_token_fraction": 0.6378348469734192
+    }
+  ]
+}

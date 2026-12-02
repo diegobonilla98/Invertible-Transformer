@@ -144,6 +144,24 @@
       "limit": "Adjacent prefix ranks give linear matching work. Separate sign chambers switch the donor while keeping an exact width-four cross-token block. The global Gaussian-chart activity witness drops to 1.21e-178 at length 128. A wider quarter-turn plateau incurs an unbounded worst-case derivative. The groupwise construction has a proof and remains untrained."
     },
     {
+      "objective": "Acquire a hidden full-rank donor route from density observations",
+      "candidate": "grouped_chamber_matching",
+      "evidence": "experiments/results/stage_e_grouped_chamber_v1/summary.json",
+      "limit": "Three independent hidden keys and a fixed four-token layout. Matched finite likelihood search acquires routes at unseen length. Axis-initialized gradient training works with paired maps and fails under likelihood alone. Pooled and full queries were nearly tied in this teacher."
+    },
+    {
+      "objective": "Nonzero mixed receiver response under a fixed signed kernel",
+      "candidate": "grouped_chamber_matching",
+      "evidence": "experiments/results/grouped_chamber_signed_ablation.json",
+      "limit": "At length 16 the three-seed signed full model reached phasor error 0.604 versus the unit pooled floor. Both traced same-weight mean-query inference and separately trained signed pooled returned to the floor. The trained response retains only a fraction of the teacher amplitude and uses fixed projection and supervised paired interventions."
+    },
+    {
+      "objective": "Local conflict switching with full-rank distant donor exchange",
+      "candidate": "localized_chamber_matching",
+      "evidence": "experiments/results/localized_multiscale_checks.json",
+      "limit": "The fixed dyadic candidate graph sends the full feature derivative from a different distant donor when one sign changes. The proved witness uses specific chart centers. Radial collars need growing support for tight per-layer distortion, and arbitrary data-dependent graph learning remains open."
+    },
+    {
       "objective": "Feature-specific attendable moving-fibre volumes with exact inverse",
       "candidate": "contextual_moving_fibre_spline",
       "evidence": "experiments/results/contextual_moving_fibre_spline_checks.json",
@@ -189,7 +207,7 @@
       "objective": "Likelihood at fixed wall time with a common positional spline shell and optimized execution",
       "candidate": "attention_coupling_baseline",
       "evidence": "experiments/results/stage_d_kmnist_v1/summary.json",
-      "limit": "The official-test mean is 2.321 BPD versus the best direct arm's 2.475 at the same 30-second budget. The direct pair-polar layer alone leads backward latency at 4096 tokens in a separate random-state arithmetic benchmark. Its best density-fitting hybrid does not share the speed advantage."
+      "limit": "The official-test mean is 2.321 BPD versus the best direct arm's 2.475 at the same 30-second budget. With fused direct charts on renewed Fashion-MNIST development, dense and linear coupling both remain ahead of the best direct architecture at 15 seconds. The simple pair layer led a separate off-grid backward benchmark."
     },
     {
       "objective": "Best fit in the initial exploratory Fashion-MNIST development comparison",

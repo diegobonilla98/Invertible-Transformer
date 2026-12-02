@@ -1,0 +1,37 @@
+{
+  "teacher_angle_positive_min": 1.1132709835079613,
+  "teacher_angle_abs_max": 1.2016780312921915,
+  "teacher_max_antisymmetry_error": 6.661338147750939e-16,
+  "teacher": {
+    "inverse_forward_relative": 3.858528644608743e-16,
+    "forward_inverse_independent_relative": 6.010795308552586e-16,
+    "forward_logdet_error": 1.6653345369377348e-15,
+    "inverse_logdet_error": 2.220446049250313e-15,
+    "inverse_jacobian_product_error": 1.2093456698914384e-15,
+    "condition": 73.69437903342694
+  },
+  "positive_pooled": {
+    "inverse_forward_relative": 2.4502733251723892e-16,
+    "forward_inverse_independent_relative": 2.3133788440628505e-16,
+    "forward_logdet_error": 3.4416913763379853e-15,
+    "inverse_logdet_error": 5.218048215738236e-15,
+    "inverse_jacobian_product_error": 4.580768550217564e-16,
+    "condition": 2.5266333087896324
+  },
+  "positive_full": {
+    "inverse_forward_relative": 2.4138709949762507e-16,
+    "forward_inverse_independent_relative": 2.0379599494102038e-16,
+    "forward_logdet_error": 6.661338147750939e-16,
+    "inverse_logdet_error": 9.992007221626409e-16,
+    "inverse_jacobian_product_error": 3.9950061901787406e-16,
+    "condition": 2.3425355752917243
+  },
+  "signed_full": {
+    "inverse_forward_relative": 2.0768979462141166e-16,
+    "forward_inverse_independent_relative": 2.1972509942630216e-16,
+    "forward_logdet_error": 1.1102230246251565e-16,
+    "inverse_logdet_error": 1.9984014443252818e-15,
+    "inverse_jacobian_product_error": 4.818547828588425e-16,
+    "condition": 2.347455957951947
+  }
+}

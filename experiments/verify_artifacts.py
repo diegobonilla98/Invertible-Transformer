@@ -38,6 +38,9 @@ COMPLETE_STUDIES = {
     "stage_d_pair_polar_wall_v1": 12,
     "stage_d_kmnist_v1": 12,
     "stage_d_banded_pair_polar_v1": 21,
+    "stage_d_fused_direct_v1": 15,
+    "stage_d_grouped_chamber_update_v1": 15,
+    "stage_d_grouped_chamber_time_v1": 15,
     "stage_e_butterfly_density_v1": 15,
     "stage_e_inverse_quadratic_context_v1": 15,
     "stage_e_mixed_routing_v1": 18,
@@ -45,6 +48,9 @@ COMPLETE_STUDIES = {
     "stage_e_phase_contrast_routing_v1": 18,
     "stage_e_phase_routing_stress_v1": 36,
     "stage_e_joint_mixed_keys_v1": 12,
+    "stage_e_grouped_chamber_v1": 36,
+    "stage_e_grouped_chamber_intervention_v1": 9,
+    "stage_e_chamber_joint_likelihood_v1": 9,
 }
 
 
@@ -147,6 +153,63 @@ def verify_new_audits():
     assert all(len(row["layers"]) == 4 for row in diagnostics["rows"])
 
 
+def verify_routing_and_fusion():
+    grouped = load_json(RESULTS / "grouped_chamber_checks.json")
+    assert len(grouped["fp64"]) == 9
+    localized = load_json(RESULTS / "localized_chamber_transport_checks.json")
+    assert len(localized["fixtures"]) == 7
+    audit_paths = (
+        (grouped["fp64"], ("forward_logdet_error", "inverse_logdet_error", "inverse_forward_relative",
+                           "forward_inverse_independent_relative")),
+        (localized["fixtures"], ("forward_logdet", "inverse_logdet", "forward_inverse", "independent_inverse_forward")),
+    )
+    for collection, keys in audit_paths:
+        assert_finite(collection)
+        for row in collection.values():
+            assert all(row[key] < 1e-10 for key in keys)
+    multiscale = load_json(RESULTS / "localized_multiscale_checks.json")
+    assert [row["tokens"] for row in multiscale["receiver_derivative"]] == [4, 8, 16, 64, 256]
+    for row in multiscale["receiver_derivative"]:
+        assert row["all_same"]["donor"] == row["tokens"] - 1 and row["sign_switch"]["donor"] == row["tokens"] - 2
+        for setting in ("all_same", "sign_switch"):
+            assert abs(row[setting]["minimum_singular_value"] - 1) < 1e-12
+            assert row[setting]["max_off_path_norm"] < 1e-12
+    for row in multiscale["full_jacobian"]:
+        assert row["forward_logdet_error"] < 1e-10 and row["inverse_logdet_error"] < 1e-10
+    attention = load_json(RESULTS / "signed_factor_attention_checks.json")
+    assert len(attention) == len({(row["dtype"], row["tokens"], row["rho"]) for row in attention}) == 24
+    for row in attention:
+        assert row["min_weight"] >= 1 - row["rho"] - 1e-7
+        assert row["state_error"] < 1e-6 and row["vjp_error"] < 1e-6
+    ablation = load_json(RESULTS / "grouped_chamber_signed_ablation.json")
+    assert len(ablation["rows"]) == 3
+    for row in ablation["rows"]:
+        assert row["original_replay_max_metric_error"] < ablation["replay_tolerance"]
+        for variant in ("signed_pooled", "signed_full_evaluation_mean_query"):
+            risk = row[variant]["test_forward"]["receiver_phase_risk_relative_zero_response"]
+            assert 0.99999 < risk < 1.00001
+        assert row["signed_full"]["test_forward"]["receiver_phase_risk_relative_zero_response"] < 1
+    kernels = load_json(RESULTS / "benchmark_fused_quadratic_cuda_20261202T202941Z.json")
+    assert len(kernels["scalar_parity"]) == 48 and len(kernels["four_block_updates"]) == 6
+    assert_finite(kernels)
+    for row in kernels["scalar_parity"]:
+        assert row["displacement"] < 2e-6 and row["logdet"] < 2e-6 and row["value_vjp"] < 1e-4
+    for row in kernels["four_block_updates"]:
+        assert max(row["six_update_loss_errors"]) < 1e-4 and max(row["six_update_max_parameter_errors"]) < 5e-4
+    native_feature = load_json(RESULTS / "benchmark_fused_feature_rqs_cuda_20261202T205014Z.json")
+    assert len(native_feature["scalar_parity"]) == 72 and len(native_feature["scalar_timing"]) == 12
+    assert len(native_feature["four_block_updates"]) == 4
+    assert_finite(native_feature)
+    for row in native_feature["four_block_updates"]:
+        assert max(row["six_update_loss_errors"]) < 1e-4
+        for scope in ("pre_update_flow_equivalence", "post_update_parity_at_native_weights", "post_update_parity_at_fused_weights"):
+            assert row[scope]["state_forward"] < 1e-4 and row[scope]["forward_logdet"] < 1e-3
+    image = load_json(RESULTS / "grouped_chamber_image_diagnostics.json")
+    assert not image["missing_checkpoint_runs"] and len(image["indices_in_development_partition"]) == 256
+    assert_finite(image)
+    assert len(image["rows"]) == 12
+
+
 def main():
     count = 0
     for folder, expected_count in COMPLETE_STUDIES.items():
@@ -168,6 +231,12 @@ def main():
         assert len(runs) == expected_count == len(observed) and observed == expected, (folder, observed ^ expected)
         assert_finite(runs)
         for row in runs:
+            if folder == "stage_e_grouped_chamber_intervention_v1":
+                for scope in ("test_forward", "test_inverse", "transfer_forward", "transfer_inverse",
+                              "source_fraction_shift_forward"):
+                    assert row[scope]["roundtrip_max_relative"] < 1e-4
+                    assert row[scope]["logdet_closure_max"] < 1e-3
+                continue
             if "development" in row:
                 development = row["development"]
                 assert development["development_images"] == config["development_count"] == 6000
@@ -214,6 +283,14 @@ def main():
                     assert row[scope]["forward_inverse_independent_relative"] < 1e-4
                     for head in ("head_0", "head_1"):
                         assert 0 <= row[scope][head]["directed_recall"] <= 1
+            elif folder in ("stage_e_grouped_chamber_v1", "stage_e_chamber_joint_likelihood_v1"):
+                expected_probes = 192 if row["model"].endswith("_search") else 0
+                assert row["selection"]["probes"] == expected_probes
+                scopes = ("test", "longer", "test_mean_query", "longer_mean_query") if "test_mean_query" in row else ("test", "longer")
+                for scope in scopes:
+                    assert row[scope]["max_forward_inverse_relative"] < 1e-4
+                    assert row[scope]["max_independent_inverse_forward_relative"] < 1e-4
+                    assert 0 <= row[scope]["donor_recall"] <= 1
             else:
                 assert test["roundtrip_relative_l2"] < 1e-4
                 assert test["independent_roundtrip_relative_l2"] < 1e-4
@@ -270,6 +347,7 @@ def main():
     target = load_json(RESULTS / "stage_b_anchored_fit_v1" / "teacher_audit.json")
     assert target["forward_logdet_error"] < 1e-12 and target["inverse_logdet_error"] < 1e-12
     verify_new_audits()
+    verify_routing_and_fusion()
     print(f"{count} complete study rows, {len(candidates)} candidate entries and {len(ids)} requirement rows")
     print(f"{sum(row[1] for row in timings)} GPU model-shape cases, {sum(row[2] for row in timings)} timed paths, "
           f"{len(audit)} additional shape-matched numerical audits")

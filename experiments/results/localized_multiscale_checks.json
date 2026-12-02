@@ -1,0 +1,106 @@
+{
+  "receiver_derivative": [
+    {
+      "tokens": 4,
+      "depth": 2,
+      "all_same": {
+        "receiver": 0,
+        "donor": 3,
+        "max_off_path_norm": 1.9229626863835638e-16,
+        "minimum_singular_value": 1.0
+      },
+      "sign_switch": {
+        "receiver": 0,
+        "donor": 2,
+        "max_off_path_norm": 1.9229626863835638e-16,
+        "minimum_singular_value": 1.0
+      }
+    },
+    {
+      "tokens": 8,
+      "depth": 3,
+      "all_same": {
+        "receiver": 0,
+        "donor": 7,
+        "max_off_path_norm": 1.9229626863835638e-16,
+        "minimum_singular_value": 1.0
+      },
+      "sign_switch": {
+        "receiver": 0,
+        "donor": 6,
+        "max_off_path_norm": 1.9229626863835638e-16,
+        "minimum_singular_value": 1.0
+      }
+    },
+    {
+      "tokens": 16,
+      "depth": 4,
+      "all_same": {
+        "receiver": 0,
+        "donor": 15,
+        "max_off_path_norm": 1.9229626863835638e-16,
+        "minimum_singular_value": 1.0
+      },
+      "sign_switch": {
+        "receiver": 0,
+        "donor": 14,
+        "max_off_path_norm": 1.9229626863835638e-16,
+        "minimum_singular_value": 1.0
+      }
+    },
+    {
+      "tokens": 64,
+      "depth": 6,
+      "all_same": {
+        "receiver": 0,
+        "donor": 63,
+        "max_off_path_norm": 1.9229626863835638e-16,
+        "minimum_singular_value": 1.0
+      },
+      "sign_switch": {
+        "receiver": 0,
+        "donor": 62,
+        "max_off_path_norm": 1.9229626863835638e-16,
+        "minimum_singular_value": 1.0
+      }
+    },
+    {
+      "tokens": 256,
+      "depth": 8,
+      "all_same": {
+        "receiver": 0,
+        "donor": 255,
+        "max_off_path_norm": 1.9229626863835638e-16,
+        "minimum_singular_value": 1.0
+      },
+      "sign_switch": {
+        "receiver": 0,
+        "donor": 254,
+        "max_off_path_norm": 1.9229626863835638e-16,
+        "minimum_singular_value": 1.0
+      }
+    }
+  ],
+  "full_jacobian": [
+    {
+      "tokens": 5,
+      "inverse_forward_relative": 1.0234655402443808e-17,
+      "forward_inverse_independent_relative": 8.36091994336101e-18,
+      "forward_logdet_error": 1.734723475976807e-18,
+      "inverse_logdet_error": 1.734723475976807e-18,
+      "logdet_closure": 0.0,
+      "inverse_jacobian_product_error": 1.2239838339476384e-48,
+      "condition": 1.0000000000000004
+    },
+    {
+      "tokens": 9,
+      "inverse_forward_relative": 4.554444412225389e-18,
+      "forward_inverse_independent_relative": 7.044777074804102e-18,
+      "forward_logdet_error": 8.812395257962184e-16,
+      "inverse_logdet_error": 8.881784197001256e-16,
+      "logdet_closure": 6.938893903907228e-18,
+      "inverse_jacobian_product_error": 3.418600324769459e-16,
+      "condition": 1.000000000000001
+    }
+  ]
+}
