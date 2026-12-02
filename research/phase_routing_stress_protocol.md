@@ -1,0 +1,13 @@
+# Routing-key recovery across new teacher keys and signal levels
+
+The earlier eight-dimensional studies used one fixed signed key across independent data seeds. Here each seed generates an independent normalized Gaussian key in eight dimensions. Keep the latent draws fixed across three teacher strengths within seed and repeat the same training-only selection procedure at 24 tokens. Test directed recall and angle error on separate examples at lengths 24 and 48.
+
+Compare random refinement, linear phase moment refinement and cubic phase moment plus smooth projection contrast. Each uses 1,536 training examples, exactly 242 candidate probes, the existing fixed assumed likelihood probe strength and the previously fixed Gaussian contrast width. The teacher score amplitude varies over 0.6, 1.15 and 1.65. This makes the likelihood search potentially misspecified and avoids handing it either the latent key or the teacher strength. No density fit follows selection in this study. Compare recall as an identification metric and avoid inferring end-to-end NLL from it.
+
+The true teacher rule, observed radial phase planes and the gate form are still given. Results assess transfer across a wider key population and weaker signal within that family. They leave generic learned chart discovery open.
+
+## Results
+
+All 36 combinations completed. At gains 0.6, 1.15 and 1.65, contrast-refined directed recall at length 24 was 0.476, 0.875 and 0.926 across the four keys. At length 48 it was 0.352, 0.767 and 0.855. Linear-moment refinement reached 0.151, 0.446 and 0.589 at length 24, and random refinement 0.028, 0.036 and 0.084. The contrast method's mean projective angle was \(4.61^\circ\), \(0.88^\circ\) and \(0.50^\circ\) by gain. One weak-signal trial chose the wrong orientation. No medium- or high-signal contrast trial did. The larger method gap and weak-case variability are both visible in the raw rows. [Run-level evidence](../experiments/results/stage_e_phase_routing_stress_v1/runs.jsonl) · [Summary](../experiments/results/stage_e_phase_routing_stress_v1/summary.json)
+
+An independent 1,024-observation training-calibration subset compared both signs of each stored contrast axis. Rechecking at the original assumed gain corrected the one orientation failure and raised weak-signal recall to 0.551 at length 24 and 0.386 at 48. A nine-point gain profile chose all the same signs, with no additional recall improvement. The test only revises orientation, so projective errors and remaining weak-signal route misses remain. [Calibration evidence](../experiments/results/phase_routing_calibration.json)

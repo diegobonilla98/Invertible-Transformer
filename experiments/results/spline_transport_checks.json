@@ -1,0 +1,226 @@
+{
+  "identity": {
+    "SplineTransport": {
+      "forward": 5.551115123125783e-17,
+      "inverse": 5.551115123125783e-17,
+      "forward_logdet": 1.7763568394002505e-15,
+      "inverse_logdet": 2.55351295663786e-15,
+      "parameters": 69
+    },
+    "SplineFeatureTransport": {
+      "forward": 5.551115123125783e-17,
+      "inverse": 5.551115123125783e-17,
+      "forward_logdet": 1.7763568394002505e-15,
+      "inverse_logdet": 2.55351295663786e-15,
+      "parameters": 84
+    }
+  },
+  "knots": {
+    "forward_knot_value": 0.0,
+    "inverse_knot_value": 0.0,
+    "forward_knot_derivative": 8.881784197001252e-16,
+    "inverse_knot_derivative": 8.881784197001252e-16,
+    "knot_logdet": 2.220446049250313e-16,
+    "knot_logdet_closure": 0.0
+  },
+  "tails": {
+    "forward_tail_value": 0.0,
+    "inverse_tail_value": 0.0,
+    "forward_tail_logdet": 0.0,
+    "inverse_tail_logdet": 0.0
+  },
+  "saturated": {
+    "torch.float64": {
+      "max_reconstruction_error": 1.2283507544452732e-12,
+      "logdet_closure_per_coordinate": 1.1842378929335004e-14,
+      "minimum_derivative": 0.0001777044027238058,
+      "maximum_derivative": 70.05429797224681
+    },
+    "torch.float32": {
+      "max_reconstruction_error": 0.0006711483001708984,
+      "logdet_closure_per_coordinate": 6.357828624459216e-06,
+      "minimum_derivative": 0.000177704612724483,
+      "maximum_derivative": 70.0540771484375
+    }
+  },
+  "reduced_precision": {
+    "torch.float16": {
+      "reconstruction_relative": 0.00021968508372083306,
+      "logdet_closure_per_coordinate": 8.010367552439372e-05,
+      "state_dtype_retained": true,
+      "internal_logdet_dtype": "torch.float32",
+      "finite_input_gradient": true,
+      "finite_parameter_gradients": true
+    },
+    "torch.bfloat16": {
+      "reconstruction_relative": 0.001660879934206605,
+      "logdet_closure_per_coordinate": 0.0006555616855621338,
+      "state_dtype_retained": true,
+      "internal_logdet_dtype": "torch.float32",
+      "finite_input_gradient": true,
+      "finite_parameter_gradients": true
+    }
+  },
+  "SplineTransport": {
+    "inverse_forward_relative": 3.175696873105858e-16,
+    "forward_inverse_independent_relative": 1.3896532888326782e-16,
+    "forward_logdet_error": 1.7763568394002505e-15,
+    "forward_full_logdet": -15.773223141660957,
+    "inverse_logdet_error": 1.7763568394002505e-15,
+    "logdet_closure": 0.0,
+    "forward_jacobian_sign": 1.0,
+    "inverse_jacobian_sign": 1.0,
+    "inverse_jacobian_product_error": 1.227955513583024e-15,
+    "sigma_min": 0.02864471087772414,
+    "sigma_max": 5.371715500341483,
+    "condition": 187.52905285976735,
+    "cross_token_blocks": [
+      [
+        0.635411564455104,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        4.323321780937011,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.8032922841397176,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.8560937014799798,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        5.62360120855884
+      ]
+    ],
+    "cross_token_change_first_from_last": 0.0,
+    "gram_drift": 1.147546999133726,
+    "column_span_drift": 0.657289524429431,
+    "permutation_error": 0.0,
+    "finite_difference_1": {
+      "input_relative_discrepancy": 2.489141689071206e-10,
+      "parameter_relative_discrepancy": 6.202026633714051e-10
+    },
+    "finite_difference_-1": {
+      "input_relative_discrepancy": 1.274970876649112e-09,
+      "parameter_relative_discrepancy": 4.880669027275458e-10
+    }
+  },
+  "SplineFeatureTransport": {
+    "inverse_forward_relative": 2.859039464576863e-16,
+    "forward_inverse_independent_relative": 2.034151101513323e-16,
+    "forward_logdet_error": 4.440892098500626e-16,
+    "forward_full_logdet": -0.8863049715338673,
+    "inverse_logdet_error": 7.771561172376096e-16,
+    "logdet_closure": 8.881784197001252e-16,
+    "forward_jacobian_sign": 1.0,
+    "inverse_jacobian_sign": 1.0,
+    "inverse_jacobian_product_error": 3.2042859347911327e-16,
+    "sigma_min": 0.48680653686842507,
+    "sigma_max": 1.7433622349681497,
+    "condition": 3.5812219083642844,
+    "cross_token_blocks": [
+      [
+        1.2232586055046435,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        2.3443597064722197,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        2.2430884875067822,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.6563849426363655,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.4815839163141382
+      ]
+    ],
+    "cross_token_change_first_from_last": 0.0,
+    "gram_drift": 0.647851940068611,
+    "column_span_drift": 0.14435258630304967,
+    "permutation_error": 0.0,
+    "finite_difference_1": {
+      "input_relative_discrepancy": 3.9219961340586536e-11,
+      "parameter_relative_discrepancy": 2.990620945937207e-11
+    },
+    "finite_difference_-1": {
+      "input_relative_discrepancy": 2.693174596137115e-11,
+      "parameter_relative_discrepancy": 5.4535915912096273e-11
+    }
+  },
+  "batched_kernel": {
+    "input_shape": [
+      4,
+      3,
+      1
+    ],
+    "knot_shape": [
+      4,
+      3,
+      9
+    ],
+    "point_logdet_shape": [
+      4,
+      3,
+      1
+    ],
+    "zero_gate_identity_error": 0.0,
+    "zero_gate_logdet_error": 0.0,
+    "max_roundtrip_error": 6.661338147750939e-16,
+    "max_logdet_closure": 7.667477763817487e-16,
+    "max_derivative_error": 4.440892098500626e-16,
+    "forward_displacement_error": 2.220446049250313e-16,
+    "inverse_displacement_error": 5.551115123125783e-17,
+    "forward_displacement_logdet_error": 4.440892098500626e-16,
+    "inverse_displacement_logdet_error": 8.881784197001252e-16,
+    "zero_gate_displacement_error": 0.0,
+    "zero_gate_displacement_logdet_error": 0.0,
+    "zero_gate_displacement_and_logdet_input_gradient": 0.0,
+    "finite_parameter_gradients": true,
+    "parameter_gradient_norms": [
+      6.253027973316654,
+      4.931617953568846,
+      1.3875691795098073,
+      10.126946081935575
+    ]
+  }
+}

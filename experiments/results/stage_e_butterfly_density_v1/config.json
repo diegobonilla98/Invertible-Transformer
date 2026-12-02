@@ -1,0 +1,40 @@
+{
+  "tokens": 16,
+  "features": 6,
+  "train_size": 4096,
+  "test_size": 1024,
+  "batch_size": 96,
+  "steps": 240,
+  "learning_rate": 0.006,
+  "seeds": [
+    113,
+    227,
+    349
+  ],
+  "teacher_stages": [
+    0,
+    1,
+    2,
+    "highest"
+  ],
+  "teacher_gains": [
+    0.8,
+    1.1,
+    0.95,
+    1.35
+  ],
+  "route_cutoff": 0.25,
+  "controller_width": 8,
+  "timing_warmup": 3,
+  "timing_repeats": 12,
+  "models": [
+    "exact_oracle",
+    "butterfly",
+    "butterfly_reordered",
+    "adjacent",
+    "sorted"
+  ],
+  "torch": "2.11.0+cu130",
+  "device": "cpu",
+  "threads": 2
+}

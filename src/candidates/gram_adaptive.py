@@ -7,13 +7,16 @@ from torch import nn
 class GramAdaptive(nn.Module):
     strength_bound = 0.9
 
-    def __init__(self, features, strength=0.25, trainable_direction=True):
+    def __init__(self, features, strength=0.25, trainable_direction=True, residual_weight=1.0):
         super().__init__()
         if features < 1:
             raise ValueError("the feature count must be positive")
         if not math.isfinite(strength) or abs(strength) >= self.strength_bound:
             raise ValueError("the initial strength must lie strictly inside the strength bound")
+        if not math.isfinite(residual_weight) or not 0 < residual_weight <= 1:
+            raise ValueError("the residual weight must be in (0, 1]")
         self.features = features
+        self.residual_weight = residual_weight
         self.raw_strength = nn.Parameter(torch.tensor(math.atanh(strength / self.strength_bound)))
         if trainable_direction:
             self.raw_direction = nn.Parameter(torch.randn(features))
@@ -47,8 +50,16 @@ class GramAdaptive(nn.Module):
         z = normalized @ self._direction(x)[..., None]
         covector = normalized.mT @ z
         energy = z.square().sum(dim=(-2, -1))
-        gram_residual = (energy - covector.square().sum(dim=(-2, -1))).clamp(0, 0.25)
+        gram_energy = covector.square().sum(dim=(-2, -1))
         gamma = self._strength(z[..., 0], energy)
+        if self.residual_weight != 1:
+            safe_energy = torch.where(energy > 0, energy, 1)
+            projected_total = gram_energy / safe_energy
+            unity = (inverse_norm / scale).square().squeeze(-1).squeeze(-1)
+            normalization = self.residual_weight + (1 - self.residual_weight) * (unity + projected_total)
+            energy = energy / normalization
+            gram_energy = gram_energy / normalization.square()
+        gram_residual = (energy - gram_energy).clamp(0, 0.25)
         if inverse:
             subdet = (1 + 4 * gamma * gram_residual).sqrt()
             delta = 2 * gamma * energy / (1 + subdet)
@@ -60,6 +71,8 @@ class GramAdaptive(nn.Module):
             root = (1 + delta).sqrt()
             coefficient = gamma / (1 + root)
             derivative_part = gamma * gram_residual / (1 + delta)
+        if self.residual_weight != 1:
+            coefficient = coefficient / normalization
         displacement = (coefficient[..., None, None] / inverse_norm) * (z @ covector.mT)
         mapped = x + displacement * scale
         logdet = 0.5 * (x.shape[-2] + x.shape[-1] - 1) * torch.log1p(delta)

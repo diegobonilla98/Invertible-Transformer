@@ -48,8 +48,13 @@ def _matrix_pullback(grad, left, right_h, singular, a, reciprocal, ratio, invers
 
 class _SingularValueMap(torch.autograd.Function):
     @staticmethod
-    def forward(ctx, x, a, inverse):
-        left, singular, right_h = torch.linalg.svd(x, full_matrices=False)
+    def forward(ctx, x, a, inverse, qr):
+        if qr:
+            basis, triangular = torch.linalg.qr(x, mode="reduced")
+            left, singular, right_h = torch.linalg.svd(triangular, full_matrices=False)
+            left = basis @ left
+        else:
+            left, singular, right_h = torch.linalg.svd(x, full_matrices=False)
         input_values = _inverse_singular(singular, a) if inverse else singular
         reciprocal, delta, ratio, gram_differences = _spectral_terms(input_values, a)
         output_values = input_values if inverse else singular * ratio
@@ -94,23 +99,28 @@ class _SingularValueMap(torch.autograd.Function):
             logdet_gradient = (left * (grad_logdet[..., None] * spectral_gradient)[..., None, :]) @ right_h
             grad_x = logdet_gradient if grad_x is None else grad_x + logdet_gradient
             grad_a = grad_a + (grad_logdet * parameter_logdet).sum()
-        return grad_x, grad_a, None
+        return grad_x, grad_a, None, None
 
 
 class _GramSpectralMap(torch.autograd.Function):
     @staticmethod
-    def forward(ctx, x, a, inverse):
+    def forward(ctx, x, a, inverse, rayleigh):
         scale = x.abs().amax(dim=(-2, -1), keepdim=True).clamp_min(1)
         reduced = x / scale
         eigenvalues, vectors = torch.linalg.eigh(reduced.mT @ reduced)
-        singular = eigenvalues.clamp_min(0).sqrt() * scale[..., 0]
+        if rayleigh:
+            reduced_coordinates = reduced @ vectors
+            singular = reduced_coordinates.norm(dim=-2) * scale[..., 0]
+            coordinates = reduced_coordinates * scale
+        else:
+            singular = eigenvalues.clamp_min(0).sqrt() * scale[..., 0]
+            coordinates = x @ vectors
         if inverse:
             singular = _inverse_singular(singular, a)
         _, delta, ratio, gram_differences = _spectral_terms(singular, a)
         residual_scale = (a - 1) * (1 - delta) / (1 + ratio)
         if inverse:
             residual_scale = -residual_scale / ratio
-        coordinates = x @ vectors
         output = x + (coordinates * residual_scale[..., None, :]) @ vectors.mT
         shape_factor = x.shape[-2] - x.shape[-1] - 1
         logdet = gram_differences.log().triu().sum(dim=(-2, -1)) + shape_factor * ratio.log().sum(dim=-1)
@@ -158,21 +168,22 @@ class _GramSpectralMap(torch.autograd.Function):
             logdet_gradient = (coordinates * weighted[..., None, :]) @ vectors.mT
             grad_x = logdet_gradient if grad_x is None else grad_x + logdet_gradient
             grad_a = grad_a + (grad_logdet * parameter_logdet).sum()
-        return grad_x, grad_a, None
+        return grad_x, grad_a, None, None
 
 
 class SingularValueTransport(nn.Module):
-    def __init__(self, initial_a=1.3, log_bound=0.9, backend="svd"):
+    def __init__(self, initial_a=1.3, log_bound=0.9, backend="svd", normalize_by_size=False):
         super().__init__()
         if not math.isfinite(initial_a) or initial_a <= 0 or not math.isfinite(log_bound) or log_bound <= 0:
             raise ValueError("the initial scale and log bound must be positive finite scalars")
         log_shape = math.log(initial_a) / log_bound
         if abs(log_shape) >= 1:
             raise ValueError("the initial scale must lie strictly inside the configured bound")
-        if backend not in ("svd", "gram"):
-            raise ValueError("choose the svd or gram spectral backend")
+        if backend not in ("svd", "qr", "gram", "gram_rayleigh"):
+            raise ValueError("choose an svd, qr, gram or gram_rayleigh spectral backend")
         self.log_bound = log_bound
         self.backend = backend
+        self.normalize_by_size = normalize_by_size
         self.shape = nn.Parameter(torch.tensor(math.atanh(log_shape)))
 
     def _transform(self, inputs, inverse):
@@ -180,12 +191,19 @@ class SingularValueTransport(nn.Module):
             raise ValueError("expected nonempty matrices with optional batch dimensions")
         dtype = inputs.dtype
         x = inputs.float() if dtype in (torch.float16, torch.bfloat16) else inputs
+        if self.normalize_by_size:
+            length_scale = math.sqrt(max(x.shape[-2:]))
+            x = x / length_scale
         transpose = x.shape[-2] < x.shape[-1]
         if transpose:
             x = x.mT
         a = (self.log_bound * self.shape.to(x).tanh()).exp()
-        operation = _SingularValueMap if self.backend == "svd" else _GramSpectralMap
-        y, logdet = operation.apply(x, a, inverse)
+        if self.backend in ("svd", "qr"):
+            y, logdet = _SingularValueMap.apply(x, a, inverse, self.backend == "qr")
+        else:
+            y, logdet = _GramSpectralMap.apply(x, a, inverse, self.backend == "gram_rayleigh")
+        if self.normalize_by_size:
+            y = y * length_scale
         return (y.mT if transpose else y).to(dtype), logdet
 
     def forward(self, x):

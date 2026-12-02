@@ -1,0 +1,72 @@
+{
+  "torch": "2.11.0+cu130",
+  "device": "cpu",
+  "threads": 2,
+  "gaussian_width": 0.16,
+  "cases": [
+    {
+      "tokens": 24,
+      "batch": 2,
+      "planes": 8,
+      "cubic_kernel_width": 816,
+      "modes": 48,
+      "cubic_moment_max_error": 2.1024848528838902e-15,
+      "contrast_absolute_error": 2.8189256484623115e-18,
+      "contrast_gradient_max_error": 6.288372600415926e-18,
+      "dense_setup_ms": 0.16880000475794077,
+      "factored_setup_ms": 0.654199997370597,
+      "dense_value_and_gradient_ms": 0.2519000045140274,
+      "factored_value_and_gradient_ms": 1.413599995430559,
+      "dense_cached_elements": 4968,
+      "factored_cached_elements": 39552
+    },
+    {
+      "tokens": 128,
+      "batch": 2,
+      "planes": 8,
+      "cubic_kernel_width": 816,
+      "modes": 48,
+      "cubic_moment_max_error": 1.965094753586527e-14,
+      "contrast_absolute_error": 1.3010426069826053e-18,
+      "contrast_gradient_max_error": 2.100641709190665e-18,
+      "dense_setup_ms": 2.086399996187538,
+      "factored_setup_ms": 2.32759999926202,
+      "dense_value_and_gradient_ms": 0.6986000007600524,
+      "factored_value_and_gradient_ms": 4.228099998726975,
+      "dense_cached_elements": 146304,
+      "factored_cached_elements": 210944
+    },
+    {
+      "tokens": 512,
+      "batch": 2,
+      "planes": 8,
+      "cubic_kernel_width": 816,
+      "modes": 48,
+      "cubic_moment_max_error": 4.9682480351975755e-14,
+      "contrast_absolute_error": 3.7947076036992655e-19,
+      "contrast_gradient_max_error": 2.087089182034596e-18,
+      "dense_setup_ms": 28.475799997977447,
+      "factored_setup_ms": 8.108800000627525,
+      "dense_value_and_gradient_ms": 5.898499999602791,
+      "factored_value_and_gradient_ms": 13.786899995466229,
+      "dense_cached_elements": 2354688,
+      "factored_cached_elements": 843776
+    },
+    {
+      "tokens": 1024,
+      "batch": 2,
+      "planes": 8,
+      "cubic_kernel_width": 816,
+      "modes": 48,
+      "cubic_moment_max_error": 1.0658141036401503e-13,
+      "contrast_absolute_error": 8.131516293641283e-20,
+      "contrast_gradient_max_error": 8.538092108323347e-19,
+      "dense_setup_ms": 113.16660000011325,
+      "factored_setup_ms": 16.021199997339863,
+      "dense_value_and_gradient_ms": 22.40909999818541,
+      "factored_value_and_gradient_ms": 24.912199995014817,
+      "dense_cached_elements": 9427968,
+      "factored_cached_elements": 1687552
+    }
+  ]
+}

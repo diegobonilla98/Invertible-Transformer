@@ -1,0 +1,45 @@
+{
+  "tokens": 12,
+  "features": 6,
+  "train_size": 4096,
+  "test_size": 1024,
+  "batch_size": 96,
+  "steps": 240,
+  "learning_rate": 0.006,
+  "seeds": [
+    113,
+    227,
+    349
+  ],
+  "route_cutoff": 0.25,
+  "teacher_key": [
+    0.71,
+    -0.52,
+    0.46
+  ],
+  "teacher_strength": 1.65,
+  "probe_strength": 1.35,
+  "selection_samples": 768,
+  "coarse_hemisphere_directions": 96,
+  "refine_starts": 3,
+  "refine_spokes": 8,
+  "refine_steps": [
+    0.2,
+    0.08,
+    0.032,
+    0.012,
+    0.0048
+  ],
+  "score_block": 8,
+  "models": [
+    "exact_oracle",
+    "known_key",
+    "one_hot_bank",
+    "gradient_key",
+    "sphere_frozen",
+    "sphere_gradient"
+  ],
+  "torch": "2.11.0+cu130",
+  "device": "cpu",
+  "threads": 2
+}

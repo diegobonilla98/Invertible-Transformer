@@ -71,10 +71,10 @@ def load_split(device):
     return train, development, split_hash
 
 
-def summarize(rows):
+def summarize(rows, models):
     key = "uniform_dequantization_upper_bound_bpd"
     quantities = {}
-    for name in CONFIG["models"]:
+    for name in models:
         items = [row for row in rows if row["model"] == name]
         if not items:
             continue
@@ -89,24 +89,24 @@ def summarize(rows):
     return quantities
 
 
-def main():
+def run(config, output, factory):
     torch.set_num_threads(2)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     train, development, split_hash = load_split(device)
-    random = torch.Generator(device=device).manual_seed(CONFIG["normalization_seed"])
+    random = torch.Generator(device=device).manual_seed(config["normalization_seed"])
     chart = preprocess(train[:2048], random)
     mean, standard = chart.mean(dim=(0, 1)), chart.std(dim=(0, 1))
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    settings = {**CONFIG, "dataset": "Fashion-MNIST official training split only", "training_count": len(train),
+    output.mkdir(parents=True, exist_ok=True)
+    settings = {**config, "dataset": "Fashion-MNIST official training split only", "training_count": len(train),
                 "split_sha256": split_hash, "train_archive_md5": FILES["train-images-idx3-ubyte.gz"],
                 "torch": torch.__version__, "device": device,
                 "gpu": torch.cuda.get_device_name() if device == "cuda" else None}
-    meta = OUTPUT / "config.json"
+    meta = output / "config.json"
     if meta.exists():
         assert json.loads(meta.read_text(encoding="utf-8")) == settings
     else:
         meta.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
-    results = OUTPUT / "runs.jsonl"
+    results = output / "runs.jsonl"
     rows = [json.loads(line) for line in results.read_text(encoding="utf-8").splitlines()] if results.exists() else []
     completed = {(row["model"], row["seed"]) for row in rows}
     with results.open("a", encoding="utf-8", buffering=1) as log:
@@ -114,15 +114,20 @@ def main():
             for name in settings["models"]:
                 if (name, seed) in completed:
                     continue
-                row = fit(name, seed, train, development, mean, standard, device, model_factory=build_model,
-                          results_folder=OUTPUT, evaluation_split="development", settings=settings,
+                row = fit(name, seed, train, development, mean, standard, device, model_factory=factory,
+                          results_folder=output, evaluation_split="development", settings=settings,
                           save_samples=False)
                 row["development"] = row.pop("test")
                 log.write(json.dumps(row, allow_nan=False) + "\n")
                 rows.append(row)
                 value = row["development"]["uniform_dequantization_upper_bound_bpd"]
                 print(f"{seed} {name} development {value:0.6f} [{row['training_seconds']:0.2f}s]", flush=True)
-                (OUTPUT / "summary.json").write_text(json.dumps(summarize(rows), indent=2) + "\n", encoding="utf-8")
+                (output / "summary.json").write_text(json.dumps(summarize(rows, settings["models"]), indent=2) + "\n",
+                                                    encoding="utf-8")
+
+
+def main():
+    run(CONFIG, OUTPUT, build_model)
 
 
 if __name__ == "__main__":

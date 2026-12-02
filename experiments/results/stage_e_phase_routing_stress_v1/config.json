@@ -1,0 +1,28 @@
+{
+  "seeds": [
+    383,
+    503,
+    607,
+    797
+  ],
+  "teacher_gains": [
+    0.6,
+    1.15,
+    1.65
+  ],
+  "tokens": 24,
+  "longer_tokens": 48,
+  "features": 16,
+  "route_cutoff": 0.25,
+  "selection_samples": 1536,
+  "test_samples": 1024,
+  "models": [
+    "random_refined",
+    "moment_refined",
+    "contrast_refined"
+  ],
+  "probe_budget": 242,
+  "threads": 2,
+  "torch": "2.11.0+cu130",
+  "device": "cpu"
+}

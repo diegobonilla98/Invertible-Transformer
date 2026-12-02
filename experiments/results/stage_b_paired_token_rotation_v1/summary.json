@@ -1,0 +1,737 @@
+{
+  "static": {
+    "parameters": 700,
+    "training_seconds": {
+      "mean": 1.2541515333335458,
+      "sample_sd": 0.032284346205360054
+    },
+    "test": {
+      "forward_context_normalized_mse": {
+        "mean": 0.9221812089284261,
+        "sample_sd": 0.006306289071181836
+      },
+      "inverse_context_normalized_mse": {
+        "mean": 0.9240718483924866,
+        "sample_sd": 0.005657645898857406
+      },
+      "forward_full_displacement_normalized_mse": {
+        "mean": 0.13380532463391623,
+        "sample_sd": 0.0017048549184502217
+      },
+      "inverse_full_displacement_normalized_mse": {
+        "mean": 0.13147623340288797,
+        "sample_sd": 0.0018485855765138172
+      },
+      "per_head_forward_rms": [
+        {
+          "mean": 0.31699808438618976,
+          "sample_sd": 0.002797064086566076
+        },
+        {
+          "mean": 0.32132895787556964,
+          "sample_sd": 0.0013246637775806405
+        }
+      ],
+      "forward_inverse_max_relative": {
+        "mean": 1.0389366877916473e-07,
+        "sample_sd": 4.427322989217173e-09
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 1.0983083598148369e-07,
+        "sample_sd": 8.928092900111782e-09
+      },
+      "logdet_closure_max": {
+        "mean": 0.0,
+        "sample_sd": 0.0
+      }
+    },
+    "double_length": {
+      "forward_context_normalized_mse": {
+        "mean": 0.878409743309021,
+        "sample_sd": 0.007816294580626673
+      },
+      "inverse_context_normalized_mse": {
+        "mean": 0.8861876924832662,
+        "sample_sd": 0.002524706714502724
+      },
+      "forward_full_displacement_normalized_mse": {
+        "mean": 0.1368285616238912,
+        "sample_sd": 0.002031571919213446
+      },
+      "inverse_full_displacement_normalized_mse": {
+        "mean": 0.13763517638047537,
+        "sample_sd": 0.0017181630344450531
+      },
+      "per_head_forward_rms": [
+        {
+          "mean": 0.3123447398344676,
+          "sample_sd": 0.0037563687622977253
+        },
+        {
+          "mean": 0.31476308902104694,
+          "sample_sd": 0.0026549893578118005
+        }
+      ],
+      "forward_inverse_max_relative": {
+        "mean": 9.233202054777696e-08,
+        "sample_sd": 2.2277369109941744e-09
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 9.810846061479121e-08,
+        "sample_sd": 2.3941237656306687e-09
+      },
+      "logdet_closure_max": {
+        "mean": 0.0,
+        "sample_sd": 0.0
+      }
+    },
+    "intervention": {
+      "remote_only_pair_output_rms": {
+        "mean": 0.0,
+        "sample_sd": 0.0
+      },
+      "remote_angle_rms_by_head": [
+        {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      ],
+      "mixed_context_rms_by_head": [
+        {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      ]
+    },
+    "teacher_intervention": {
+      "remote_only_pair_output_rms": {
+        "mean": 0.3298642834027608,
+        "sample_sd": 0.017028667557629135
+      },
+      "remote_angle_rms_by_head": [
+        {
+          "mean": 0.4668745696544647,
+          "sample_sd": 0.01766246002370067
+        },
+        {
+          "mean": 0.34418527285257977,
+          "sample_sd": 0.01466981685188433
+        }
+      ],
+      "mixed_context_rms_by_head": [
+        {
+          "mean": 0.8213563362757365,
+          "sample_sd": 0.03524237412117268
+        },
+        {
+          "mean": 0.6944745977719625,
+          "sample_sd": 0.044485640365227036
+        }
+      ]
+    }
+  },
+  "local": {
+    "parameters": 700,
+    "training_seconds": {
+      "mean": 1.4263627666635632,
+      "sample_sd": 0.11399787947107712
+    },
+    "test": {
+      "forward_context_normalized_mse": {
+        "mean": 0.27302975455919903,
+        "sample_sd": 0.010467853099231837
+      },
+      "inverse_context_normalized_mse": {
+        "mean": 0.27626333634058636,
+        "sample_sd": 0.014912876736883084
+      },
+      "forward_full_displacement_normalized_mse": {
+        "mean": 0.039616518964370094,
+        "sample_sd": 0.0016025646211246546
+      },
+      "inverse_full_displacement_normalized_mse": {
+        "mean": 0.03929971531033516,
+        "sample_sd": 0.0019838374140419795
+      },
+      "per_head_forward_rms": [
+        {
+          "mean": 0.1755621681610743,
+          "sample_sd": 0.001400372571461363
+        },
+        {
+          "mean": 0.1716549297173818,
+          "sample_sd": 0.006751060948053112
+        }
+      ],
+      "forward_inverse_max_relative": {
+        "mean": 1.4663094797621548e-07,
+        "sample_sd": 3.224346274138283e-09
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 1.4114910129592317e-07,
+        "sample_sd": 6.238732999241998e-09
+      },
+      "logdet_closure_max": {
+        "mean": 0.0,
+        "sample_sd": 0.0
+      }
+    },
+    "double_length": {
+      "forward_context_normalized_mse": {
+        "mean": 0.12664695084095,
+        "sample_sd": 0.0037988815857627725
+      },
+      "inverse_context_normalized_mse": {
+        "mean": 0.12530517329772314,
+        "sample_sd": 0.003662413078721315
+      },
+      "forward_full_displacement_normalized_mse": {
+        "mean": 0.019728861128290493,
+        "sample_sd": 0.0006940677963612063
+      },
+      "inverse_full_displacement_normalized_mse": {
+        "mean": 0.01946476846933365,
+        "sample_sd": 0.0007588953061468428
+      },
+      "per_head_forward_rms": [
+        {
+          "mean": 0.1204812228679657,
+          "sample_sd": 0.00018728142888222558
+        },
+        {
+          "mean": 0.11759474376837413,
+          "sample_sd": 0.004104524916454355
+        }
+      ],
+      "forward_inverse_max_relative": {
+        "mean": 1.1943529661569605e-07,
+        "sample_sd": 6.062623654829099e-09
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 1.1413919528043455e-07,
+        "sample_sd": 3.3323020130793095e-09
+      },
+      "logdet_closure_max": {
+        "mean": 0.0,
+        "sample_sd": 0.0
+      }
+    },
+    "intervention": {
+      "remote_only_pair_output_rms": {
+        "mean": 0.0,
+        "sample_sd": 0.0
+      },
+      "remote_angle_rms_by_head": [
+        {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      ],
+      "mixed_context_rms_by_head": [
+        {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        },
+        {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      ]
+    },
+    "teacher_intervention": {
+      "remote_only_pair_output_rms": {
+        "mean": 0.3298642834027608,
+        "sample_sd": 0.017028667557629135
+      },
+      "remote_angle_rms_by_head": [
+        {
+          "mean": 0.4668745696544647,
+          "sample_sd": 0.01766246002370067
+        },
+        {
+          "mean": 0.34418527285257977,
+          "sample_sd": 0.01466981685188433
+        }
+      ],
+      "mixed_context_rms_by_head": [
+        {
+          "mean": 0.8213563362757365,
+          "sample_sd": 0.03524237412117268
+        },
+        {
+          "mean": 0.6944745977719625,
+          "sample_sd": 0.044485640365227036
+        }
+      ]
+    }
+  },
+  "mean_query": {
+    "parameters": 700,
+    "training_seconds": {
+      "mean": 1.803523333335761,
+      "sample_sd": 0.13944105219771452
+    },
+    "test": {
+      "forward_context_normalized_mse": {
+        "mean": 0.7269226710001627,
+        "sample_sd": 0.008945827965572733
+      },
+      "inverse_context_normalized_mse": {
+        "mean": 0.7224188049634298,
+        "sample_sd": 0.005834510667422178
+      },
+      "forward_full_displacement_normalized_mse": {
+        "mean": 0.10546591381231944,
+        "sample_sd": 0.0006349941676459199
+      },
+      "inverse_full_displacement_normalized_mse": {
+        "mean": 0.10278543829917908,
+        "sample_sd": 0.0015681009581167756
+      },
+      "per_head_forward_rms": [
+        {
+          "mean": 0.2826443115870158,
+          "sample_sd": 0.0016093756113603563
+        },
+        {
+          "mean": 0.28408820430437726,
+          "sample_sd": 0.001051022684784879
+        }
+      ],
+      "forward_inverse_max_relative": {
+        "mean": 1.2295214920262273e-07,
+        "sample_sd": 1.0768793655890145e-08
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 1.1774123009899995e-07,
+        "sample_sd": 6.5092352832399314e-09
+      },
+      "logdet_closure_max": {
+        "mean": 0.0,
+        "sample_sd": 0.0
+      }
+    },
+    "double_length": {
+      "forward_context_normalized_mse": {
+        "mean": 0.777552604675293,
+        "sample_sd": 0.008259359787147065
+      },
+      "inverse_context_normalized_mse": {
+        "mean": 0.7863942782084147,
+        "sample_sd": 0.0019031638904700688
+      },
+      "forward_full_displacement_normalized_mse": {
+        "mean": 0.12111853311459224,
+        "sample_sd": 0.001961058818458473
+      },
+      "inverse_full_displacement_normalized_mse": {
+        "mean": 0.12213546286026637,
+        "sample_sd": 0.0014286676830218465
+      },
+      "per_head_forward_rms": [
+        {
+          "mean": 0.29440610607465106,
+          "sample_sd": 0.0027107038031966737
+        },
+        {
+          "mean": 0.2956158518791199,
+          "sample_sd": 0.0009040210845250655
+        }
+      ],
+      "forward_inverse_max_relative": {
+        "mean": 1.057434744211605e-07,
+        "sample_sd": 6.103933250814618e-09
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 1.0582180702082648e-07,
+        "sample_sd": 8.870681901593755e-09
+      },
+      "logdet_closure_max": {
+        "mean": 0.0,
+        "sample_sd": 0.0
+      }
+    },
+    "intervention": {
+      "remote_only_pair_output_rms": {
+        "mean": 0.3798450728257497,
+        "sample_sd": 0.023184173323781518
+      },
+      "remote_angle_rms_by_head": [
+        {
+          "mean": 0.47614331046740216,
+          "sample_sd": 0.004854705881705942
+        },
+        {
+          "mean": 0.4333317478497823,
+          "sample_sd": 0.05227630964181844
+        }
+      ],
+      "mixed_context_rms_by_head": [
+        {
+          "mean": 0.1703654577334722,
+          "sample_sd": 0.038707300551468926
+        },
+        {
+          "mean": 0.11179077625274658,
+          "sample_sd": 0.01698616155877399
+        }
+      ]
+    },
+    "teacher_intervention": {
+      "remote_only_pair_output_rms": {
+        "mean": 0.3298642834027608,
+        "sample_sd": 0.017028667557629135
+      },
+      "remote_angle_rms_by_head": [
+        {
+          "mean": 0.4668745696544647,
+          "sample_sd": 0.01766246002370067
+        },
+        {
+          "mean": 0.34418527285257977,
+          "sample_sd": 0.01466981685188433
+        }
+      ],
+      "mixed_context_rms_by_head": [
+        {
+          "mean": 0.8213563362757365,
+          "sample_sd": 0.03524237412117268
+        },
+        {
+          "mean": 0.6944745977719625,
+          "sample_sd": 0.044485640365227036
+        }
+      ]
+    }
+  },
+  "linear": {
+    "parameters": 700,
+    "training_seconds": {
+      "mean": 1.9317024333334605,
+      "sample_sd": 0.04595451405565578
+    },
+    "test": {
+      "forward_context_normalized_mse": {
+        "mean": 0.20916371047496796,
+        "sample_sd": 0.019303219804493905
+      },
+      "inverse_context_normalized_mse": {
+        "mean": 0.21021916965643564,
+        "sample_sd": 0.012037904843577515
+      },
+      "forward_full_displacement_normalized_mse": {
+        "mean": 0.030346476162473362,
+        "sample_sd": 0.002776789708949365
+      },
+      "inverse_full_displacement_normalized_mse": {
+        "mean": 0.029899851108590763,
+        "sample_sd": 0.0014850174220085717
+      },
+      "per_head_forward_rms": [
+        {
+          "mean": 0.15461242695649466,
+          "sample_sd": 0.0051082823043186905
+        },
+        {
+          "mean": 0.1491083006064097,
+          "sample_sd": 0.008278771899981023
+        }
+      ],
+      "forward_inverse_max_relative": {
+        "mean": 1.3204707727254572e-07,
+        "sample_sd": 1.1080752995049882e-08
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 1.2749200095640845e-07,
+        "sample_sd": 9.104666379534168e-09
+      },
+      "logdet_closure_max": {
+        "mean": 0.0,
+        "sample_sd": 0.0
+      }
+    },
+    "double_length": {
+      "forward_context_normalized_mse": {
+        "mean": 0.17239474256833395,
+        "sample_sd": 0.05170518430439499
+      },
+      "inverse_context_normalized_mse": {
+        "mean": 0.17070635656515756,
+        "sample_sd": 0.051855706906583685
+      },
+      "forward_full_displacement_normalized_mse": {
+        "mean": 0.026883019134402275,
+        "sample_sd": 0.008215636036588942
+      },
+      "inverse_full_displacement_normalized_mse": {
+        "mean": 0.026524821296334267,
+        "sample_sd": 0.008088586759701233
+      },
+      "per_head_forward_rms": [
+        {
+          "mean": 0.13516459614038467,
+          "sample_sd": 0.0169575508524718
+        },
+        {
+          "mean": 0.13611483325560889,
+          "sample_sd": 0.049680030845444
+        }
+      ],
+      "forward_inverse_max_relative": {
+        "mean": 1.0803415525136491e-07,
+        "sample_sd": 1.1947765042082501e-09
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 1.0938942078079587e-07,
+        "sample_sd": 1.8595483586877985e-09
+      },
+      "logdet_closure_max": {
+        "mean": 0.0,
+        "sample_sd": 0.0
+      }
+    },
+    "intervention": {
+      "remote_only_pair_output_rms": {
+        "mean": 0.21384740869204202,
+        "sample_sd": 0.009243206624150435
+      },
+      "remote_angle_rms_by_head": [
+        {
+          "mean": 0.298201451698939,
+          "sample_sd": 0.03673441654436213
+        },
+        {
+          "mean": 0.26461783051490784,
+          "sample_sd": 0.044251248136027564
+        }
+      ],
+      "mixed_context_rms_by_head": [
+        {
+          "mean": 0.2368886669476827,
+          "sample_sd": 0.021528755223267262
+        },
+        {
+          "mean": 0.41286827127138775,
+          "sample_sd": 0.04971490942229647
+        }
+      ]
+    },
+    "teacher_intervention": {
+      "remote_only_pair_output_rms": {
+        "mean": 0.3298642834027608,
+        "sample_sd": 0.017028667557629135
+      },
+      "remote_angle_rms_by_head": [
+        {
+          "mean": 0.4668745696544647,
+          "sample_sd": 0.01766246002370067
+        },
+        {
+          "mean": 0.34418527285257977,
+          "sample_sd": 0.01466981685188433
+        }
+      ],
+      "mixed_context_rms_by_head": [
+        {
+          "mean": 0.8213563362757365,
+          "sample_sd": 0.03524237412117268
+        },
+        {
+          "mean": 0.6944745977719625,
+          "sample_sd": 0.044485640365227036
+        }
+      ]
+    }
+  },
+  "softmax": {
+    "parameters": 700,
+    "training_seconds": {
+      "mean": 1.5413810333338915,
+      "sample_sd": 0.13813521857789307
+    },
+    "test": {
+      "forward_context_normalized_mse": {
+        "mean": 0.18969973921775818,
+        "sample_sd": 0.01534342651980671
+      },
+      "inverse_context_normalized_mse": {
+        "mean": 0.19228147466977438,
+        "sample_sd": 0.024139973605575123
+      },
+      "forward_full_displacement_normalized_mse": {
+        "mean": 0.02751290611922741,
+        "sample_sd": 0.002024412184686219
+      },
+      "inverse_full_displacement_normalized_mse": {
+        "mean": 0.027347443625330925,
+        "sample_sd": 0.003326842912717816
+      },
+      "per_head_forward_rms": [
+        {
+          "mean": 0.14652028679847717,
+          "sample_sd": 0.00844098539214908
+        },
+        {
+          "mean": 0.1427388588587443,
+          "sample_sd": 0.002954675583971412
+        }
+      ],
+      "forward_inverse_max_relative": {
+        "mean": 1.5192489399851183e-07,
+        "sample_sd": 9.335472474714123e-09
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 1.3770950602065568e-07,
+        "sample_sd": 2.8774815495205557e-09
+      },
+      "logdet_closure_max": {
+        "mean": 0.0,
+        "sample_sd": 0.0
+      }
+    },
+    "double_length": {
+      "forward_context_normalized_mse": {
+        "mean": 0.11265978465477626,
+        "sample_sd": 0.019876055500054585
+      },
+      "inverse_context_normalized_mse": {
+        "mean": 0.10913487772146861,
+        "sample_sd": 0.015726381759740962
+      },
+      "forward_full_displacement_normalized_mse": {
+        "mean": 0.017536687354246776,
+        "sample_sd": 0.002986749383377877
+      },
+      "inverse_full_displacement_normalized_mse": {
+        "mean": 0.01693374787767728,
+        "sample_sd": 0.0022668629775108797
+      },
+      "per_head_forward_rms": [
+        {
+          "mean": 0.11492673059304555,
+          "sample_sd": 0.010367606346641191
+        },
+        {
+          "mean": 0.10898920893669128,
+          "sample_sd": 0.009644426222565979
+        }
+      ],
+      "forward_inverse_max_relative": {
+        "mean": 1.210377504889948e-07,
+        "sample_sd": 9.974433649307703e-09
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 1.2577487495946116e-07,
+        "sample_sd": 1.4093253625676089e-08
+      },
+      "logdet_closure_max": {
+        "mean": 0.0,
+        "sample_sd": 0.0
+      }
+    },
+    "intervention": {
+      "remote_only_pair_output_rms": {
+        "mean": 0.21549666424592337,
+        "sample_sd": 0.005643605124996337
+      },
+      "remote_angle_rms_by_head": [
+        {
+          "mean": 0.28209758301575977,
+          "sample_sd": 0.050589200252848854
+        },
+        {
+          "mean": 0.2853669971227646,
+          "sample_sd": 0.03699059518559827
+        }
+      ],
+      "mixed_context_rms_by_head": [
+        {
+          "mean": 0.3401936888694763,
+          "sample_sd": 0.03538339439574611
+        },
+        {
+          "mean": 0.5976933439572653,
+          "sample_sd": 0.02446734706528818
+        }
+      ]
+    },
+    "teacher_intervention": {
+      "remote_only_pair_output_rms": {
+        "mean": 0.3298642834027608,
+        "sample_sd": 0.017028667557629135
+      },
+      "remote_angle_rms_by_head": [
+        {
+          "mean": 0.4668745696544647,
+          "sample_sd": 0.01766246002370067
+        },
+        {
+          "mean": 0.34418527285257977,
+          "sample_sd": 0.01466981685188433
+        }
+      ],
+      "mixed_context_rms_by_head": [
+        {
+          "mean": 0.8213563362757365,
+          "sample_sd": 0.03524237412117268
+        },
+        {
+          "mean": 0.6944745977719625,
+          "sample_sd": 0.044485640365227036
+        }
+      ]
+    },
+    "wrong_graph_same_weights": {
+      "forward_context_normalized_mse": {
+        "mean": 11.317396799723307,
+        "sample_sd": 0.07838836296084799
+      },
+      "inverse_context_normalized_mse": {
+        "mean": 11.444042205810547,
+        "sample_sd": 0.209674228567396
+      },
+      "forward_full_displacement_normalized_mse": {
+        "mean": 1.642136534055074,
+        "sample_sd": 0.02328296774045604
+      },
+      "inverse_full_displacement_normalized_mse": {
+        "mean": 1.6282641092936199,
+        "sample_sd": 0.03721082086104654
+      },
+      "per_head_forward_rms": [
+        {
+          "mean": 1.043844223022461,
+          "sample_sd": 0.013591054757114973
+        },
+        {
+          "mean": 1.1877184708913167,
+          "sample_sd": 0.007095996728765706
+        }
+      ],
+      "forward_inverse_max_relative": {
+        "mean": 1.492838303344494e-07,
+        "sample_sd": 1.8251922802529544e-08
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 1.411191495511351e-07,
+        "sample_sd": 8.028596928271833e-09
+      },
+      "logdet_closure_max": {
+        "mean": 0.0,
+        "sample_sd": 0.0
+      }
+    }
+  }
+}

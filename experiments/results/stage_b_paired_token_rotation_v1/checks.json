@@ -1,0 +1,50 @@
+{
+  "teacher": {
+    "forward_inverse_max_relative": 2.4562028158772963e-16,
+    "independent_inverse_forward_max_relative": 1.0677660048070588e-16,
+    "full_logdet": 2.6645352591003757e-15,
+    "inverse_jacobian_max_error": 7.000119343613805e-15
+  },
+  "models": {
+    "static": {
+      "inverse_forward_relative": 1.0516642888107097e-16,
+      "forward_inverse_independent_relative": 1.133249056396257e-16,
+      "forward_logdet_error": 4.996003610813204e-16,
+      "inverse_logdet_error": 3.3306690738754696e-16,
+      "inverse_jacobian_product_error": 7.575408096105307e-17,
+      "condition": 1.0389247277743268
+    },
+    "local": {
+      "inverse_forward_relative": 1.0715917427486337e-16,
+      "forward_inverse_independent_relative": 1.570751628495541e-16,
+      "forward_logdet_error": 2.7755575615628914e-17,
+      "inverse_logdet_error": 5.967448757360216e-16,
+      "inverse_jacobian_product_error": 8.617472497328541e-17,
+      "condition": 1.2401669915934959
+    },
+    "mean_query": {
+      "inverse_forward_relative": 1.3082099606134418e-16,
+      "forward_inverse_independent_relative": 1.0964961763166222e-16,
+      "forward_logdet_error": 2.498001805406602e-16,
+      "inverse_logdet_error": 1.3877787807814457e-16,
+      "inverse_jacobian_product_error": 1.9190259007093008e-16,
+      "condition": 1.1483445961339598
+    },
+    "linear": {
+      "inverse_forward_relative": 1.1558746996320095e-16,
+      "forward_inverse_independent_relative": 1.0686615261004038e-16,
+      "forward_logdet_error": 3.157196726277789e-16,
+      "inverse_logdet_error": 3.2526065174565133e-16,
+      "inverse_jacobian_product_error": 2.284654440049087e-16,
+      "condition": 1.3033313394353567
+    },
+    "softmax": {
+      "inverse_forward_relative": 1.378684084864289e-16,
+      "forward_inverse_independent_relative": 9.757002659216777e-17,
+      "forward_logdet_error": 6.661338147750939e-16,
+      "inverse_logdet_error": 4.996003610813204e-16,
+      "inverse_jacobian_product_error": 2.4891635518532086e-16,
+      "condition": 1.1491627317140904
+    }
+  }
+}

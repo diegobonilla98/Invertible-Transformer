@@ -3,7 +3,13 @@ from pathlib import Path
 
 import torch
 
-from src.architectures.spline_transport import SplineFeatureTransport, SplineTransport
+from src.architectures.spline_transport import (
+    SplineFeatureTransport,
+    SplineTransport,
+    rational_quadratic_spline,
+    spline_derivatives,
+    spline_knots,
+)
 from src.evaluators.mathematics import directional_check, examine, relative_error
 
 
@@ -134,6 +140,58 @@ def check_reduced_precision(model):
     return records
 
 
+def check_batched_kernel():
+    dtype = torch.float64
+    gate = torch.rand(4, 3, 1, dtype=dtype)
+    gate[0].zero_()
+    gate.requires_grad_()
+    width = torch.randn(3, 8, dtype=dtype).requires_grad_()
+    height = torch.randn(3, 8, dtype=dtype).requires_grad_()
+    inner = torch.randn(3, 7, dtype=dtype).requires_grad_()
+    bound = 3.0
+    x_knots = spline_knots(width, bound, gate=gate)
+    y_knots = spline_knots(height, bound, gate=gate)
+    derivatives = spline_derivatives(inner, gate=gate)
+    x = torch.linspace(-1.9, 2.1, 12, dtype=dtype).reshape(4, 3, 1).requires_grad_()
+    y, logdet = rational_quadratic_spline(x, x_knots, y_knots, derivatives, bound, 1)
+    restored, inverse_logdet = rational_quadratic_spline(y, x_knots, y_knots, derivatives, bound, -1)
+    delta, delta_logdet = rational_quadratic_spline(x, x_knots, y_knots, derivatives, bound, 1, displacement=True)
+    inverse_delta, inverse_delta_logdet = rational_quadratic_spline(
+        y, x_knots, y_knots, derivatives, bound, -1, displacement=True
+    )
+    zero_gate_gradient = torch.autograd.grad((delta[0] + delta_logdet[0]).sum(), x, retain_graph=True)[0]
+    input_gradient = torch.autograd.grad(y.sum(), x, retain_graph=True)[0]
+    parameter_gradients = torch.autograd.grad(y.square().sum() + logdet.square().sum(), (width, height, inner, gate))
+    record = {
+        "input_shape": list(x.shape),
+        "knot_shape": list(x_knots.shape),
+        "point_logdet_shape": list(logdet.shape),
+        "zero_gate_identity_error": maximum_error(y[0], x[0]),
+        "zero_gate_logdet_error": maximum_error(logdet[0], 0),
+        "max_roundtrip_error": maximum_error(restored, x),
+        "max_logdet_closure": maximum_error(logdet + inverse_logdet, 0),
+        "max_derivative_error": maximum_error(input_gradient, logdet.exp()),
+        "forward_displacement_error": maximum_error(x + delta, y),
+        "inverse_displacement_error": maximum_error(y + inverse_delta, restored),
+        "forward_displacement_logdet_error": maximum_error(delta_logdet, logdet),
+        "inverse_displacement_logdet_error": maximum_error(inverse_delta_logdet, inverse_logdet),
+        "zero_gate_displacement_error": maximum_error(delta[0], 0),
+        "zero_gate_displacement_logdet_error": maximum_error(delta_logdet[0], 0),
+        "zero_gate_displacement_and_logdet_input_gradient": maximum_error(zero_gate_gradient, 0),
+        "finite_parameter_gradients": all(bool(torch.isfinite(gradient).all()) for gradient in parameter_gradients),
+        "parameter_gradient_norms": [float(gradient.norm()) for gradient in parameter_gradients],
+    }
+    assert y.shape == logdet.shape == x.shape
+    assert max(record[key] for key in ("zero_gate_identity_error", "zero_gate_logdet_error", "max_roundtrip_error",
+                                      "max_logdet_closure", "max_derivative_error", "forward_displacement_error",
+                                      "inverse_displacement_error", "forward_displacement_logdet_error",
+                                      "inverse_displacement_logdet_error")) < 2e-12
+    assert max(record[key] for key in ("zero_gate_displacement_error", "zero_gate_displacement_logdet_error",
+                                      "zero_gate_displacement_and_logdet_input_gradient")) == 0
+    assert record["finite_parameter_gradients"] and min(record["parameter_gradient_norms"]) > 0
+    return record
+
+
 def main():
     torch.manual_seed(62817)
     torch.set_num_threads(2)
@@ -161,6 +219,7 @@ def main():
             gradient = directional_check(model, x if direction == 1 else independent_y, direction)
             assert max(gradient.values()) < 2e-7
             individual[f"finite_difference_{direction}"] = gradient
+    checks["batched_kernel"] = check_batched_kernel()
     destination = ROOT / "spline_transport_checks.json"
     destination.write_text(json.dumps(checks, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print({name: checks[name] for name in ("knots", "saturated", "reduced_precision")})

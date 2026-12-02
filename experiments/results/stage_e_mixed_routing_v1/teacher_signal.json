@@ -1,0 +1,123 @@
+{
+  "preflight": {
+    "probe_nll_max_discrepancy": 0.0,
+    "pointwise_oracle_likelihood_max_discrepancy": 1.4210854715202004e-14,
+    "oracle_max_round_trip": 1.6653345369377348e-15,
+    "dtype": "torch.float64",
+    "oracle_full_jacobian_cases": [
+      {
+        "tokens": 4,
+        "full_logdet": 0.0,
+        "inverse_forward_relative": 0.0,
+        "forward_inverse_independent_relative": 5.1758751758432e-16,
+        "forward_logdet_error": 0.0,
+        "inverse_logdet_error": 0.0,
+        "inverse_jacobian_product_error": 0.0
+      },
+      {
+        "tokens": 5,
+        "full_logdet": 0.0,
+        "inverse_forward_relative": 0.0,
+        "forward_inverse_independent_relative": 9.347758033851876e-17,
+        "forward_logdet_error": 0.0,
+        "inverse_logdet_error": 0.0,
+        "inverse_jacobian_product_error": 0.0
+      },
+      {
+        "tokens": 5,
+        "full_logdet": 6.07765338923085,
+        "inverse_forward_relative": 5.710780790370777e-17,
+        "forward_inverse_independent_relative": 2.3685484883523047e-17,
+        "forward_logdet_error": 8.881784197001252e-16,
+        "inverse_logdet_error": 8.881784197001252e-16,
+        "inverse_jacobian_product_error": 2.1714158110320864e-16
+      }
+    ]
+  },
+  "signals": [
+    {
+      "seed": 113,
+      "tokens": 12,
+      "mixed": {
+        "active_fraction": 0.4150390625,
+        "mean_gate": 0.3136444485451599,
+        "total_conditional_phase_information_nats_per_coordinate": 0.025116971841276783
+      },
+      "one_hot_reference": {
+        "active_fraction": 0.3816731770833333,
+        "mean_gate": 0.2842326041067172,
+        "total_conditional_phase_information_nats_per_coordinate": 0.02241016211590957
+      }
+    },
+    {
+      "seed": 113,
+      "tokens": 24,
+      "mixed": {
+        "active_fraction": 0.3881022135416667,
+        "mean_gate": 0.29567860771951177,
+        "total_conditional_phase_information_nats_per_coordinate": 0.023147554110468413
+      },
+      "one_hot_reference": {
+        "active_fraction": 0.36962890625,
+        "mean_gate": 0.27317081803735793,
+        "total_conditional_phase_information_nats_per_coordinate": 0.02086610388549189
+      }
+    },
+    {
+      "seed": 227,
+      "tokens": 12,
+      "mixed": {
+        "active_fraction": 0.4119466145833333,
+        "mean_gate": 0.31217920029304924,
+        "total_conditional_phase_information_nats_per_coordinate": 0.02488313516503959
+      },
+      "one_hot_reference": {
+        "active_fraction": 0.3811848958333333,
+        "mean_gate": 0.2854813145063177,
+        "total_conditional_phase_information_nats_per_coordinate": 0.02271812178542916
+      }
+    },
+    {
+      "seed": 227,
+      "tokens": 24,
+      "mixed": {
+        "active_fraction": 0.4000651041666667,
+        "mean_gate": 0.3053827883037275,
+        "total_conditional_phase_information_nats_per_coordinate": 0.023838665508233343
+      },
+      "one_hot_reference": {
+        "active_fraction": 0.36865234375,
+        "mean_gate": 0.2758861799112102,
+        "total_conditional_phase_information_nats_per_coordinate": 0.02118536690557992
+      }
+    },
+    {
+      "seed": 349,
+      "tokens": 12,
+      "mixed": {
+        "active_fraction": 0.4138997395833333,
+        "mean_gate": 0.31381314708211544,
+        "total_conditional_phase_information_nats_per_coordinate": 0.025259941485708717
+      },
+      "one_hot_reference": {
+        "active_fraction": 0.3953450520833333,
+        "mean_gate": 0.2879279404626084,
+        "total_conditional_phase_information_nats_per_coordinate": 0.022573977269229193
+      }
+    },
+    {
+      "seed": 349,
+      "tokens": 24,
+      "mixed": {
+        "active_fraction": 0.395751953125,
+        "mean_gate": 0.3063552804707897,
+        "total_conditional_phase_information_nats_per_coordinate": 0.024218061494243204
+      },
+      "one_hot_reference": {
+        "active_fraction": 0.3770345052083333,
+        "mean_gate": 0.28120923668530134,
+        "total_conditional_phase_information_nats_per_coordinate": 0.021480614401508405
+      }
+    }
+  ]
+}

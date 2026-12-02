@@ -2,16 +2,16 @@
 
 ## Decisive tests
 
-1. Shift the public-density work toward richer recoverable statistics and nontrivial changes on the statistic space. The registered Fashion-MNIST result did not favour the learned chart orientation. Test the CPU-verified bounded singular-value lift in complete trainable blocks and determine whether it contributes beyond stronger shared pointwise transforms under a held-out development protocol. Diagnose trained Jacobian conditioning and dense SVD cost alongside density.
-2. Repeat the signed remote-phase attention ablation on a teacher built from a different kernel, and across alternative sparse attention rules. The initial result separates pair-specific weights from pooling in a softmax-generated setting.
-3. Stress gradual changes in the sorted routing keys and test stronger training. A key bank succeeded when it contained the teacher and gradient-only cold start failed once. Test held-out teachers with genuinely mixed routing keys and per-head keys, and track active routed pairs rather than likelihood alone.
-4. Compare sorted routing against fixed multiscale matchings with learned strengths. Separate global receptive field from sharp routing and measure quality versus conditioning, wall time and memory across depths.
-5. Replicate successful candidates and strong coupling controls on independently chosen data. Measure comparable likelihood at comparable compute before moving beyond the initial accelerator and small training budget.
+1. Determine whether position-aligned paired value exchange or grouped moving fibres improve the strongest direct contextual image stack beyond an equally expressive pointwise shell. Retain the graph-matched static and mean-query controls and compare estimates at a matched runtime alongside fixed update count. Complete the selected model and spline coupling on separately fixed held-out data before claiming a public benchmark gain. [Paired image protocol](paired_exchange_image_protocol.md)
+2. Measure the value of per-companion attention in moving-fibre splines. Compare fixed spline tables, mean-query tables and query-specific tables under the same topology. Assess local chart capacity and the weights of distant sources when the same spline options are computed in parallel groups.
+3. Stress acquisition of multiple continuous mixed route keys from the same observation. The phase contrast has now improved one matched eight-dimensional teacher. Test changed remote kernels, anti-aligned heads, weaker phase signal and unknown frequency assignment without route labels. Record both direction errors, held-out NLL and active directed recall at unseen lengths. [Original 8D protocol](phase_moment_routing_protocol.md)
+4. Make full-depth likelihood and sampling time comparisons for the strongest direct model, graph-matched alternatives and spline coupling at matched validation likelihood. A broader test requires an independent dataset and a longer budget chosen from development before accessing its test split.
 
 ## Open mathematics
 
 - Find a jointly recoverable action that has an expressive trainable routing operator without a prescribed small group orbit or invariant partition in every chart.
 - Prove useful finite-depth approximation rates and scale-sensitive parameterization bounds. The current compact closure has no constructive depth estimate.
 - Characterize global uniform Euclidean conditioning of learned alternating angular and token-space charts. Per-layer bounds may compound and weakly separated hard routes may reduce the uniform constants.
+- Extend the shared-summary result to mixed local communication and global summaries using cut-dependent capacity, including the amount of independent state that a learned matching must route at useful accuracy. The quarter-turn target establishes uniform expressivity and a derivative bound. A statistical lower bound for density prediction needs additional hypotheses. [Current obstruction](../proofs/derivations/shared_summary_obstruction.md)
 - Extend Lean verification from fibre reconstruction to the full differential and determinant. Keep the analytic verification boundary explicit.
 - Identify exact prior equivalents of the quotient Jacobian formula and the conditional relative-phase and routing mechanisms before making publication claims.

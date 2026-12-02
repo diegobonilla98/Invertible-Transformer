@@ -4,6 +4,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from src.candidates.attention_kernel import bounded_attention, two_harmonics
+
 
 class TorusAttention(nn.Module):
     def __init__(self, features, heads=2, width=8, kernel="softmax", limit=1.2, elliptic=False, positional=False):
@@ -50,25 +52,14 @@ class TorusAttention(nn.Module):
     def _conditioning_features(self, energy):
         if not self.positional:
             return energy
-        tokens = energy.shape[-2]
-        position = (2 * math.pi / tokens) * (torch.arange(tokens, dtype=energy.dtype, device=energy.device) + 0.5)
-        harmonics = torch.stack((position.sin(), position.cos(), (2 * position).sin(), (2 * position).cos()), dim=-1)
-        coordinates = harmonics.expand(*energy.shape[:-2], tokens, 4)
-        return torch.cat((energy, coordinates), dim=-1)
+        return torch.cat((energy, two_harmonics(energy)), dim=-1)
 
     def _attention(self, energy):
         inputs = self._conditioning_features(energy)
         projection = F.linear(inputs, self.project.weight.to(energy), self.project.bias.to(energy))
         projection = projection.reshape(*energy.shape[:-1], 3, self.heads, self.width)
         query, key, value = (part.transpose(-2, -3).tanh() for part in projection.unbind(dim=-3))
-        if self.kernel == "softmax":
-            attended = F.scaled_dot_product_attention(query, key, value)
-        else:
-            query = 1 + 0.5 * query
-            key = 1 + 0.5 * key
-            context = key.mT @ (value / energy.shape[-2])
-            normalization = query @ key.mean(dim=-2, keepdim=True).mT
-            attended = (query @ context) / normalization
+        attended = bounded_attention(query, key, value, self.kernel)
         attended = attended.transpose(-2, -3).reshape(*energy.shape[:-1], -1)
         return F.linear(attended, self.output.weight.to(energy), self.output.bias.to(energy))
 

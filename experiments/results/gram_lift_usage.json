@@ -1,0 +1,596 @@
+{
+  "examples": 192,
+  "records": [
+    {
+      "model": "rational_torus",
+      "seed": 113,
+      "layer_logdet_bits_per_dim": {
+        "feature": 0.9274409037847362,
+        "added": 0.0,
+        "context": 0.531598607292475
+      },
+      "base_nll_bits_per_dim": 2.0531039243155838,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 4.205358284219356,
+      "individual_added_actions": []
+    },
+    {
+      "model": "spline_torus",
+      "seed": 113,
+      "layer_logdet_bits_per_dim": {
+        "feature": 1.6889342058664207,
+        "added": 0.0,
+        "context": 0.09246468707650117
+      },
+      "base_nll_bits_per_dim": 2.0630858333936204,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 3.8929808114316815,
+      "individual_added_actions": []
+    },
+    {
+      "model": "spline_torus_scalar",
+      "seed": 113,
+      "layer_logdet_bits_per_dim": {
+        "feature": 1.5832634757008601,
+        "added": 0.12099484511788877,
+        "context": 0.09298010933760632
+      },
+      "base_nll_bits_per_dim": 2.0623364465200886,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 3.8763918873447176,
+      "individual_added_actions": [
+        {
+          "mean_added_logdet_per_image": 69.28776694194777,
+          "mean_relative_added_displacement": 0.06899909883442376,
+          "learned_a": 1.2249848276830129
+        },
+        {
+          "mean_added_logdet_per_image": 6.4253417253956995,
+          "mean_relative_added_displacement": 0.008246919122499065,
+          "learned_a": 1.0229585499808902
+        },
+        {
+          "mean_added_logdet_per_image": 1.2070536636924112,
+          "mean_relative_added_displacement": 0.0015740345565436042,
+          "learned_a": 1.004448714377346
+        },
+        {
+          "mean_added_logdet_per_image": -11.168249498526407,
+          "mean_relative_added_displacement": 0.014593292082073278,
+          "learned_a": 0.9582704753702839
+        }
+      ]
+    },
+    {
+      "model": "spline_torus_singular",
+      "seed": 113,
+      "layer_logdet_bits_per_dim": {
+        "feature": 1.7579803036442214,
+        "added": -0.06895393751244215,
+        "context": 0.09144482525213354
+      },
+      "base_nll_bits_per_dim": 2.0688509443703818,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 3.8996736239674528,
+      "individual_added_actions": [
+        {
+          "mean_added_logdet_per_image": -40.50657011912125,
+          "mean_relative_added_displacement": 0.05590048917810694,
+          "learned_a": 0.8897869767554678,
+          "squared_singular_value_quantiles": [
+            1.6394325494766235,
+            8.200886726379395,
+            102.96564483642578
+          ],
+          "spectral_response_quantiles": [
+            0.6211307048797607,
+            0.8913148641586304,
+            0.9903814196586609
+          ],
+          "size_normalized_response_quantiles": [
+            0.03237462416291237,
+            0.1433699131011963,
+            0.6775587201118469
+          ]
+        },
+        {
+          "mean_added_logdet_per_image": -25.871002871695044,
+          "mean_relative_added_displacement": 0.03489666645884059,
+          "learned_a": 0.9303606073309153,
+          "squared_singular_value_quantiles": [
+            2.457124948501587,
+            11.227618217468262,
+            109.12902069091797
+          ],
+          "spectral_response_quantiles": [
+            0.7107422351837158,
+            0.9182178974151611,
+            0.9909197688102722
+          ],
+          "size_normalized_response_quantiles": [
+            0.047750916332006454,
+            0.1864197552204132,
+            0.6901264190673828
+          ]
+        },
+        {
+          "mean_added_logdet_per_image": -38.85528000264822,
+          "mean_relative_added_displacement": 0.050377653172673766,
+          "learned_a": 0.899998271181608,
+          "squared_singular_value_quantiles": [
+            3.999343156814575,
+            16.961355209350586,
+            127.2750473022461
+          ],
+          "spectral_response_quantiles": [
+            0.799973726272583,
+            0.9443249106407166,
+            0.9922042489051819
+          ],
+          "size_normalized_response_quantiles": [
+            0.07546024024486542,
+            0.2571408152580261,
+            0.7220252752304077
+          ]
+        },
+        {
+          "mean_added_logdet_per_image": 67.76139473126388,
+          "mean_relative_added_displacement": 0.09094170175617866,
+          "learned_a": 1.1945204740577968,
+          "squared_singular_value_quantiles": [
+            9.078069686889648,
+            31.80242156982422,
+            94.33726501464844
+          ],
+          "spectral_response_quantiles": [
+            0.9007746577262878,
+            0.9695144295692444,
+            0.9895108938217163
+          ],
+          "size_normalized_response_quantiles": [
+            0.15630804002285004,
+            0.3935825228691101,
+            0.6581488847732544
+          ]
+        }
+      ]
+    },
+    {
+      "model": "spline_torus_probe",
+      "seed": 113,
+      "layer_logdet_bits_per_dim": {
+        "feature": 1.6878009169530446,
+        "added": -0.016172549592425974,
+        "context": 0.12305007652634012
+      },
+      "base_nll_bits_per_dim": 2.0566796577256654,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 3.8732950848196905,
+      "individual_added_actions": [
+        {
+          "mean_added_logdet_per_image": -0.1847262166847049,
+          "mean_relative_added_displacement": 0.002173137204652192
+        },
+        {
+          "mean_added_logdet_per_image": -3.1157511537779463,
+          "mean_relative_added_displacement": 0.03646832318746246
+        },
+        {
+          "mean_added_logdet_per_image": -4.794210532957918,
+          "mean_relative_added_displacement": 0.046405190700049635
+        },
+        {
+          "mean_added_logdet_per_image": -0.6939185041048995,
+          "mean_relative_added_displacement": 0.003866021721214879
+        }
+      ]
+    },
+    {
+      "model": "spline_coupling",
+      "seed": 113,
+      "layer_logdet_bits_per_dim": {
+        "feature": 1.5476916393183935,
+        "added": 0.0,
+        "context": 0.3171933994228734
+      },
+      "base_nll_bits_per_dim": 2.06231315400439,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 3.808721986244108,
+      "individual_added_actions": []
+    },
+    {
+      "model": "rational_torus",
+      "seed": 227,
+      "layer_logdet_bits_per_dim": {
+        "feature": 0.9234879041517158,
+        "added": 0.0,
+        "context": 0.5343951943262772
+      },
+      "base_nll_bits_per_dim": 2.0549847596447313,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 4.208395532147723,
+      "individual_added_actions": []
+    },
+    {
+      "model": "spline_torus",
+      "seed": 227,
+      "layer_logdet_bits_per_dim": {
+        "feature": 1.6989493319289917,
+        "added": 0.0,
+        "context": 0.10874195509446986
+      },
+      "base_nll_bits_per_dim": 2.064675005001738,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 3.868277588959261,
+      "individual_added_actions": []
+    },
+    {
+      "model": "spline_torus_scalar",
+      "seed": 227,
+      "layer_logdet_bits_per_dim": {
+        "feature": 1.6017984235821585,
+        "added": 0.08270346236746884,
+        "context": 0.12262871342172679
+      },
+      "base_nll_bits_per_dim": 2.0486452689036407,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 3.85280854051327,
+      "individual_added_actions": [
+        {
+          "mean_added_logdet_per_image": 47.31802907459448,
+          "mean_relative_added_displacement": 0.04646602367496901,
+          "learned_a": 1.1478975097150312
+        },
+        {
+          "mean_added_logdet_per_image": 11.353300757462025,
+          "mean_relative_added_displacement": 0.013486935069507813,
+          "learned_a": 1.0383624668969584
+        },
+        {
+          "mean_added_logdet_per_image": -6.775747233145895,
+          "mean_relative_added_displacement": 0.009093582713603637,
+          "learned_a": 0.9743763830591421
+        },
+        {
+          "mean_added_logdet_per_image": -6.952255937066261,
+          "mean_relative_added_displacement": 0.00926856065470274,
+          "learned_a": 0.9733645147717689
+        }
+      ]
+    },
+    {
+      "model": "spline_torus_singular",
+      "seed": 227,
+      "layer_logdet_bits_per_dim": {
+        "feature": 1.8354880471483093,
+        "added": -0.12653865750487106,
+        "context": 0.1219530470787044
+      },
+      "base_nll_bits_per_dim": 2.0625356608076575,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 3.842927095066498,
+      "individual_added_actions": [
+        {
+          "mean_added_logdet_per_image": -57.31180586667123,
+          "mean_relative_added_displacement": 0.07835497706851087,
+          "learned_a": 0.8474789006594743,
+          "squared_singular_value_quantiles": [
+            1.7036868333816528,
+            8.190425872802734,
+            109.1614761352539
+          ],
+          "spectral_response_quantiles": [
+            0.630134642124176,
+            0.8911911249160767,
+            0.9909223914146423
+          ],
+          "size_normalized_response_quantiles": [
+            0.03360084816813469,
+            0.14321324229240417,
+            0.6901894807815552
+          ]
+        },
+        {
+          "mean_added_logdet_per_image": -43.9048016913583,
+          "mean_relative_added_displacement": 0.05925627577460205,
+          "learned_a": 0.8833364463622034,
+          "squared_singular_value_quantiles": [
+            2.1301426887512207,
+            9.815225601196289,
+            109.4404525756836
+          ],
+          "spectral_response_quantiles": [
+            0.6805257201194763,
+            0.9075377583503723,
+            0.9909453392028809
+          ],
+          "size_normalized_response_quantiles": [
+            0.04166119173169136,
+            0.16688239574432373,
+            0.690735399723053
+          ]
+        },
+        {
+          "mean_added_logdet_per_image": -36.24563632164148,
+          "mean_relative_added_displacement": 0.04725109860008237,
+          "learned_a": 0.9059424577384957,
+          "squared_singular_value_quantiles": [
+            3.8460540771484375,
+            14.664056777954102,
+            101.87068176269531
+          ],
+          "spectral_response_quantiles": [
+            0.793646514415741,
+            0.936159610748291,
+            0.9902790784835815
+          ],
+          "size_normalized_response_quantiles": [
+            0.07277845591306686,
+            0.23033493757247925,
+            0.675218403339386
+          ]
+        },
+        {
+          "mean_added_logdet_per_image": 68.69767155349894,
+          "mean_relative_added_displacement": 0.09222386028424313,
+          "learned_a": 1.1974240334278508,
+          "squared_singular_value_quantiles": [
+            9.388982772827148,
+            31.549545288085938,
+            95.2569580078125
+          ],
+          "spectral_response_quantiles": [
+            0.903744101524353,
+            0.9692776203155518,
+            0.9896110892295837
+          ],
+          "size_normalized_response_quantiles": [
+            0.16080056130886078,
+            0.39167875051498413,
+            0.6603283286094666
+          ]
+        }
+      ]
+    },
+    {
+      "model": "spline_torus_probe",
+      "seed": 227,
+      "layer_logdet_bits_per_dim": {
+        "feature": 1.742926153949276,
+        "added": -0.023233030355025233,
+        "context": 0.09133729682982596
+      },
+      "base_nll_bits_per_dim": 2.0494560118410154,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 3.849719462397923,
+      "individual_added_actions": [
+        {
+          "mean_added_logdet_per_image": -0.12024770118082995,
+          "mean_relative_added_displacement": 0.0012843370930844462
+        },
+        {
+          "mean_added_logdet_per_image": -4.15237397633989,
+          "mean_relative_added_displacement": 0.050438588488411644
+        },
+        {
+          "mean_added_logdet_per_image": -4.886715520963371,
+          "mean_relative_added_displacement": 0.047616147302731
+        },
+        {
+          "mean_added_logdet_per_image": -3.4661278388922105,
+          "mean_relative_added_displacement": 0.022394412044036704
+        }
+      ]
+    },
+    {
+      "model": "spline_coupling",
+      "seed": 227,
+      "layer_logdet_bits_per_dim": {
+        "feature": 1.4722686984041158,
+        "added": 0.0,
+        "context": 0.40747987455021445
+      },
+      "base_nll_bits_per_dim": 2.0504688505961544,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 3.7820141486228085,
+      "individual_added_actions": []
+    },
+    {
+      "model": "rational_torus",
+      "seed": 349,
+      "layer_logdet_bits_per_dim": {
+        "feature": 0.9345838466738179,
+        "added": 0.0,
+        "context": 0.5249972053134577
+      },
+      "base_nll_bits_per_dim": 2.0434907676202823,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 4.1952035866139905,
+      "individual_added_actions": []
+    },
+    {
+      "model": "spline_torus",
+      "seed": 349,
+      "layer_logdet_bits_per_dim": {
+        "feature": 1.6763304429511197,
+        "added": 0.0,
+        "context": 0.10639544153086031
+      },
+      "base_nll_bits_per_dim": 2.0520883804805563,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 3.8806563669795606,
+      "individual_added_actions": []
+    },
+    {
+      "model": "spline_torus_scalar",
+      "seed": 349,
+      "layer_logdet_bits_per_dim": {
+        "feature": 1.5743475438271055,
+        "added": 0.09798105814871869,
+        "context": 0.10664104310622911
+      },
+      "base_nll_bits_per_dim": 2.0391715971420292,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 3.87149582304096,
+      "individual_added_actions": [
+        {
+          "mean_added_logdet_per_image": 36.82251735417802,
+          "mean_relative_added_displacement": 0.03543085914786571,
+          "learned_a": 1.113144192446361
+        },
+        {
+          "mean_added_logdet_per_image": 19.953003662089614,
+          "mean_relative_added_displacement": 0.02169073180510649,
+          "learned_a": 1.0631976953444005
+        },
+        {
+          "mean_added_logdet_per_image": -7.219209602727723,
+          "mean_relative_added_displacement": 0.009779400186999106,
+          "learned_a": 0.9732315929542158
+        },
+        {
+          "mean_added_logdet_per_image": 3.6892792424465877,
+          "mean_relative_added_displacement": 0.0049242775743434915,
+          "learned_a": 1.0143987164228816
+        }
+      ]
+    },
+    {
+      "model": "spline_torus_singular",
+      "seed": 349,
+      "layer_logdet_bits_per_dim": {
+        "feature": 1.8277966938174288,
+        "added": -0.15628005420693486,
+        "context": 0.12308150136928155
+      },
+      "base_nll_bits_per_dim": 2.0358969833285228,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 3.8525927133297317,
+      "individual_added_actions": [
+        {
+          "mean_added_logdet_per_image": -65.84160714067717,
+          "mean_relative_added_displacement": 0.08937304758084498,
+          "learned_a": 0.8270028915748403,
+          "squared_singular_value_quantiles": [
+            1.6920404434204102,
+            8.405769348144531,
+            109.18624114990234
+          ],
+          "spectral_response_quantiles": [
+            0.6285344958305359,
+            0.8936822414398193,
+            0.9909244775772095
+          ],
+          "size_normalized_response_quantiles": [
+            0.03337882086634636,
+            0.1464272439479828,
+            0.6902385354042053
+          ]
+        },
+        {
+          "mean_added_logdet_per_image": -55.773136460542275,
+          "mean_relative_added_displacement": 0.07474492720512917,
+          "learned_a": 0.8540802010511038,
+          "squared_singular_value_quantiles": [
+            2.125466823577881,
+            9.906402587890625,
+            118.91869354248047
+          ],
+          "spectral_response_quantiles": [
+            0.6800478100776672,
+            0.9083107113838196,
+            0.991661012172699
+          ],
+          "size_normalized_response_quantiles": [
+            0.04157354682683945,
+            0.16817191243171692,
+            0.708191990852356
+          ]
+        },
+        {
+          "mean_added_logdet_per_image": -35.76532556705657,
+          "mean_relative_added_displacement": 0.04655516830180282,
+          "learned_a": 0.9074264947313689,
+          "squared_singular_value_quantiles": [
+            3.9399945735931396,
+            15.795528411865234,
+            115.73814392089844
+          ],
+          "spectral_response_quantiles": [
+            0.7975706458091736,
+            0.9404603242874146,
+            0.9914337992668152
+          ],
+          "size_normalized_response_quantiles": [
+            0.07442378252744675,
+            0.2437749207019806,
+            0.7025582790374756
+          ]
+        },
+        {
+          "mean_added_logdet_per_image": 72.45320727046284,
+          "mean_relative_added_displacement": 0.09756680696117011,
+          "learned_a": 1.2096181879362036,
+          "squared_singular_value_quantiles": [
+            8.608816146850586,
+            29.758121490478516,
+            91.10610961914062
+          ],
+          "spectral_response_quantiles": [
+            0.8959289193153381,
+            0.9674882888793945,
+            0.989142894744873
+          ],
+          "size_normalized_response_quantiles": [
+            0.14943574368953705,
+            0.3778419494628906,
+            0.6502639651298523
+          ]
+        }
+      ]
+    },
+    {
+      "model": "spline_torus_probe",
+      "seed": 349,
+      "layer_logdet_bits_per_dim": {
+        "feature": 1.6966255837622557,
+        "added": -0.016776227178078095,
+        "context": 0.12808911647830024
+      },
+      "base_nll_bits_per_dim": 2.0582525368370033,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 3.8616079347555097,
+      "individual_added_actions": [
+        {
+          "mean_added_logdet_per_image": -1.23496167579974,
+          "mean_relative_added_displacement": 0.013551619157339628
+        },
+        {
+          "mean_added_logdet_per_image": -3.823088036617129,
+          "mean_relative_added_displacement": 0.0451122674753203
+        },
+        {
+          "mean_added_logdet_per_image": -2.560451106315696,
+          "mean_relative_added_displacement": 0.02583594627303501
+        },
+        {
+          "mean_added_logdet_per_image": -1.498160523299114,
+          "mean_relative_added_displacement": 0.009556691953200023
+        }
+      ]
+    },
+    {
+      "model": "spline_coupling",
+      "seed": 349,
+      "layer_logdet_bits_per_dim": {
+        "feature": 1.486664411004828,
+        "added": 0.0,
+        "context": 0.35968294340480617
+      },
+      "base_nll_bits_per_dim": 2.073033422362989,
+      "preprocessing_logdet_bits_per_dim": 4.388706129019016,
+      "sample_bpd": 3.837979938934339,
+      "individual_added_actions": []
+    }
+  ]
+}

@@ -19,3 +19,9 @@ The Windows verification ran Lean 4.3.0, commit 8e5cf6466061, on 2026-12-02 and 
 ~~~
 
 The chain rule, determinant factorization, numerical implementation and expressivity results have conventional proofs and remain outside this Lean check.
+
+[SharedSummary.lean](SharedSummary.lean) checks reconstruction of a token from its initial value and all broadcast summaries in a finite stack. It also checks that equal receiver inputs and equal transcripts force equal receiver outputs. Both proofs compiled on the same Lean release, exited 0 and have no axioms. The use of Borsuk–Ulam to obtain collisions, the dimension bound and the Jacobian consequences have conventional proofs. [Theorem C1](../derivations/shared_summary_obstruction.md)
+
+~~~powershell
+lean proofs/formal/SharedSummary.lean
+~~~

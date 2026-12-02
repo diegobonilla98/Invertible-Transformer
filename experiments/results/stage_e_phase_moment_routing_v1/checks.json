@@ -1,0 +1,128 @@
+{
+  "preflight": {
+    "laplacian_vs_pair_sum_max_abs_error": 5.620504062164855e-16,
+    "probe_nll_max_discrepancy": 0.0,
+    "pointwise_oracle_likelihood_max_discrepancy": 1.2168044349891716e-13,
+    "full_jacobian_active_case": {
+      "inverse_forward_relative": 4.5380912959307784e-17,
+      "forward_inverse_independent_relative": 0.0,
+      "forward_logdet_error": 0.0,
+      "inverse_logdet_error": 0.0,
+      "inverse_jacobian_product_error": 3.7640932888638627e-16,
+      "forward_full_logdet": 20.85287926611962
+    }
+  },
+  "conditional_training_moment_diagnostics": [
+    {
+      "seed": 113,
+      "conditional_tangent_min_eigenvalue": 0.17349647035072588,
+      "conditional_true_direction_energy": 0.016707101762801196,
+      "conditional_expected_weight_sum_per_sequence": 1.8296446916723124,
+      "weighted_projected_gap_rms": 0.09555802803967624,
+      "empirical_conditional_operator_norm_difference": 0.07018203258543187,
+      "sine_bound": 1.2618038823081112,
+      "projective_angle_bound_degrees": 90.0,
+      "conditional_cross_residual": 0.002932056935432163,
+      "tangent_separation_margin": 0.016425303417060944,
+      "projective_angle_gap_bound_degrees": 77.3385386582578,
+      "conditional_smallest_eigenvector_projective_error_degrees": 0.9490953135169161,
+      "empirical_smallest_eigenvector_projective_error_degrees": 12.684874185262482,
+      "conditional_eigenvalues": [
+        0.01665854862694187,
+        0.17349816496103312,
+        0.1849664752189202,
+        0.18810853773188735,
+        0.19487076290426436,
+        0.19739310857451922,
+        0.1991990421753205,
+        0.20152092233887414
+      ],
+      "empirical_eigenvalues": [
+        0.039355604442873636,
+        0.15396721603210448,
+        0.1790815673863924,
+        0.1983008844830267,
+        0.20425963566559271,
+        0.2144326047238182,
+        0.22501912738412422,
+        0.24561555834584214
+      ],
+      "teacher_active_fraction": 0.3952365451388889,
+      "teacher_mean_gate": 0.3056879221272871
+    },
+    {
+      "seed": 227,
+      "conditional_tangent_min_eigenvalue": 0.17905526399979224,
+      "conditional_true_direction_energy": 0.017167892933058593,
+      "conditional_expected_weight_sum_per_sequence": 1.8322012050919767,
+      "weighted_projected_gap_rms": 0.09679923293723142,
+      "empirical_conditional_operator_norm_difference": 0.06973515159400212,
+      "sine_bound": 1.2449550075280331,
+      "projective_angle_bound_degrees": 90.0,
+      "conditional_cross_residual": 0.0030333017107634264,
+      "tangent_separation_margin": 0.022417067878729408,
+      "projective_angle_gap_bound_degrees": 72.87801477794358,
+      "conditional_smallest_eigenvector_projective_error_degrees": 0.9813276799394248,
+      "empirical_smallest_eigenvector_projective_error_degrees": 9.149901761599244,
+      "conditional_eigenvalues": [
+        0.017115973009493735,
+        0.17905674259642385,
+        0.18128049582253894,
+        0.18442687986784967,
+        0.19404318062308076,
+        0.19778608935683958,
+        0.19885873761322578,
+        0.20831100385488532
+      ],
+      "empirical_eigenvalues": [
+        0.037889625216882036,
+        0.15320995094173362,
+        0.17004907495455612,
+        0.17938902733320244,
+        0.19493987277692262,
+        0.2094182229453665,
+        0.22792507904030865,
+        0.26643661883768255
+      ],
+      "teacher_active_fraction": 0.3973524305555556,
+      "teacher_mean_gate": 0.3061342827039205
+    },
+    {
+      "seed": 349,
+      "conditional_tangent_min_eigenvalue": 0.17560251605483368,
+      "conditional_true_direction_energy": 0.016995732082565905,
+      "conditional_expected_weight_sum_per_sequence": 1.8065671620753327,
+      "weighted_projected_gap_rms": 0.09699355609766531,
+      "empirical_conditional_operator_norm_difference": 0.056259645522458115,
+      "sine_bound": 1.1699085479412605,
+      "projective_angle_bound_degrees": 90.0,
+      "conditional_cross_residual": 0.0028778127897763016,
+      "tangent_separation_margin": 0.04608749292735154,
+      "projective_angle_gap_bound_degrees": 52.0697059441101,
+      "conditional_smallest_eigenvector_projective_error_degrees": 0.9745539470541985,
+      "empirical_smallest_eigenvector_projective_error_degrees": 9.653875550204404,
+      "conditional_eigenvalues": [
+        0.016946804350259297,
+        0.17560685990834976,
+        0.17873552850945826,
+        0.1841078246992924,
+        0.18870103726581763,
+        0.19208268307316978,
+        0.19719652724065084,
+        0.20026095069765718
+      ],
+      "empirical_eigenvalues": [
+        -0.022676421493825184,
+        0.15937879133204302,
+        0.17786923441338653,
+        0.1866266362880216,
+        0.18907965235173252,
+        0.19730095189933347,
+        0.2119203560869742,
+        0.2426552804304315
+      ],
+      "teacher_active_fraction": 0.3928493923611111,
+      "teacher_mean_gate": 0.30162182264531634
+    }
+  ]
+}

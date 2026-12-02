@@ -1,6 +1,7 @@
 {
   "updated": "2026-12-02",
   "proof_gate": "Only proven compositions or constructions may enter the numerical frontier. Passing numerical screens cannot repair a failed proof.",
+  "scope": "Comparative leads by objective. Teacher-aligned synthetic comparisons, supervised map fitting, hardware audits and image development likelihood have distinct scopes.",
   "executable_screen": "experiments/results/discovery_v1/frontier.json",
   "later_generation_screen": "experiments/results/discovery_v2/frontier.json",
   "comparative_axes": [
@@ -31,14 +32,26 @@
     {
       "objective": "Two-endpoint angular dependence with an analytical target density",
       "candidate": "balanced_relative_edge",
-      "evidence": "experiments/results/stage_e_relative_v1/summary.json",
-      "limit": "Wrong matching eliminates the observed advantage. MNIST showed limited usefulness of this phase bias alone."
+      "evidence": "experiments/results/stage_e_inverse_quadratic_context_v1/summary.json",
+      "limit": "Softmax outperformed equal-parameter pooling and factored linear attention on both signed contextual teachers. The student and teacher share the graph and radial invariants. A fixed bounded dense row assigns at most O(1/N) weight to one key at increasing length."
     },
     {
       "objective": "Recoverable content-selected routing with subquadratic cost",
       "candidate": "sorted_relative_edge",
-      "evidence": "experiments/results/stage_e_sorted_v1/summary.json",
-      "limit": "Cold gradient training can fail. The cutoff used to sustain activation has a worst-case linear-in-length conditioning bound from below."
+      "evidence": "experiments/results/stage_e_mixed_routing_v1/summary.json",
+      "limit": "A 318-direction family-matched likelihood search selected a three-dimensional off-bank key. Cold gradient and one-hot selection failed on that teacher. The cutoff used to sustain activation has a worst-case linear-in-length conditioning bound from below."
+    },
+    {
+      "objective": "Observable phase-moment initialization for a higher-dimensional sorted key",
+      "candidate": "sorted_relative_edge",
+      "evidence": "experiments/results/stage_e_phase_moment_routing_v1/summary.json",
+      "limit": "An eight-dimensional matched synthetic teacher supports lower likelihood error relative to equally budgeted random refinement. Less than half the directed edges were recovered at length 24. The estimate uses a phase signal and tangent separation specific to the teacher class."
+    },
+    {
+      "objective": "Logarithmic-depth global phase connectivity with fixed-match stability",
+      "candidate": "butterfly_relative_edge",
+      "evidence": "experiments/results/stage_e_butterfly_density_v1/summary.json",
+      "limit": "The graph-matched teacher gives a known routing advantage, supported by adjacent ancestry and equivariance-based KL bounds for the stated controls. The aligned witness has geometric condition-number growth in depth, and fixed-radius winding excludes uniform approximation of phase permutations."
     },
     {
       "objective": "Content and amplitude exchange in one bounded exact action",
@@ -47,15 +60,81 @@
       "limit": "Pair-total conditioning loses remote angular information; alternating charts are necessary for broader density modelling."
     },
     {
-      "objective": "Best controlled public density fit among directly invertible contextual candidates",
+      "objective": "Best reported MNIST and preregistered Fashion-MNIST test fit among tested directly invertible contextual candidates",
       "candidate": "spectral_torus",
       "evidence": "experiments/results/stage_d_mnist_spectral_v1/summary.json",
-      "limit": "Still behind original matched attention coupling. The independent Fashion-MNIST confirmation also favours coupling; learned mode orientation did not improve the pilot."
+      "limit": "Coupling scored lower in both published-split comparisons. Learned mode orientation did not improve the Fashion-MNIST test pilot. The spline-shell development comparison uses a different partition."
     },
     {
-      "objective": "Best pilot density fit",
+      "objective": "Bounded spectrum-changing transport with selectable matrix backend",
+      "candidate": "bounded_singular_value",
+      "evidence": "experiments/results/gram_spectral_precision.json",
+      "limit": "The faster nominal small-width Gram eigensolver can lose determinant accuracy under ill-resolved FP32 spectra. Equal-parameter scalar control matched exploratory image development likelihood within the observed variation."
+    },
+    {
+      "objective": "Linear-work anisotropic change of feature-Gram shape",
+      "candidate": "moving_gram_rank_one",
+      "evidence": "experiments/results/gram_adaptive_checks.json",
+      "limit": "Fixed-gain reachability covers Grams on one fixed feature range, with no bound on layer count. Token column and feature row spans are conserved. Initial exploratory image development benefit was small relative to the spline-shell gain."
+    },
+    {
+      "objective": "Explicit linear-work common motion of a two-dimensional probe span",
+      "candidate": "moving_gram_rank_two",
+      "evidence": "experiments/results/gram_span_checks.json",
+      "limit": "This primitive uses one gain and weakens near probe rank loss. Two sequential weighted rank-one probes are a separate parameterization under development."
+    },
+    {
+      "objective": "Recoverable noncausal attention with an anisotropic Gram change",
+      "candidate": "directional_moving_gram",
+      "evidence": "experiments/results/stage_b_directional_gram_v1/summary.json",
+      "limit": "Supervised teacher-aligned map recovery at two lengths. Attention selects one pooled gain per probe, and public density benefit remains unverified."
+    },
+    {
+      "objective": "Independent moving fibre coefficients and feature range changes with parallel scalar inverses",
+      "candidate": "moving_fibre_spline",
+      "evidence": "experiments/results/moving_fibre_spline_checks.json",
+      "limit": "Preserves token column span. Extreme ambient rounding can invalidate logdet closure even when relative reconstruction is exact at the available precision. Development density comparison remains in progress."
+    },
+    {
+      "objective": "Strong shared pointwise shell and feature-shape control",
+      "candidate": "spline_feature_shell",
+      "evidence": "experiments/results/stage_d_gram_lift_v1/summary.json",
+      "limit": "Accounted for the dominant improvement to the contextual stack in the initial held-out development comparison. The spline-coupling control still fits better on that split, and the development variants have no official test comparison."
+    },
+    {
+      "objective": "Active-route recovery from unlabeled sequences in a mixed eight-dimensional chart",
+      "candidate": "sorted_relative_edge",
+      "evidence": "experiments/results/stage_e_phase_contrast_routing_v1/summary.json",
+      "limit": "Cubic phase moments and smooth projection contrast improved length transfer in a fresh-seed family-matched study. Recovering a shared unknown graph on arbitrary data remains open."
+    },
+    {
+      "objective": "Full-rank noncausal value exchange at linear cost over a fixed matching",
+      "candidate": "paired_token_rotation",
+      "evidence": "experiments/results/stage_b_paired_token_rotation_v1/summary.json",
+      "limit": "The quarter-turn transfers every source degree of freedom in one step. The teacher graph is supplied, the layer preserves the isotropic Gaussian, and the gain from contextual angles transfers inconsistently across lengths."
+    },
+    {
+      "objective": "Feature-specific attendable moving-fibre volumes with exact inverse",
+      "candidate": "contextual_moving_fibre_spline",
+      "evidence": "experiments/results/contextual_moving_fibre_spline_checks.json",
+      "limit": "Marked numerical effects from varying queries with the mean fixed. Each fibre updates a single moving direction, with finite-precision extreme-amplitude limitations and no reported density gain."
+    },
+    {
+      "objective": "Parallel independent group fibres with volume change and one globally recoverable context",
+      "candidate": "grouped_moving_fibre_spline",
+      "evidence": "experiments/results/stage_b_grouped_fibre_v1/summary.json",
+      "limit": "Aggregate mean-query gains did not imply recovery of a controlled remote causal response. Rational-quadratic spline slopes admitted severe pointwise adversaries."
+    },
+    {
+      "objective": "Directly capped scalar slopes for grouped contextual fibres",
+      "candidate": "grouped_bounded_quadratic_fibre",
+      "evidence": "experiments/results/grouped_quadratic_fibre_checks.json",
+      "limit": "Matched adversarial search yielded much smaller observed condition numbers. The bound is on constituent scalar slopes and scoped ambient derivatives. Deep trained stacks require separate evaluation."
+    },
+    {
+      "objective": "Best fit in the initial exploratory Fashion-MNIST development comparison",
       "candidate": "attention_coupling_baseline",
-      "evidence": "experiments/results/stage_bc_pilot_v1/summary.json",
+      "evidence": "experiments/results/stage_d_gram_lift_v1/summary.json",
       "limit": "Uses a preserved feature partition per layer."
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "scope": "Research candidate definitions and lineage. Per-generation executable records live in experiments/results/discovery_v1.",
+  "scope": "Research candidate definitions and lineage. Per-generation executable records live in experiments/results/discovery_v1 and experiments/results/discovery_v2. Evidence may be a proof audit or a controlled model comparison.",
   "candidates": [
     {
       "id": "exponential_seed",
@@ -76,7 +76,8 @@
       "invariants": ["radius of each feature pair at both endpoints"],
       "proof": "proofs/derivations/edge.md",
       "evidence": "experiments/results/stage_e_relative_v1/summary.json",
-      "decision": "Strong synthetic matched phase model. Relative-phase marginal changes and both endpoints move. Wrong route or feature mapping removes the gain."
+      "related_evidence": ["experiments/results/stage_e_context_v1/summary.json", "experiments/results/stage_e_inverse_quadratic_context_v1/summary.json"],
+      "decision": "Strong synthetic matched phase model. Relative-phase marginal changes and both endpoints move. At equal parameter count, pair-specific softmax conditioning beat pooling and factored linear attention on both the original signed teacher and a second inverse-quadratic teacher. The controls share the teacher's graph."
     },
     {
       "id": "sorted_relative_edge",
@@ -86,8 +87,20 @@
       "inverse": "Recompute invariant keys, gates and edge descriptors, then reverse rotations",
       "invariants": ["radius of each complex feature pair", "learned scalar route key within each head"],
       "proof": "proofs/derivations/sorted_routing.md",
-      "evidence": "experiments/results/stage_e_sorted_v1/summary.json",
-      "decision": "Trainable from non-oracle initialization in two of three seeds; all finite-key selections worked. Uniform-in-length conditioning fails for the tested cutoff scaling."
+      "evidence": "experiments/results/stage_e_mixed_routing_v1/summary.json",
+      "related_evidence": ["experiments/results/stage_e_sorted_v1/summary.json", "experiments/results/stage_e_heads_v1/summary.json", "experiments/results/stage_e_phase_moment_routing_v1/summary.json"],
+      "decision": "On the matched three-dimensional teacher, likelihood search recovered a signed off-bank key and freezing it gave directed recall 0.9951 at length 12 and 0.9913 at length 24. On a distinct eight-dimensional teacher, phase-moment initialization and refinement improved on the equal-budget random search but recovered fewer than half the directed edges at length 24. Search cost, out-of-family applicability and the proven length-dependent conditioning remain limitations."
+    },
+    {
+      "id": "butterfly_relative_edge",
+      "parent": "balanced_relative_edge",
+      "source": "src/candidates/edge.py",
+      "definition": "Compose balanced relative-phase actions on static partial-XOR matchings with adjacent completion of the unused interval",
+      "inverse": "Recompute the current stage's invariant radii and controller, negate the edge actions, and reverse stage order",
+      "invariants": ["radius of each feature pair at every token", "identity winding of each phase coordinate on a fixed-radius torus"],
+      "proof": "proofs/derivations/butterfly.md",
+      "evidence": "experiments/results/stage_e_butterfly_density_v1/summary.json",
+      "decision": "Logarithmic-depth global temporal phase paths for arbitrary lengths, with no sort-gap sensitivity within a stage. The graph-matched synthetic fit beat reordered, adjacent and sorted controls across three seeds at held-out lengths 16 and 32. The matched schedule is supplied, depth can amplify distortion, and fixed-radius stacks cannot uniformly approximate even a phase permutation."
     },
     {
       "id": "complementary_radial",
@@ -131,7 +144,106 @@
       "invariants": ["rank", "column and row spans", "singular subspaces"],
       "proof": "proofs/derivations/singular_value_transport.md",
       "evidence": "experiments/results/singular_value_transport_checks.json",
-      "decision": "Proven shape-changing Gram lift with a stable full logdet and first-order analytic VJP at repeated spectra. CPU checked; density and GPU cost remain open."
+      "decision": "Proven shape-changing Gram lift with an exact full logdet and first-order analytic VJP at repeated spectra. Nominal CUDA benchmarks favor the feature Gram backend on tested small-width shapes, with adversarial FP32 determinant errors at ill-resolved spectra. The completed Fashion-MNIST development pilot showed a small inconclusive change relative to an equal-parameter scalar control."
+    },
+    {
+      "id": "moving_gram_rank_one",
+      "parent": "recoverable_action",
+      "source": "src/candidates/gram_adaptive.py",
+      "definition": "Bounded signed rank-one Gram update from a learned feature probe Xv, with optional weighting of invariant residual energy",
+      "inverse": "Recover the probe direction from the output and solve the scalar quadratic for its original active energy scale",
+      "invariants": ["matrix rank", "token column span", "feature row span", "probe direction on its nonzero stratum", "orthogonal residual"],
+      "proof": "proofs/derivations/gram_adaptive.md",
+      "evidence": "experiments/results/gram_adaptive_checks.json",
+      "decision": "Retain as a linear-work Gram lift with dimension-independent real-arithmetic bounds for the fixed-gain unweighted map. Finite compositions can reach all positive Gram forms on a fixed feature range, with no depth bound. A small exploratory Fashion-MNIST development improvement on the spline baseline did not close the gap to spline coupling."
+    },
+    {
+      "id": "moving_gram_rank_two",
+      "parent": "moving_gram_rank_one",
+      "source": "src/candidates/gram_span.py",
+      "definition": "One bounded area-dependent scale acts on the moving span of two feature probes, with an adjugate formula at rank loss",
+      "inverse": "Recover the span scaling by the explicit monotone real cubic branch, then apply the inverse correction",
+      "invariants": ["matrix rank", "token column span", "feature row span", "probe subspace and relative probe directions", "orthogonal residual"],
+      "proof": "proofs/derivations/gram_span.md",
+      "evidence": "experiments/results/gram_span_checks.json",
+      "decision": "Retain as an exact multimode extension with linear work at fixed probe rank. One gain acts on the whole probe span, and area gating attenuates near probe rank loss. No density or timing advantage over sequential rank-one probes is established."
+    },
+    {
+      "id": "directional_moving_gram",
+      "parent": "moving_gram_rank_one",
+      "source": "src/candidates/directional_gram.py",
+      "definition": "Noncausal Q/K attention on a recoverable normalized probe direction produces a bounded scalar gain for the moving Gram action",
+      "inverse": "Recompute the direction-dependent gain from the output and apply the same rank-one quadratic recovery",
+      "invariants": ["matrix rank", "token column span", "feature row span", "probe direction on its nonzero stratum", "orthogonal residual"],
+      "proof": "proofs/derivations/directional_gram.md",
+      "evidence": "experiments/results/stage_b_directional_gram_v1/summary.json",
+      "decision": "Retain as a Gram-changing directional attention primitive with exact determinant cancellation through its conditioner. Softmax reduced held-out relative displacement MSE versus pooling and factored linear attention on the supervised teacher. A single moving direction still receives one pooled scalar, and density benefit is under development."
+    },
+    {
+      "id": "moving_fibre_spline",
+      "parent": "moving_gram_rank_one",
+      "source": "src/candidates/moving_fibre_spline.py",
+      "definition": "Warp a feature probe's positive radius and independently spline-transform companion coefficients in its moving token direction",
+      "inverse": "Recover the probe direction and orthogonal companion residuals, invert the radial quadratic, then invert the companion splines in parallel",
+      "invariants": ["matrix rank", "token column span", "probe direction on its nonzero stratum", "orthogonal companion residuals"],
+      "proof": "proofs/derivations/moving_fibre_spline.md",
+      "evidence": "experiments/results/moving_fibre_spline_checks.json",
+      "decision": "Retain as an explicit feature-Gram transport that can change the feature row span at rank-deficient inputs. A large-scale cancellation witness preserves rounded entries while losing forward-inverse logdet closure. Density benefit is under development."
+    },
+    {
+      "id": "spline_feature_shell",
+      "parent": null,
+      "source": "src/architectures/spline_transport.py",
+      "definition": "Shared tokenwise feature Cayley rotation and bounded affine map followed by per-feature monotone rational-quadratic splines with unit-slope identity tails",
+      "inverse": "Invert the monotone spline with its within-bin quadratic before undoing the affine map and Cayley rotation",
+      "invariants": [],
+      "proof": "proofs/derivations/moving_fibre_spline.md",
+      "evidence": "experiments/results/stage_d_gram_lift_v1/summary.json",
+      "decision": "Retain as an established scalar-spline control and trainable shell for contextual models. This replacement gave the largest observed improvement to the contextual stack in the initial exploratory Fashion-MNIST development comparison. It is also the common feature shell in the coupling comparison."
+    },
+    {
+      "id": "paired_token_rotation",
+      "parent": "butterfly_relative_edge",
+      "source": "src/candidates/paired_token_rotation.py",
+      "definition": "Pairwise row rotations with distinct group angles selected by global noncausal attention over invariant pair Gram descriptors",
+      "inverse": "Recompute all angles from output invariant pair descriptors and negate them",
+      "invariants": ["pair/head feature Gram within each layer", "headwise global feature Gram across a fixed-grouping stack"],
+      "proof": "proofs/derivations/paired_token_rotation.md",
+      "evidence": "experiments/results/stage_b_paired_token_rotation_v1/summary.json",
+      "decision": "Retain as an exact full-rank value exchange with zero logdet beyond shared-summary bottlenecks. Contextual accuracy improved on the supplied 16-token graph, with mixed gains on transfer and no learned graph result."
+    },
+    {
+      "id": "contextual_moving_fibre_spline",
+      "parent": "moving_fibre_spline",
+      "source": "src/candidates/contextual_moving_fibre_spline.py",
+      "definition": "Read invariant tail-damped residuals and unit probe tokens using noncausal multihead attention to choose companion spline tables",
+      "inverse": "Recover the probe direction, residuals and tail coordinates, recover the original radius algebraically and invert all splines",
+      "invariants": ["matrix rank", "token column span", "probe direction on its nonzero stratum", "orthogonal residuals", "squared distance of inactive coefficients to the spline support"],
+      "proof": "proofs/derivations/contextual_moving_fibre_spline.md",
+      "evidence": "experiments/results/contextual_moving_fibre_spline_checks.json",
+      "decision": "Retain for feature-specific global context with a direct inverse, full determinant and input-uniform bounds. Communication still acts along one moving direction and density gains are open."
+    },
+    {
+      "id": "grouped_moving_fibre_spline",
+      "parent": "contextual_moving_fibre_spline",
+      "source": "src/candidates/grouped_moving_fibre_spline.py",
+      "definition": "Independent moving directions on fixed groups use noncausal recoverable signatures for local companion spline tables",
+      "inverse": "Recover all original radial probes in parallel, rebuild contextual tables from damped signatures, invert each active scalar spline",
+      "invariants": ["rank and token column span within each group", "group probe directions", "orthogonal residuals", "squared distance of inactive coefficients to the spline support"],
+      "proof": "proofs/derivations/grouped_moving_fibre_spline.md",
+      "evidence": "experiments/results/stage_b_grouped_fibre_v1/summary.json",
+      "decision": "Group-specific queries improve aggregate supervised map and determinant errors on the isolated teacher. The full model failed its controlled remote intervention. Joint input and parameter search found large rational-quadratic conditioning."
+    },
+    {
+      "id": "grouped_bounded_quadratic_fibre",
+      "parent": "grouped_moving_fibre_spline",
+      "source": "src/candidates/grouped_quadratic_fibre.py",
+      "definition": "Integrate bounded, centered linearly interpolated derivative tables in each recovered group fibre",
+      "inverse": "Use the same grouped context and invert each monotone quadratic on its explicitly determined interval",
+      "invariants": ["rank and token column span within each group", "group probe directions", "orthogonal residuals", "identity-tail coordinates"],
+      "proof": "proofs/derivations/grouped_quadratic_fibre.md",
+      "evidence": "experiments/results/stage_b_grouped_quadratic_v1/summary.json",
+      "decision": "Retain as a tighter slope-bounded fibre. It substantially lowers observed adversarial distortion and improves aggregate synthetic fit over RQS under the matched-size protocol. The remote intervention remains unsuccessful and real sequence quality is open."
     },
     {
       "id": "arithmetic_head_average",

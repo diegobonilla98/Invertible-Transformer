@@ -1,0 +1,260 @@
+{
+  "static": {
+    "parameters": 575,
+    "training_seconds_mean": 1.777161400001205,
+    "test": {
+      "forward_mse_relative_identity": {
+        "mean": 1.0097155968348186,
+        "sample_sd": 0.012059112498674675
+      },
+      "independent_inverse_mse_relative_identity": {
+        "mean": 1.0112636884053547,
+        "sample_sd": 0.010185220193202121
+      },
+      "forward_logdet_rmse_per_token": {
+        "mean": 0.022095830490191776,
+        "sample_sd": 0.0005836931760525025
+      },
+      "inverse_logdet_rmse_per_token": {
+        "mean": 0.02390749566257,
+        "sample_sd": 0.0005265752835255293
+      },
+      "teacher_logdet_rms_per_token": {
+        "mean": 0.022113021463155746,
+        "sample_sd": 0.0009471776734447584
+      },
+      "forward_inverse_max_relative": {
+        "mean": 1.0641076168364331e-07,
+        "sample_sd": 6.010347890988975e-09
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 1.176214491730813e-07,
+        "sample_sd": 2.0062668860727166e-08
+      },
+      "logdet_closure_max": {
+        "mean": 5.885958671569824e-07,
+        "sample_sd": 1.2077067105060314e-07
+      }
+    },
+    "double_length": {
+      "forward_mse_relative_identity": {
+        "mean": 1.0088050365447998,
+        "sample_sd": 0.00980375259750373
+      },
+      "independent_inverse_mse_relative_identity": {
+        "mean": 1.0086923638979595,
+        "sample_sd": 0.012845620028034233
+      },
+      "forward_logdet_rmse_per_token": {
+        "mean": 0.01565086996803681,
+        "sample_sd": 0.00016771361710670482
+      },
+      "inverse_logdet_rmse_per_token": {
+        "mean": 0.017763371268908184,
+        "sample_sd": 0.0004846033881011824
+      },
+      "teacher_logdet_rms_per_token": {
+        "mean": 0.015871538780629635,
+        "sample_sd": 0.00030670843092517113
+      },
+      "forward_inverse_max_relative": {
+        "mean": 8.125087447297119e-08,
+        "sample_sd": 1.2607917712069777e-08
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 8.967457887365526e-08,
+        "sample_sd": 1.7144800055456512e-08
+      },
+      "logdet_closure_max": {
+        "mean": 6.506840387980143e-07,
+        "sample_sd": 7.350568268174301e-08
+      }
+    },
+    "intervention": {
+      "teacher_remote_delta_rms": {
+        "mean": 0.016139947188397247,
+        "sample_sd": 0.001598176377849264
+      },
+      "model_remote_delta_rms": {
+        "mean": 0.0,
+        "sample_sd": 0.0
+      },
+      "remote_delta_error_relative_identity": {
+        "mean": 1.0,
+        "sample_sd": 0.0
+      }
+    }
+  },
+  "mean_query": {
+    "parameters": 575,
+    "training_seconds_mean": 2.8338027666686685,
+    "test": {
+      "forward_mse_relative_identity": {
+        "mean": 0.3660408655802409,
+        "sample_sd": 0.019400092322677493
+      },
+      "independent_inverse_mse_relative_identity": {
+        "mean": 0.36631980538368225,
+        "sample_sd": 0.022949328263485766
+      },
+      "forward_logdet_rmse_per_token": {
+        "mean": 0.014162217266857624,
+        "sample_sd": 0.0005990265407489302
+      },
+      "inverse_logdet_rmse_per_token": {
+        "mean": 0.013929964353640875,
+        "sample_sd": 0.00023059757661320833
+      },
+      "teacher_logdet_rms_per_token": {
+        "mean": 0.022113021463155746,
+        "sample_sd": 0.0009471776734447584
+      },
+      "forward_inverse_max_relative": {
+        "mean": 1.46787551595177e-07,
+        "sample_sd": 1.4339136904251072e-08
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 1.54178313967653e-07,
+        "sample_sd": 9.792504416003018e-09
+      },
+      "logdet_closure_max": {
+        "mean": 1.1598070462544758e-06,
+        "sample_sd": 2.0162506396367941e-07
+      }
+    },
+    "double_length": {
+      "forward_mse_relative_identity": {
+        "mean": 0.4071895480155945,
+        "sample_sd": 0.01459425030276054
+      },
+      "independent_inverse_mse_relative_identity": {
+        "mean": 0.4296560486157735,
+        "sample_sd": 0.005454956063885148
+      },
+      "forward_logdet_rmse_per_token": {
+        "mean": 0.010282845546801886,
+        "sample_sd": 0.0002789102804961566
+      },
+      "inverse_logdet_rmse_per_token": {
+        "mean": 0.010807632468640804,
+        "sample_sd": 0.0005876838596494003
+      },
+      "teacher_logdet_rms_per_token": {
+        "mean": 0.015871538780629635,
+        "sample_sd": 0.00030670843092517113
+      },
+      "forward_inverse_max_relative": {
+        "mean": 1.2609451734609442e-07,
+        "sample_sd": 1.9057641480335638e-08
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 1.2035567683218082e-07,
+        "sample_sd": 4.277553978808901e-09
+      },
+      "logdet_closure_max": {
+        "mean": 1.5248854955037434e-06,
+        "sample_sd": 1.8868267449957707e-07
+      }
+    },
+    "intervention": {
+      "teacher_remote_delta_rms": {
+        "mean": 0.016139947188397247,
+        "sample_sd": 0.001598176377849264
+      },
+      "model_remote_delta_rms": {
+        "mean": 0.044212485353151955,
+        "sample_sd": 0.0013313429093967301
+      },
+      "remote_delta_error_relative_identity": {
+        "mean": 6.964358329772949,
+        "sample_sd": 3.3751364643342376
+      }
+    }
+  },
+  "full": {
+    "parameters": 575,
+    "training_seconds_mean": 2.9238722333345017,
+    "test": {
+      "forward_mse_relative_identity": {
+        "mean": 0.34830323855082196,
+        "sample_sd": 0.01742645529086003
+      },
+      "independent_inverse_mse_relative_identity": {
+        "mean": 0.34869061907132465,
+        "sample_sd": 0.021684512993096556
+      },
+      "forward_logdet_rmse_per_token": {
+        "mean": 0.013856728871663412,
+        "sample_sd": 0.0005534026647117037
+      },
+      "inverse_logdet_rmse_per_token": {
+        "mean": 0.01359937060624361,
+        "sample_sd": 0.00022897158417835664
+      },
+      "teacher_logdet_rms_per_token": {
+        "mean": 0.022113021463155746,
+        "sample_sd": 0.0009471776734447584
+      },
+      "forward_inverse_max_relative": {
+        "mean": 1.597014526547961e-07,
+        "sample_sd": 2.1376683314713856e-08
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 1.5677700086295468e-07,
+        "sample_sd": 3.431823275779182e-08
+      },
+      "logdet_closure_max": {
+        "mean": 1.062949498494466e-06,
+        "sample_sd": 1.2673289400511059e-07
+      }
+    },
+    "double_length": {
+      "forward_mse_relative_identity": {
+        "mean": 0.38648455341657,
+        "sample_sd": 0.01426568870174736
+      },
+      "independent_inverse_mse_relative_identity": {
+        "mean": 0.40784164269765216,
+        "sample_sd": 0.005780934215713857
+      },
+      "forward_logdet_rmse_per_token": {
+        "mean": 0.010044743306934834,
+        "sample_sd": 0.00026075784514883413
+      },
+      "inverse_logdet_rmse_per_token": {
+        "mean": 0.010560480567316214,
+        "sample_sd": 0.0005819674667206821
+      },
+      "teacher_logdet_rms_per_token": {
+        "mean": 0.015871538780629635,
+        "sample_sd": 0.00030670843092517113
+      },
+      "forward_inverse_max_relative": {
+        "mean": 1.2458432271008255e-07,
+        "sample_sd": 8.316448638331213e-09
+      },
+      "independent_inverse_forward_max_relative": {
+        "mean": 1.0765865236332199e-07,
+        "sample_sd": 1.491731341075105e-08
+      },
+      "logdet_closure_max": {
+        "mean": 1.5522042910257976e-06,
+        "sample_sd": 2.61549693240093e-07
+      }
+    },
+    "intervention": {
+      "teacher_remote_delta_rms": {
+        "mean": 0.016139947188397247,
+        "sample_sd": 0.001598176377849264
+      },
+      "model_remote_delta_rms": {
+        "mean": 0.04360665753483772,
+        "sample_sd": 0.0012563231243800906
+      },
+      "remote_delta_error_relative_identity": {
+        "mean": 6.733726342519124,
+        "sample_sd": 3.2745212502378385
+      }
+    }
+  }
+}

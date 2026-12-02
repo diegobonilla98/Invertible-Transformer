@@ -1,0 +1,15 @@
+# Average error through a stable finite transcript
+
+The [source and receiver setup](shared_summary_obstruction.md) also gives an average error estimate if the individual encoding and decoding are quantitatively stable. Fix receiver and remaining data and write the receiver output as \(h(s(b))\), \(b\in B^m(a)\), where \(B^m(a)\) denotes the Euclidean radius-\(a\) ball. Assume the transcript \(s\) maps to \(\mathbb R^K\) and is \(L_s\)-Lipschitz on the ball, and \(h\) is \(L_h\)-Lipschitz on its attainable transcript set. Let \(G=L_s L_h\), and let \(B\) be uniformly distributed on \(B^m(a)\). For \(\epsilon>0\),
+
+\[
+\mathbb P\big(\|h(s(B))+B\|\le\epsilon\big)
+\le
+\min\left(1,\ (1+2Ga/\epsilon)^K(2\epsilon/a)^m\right).
+\]
+
+Take a maximal \(\epsilon/L_h\)-separated set in the attainable transcripts. It covers that set. Disjoint balls of radius \(\epsilon/(2L_h)\) around the centers lie inside the ball of radius \(L_s a+\epsilon/(2L_h)\) around \(s(0)\). Comparing volumes bounds the number of centers by \((1+2Ga/\epsilon)^K\). Constant encoder or decoder gives one center directly. Whenever decoding is within \(\epsilon\) of \(-b\), an output associated with some center is within \(2\epsilon\) of \(-b\). Each such event has probability at most \((2\epsilon/a)^m\) by a ratio of ball volumes. Apply a union bound. This uses the metric entropy technique behind stable manifold and Lipschitz widths. [Optimal Stable Nonlinear Approximation](https://arxiv.org/abs/2009.09907) · [Lipschitz Widths](https://arxiv.org/abs/2111.01341)
+
+For any \(0<c<1/2\), if \(K\log(1+2G/c)=o(m)\) then the chance of receiver error below \(ca\) decays exponentially in \(m\). The expected squared error is at least \(c^2a^2\) times the complement probability. With \(a=\sqrt m\) this gives a constant per-coordinate MSE floor asymptotically. The conclusion assumes a stable encoder and a stable decoder in the stated transcript coordinates, which is stronger than a Lipschitz bound on their composition alone.
+
+Without a uniform bound on the component Lipschitz constants, dimension alone does not give a positive universal receiver MSE floor. Subdivide the ball into small cells, trim their boundaries to disjoint compact cores with probability arbitrarily close to one, and choose one representative in each core. A smooth scalar summary can take distinct assigned values on the finite cores via bumps with disjoint supports. A smooth decoder can take the negative representative at each assigned value and stay within the radius-\(a\) ball between them, using smooth transitions along line segments. On the cores the squared error is at most the squared cell diameter. On the remainder it is bounded by \(4a^2\). Both contributions can tend to zero despite a one-dimensional transcript. The receiver map embeds in the volume-preserving smooth triangular bijection \((x_A,b)\mapsto(x_A+h(s(b)),b)\). The construction concerns receiver error when \(x_A=0\). The complete map still fails the uniform exchange, and the coordinate stability constants may grow without bound. No density or likelihood lower bound follows for arbitrary flows from this receiver error estimate.
