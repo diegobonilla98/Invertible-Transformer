@@ -110,8 +110,11 @@ def run(config, output, factory):
     rows = [json.loads(line) for line in results.read_text(encoding="utf-8").splitlines()] if results.exists() else []
     completed = {(row["model"], row["seed"]) for row in rows}
     with results.open("a", encoding="utf-8", buffering=1) as log:
-        for seed in settings["seeds"]:
-            for name in settings["models"]:
+        for index, seed in enumerate(settings["seeds"]):
+            names = settings["models"]
+            if settings.get("alternate_model_order") and index % 2:
+                names = reversed(names)
+            for name in names:
                 if (name, seed) in completed:
                     continue
                 row = fit(name, seed, train, development, mean, standard, device, model_factory=factory,

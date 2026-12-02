@@ -153,6 +153,7 @@ def fit(name, seed, train, test, mean, standard, device, model_factory=make_mode
         torch.cuda.synchronize()
     started = time.perf_counter()
     losses = []
+    wall_time = settings.get("wall_time_seconds")
     for step in range(settings["steps"]):
         indices = torch.randint(len(train), (settings["batch_size"],), generator=random, device=device)
         x, preprocessing_ld = preprocess(train[indices], random, mean, standard)
@@ -165,6 +166,11 @@ def fit(name, seed, train, test, mean, standard, device, model_factory=make_mode
         if step % 50 == 49:
             bpd = 8 + (loss.detach() - preprocessing_ld.mean() / 784) / math.log(2)
             losses.append(float(bpd))
+        if wall_time is not None and (step + 1) % 10 == 0:
+            if device == "cuda":
+                torch.cuda.synchronize()
+            if time.perf_counter() - started >= wall_time:
+                break
     if device == "cuda":
         torch.cuda.synchronize()
     elapsed = time.perf_counter() - started
@@ -174,11 +180,14 @@ def fit(name, seed, train, test, mean, standard, device, model_factory=make_mode
     checkpoint = results_folder / f"{name}_{seed}.pt"
     torch.save({"model": model.state_dict(), "logit_mean": mean.cpu(), "logit_std": standard.cpu(),
                 "config": settings, "seed": seed, "name": name}, checkpoint)
-    return {
+    result = {
         "model": name, "seed": seed, "training_seconds": elapsed,
         "parameters": sum(parameter.numel() for parameter in model.parameters()),
         "batch_bpd_every_50_steps": losses, "test": measurement,
     }
+    if wall_time is not None:
+        result["completed_updates"] = step + 1
+    return result
 
 
 def main():
