@@ -5,13 +5,13 @@ import torch
 from src.evaluators.synthetic import gaussian_log_density
 
 
-def flow_objective(model, inputs, dimension):
+def flow_objective(model, inputs, dimension, density=gaussian_log_density):
     transformed, logdet = model(inputs)
-    return -(gaussian_log_density(transformed) + logdet).mean() / dimension
+    return -(density(transformed) + logdet).mean() / dimension
 
 
-def apply_training_update(model, optimizer, inputs, dimension):
-    loss = flow_objective(model, inputs, dimension)
+def apply_training_update(model, optimizer, inputs, dimension, density=gaussian_log_density):
+    loss = flow_objective(model, inputs, dimension, density)
     loss.backward()
     torch.nn.utils.clip_grad_norm_(model.parameters(), 8)
     optimizer.step()
@@ -19,7 +19,7 @@ def apply_training_update(model, optimizer, inputs, dimension):
 
 
 class CapturedFlowUpdate:
-    def __init__(self, model, template, lr, weight_decay, dimension):
+    def __init__(self, model, template, lr, weight_decay, dimension, density=gaussian_log_density):
         if not template.is_cuda:
             raise ValueError("fixed-shape training capture requires CUDA inputs")
         torch.cuda.synchronize(template.device)
@@ -33,7 +33,7 @@ class CapturedFlowUpdate:
         with torch.cuda.stream(stream):
             for _ in range(3):
                 optimizer.zero_grad(set_to_none=True)
-                apply_training_update(model, optimizer, inputs, dimension)
+                apply_training_update(model, optimizer, inputs, dimension, density)
         current.wait_stream(stream)
         with torch.no_grad():
             for parameter, initial in zip(model.parameters(), snapshots):
@@ -44,7 +44,7 @@ class CapturedFlowUpdate:
         optimizer.zero_grad(set_to_none=True)
         self.graph = torch.cuda.CUDAGraph()
         with torch.cuda.graph(self.graph, stream=stream):
-            self.loss = apply_training_update(model, optimizer, inputs, dimension)
+            self.loss = apply_training_update(model, optimizer, inputs, dimension, density)
         self.inputs = inputs
         self.optimizer = optimizer
         torch.cuda.synchronize(template.device)
