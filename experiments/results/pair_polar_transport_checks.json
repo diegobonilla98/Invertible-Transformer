@@ -1,0 +1,126 @@
+{
+  "configuration": {
+    "seed": 13217,
+    "threads": 2,
+    "inner": [
+      0.65,
+      0.65,
+      0.6
+    ],
+    "outer": [
+      1.5,
+      1.5,
+      1.5
+    ],
+    "witness_eps": 0.15,
+    "witness_correlation": 0.23,
+    "attention_width": 6
+  },
+  "cases": {
+    "repeated_gram": {
+      "inverse_forward_relative": 2.7196303853114773e-16,
+      "forward_inverse_independent_relative": 2.0579628468656595e-16,
+      "forward_logdet_error": 8.881784197001252e-16,
+      "inverse_logdet_error": 1.3322676295501878e-15,
+      "inverse_jacobian_product_error": 3.3393435368563417e-16,
+      "condition": 1.2059234939765178
+    },
+    "guard_transition": {
+      "inverse_forward_relative": 4.737904769257861e-16,
+      "forward_inverse_independent_relative": 2.7217437895435155e-16,
+      "forward_logdet_error": 1.9984014443252818e-15,
+      "inverse_logdet_error": 1.3322676295501878e-15,
+      "inverse_jacobian_product_error": 4.587039929944104e-16,
+      "condition": 1.3448844936493485,
+      "guard_cross_pair_rank": 3,
+      "guard_cross_pair_norm": 0.030046536455175788
+    },
+    "guard_inner_boundary": {
+      "inverse_forward_relative": 2.470176103931228e-16,
+      "forward_inverse_independent_relative": 3.075374043062884e-16,
+      "forward_logdet_error": 0.0,
+      "inverse_logdet_error": 1.1102230246251565e-15,
+      "inverse_jacobian_product_error": 3.3151564605360855e-16,
+      "condition": 1.2569404097358754
+    },
+    "guard_outer_boundary": {
+      "inverse_forward_relative": 4.6215056452339104e-17,
+      "forward_inverse_independent_relative": 2.3726803461173964e-16,
+      "forward_logdet_error": 3.3306690738754696e-16,
+      "inverse_logdet_error": 9.992007221626409e-16,
+      "inverse_jacobian_product_error": 1.4862717649228034e-16,
+      "condition": 1.1351195267299312
+    },
+    "odd_and_singular": {
+      "inverse_forward_relative": 1.683058303825681e-16,
+      "forward_inverse_independent_relative": 2.4723255959560826e-16,
+      "forward_logdet_error": 4.996003610813204e-16,
+      "inverse_logdet_error": 8.881784197001252e-16,
+      "inverse_jacobian_product_error": 2.2793492810502633e-16,
+      "condition": 1.1429441981356767
+    },
+    "near_collinear": {
+      "inverse_forward_relative": 2.2273011665364657e-16,
+      "forward_inverse_independent_relative": 2.0963782781120912e-16,
+      "forward_logdet_error": 1.3322676295501878e-15,
+      "inverse_logdet_error": 2.220446049250313e-16,
+      "inverse_jacobian_product_error": 2.7831305482236127e-16,
+      "condition": 1.2554581411915051
+    },
+    "outside_huge": {
+      "inverse_forward_relative": 0.0,
+      "forward_inverse_independent_relative": 1.336531270536118e-16,
+      "forward_logdet_error": 2.220446049250313e-16,
+      "inverse_logdet_error": 4.440892098500626e-16,
+      "inverse_jacobian_product_error": 2.2896504584230284e-16,
+      "condition": 1.1763982964995015
+    },
+    "outside_tiny": {
+      "inverse_forward_relative": 4.006172240169445e-18,
+      "forward_inverse_independent_relative": 4.2005301288280757e-16,
+      "forward_logdet_error": 0.0,
+      "inverse_logdet_error": 2.220446049250313e-16,
+      "inverse_jacobian_product_error": 2.464867475536666e-16,
+      "condition": 1.2246885275364656
+    },
+    "two_features": {
+      "inverse_forward_relative": 2.846418499090475e-16,
+      "forward_inverse_independent_relative": 0.0,
+      "forward_logdet_error": 0.0,
+      "inverse_logdet_error": 0.0,
+      "inverse_jacobian_product_error": 6.379255653897758e-16,
+      "condition": 1.039666080883589
+    }
+  },
+  "witness": {
+    "2": {
+      "cross_token_rank": 2,
+      "cross_token_min_singular_value": 0.05431242208505461
+    },
+    "4": {
+      "cross_token_rank": 4,
+      "cross_token_min_singular_value": 0.054312422085054615
+    },
+    "12": {
+      "cross_token_rank": 12,
+      "cross_token_min_singular_value": 0.054312422085054615
+    }
+  },
+  "guard_channels": [
+    {
+      "chart_coordinate": 0,
+      "remote_derivative_norm": 0.03477228972227147,
+      "finite_difference_error": 1.4273939962795423e-11
+    },
+    {
+      "chart_coordinate": 1,
+      "remote_derivative_norm": 0.03477228972227144,
+      "finite_difference_error": 1.4273913054900541e-11
+    },
+    {
+      "chart_coordinate": 2,
+      "remote_derivative_norm": 0.03567930267688466,
+      "finite_difference_error": 1.2259486131292235e-11
+    }
+  ]
+}

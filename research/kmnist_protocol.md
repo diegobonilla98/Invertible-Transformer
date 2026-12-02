@@ -5,3 +5,5 @@ Compare all four prespecified Fashion-MNIST architectures on Kuzushiji-MNIST usi
 The archive uses the updated official KMNIST files. The loader checks the published torchvision resource MD5 for each archive, uncompressed IDX dimensions and image count, and a patch roundtrip. Normalization uses 2,048 training examples. For every comparison the test images use the same fixed dequantization seed. [Dataset source](https://github.com/rois-codh/kmnist) · [Dataset paper](https://arxiv.org/abs/1812.01718) · [Torchvision checksums](https://github.com/pytorch/vision/blob/main/torchvision/datasets/mnist.py)
 
 Run `python -m experiments.stage_d_kmnist` on CUDA. [Runner](../experiments/stage_d_kmnist.py)
+
+All twelve fixed-seed sample grids are archived. Visual inspection found fragmented strokes and many indistinct characters for each of the four models. The reported BPD is a density measure at the chosen budget. [Sample grids](../experiments/plots/stage_d_kmnist) · [Raw test results](../experiments/results/stage_d_kmnist_v1/summary.json)

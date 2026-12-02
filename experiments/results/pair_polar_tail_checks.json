@@ -1,0 +1,16 @@
+{
+  "depth": 10,
+  "tokens": 12,
+  "features": 4,
+  "rows": 24,
+  "radius": 4.4816890703380645,
+  "oversized_positions": 48,
+  "mask_invariant": true,
+  "other_token_influence_max": 0.0,
+  "logdet_influence_max": 0.0,
+  "relative_reconstruction": 6.959117869631077e-17,
+  "logdet_closure_max": 5.218048215738236e-15,
+  "moderate_gaussian_mask_probability": 0.0057490122141108935,
+  "wide_gaussian_mask_probability": 0.9821816299379984,
+  "analytical_total_variation_lower_bound": 0.9764326177238876
+}

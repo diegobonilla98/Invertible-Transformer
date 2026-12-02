@@ -108,10 +108,40 @@
       "limit": "Cubic phase moments and smooth projection contrast improved length transfer in a fresh-seed family-matched study. Recovering a shared unknown graph on arbitrary data remains open."
     },
     {
+      "objective": "Joint continuous key and action-plane allocation from the same unlabelled observations",
+      "candidate": "sorted_relative_edge",
+      "evidence": "experiments/results/stage_e_joint_mixed_keys_v1/summary.json",
+      "limit": "Both off-bank keys read the same six power features, with known action-plane coordinates and unknown disjoint allocation. Matched-probe phase contrast improved active directed recall on both aligned heads. The weaker antialigned head had brittle orientation. Symmetric edge amplitudes eliminate orientation identifiability."
+    },
+    {
       "objective": "Full-rank noncausal value exchange at linear cost over a fixed matching",
       "candidate": "paired_token_rotation",
       "evidence": "experiments/results/stage_b_paired_token_rotation_v1/summary.json",
       "limit": "The quarter-turn transfers every source degree of freedom in one step. The teacher graph is supplied, the layer preserves the isotropic Gaussian, and the gain from contextual angles transfers inconsistently across lengths."
+    },
+    {
+      "objective": "Full-rank local value exchange with independently changing pair norms and correlation",
+      "candidate": "pair_polar_transport",
+      "evidence": "experiments/results/stage_b_pair_polar_v1.json",
+      "limit": "Contextual tables improved on static on a supplied graph with nearly indistinguishable mean-query and full fits. A single remote pair affects at most three directions in the receiver. The compact chart makes rank-deficient pairs identity and guard occupancy can be low."
+    },
+    {
+      "objective": "Higher remote exchange rank and independent Gram volume changes across feature bands",
+      "candidate": "banded_pair_polar_transport",
+      "evidence": "experiments/results/stage_b_banded_pair_polar_v1.json",
+      "limit": "The two-band joint model reached 0.341 relative forward MSE versus 0.728 unbanded and 0.795 independent on the cross-band teacher. Remote rank is limited by receiver coordinates, attention width and donor signature dimension. Worst-case remote derivative norm can grow as the square root of band count, and the trained model underestimated the isolated donor response. The registered banded image arms had higher BPD and runtime than the corresponding unbanded arms."
+    },
+    {
+      "objective": "Nonvanishing absolute response to oversized donor directions with length-uniform Euclidean distortion bounds",
+      "candidate": "guarded_additive_radius",
+      "evidence": "experiments/results/guarded_additive_radius_checks.json",
+      "limit": "A two-pair intervention gave a receiver-radius gap of 0.0617755 for receiver radius 4 and donor radii through 10^12. The pair-polar gap was zero for donor radii of 64 or larger. This is a fixed-angular change whose Cartesian cost grows with donor radius. The remote action has rank at most one, fixed-distance donor sensitivity decays in the tail, and the witness uses uniform attention with no trained likelihood comparison."
+    },
+    {
+      "objective": "Full-rank donor exchange with a content-recomputed matching in a globally smooth map",
+      "candidate": "discrete_chamber_matching",
+      "evidence": "experiments/results/discrete_chamber_matching_checks.json",
+      "limit": "Adjacent prefix ranks give linear matching work. Separate sign chambers switch the donor while keeping an exact width-four cross-token block. The global Gaussian-chart activity witness drops to 1.21e-178 at length 128. A wider quarter-turn plateau incurs an unbounded worst-case derivative. The groupwise construction has a proof and remains untrained."
     },
     {
       "objective": "Feature-specific attendable moving-fibre volumes with exact inverse",
@@ -148,6 +178,18 @@
       "candidate": "anchored_budgeted_sparse_flow",
       "evidence": "experiments/results/anchored_budgeted_checks.json",
       "limit": "Zero anchoring and virtual mass preserve a compatible prefix. A new matching, length-dependent positions or nonzero padding can change the map."
+    },
+    {
+      "objective": "Greater contextual angle allowance at a fixed absolute distortion budget",
+      "candidate": "anchored_budgeted_sparse_flow",
+      "evidence": "experiments/results/stage_b_exact_angle_budget_v1/summary.json",
+      "limit": "Learned-weight centering and the reciprocal shear formula reduce certificate slack. Exact centered and headwise context-heavy fits were similar. Heavier context allocation improves the independent inverse receiver error over equal allocation in this comparison, while equal allocation has better logdet fit. The fixed-angle reference lacks the same uniform whole-stack cap."
+    },
+    {
+      "objective": "Likelihood at fixed wall time with a common positional spline shell and optimized execution",
+      "candidate": "attention_coupling_baseline",
+      "evidence": "experiments/results/stage_d_kmnist_v1/summary.json",
+      "limit": "The official-test mean is 2.321 BPD versus the best direct arm's 2.475 at the same 30-second budget. The direct pair-polar layer alone leads backward latency at 4096 tokens in a separate random-state arithmetic benchmark. Its best density-fitting hybrid does not share the speed advantage."
     },
     {
       "objective": "Best fit in the initial exploratory Fashion-MNIST development comparison",

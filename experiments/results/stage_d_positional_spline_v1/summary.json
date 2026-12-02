@@ -1,0 +1,30 @@
+{
+  "spline_coupling": {
+    "seeds": 3,
+    "parameters": 13760,
+    "mean_development_bpd": 3.7948728925916884,
+    "sd_development_bpd": 0.016555022104594412,
+    "mean_training_seconds": 1.9983482000000852
+  },
+  "grouped_rqs": {
+    "seeds": 3,
+    "parameters": 16536,
+    "mean_development_bpd": 3.8317810134887695,
+    "sd_development_bpd": 0.01616959048625933,
+    "mean_training_seconds": 8.292150766666358
+  },
+  "position_coupling": {
+    "seeds": 3,
+    "parameters": 14400,
+    "mean_development_bpd": 3.7757278450859917,
+    "sd_development_bpd": 0.0042655952600336704,
+    "mean_training_seconds": 2.054335066667894
+  },
+  "position_grouped_rqs": {
+    "seeds": 3,
+    "parameters": 17176,
+    "mean_development_bpd": 3.793981112162272,
+    "sd_development_bpd": 0.009902980217452034,
+    "mean_training_seconds": 8.484263733332531
+  }
+}

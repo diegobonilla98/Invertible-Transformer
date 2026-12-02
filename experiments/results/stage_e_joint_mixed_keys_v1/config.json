@@ -1,0 +1,73 @@
+{
+  "seeds": [
+    991,
+    1117,
+    1237
+  ],
+  "methods": [
+    "random_joint",
+    "contrast_joint"
+  ],
+  "regimes": {
+    "aligned": [
+      1.65,
+      1.6
+    ],
+    "weak_antialigned": [
+      1.65,
+      -0.95
+    ]
+  },
+  "pairs_of_planes": [
+    [
+      0,
+      3,
+      5
+    ],
+    [
+      1,
+      2,
+      4
+    ]
+  ],
+  "planes": 6,
+  "teacher_keys": [
+    [
+      0.53,
+      -0.42,
+      0.34,
+      0.19,
+      -0.52,
+      0.32
+    ],
+    [
+      -0.38,
+      0.29,
+      0.45,
+      0.54,
+      0.27,
+      0.39
+    ]
+  ],
+  "tokens": 16,
+  "transfer_tokens": 32,
+  "selection_samples": 1536,
+  "test_samples": 768,
+  "threads": 2,
+  "cutoff": 0.2,
+  "report_gate": 0.001,
+  "probe_gain": 1.35,
+  "base_directions": 72,
+  "refinement_radii": [
+    0.095,
+    0.042,
+    0.016,
+    0.006,
+    0.002,
+    0.00065
+  ],
+  "probe_block": 6,
+  "calibration_points": 25,
+  "device": "cpu",
+  "torch": "2.11.0+cu130"
+}

@@ -1,0 +1,830 @@
+[
+  {
+    "seed": 991,
+    "regime": "aligned",
+    "method": "random_joint",
+    "head_diagnostics": [
+      {
+        "flipped": true,
+        "log_density_margin_per_sequence": -0.013671285720530973,
+        "calibration_candidates": 25
+      },
+      {
+        "flipped": false,
+        "log_density_margin_per_sequence": 0.0012197060417163674,
+        "calibration_candidates": 25
+      }
+    ],
+    "test": {
+      "head_0": {
+        "directed_recall": 0.1916045993566513,
+        "undirected_recall": 0.24712254106998444,
+        "oriented_key_error_degrees": 21.7649262303899,
+        "projective_key_error_degrees": 21.7649262303899,
+        "active_teacher_fraction": 0.4807942708333333,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.17
+      },
+      "head_1": {
+        "directed_recall": 0.04472954198718071,
+        "undirected_recall": 0.11199722439050674,
+        "oriented_key_error_degrees": 140.31791440878027,
+        "projective_key_error_degrees": 39.68208559121973,
+        "active_teacher_fraction": 0.4694010416666667,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.4400000000000002
+      },
+      "excess_nats_per_coordinate": 0.03006131645995894,
+      "gaussian_excess_nats_per_coordinate": 0.031258779277417395,
+      "inverse_forward_relative": 4.681211815315563e-16,
+      "forward_inverse_independent_relative": 4.4160873487428587e-16,
+      "logdet_closure": 4.3298697960381105e-14,
+      "gaussian_radius_invariance_max": 1.1368683772161603e-13
+    },
+    "double_length": {
+      "head_0": {
+        "directed_recall": 0.09832007437944412,
+        "undirected_recall": 0.14022988080978394,
+        "oriented_key_error_degrees": 21.7649262303899,
+        "projective_key_error_degrees": 21.7649262303899,
+        "active_teacher_fraction": 0.460205078125,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.17
+      },
+      "head_1": {
+        "directed_recall": 0.02493506483733654,
+        "undirected_recall": 0.05662337690591812,
+        "oriented_key_error_degrees": 140.31791440878027,
+        "projective_key_error_degrees": 39.68208559121973,
+        "active_teacher_fraction": 0.469970703125,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.4400000000000002
+      },
+      "excess_nats_per_coordinate": 0.030643702971589915,
+      "gaussian_excess_nats_per_coordinate": 0.030665769199330315,
+      "inverse_forward_relative": 9.393176027513116e-16,
+      "forward_inverse_independent_relative": 9.552482104855652e-16,
+      "logdet_closure": 1.4033219031261979e-13,
+      "gaussian_radius_invariance_max": 2.2737367544323206e-13
+    }
+  },
+  {
+    "seed": 991,
+    "regime": "aligned",
+    "method": "contrast_joint",
+    "head_diagnostics": [
+      {
+        "flipped": false,
+        "log_density_margin_per_sequence": 0.42114583185516485,
+        "calibration_candidates": 25
+      },
+      {
+        "flipped": false,
+        "log_density_margin_per_sequence": 0.4065008529286538,
+        "calibration_candidates": 25
+      }
+    ],
+    "test": {
+      "head_0": {
+        "directed_recall": 0.8568043112754822,
+        "undirected_recall": 0.8568043112754822,
+        "oriented_key_error_degrees": 1.3807634678999,
+        "projective_key_error_degrees": 1.3807634678999,
+        "active_teacher_fraction": 0.4807942708333333,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.050000000000000044
+      },
+      "head_1": {
+        "directed_recall": 0.9133148193359375,
+        "undirected_recall": 0.9133148193359375,
+        "oriented_key_error_degrees": 0.8289894038593353,
+        "projective_key_error_degrees": 0.8289894038593353,
+        "active_teacher_fraction": 0.4694010416666667,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 2.220446049250313e-16
+      },
+      "excess_nats_per_coordinate": 0.004376183969684046,
+      "gaussian_excess_nats_per_coordinate": 0.031258779277417395,
+      "inverse_forward_relative": 2.7480871574688465e-15,
+      "forward_inverse_independent_relative": 2.1682191675913313e-15,
+      "logdet_closure": 2.611244553918368e-13,
+      "gaussian_radius_invariance_max": 1.1368683772161603e-13
+    },
+    "double_length": {
+      "head_0": {
+        "directed_recall": 0.7356321811676025,
+        "undirected_recall": 0.7372236847877502,
+        "oriented_key_error_degrees": 1.3807634678999,
+        "projective_key_error_degrees": 1.3807634678999,
+        "active_teacher_fraction": 0.460205078125,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.050000000000000044
+      },
+      "head_1": {
+        "directed_recall": 0.8251082301139832,
+        "undirected_recall": 0.8251082301139832,
+        "oriented_key_error_degrees": 0.8289894038593353,
+        "projective_key_error_degrees": 0.8289894038593353,
+        "active_teacher_fraction": 0.469970703125,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 2.220446049250313e-16
+      },
+      "excess_nats_per_coordinate": 0.01053693292078823,
+      "gaussian_excess_nats_per_coordinate": 0.030665769199330315,
+      "inverse_forward_relative": 5.1920158612779494e-15,
+      "forward_inverse_independent_relative": 4.77896934806071e-15,
+      "logdet_closure": 7.207567875866516e-13,
+      "gaussian_radius_invariance_max": 2.2737367544323206e-13
+    }
+  },
+  {
+    "seed": 1117,
+    "regime": "aligned",
+    "method": "random_joint",
+    "head_diagnostics": [
+      {
+        "flipped": true,
+        "log_density_margin_per_sequence": -0.0012793972709732107,
+        "calibration_candidates": 25
+      },
+      {
+        "flipped": true,
+        "log_density_margin_per_sequence": -0.00023903158604340197,
+        "calibration_candidates": 25
+      }
+    ],
+    "test": {
+      "head_0": {
+        "directed_recall": 0.09827760607004166,
+        "undirected_recall": 0.14961162209510803,
+        "oriented_key_error_degrees": 33.45433066481119,
+        "projective_key_error_degrees": 33.45433066481119,
+        "active_teacher_fraction": 0.48193359375,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.49
+      },
+      "head_1": {
+        "directed_recall": 0.07625649869441986,
+        "undirected_recall": 0.12512998282909393,
+        "oriented_key_error_degrees": 35.422717227920145,
+        "projective_key_error_degrees": 35.422717227920145,
+        "active_teacher_fraction": 0.4695638020833333,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.28
+      },
+      "excess_nats_per_coordinate": 0.029252403118955803,
+      "gaussian_excess_nats_per_coordinate": 0.029589321523908457,
+      "inverse_forward_relative": 3.888834603489601e-16,
+      "forward_inverse_independent_relative": 3.8393517640662317e-16,
+      "logdet_closure": 5.309641615269811e-14,
+      "gaussian_radius_invariance_max": 1.1368683772161603e-13
+    },
+    "double_length": {
+      "head_0": {
+        "directed_recall": 0.045566070824861526,
+        "undirected_recall": 0.07150368392467499,
+        "oriented_key_error_degrees": 33.45433066481119,
+        "projective_key_error_degrees": 33.45433066481119,
+        "active_teacher_fraction": 0.46435546875,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.49
+      },
+      "head_1": {
+        "directed_recall": 0.03648106008768082,
+        "undirected_recall": 0.06615465134382248,
+        "oriented_key_error_degrees": 35.422717227920145,
+        "projective_key_error_degrees": 35.422717227920145,
+        "active_teacher_fraction": 0.4662272135416667,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.28
+      },
+      "excess_nats_per_coordinate": 0.03082794040255429,
+      "gaussian_excess_nats_per_coordinate": 0.030767214460384676,
+      "inverse_forward_relative": 7.021953906329953e-16,
+      "forward_inverse_independent_relative": 6.936291969018554e-16,
+      "logdet_closure": 5.861977570020827e-14,
+      "gaussian_radius_invariance_max": 2.2737367544323206e-13
+    }
+  },
+  {
+    "seed": 1117,
+    "regime": "aligned",
+    "method": "contrast_joint",
+    "head_diagnostics": [
+      {
+        "flipped": false,
+        "log_density_margin_per_sequence": 0.4416184578234148,
+        "calibration_candidates": 25
+      },
+      {
+        "flipped": false,
+        "log_density_margin_per_sequence": 0.3726338857079925,
+        "calibration_candidates": 25
+      }
+    ],
+    "test": {
+      "head_0": {
+        "directed_recall": 0.8919283747673035,
+        "undirected_recall": 0.8919283747673035,
+        "oriented_key_error_degrees": 1.008199957764839,
+        "projective_key_error_degrees": 1.008199957764839,
+        "active_teacher_fraction": 0.48193359375,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.050000000000000044
+      },
+      "head_1": {
+        "directed_recall": 0.8038128018379211,
+        "undirected_recall": 0.8038128018379211,
+        "oriented_key_error_degrees": 2.01420124054971,
+        "projective_key_error_degrees": 2.01420124054971,
+        "active_teacher_fraction": 0.4695638020833333,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.16000000000000014
+      },
+      "excess_nats_per_coordinate": 0.006110841526401036,
+      "gaussian_excess_nats_per_coordinate": 0.029589321523908457,
+      "inverse_forward_relative": 2.4553878108237505e-15,
+      "forward_inverse_independent_relative": 2.3344733085507198e-15,
+      "logdet_closure": 2.320366121466577e-13,
+      "gaussian_radius_invariance_max": 1.1368683772161603e-13
+    },
+    "double_length": {
+      "head_0": {
+        "directed_recall": 0.8086224794387817,
+        "undirected_recall": 0.8087977766990662,
+        "oriented_key_error_degrees": 1.008199957764839,
+        "projective_key_error_degrees": 1.008199957764839,
+        "active_teacher_fraction": 0.46435546875,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.050000000000000044
+      },
+      "head_1": {
+        "directed_recall": 0.6554372310638428,
+        "undirected_recall": 0.6678303480148315,
+        "oriented_key_error_degrees": 2.01420124054971,
+        "projective_key_error_degrees": 2.01420124054971,
+        "active_teacher_fraction": 0.4662272135416667,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.16000000000000014
+      },
+      "excess_nats_per_coordinate": 0.012955875238848898,
+      "gaussian_excess_nats_per_coordinate": 0.030767214460384676,
+      "inverse_forward_relative": 4.580965984184667e-15,
+      "forward_inverse_independent_relative": 4.1451178391110226e-15,
+      "logdet_closure": 5.089262344881718e-13,
+      "gaussian_radius_invariance_max": 2.2737367544323206e-13
+    }
+  },
+  {
+    "seed": 1237,
+    "regime": "aligned",
+    "method": "random_joint",
+    "head_diagnostics": [
+      {
+        "flipped": true,
+        "log_density_margin_per_sequence": -0.005073743052912791,
+        "calibration_candidates": 25
+      },
+      {
+        "flipped": false,
+        "log_density_margin_per_sequence": 0.0031068259891813277,
+        "calibration_candidates": 25
+      }
+    ],
+    "test": {
+      "head_0": {
+        "directed_recall": 0.11224489659070969,
+        "undirected_recall": 0.1734693944454193,
+        "oriented_key_error_degrees": 28.04062693580653,
+        "projective_key_error_degrees": 28.04062693580653,
+        "active_teacher_fraction": 0.478515625,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.3299999999999998
+      },
+      "head_1": {
+        "directed_recall": 0.03842230513691902,
+        "undirected_recall": 0.09894593805074692,
+        "oriented_key_error_degrees": 139.91091972660655,
+        "projective_key_error_degrees": 40.089080273393456,
+        "active_teacher_fraction": 0.4786783854166667,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.4400000000000002
+      },
+      "excess_nats_per_coordinate": 0.03067026607795692,
+      "gaussian_excess_nats_per_coordinate": 0.03101904220887748,
+      "inverse_forward_relative": 3.347168477512952e-16,
+      "forward_inverse_independent_relative": 3.203613518161721e-16,
+      "logdet_closure": 1.8318679906315083e-14,
+      "gaussian_radius_invariance_max": 1.1368683772161603e-13
+    },
+    "double_length": {
+      "head_0": {
+        "directed_recall": 0.057355742901563644,
+        "undirected_recall": 0.09495754539966583,
+        "oriented_key_error_degrees": 28.04062693580653,
+        "projective_key_error_degrees": 28.04062693580653,
+        "active_teacher_fraction": 0.4696451822916667,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.3299999999999998
+      },
+      "head_1": {
+        "directed_recall": 0.024411357939243317,
+        "undirected_recall": 0.0550554022192955,
+        "oriented_key_error_degrees": 139.91091972660655,
+        "projective_key_error_degrees": 40.089080273393456,
+        "active_teacher_fraction": 0.4700520833333333,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.4400000000000002
+      },
+      "excess_nats_per_coordinate": 0.029791183076650407,
+      "gaussian_excess_nats_per_coordinate": 0.029812773560141188,
+      "inverse_forward_relative": 5.845685676148009e-16,
+      "forward_inverse_independent_relative": 5.784611634061775e-16,
+      "logdet_closure": 4.796163466380676e-14,
+      "gaussian_radius_invariance_max": 2.2737367544323206e-13
+    }
+  },
+  {
+    "seed": 1237,
+    "regime": "aligned",
+    "method": "contrast_joint",
+    "head_diagnostics": [
+      {
+        "flipped": false,
+        "log_density_margin_per_sequence": 0.42482772088241694,
+        "calibration_candidates": 25
+      },
+      {
+        "flipped": false,
+        "log_density_margin_per_sequence": 0.5079803666321272,
+        "calibration_candidates": 25
+      }
+    ],
+    "test": {
+      "head_0": {
+        "directed_recall": 0.851360559463501,
+        "undirected_recall": 0.851360559463501,
+        "oriented_key_error_degrees": 1.4329858356085752,
+        "projective_key_error_degrees": 1.4329858356085752,
+        "active_teacher_fraction": 0.478515625,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.050000000000000044
+      },
+      "head_1": {
+        "directed_recall": 0.9578374624252319,
+        "undirected_recall": 0.9578374624252319,
+        "oriented_key_error_degrees": 0.4020813156455738,
+        "projective_key_error_degrees": 0.4020813156455738,
+        "active_teacher_fraction": 0.4786783854166667,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 2.220446049250313e-16
+      },
+      "excess_nats_per_coordinate": 0.004097476938521566,
+      "gaussian_excess_nats_per_coordinate": 0.03101904220887748,
+      "inverse_forward_relative": 2.832492889869225e-15,
+      "forward_inverse_independent_relative": 2.60958102001399e-15,
+      "logdet_closure": 2.2470914018413168e-13,
+      "gaussian_radius_invariance_max": 1.1368683772161603e-13
+    },
+    "double_length": {
+      "head_0": {
+        "directed_recall": 0.7347080111503601,
+        "undirected_recall": 0.7371339201927185,
+        "oriented_key_error_degrees": 1.4329858356085752,
+        "projective_key_error_degrees": 1.4329858356085752,
+        "active_teacher_fraction": 0.4696451822916667,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.050000000000000044
+      },
+      "head_1": {
+        "directed_recall": 0.9158587455749512,
+        "undirected_recall": 0.9158587455749512,
+        "oriented_key_error_degrees": 0.4020813156455738,
+        "projective_key_error_degrees": 0.4020813156455738,
+        "active_teacher_fraction": 0.4700520833333333,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 2.220446049250313e-16
+      },
+      "excess_nats_per_coordinate": 0.008180881735977622,
+      "gaussian_excess_nats_per_coordinate": 0.029812773560141188,
+      "inverse_forward_relative": 4.792503714381852e-15,
+      "forward_inverse_independent_relative": 4.802957222480266e-15,
+      "logdet_closure": 5.435651928564766e-13,
+      "gaussian_radius_invariance_max": 2.2737367544323206e-13
+    }
+  },
+  {
+    "seed": 991,
+    "regime": "weak_antialigned",
+    "method": "random_joint",
+    "head_diagnostics": [
+      {
+        "flipped": true,
+        "log_density_margin_per_sequence": -0.013671285720531057,
+        "calibration_candidates": 25
+      },
+      {
+        "flipped": true,
+        "log_density_margin_per_sequence": -0.00013432580169391896,
+        "calibration_candidates": 25
+      }
+    ],
+    "test": {
+      "head_0": {
+        "directed_recall": 0.1916045993566513,
+        "undirected_recall": 0.24712254106998444,
+        "oriented_key_error_degrees": 21.7649262303899,
+        "projective_key_error_degrees": 21.7649262303899,
+        "active_teacher_fraction": 0.4807942708333333,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.17
+      },
+      "head_1": {
+        "directed_recall": 0.06206657364964485,
+        "undirected_recall": 0.11130374670028687,
+        "oriented_key_error_degrees": 40.27211473853842,
+        "projective_key_error_degrees": 40.27211473853842,
+        "active_teacher_fraction": 0.4694010416666667,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.7899999999999999
+      },
+      "excess_nats_per_coordinate": 0.019732786170508238,
+      "gaussian_excess_nats_per_coordinate": 0.020840949608661563,
+      "inverse_forward_relative": 4.078409025700785e-16,
+      "forward_inverse_independent_relative": 4.758997787765992e-16,
+      "logdet_closure": 3.419486915845482e-14,
+      "gaussian_radius_invariance_max": 1.1368683772161603e-13
+    },
+    "double_length": {
+      "head_0": {
+        "directed_recall": 0.09832007437944412,
+        "undirected_recall": 0.14022988080978394,
+        "oriented_key_error_degrees": 21.7649262303899,
+        "projective_key_error_degrees": 21.7649262303899,
+        "active_teacher_fraction": 0.460205078125,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.17
+      },
+      "head_1": {
+        "directed_recall": 0.031168831512331963,
+        "undirected_recall": 0.055584415793418884,
+        "oriented_key_error_degrees": 40.27211473853842,
+        "projective_key_error_degrees": 40.27211473853842,
+        "active_teacher_fraction": 0.469970703125,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.7899999999999999
+      },
+      "excess_nats_per_coordinate": 0.020078491119703692,
+      "gaussian_excess_nats_per_coordinate": 0.020135536025989838,
+      "inverse_forward_relative": 8.763327645080755e-16,
+      "forward_inverse_independent_relative": 9.332536437156576e-16,
+      "logdet_closure": 8.892886427247504e-14,
+      "gaussian_radius_invariance_max": 2.2737367544323206e-13
+    }
+  },
+  {
+    "seed": 991,
+    "regime": "weak_antialigned",
+    "method": "contrast_joint",
+    "head_diagnostics": [
+      {
+        "flipped": false,
+        "log_density_margin_per_sequence": 0.4211458318551644,
+        "calibration_candidates": 25
+      },
+      {
+        "flipped": false,
+        "log_density_margin_per_sequence": 0.0786109991097163,
+        "calibration_candidates": 25
+      }
+    ],
+    "test": {
+      "head_0": {
+        "directed_recall": 0.8568043112754822,
+        "undirected_recall": 0.8568043112754822,
+        "oriented_key_error_degrees": 1.380763467900164,
+        "projective_key_error_degrees": 1.380763467900164,
+        "active_teacher_fraction": 0.4807942708333333,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.050000000000000044
+      },
+      "head_1": {
+        "directed_recall": 0.7035367488861084,
+        "undirected_recall": 0.7066574096679688,
+        "oriented_key_error_degrees": 3.14494001097198,
+        "projective_key_error_degrees": 3.14494001097198,
+        "active_teacher_fraction": 0.4694010416666667,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.1499999999999999
+      },
+      "excess_nats_per_coordinate": 0.005034211814103294,
+      "gaussian_excess_nats_per_coordinate": 0.020840949608661563,
+      "inverse_forward_relative": 1.7468584074634902e-15,
+      "forward_inverse_independent_relative": 1.6204843028097242e-15,
+      "logdet_closure": 1.6253665080512292e-13,
+      "gaussian_radius_invariance_max": 1.1368683772161603e-13
+    },
+    "double_length": {
+      "head_0": {
+        "directed_recall": 0.7356321811676025,
+        "undirected_recall": 0.7372236847877502,
+        "oriented_key_error_degrees": 1.380763467900164,
+        "projective_key_error_degrees": 1.380763467900164,
+        "active_teacher_fraction": 0.460205078125,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.050000000000000044
+      },
+      "head_1": {
+        "directed_recall": 0.5361039042472839,
+        "undirected_recall": 0.5686579942703247,
+        "oriented_key_error_degrees": 3.14494001097198,
+        "projective_key_error_degrees": 3.14494001097198,
+        "active_teacher_fraction": 0.469970703125,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.1499999999999999
+      },
+      "excess_nats_per_coordinate": 0.009726652911091007,
+      "gaussian_excess_nats_per_coordinate": 0.020135536025989838,
+      "inverse_forward_relative": 3.3039691702018625e-15,
+      "forward_inverse_independent_relative": 3.2073424700852263e-15,
+      "logdet_closure": 4.1033842990145786e-13,
+      "gaussian_radius_invariance_max": 2.2737367544323206e-13
+    }
+  },
+  {
+    "seed": 1117,
+    "regime": "weak_antialigned",
+    "method": "random_joint",
+    "head_diagnostics": [
+      {
+        "flipped": true,
+        "log_density_margin_per_sequence": -0.0012793972709732176,
+        "calibration_candidates": 25
+      },
+      {
+        "flipped": false,
+        "log_density_margin_per_sequence": 0.0023034533165392267,
+        "calibration_candidates": 25
+      }
+    ],
+    "test": {
+      "head_0": {
+        "directed_recall": 0.09827760607004166,
+        "undirected_recall": 0.14961162209510803,
+        "oriented_key_error_degrees": 33.45433066481119,
+        "projective_key_error_degrees": 33.45433066481119,
+        "active_teacher_fraction": 0.48193359375,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.49
+      },
+      "head_1": {
+        "directed_recall": 0.034662045538425446,
+        "undirected_recall": 0.07105719298124313,
+        "oriented_key_error_degrees": 127.79836385233143,
+        "projective_key_error_degrees": 52.20163614766857,
+        "active_teacher_fraction": 0.4695638020833333,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.7899999999999999
+      },
+      "excess_nats_per_coordinate": 0.020145243560966298,
+      "gaussian_excess_nats_per_coordinate": 0.020354119978094453,
+      "inverse_forward_relative": 2.7141935022920215e-16,
+      "forward_inverse_independent_relative": 2.569402400030931e-16,
+      "logdet_closure": 2.0441981440910695e-14,
+      "gaussian_radius_invariance_max": 1.1368683772161603e-13
+    },
+    "double_length": {
+      "head_0": {
+        "directed_recall": 0.045566070824861526,
+        "undirected_recall": 0.07150368392467499,
+        "oriented_key_error_degrees": 33.45433066481119,
+        "projective_key_error_degrees": 33.45433066481119,
+        "active_teacher_fraction": 0.46435546875,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.49
+      },
+      "head_1": {
+        "directed_recall": 0.016931401565670967,
+        "undirected_recall": 0.03508465737104416,
+        "oriented_key_error_degrees": 127.79836385233143,
+        "projective_key_error_degrees": 52.20163614766857,
+        "active_teacher_fraction": 0.4662272135416667,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.7899999999999999
+      },
+      "excess_nats_per_coordinate": 0.019968138985217213,
+      "gaussian_excess_nats_per_coordinate": 0.01998013240102021,
+      "inverse_forward_relative": 4.879022012553213e-16,
+      "forward_inverse_independent_relative": 4.9149727164433835e-16,
+      "logdet_closure": 4.440892098500626e-14,
+      "gaussian_radius_invariance_max": 2.2737367544323206e-13
+    }
+  },
+  {
+    "seed": 1117,
+    "regime": "weak_antialigned",
+    "method": "contrast_joint",
+    "head_diagnostics": [
+      {
+        "flipped": false,
+        "log_density_margin_per_sequence": 0.4416184578234139,
+        "calibration_candidates": 25
+      },
+      {
+        "flipped": false,
+        "log_density_margin_per_sequence": 0.06788735396812484,
+        "calibration_candidates": 25
+      }
+    ],
+    "test": {
+      "head_0": {
+        "directed_recall": 0.8919283747673035,
+        "undirected_recall": 0.8919283747673035,
+        "oriented_key_error_degrees": 1.008199957764839,
+        "projective_key_error_degrees": 1.008199957764839,
+        "active_teacher_fraction": 0.48193359375,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.050000000000000044
+      },
+      "head_1": {
+        "directed_recall": 0.760831892490387,
+        "undirected_recall": 0.7615251541137695,
+        "oriented_key_error_degrees": 2.4320762073799687,
+        "projective_key_error_degrees": 2.4320762073799687,
+        "active_teacher_fraction": 0.4695638020833333,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.1499999999999999
+      },
+      "excess_nats_per_coordinate": 0.003918237909680585,
+      "gaussian_excess_nats_per_coordinate": 0.020354119978094453,
+      "inverse_forward_relative": 1.920310632981718e-15,
+      "forward_inverse_independent_relative": 1.7501588283801872e-15,
+      "logdet_closure": 2.184918912462308e-13,
+      "gaussian_radius_invariance_max": 1.1368683772161603e-13
+    },
+    "double_length": {
+      "head_0": {
+        "directed_recall": 0.8086224794387817,
+        "undirected_recall": 0.8087977766990662,
+        "oriented_key_error_degrees": 1.008199957764839,
+        "projective_key_error_degrees": 1.008199957764839,
+        "active_teacher_fraction": 0.46435546875,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.050000000000000044
+      },
+      "head_1": {
+        "directed_recall": 0.6084831357002258,
+        "undirected_recall": 0.6268109679222107,
+        "oriented_key_error_degrees": 2.4320762073799687,
+        "projective_key_error_degrees": 2.4320762073799687,
+        "active_teacher_fraction": 0.4662272135416667,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.1499999999999999
+      },
+      "excess_nats_per_coordinate": 0.007175725895065501,
+      "gaussian_excess_nats_per_coordinate": 0.01998013240102021,
+      "inverse_forward_relative": 3.543013830530222e-15,
+      "forward_inverse_independent_relative": 3.4564834809328342e-15,
+      "logdet_closure": 5.986322548778844e-13,
+      "gaussian_radius_invariance_max": 2.2737367544323206e-13
+    }
+  },
+  {
+    "seed": 1237,
+    "regime": "weak_antialigned",
+    "method": "random_joint",
+    "head_diagnostics": [
+      {
+        "flipped": true,
+        "log_density_margin_per_sequence": -0.005073743052912805,
+        "calibration_candidates": 25
+      },
+      {
+        "flipped": false,
+        "log_density_margin_per_sequence": 0.002944184608370093,
+        "calibration_candidates": 25
+      }
+    ],
+    "test": {
+      "head_0": {
+        "directed_recall": 0.11224489659070969,
+        "undirected_recall": 0.1734693944454193,
+        "oriented_key_error_degrees": 28.04062693580653,
+        "projective_key_error_degrees": 28.04062693580653,
+        "active_teacher_fraction": 0.478515625,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.3299999999999998
+      },
+      "head_1": {
+        "directed_recall": 0.03706222400069237,
+        "undirected_recall": 0.09146548807621002,
+        "oriented_key_error_degrees": 134.45295324761912,
+        "projective_key_error_degrees": 45.547046752380886,
+        "active_teacher_fraction": 0.4786783854166667,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.7899999999999999
+      },
+      "excess_nats_per_coordinate": 0.021180130781849434,
+      "gaussian_excess_nats_per_coordinate": 0.021416622304999963,
+      "inverse_forward_relative": 3.619766611465397e-16,
+      "forward_inverse_independent_relative": 3.4045465489825286e-16,
+      "logdet_closure": 2.3314683517128287e-14,
+      "gaussian_radius_invariance_max": 1.1368683772161603e-13
+    },
+    "double_length": {
+      "head_0": {
+        "directed_recall": 0.057355742901563644,
+        "undirected_recall": 0.09495754539966583,
+        "oriented_key_error_degrees": 28.04062693580653,
+        "projective_key_error_degrees": 28.04062693580653,
+        "active_teacher_fraction": 0.4696451822916667,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 1.3299999999999998
+      },
+      "head_1": {
+        "directed_recall": 0.02060249261558056,
+        "undirected_recall": 0.04795706272125244,
+        "oriented_key_error_degrees": 134.45295324761912,
+        "projective_key_error_degrees": 45.547046752380886,
+        "active_teacher_fraction": 0.4700520833333333,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.7899999999999999
+      },
+      "excess_nats_per_coordinate": 0.02005160940624377,
+      "gaussian_excess_nats_per_coordinate": 0.020015514600567823,
+      "inverse_forward_relative": 6.118254255492671e-16,
+      "forward_inverse_independent_relative": 6.371353790281225e-16,
+      "logdet_closure": 5.284661597215745e-14,
+      "gaussian_radius_invariance_max": 2.2737367544323206e-13
+    }
+  },
+  {
+    "seed": 1237,
+    "regime": "weak_antialigned",
+    "method": "contrast_joint",
+    "head_diagnostics": [
+      {
+        "flipped": false,
+        "log_density_margin_per_sequence": 0.4248277208824165,
+        "calibration_candidates": 25
+      },
+      {
+        "flipped": true,
+        "log_density_margin_per_sequence": -0.05011807284872122,
+        "calibration_candidates": 25
+      }
+    ],
+    "test": {
+      "head_0": {
+        "directed_recall": 0.851360559463501,
+        "undirected_recall": 0.851360559463501,
+        "oriented_key_error_degrees": 1.432985835608321,
+        "projective_key_error_degrees": 1.432985835608321,
+        "active_teacher_fraction": 0.478515625,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.050000000000000044
+      },
+      "head_1": {
+        "directed_recall": 0.630737841129303,
+        "undirected_recall": 0.6436586380004883,
+        "oriented_key_error_degrees": 4.3108389330285055,
+        "projective_key_error_degrees": 4.3108389330285055,
+        "active_teacher_fraction": 0.4786783854166667,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.30999999999999994
+      },
+      "excess_nats_per_coordinate": 0.005691354770208213,
+      "gaussian_excess_nats_per_coordinate": 0.021416622304999963,
+      "inverse_forward_relative": 1.6964642067599936e-15,
+      "forward_inverse_independent_relative": 1.633760414675615e-15,
+      "logdet_closure": 1.7763568394002505e-13,
+      "gaussian_radius_invariance_max": 1.1368683772161603e-13
+    },
+    "double_length": {
+      "head_0": {
+        "directed_recall": 0.7347080111503601,
+        "undirected_recall": 0.7371339201927185,
+        "oriented_key_error_degrees": 1.432985835608321,
+        "projective_key_error_degrees": 1.432985835608321,
+        "active_teacher_fraction": 0.4696451822916667,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.050000000000000044
+      },
+      "head_1": {
+        "directed_recall": 0.43403738737106323,
+        "undirected_recall": 0.48268696665763855,
+        "oriented_key_error_degrees": 4.3108389330285055,
+        "projective_key_error_degrees": 4.3108389330285055,
+        "active_teacher_fraction": 0.4700520833333333,
+        "plane_accuracy": 1.0,
+        "gain_absolute_error": 0.30999999999999994
+      },
+      "excess_nats_per_coordinate": 0.010046363148209536,
+      "gaussian_excess_nats_per_coordinate": 0.020015514600567823,
+      "inverse_forward_relative": 3.078268834653331e-15,
+      "forward_inverse_independent_relative": 3.1223850891745947e-15,
+      "logdet_closure": 4.654054919228656e-13,
+      "gaussian_radius_invariance_max": 2.2737367544323206e-13
+    }
+  }
+]

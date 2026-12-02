@@ -1,0 +1,8 @@
+{
+  "inverse_forward_relative": 2.552047419005624e-15,
+  "logdet_closure_max": 1.5543122344752192e-13,
+  "exact_likelihood_probe_agreement": 1.7763568394002505e-15,
+  "symmetric_sign_reversal_logdet_max": 3.552713678800501e-15,
+  "symmetric_sign_reversal_preimage_relative": 0.22455894240744842,
+  "asymmetric_sign_reversal_excess_mean": 1.1006709011033795
+}

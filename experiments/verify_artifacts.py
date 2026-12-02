@@ -23,6 +23,8 @@ COMPLETE_STUDIES = {
     "stage_b_weighted_pair_v1": 6,
     "stage_b_anchored_fit_v1": 9,
     "stage_b_anchored_fixed_gain_v1": 3,
+    "stage_b_centered_budget_v1": 9,
+    "stage_b_exact_angle_budget_v1": 9,
     "stage_b_grouped_fibre_v1": 9,
     "stage_b_grouped_quadratic_v1": 9,
     "stage_b_paired_token_rotation_v1": 15,
@@ -31,12 +33,18 @@ COMPLETE_STUDIES = {
     "stage_d_paired_exchange_v1": 9,
     "stage_d_grouped_fibre_v1": 9,
     "stage_d_wall_budget_v1": 6,
+    "stage_d_positional_spline_v1": 12,
+    "stage_d_pair_polar_v1": 12,
+    "stage_d_pair_polar_wall_v1": 12,
+    "stage_d_kmnist_v1": 12,
+    "stage_d_banded_pair_polar_v1": 21,
     "stage_e_butterfly_density_v1": 15,
     "stage_e_inverse_quadratic_context_v1": 15,
     "stage_e_mixed_routing_v1": 18,
     "stage_e_phase_moment_routing_v1": 21,
     "stage_e_phase_contrast_routing_v1": 18,
     "stage_e_phase_routing_stress_v1": 36,
+    "stage_e_joint_mixed_keys_v1": 12,
 }
 
 
@@ -55,6 +63,90 @@ def assert_finite(value):
             assert_finite(item)
 
 
+def verify_new_audits():
+    certificate = load_json(RESULTS / "anchored_certificate_checks.json")
+    assert len(certificate["cases"]) == 30
+    assert certificate["padding_state_max_error"] < 1e-12 and certificate["padding_determinant_error"] < 1e-10
+    for row in certificate["cases"]:
+        maximum = math.exp(row["angle_budget"])
+        assert row["forward_spectral_norm"] <= maximum and row["inverse_spectral_norm"] <= maximum
+    for name in ("pair_polar_transport_checks.json", "pair_polar_production_checks.json"):
+        audit = load_json(RESULTS / name)
+        assert_finite(audit)
+        cases = audit["fp64"] if "fp64" in audit else audit["cases"]
+        assert len(cases) == (11 if "fp64" in audit else 9)
+        for row in cases.values():
+            for key in ("inverse_forward_relative", "forward_inverse_independent_relative", "forward_logdet_error",
+                        "inverse_logdet_error", "inverse_jacobian_product_error"):
+                assert row[key] < 1e-10, (name, key)
+    pair_fit = load_json(RESULTS / "stage_b_pair_polar_v1.json")
+    assert len(pair_fit["rows"]) == 9
+    assert len({(row["seed"], row["model"]) for row in pair_fit["rows"]}) == 9
+    assert_finite(pair_fit)
+    for row in pair_fit["rows"]:
+        for scope in ("same_length", "double_length"):
+            assert row[scope]["relative_roundtrip"] < 1e-4
+            assert row[scope]["relative_independent_roundtrip"] < 1e-4
+    banded = load_json(RESULTS / "banded_pair_polar_checks.json")
+    assert len(banded["jacobians"]) == 8 and banded["single_band_parity_error"] == 0
+    assert [banded["remote_rank"][name]["rank"] for name in ("1x3", "2x3", "3x3", "2x2")] == [3, 6, 9, 2]
+    assert_finite(banded)
+    for row in banded["jacobians"].values():
+        assert row["forward_logdet_error"] < 1e-10 and row["independent_inverse_logdet_error"] < 1e-10
+    band_fit = load_json(RESULTS / "stage_b_banded_pair_polar_v1.json")
+    assert len(band_fit["rows"]) == len({(row["seed"], row["model"]) for row in band_fit["rows"]}) == 9
+    assert_finite(band_fit)
+    for row in band_fit["rows"]:
+        for scope in ("heldout", "transfer"):
+            assert row[scope]["roundtrip_relative_error"] < 1e-4
+            assert row[scope]["independent_roundtrip_relative_error"] < 1e-4
+    tails = load_json(RESULTS / "pair_polar_tail_checks.json")
+    assert tails["mask_invariant"] and tails["other_token_influence_max"] == tails["logdet_influence_max"] == 0
+    assert 0.97 < tails["analytical_total_variation_lower_bound"] < 1
+    precision = load_json(RESULTS / "trained_pair_polar_precision.json")["records"]
+    assert len(precision) == len({(row["model"], row["dtype"], row["layers"]) for row in precision}) == 48
+    assert_finite(precision)
+    for row in precision:
+        if row["layers"] == 4 and row["dtype"] == "torch.float32":
+            assert row["state_roundtrip_inverse_forward"] < 1e-4 and row["state_roundtrip_forward_inverse"] < 1e-4
+    capture = load_json(RESULTS / "benchmark_captured_training_cuda_20261202T194609Z.json")
+    assert len(capture["records"]) == 4
+    assert_finite(capture)
+    for row in capture["records"]:
+        assert max(row["equivalence"]["loss_absolute_error"]) < 1e-6
+        assert max(row["equivalence"]["parameter_max_error_excluding_softmax_key_bias"]) < 1e-4
+        assert row["equivalence"]["optimizer_step_counters"] == [6]
+    fused = load_json(RESULTS / "benchmark_fused_knots_cuda_20261202T195217Z.json")
+    assert len(fused["four_block_updates"]) == 4 and len(fused["scalar_knot_parity"]) == 16
+    assert_finite(fused)
+    for row in fused["scalar_knot_parity"]:
+        assert row["knot_error"] < 2e-6 and row["vjp_error"] < 5e-6
+    for row in fused["four_block_updates"]:
+        assert max(row["six_update_loss_errors"]) < 1e-4
+        assert row["flow_equivalence"]["roundtrip"] < 2e-4
+        assert row["flow_equivalence"]["logdet_closure"] < 4e-3
+    radius = load_json(RESULTS / "guarded_additive_radius_checks.json")
+    assert len(radius["fixtures"]) == 7
+    assert_finite(radius)
+    for row in radius["fixtures"].values():
+        assert row["forward_logdet"] < 1e-10 and row["independent_inverse_logdet"] < 1e-10
+        assert row["forward_inverse"] < 1e-10 and row["inverse_forward_independent"] < 1e-10
+    chamber = load_json(RESULTS / "discrete_chamber_matching_checks.json")
+    assert len(chamber["ambient_audits"]) == 8
+    assert_finite(chamber)
+    for row in chamber["ambient_audits"].values():
+        assert row["forward_logdet_error"] < 1e-10 and row["independent_inverse_logdet_error"] < 1e-10
+        assert row["inverse_forward_relative"] < 1e-10 and row["forward_inverse_independent_relative"] < 1e-10
+    assert [row["receiver_zero_donor"] for row in chamber["full_rank_switch"]] == [1, 2]
+    assert all(row["max_identity_block_error"] == 0 for row in chamber["full_rank_switch"])
+    assert all(row["identity_derivative_error"] == 0 for row in chamber["sign_boundary_gluing"])
+    diagnostics = load_json(RESULTS / "banded_image_diagnostics.json")
+    assert not diagnostics["missing_checkpoint_runs"] and len(diagnostics["indices_in_development_partition"]) == 256
+    assert len(diagnostics["rows"]) == len({(row["seed"], row["model"]) for row in diagnostics["rows"]}) == 18
+    assert_finite(diagnostics)
+    assert all(len(row["layers"]) == 4 for row in diagnostics["rows"])
+
+
 def main():
     count = 0
     for folder, expected_count in COMPLETE_STUDIES.items():
@@ -64,6 +156,10 @@ def main():
         if folder == "stage_b_budgeted_flow_v1":
             expected = {(budget, seed) for budget in config["budgets"] for seed in config["seeds"]}
             observed = {(row["budget"], row["seed"]) for row in runs}
+        elif folder == "stage_e_joint_mixed_keys_v1":
+            expected = {(regime, seed, method) for regime in config["regimes"] for seed in config["seeds"]
+                        for method in config["methods"]}
+            observed = {(row["regime"], row["seed"], row["method"]) for row in runs}
         else:
             axis = "gain" if folder == "stage_e_phase_routing_stress_v1" else "task"
             tasks = config["teacher_gains"] if axis == "gain" else config.get("tasks", [None])
@@ -79,15 +175,16 @@ def main():
                 assert len(config["split_sha256"]) == 64
                 assert development["max_test_batch_forward_inverse_relative"] < 1e-4
                 assert development["max_test_batch_inverse_forward_relative"] < 1e-4
-                if folder == "stage_d_wall_budget_v1":
-                    assert config["wall_time_seconds"] <= row["training_seconds"] <= config["wall_time_seconds"] + 5
-                    assert 0 < row["completed_updates"] < config["steps"]
+                if "wall_time_seconds" in config:
+                    verify_wall_time(row, config)
                 continue
             test = row["test"]
             if folder.startswith("stage_d_"):
                 assert test["official_test_images"] == 10_000
                 assert test["max_test_batch_forward_inverse_relative"] < 1e-4
                 assert test["max_test_batch_inverse_forward_relative"] < 1e-4
+                if "wall_time_seconds" in config:
+                    verify_wall_time(row, config)
             elif folder == "stage_b_directional_gram_v1":
                 for scope in ("test", "double_length"):
                     assert row[scope]["max_relative_roundtrip_per_example"] < 1e-4
@@ -100,7 +197,8 @@ def main():
                 assert test["forward_inverse_max_relative"] < 1e-4
                 assert test["independent_inverse_forward_max_relative"] < 1e-4
                 assert row["condition"]["max_condition"] <= math.exp(2 * row.get("budget", config.get("budget", 0)))
-            elif folder in ("stage_b_weighted_pair_v1", "stage_b_anchored_fit_v1", "stage_b_anchored_fixed_gain_v1"):
+            elif folder in ("stage_b_weighted_pair_v1", "stage_b_anchored_fit_v1", "stage_b_anchored_fixed_gain_v1",
+                             "stage_b_centered_budget_v1", "stage_b_exact_angle_budget_v1"):
                 assert test["forward_inverse_max_relative"] < 1e-4
                 assert test["independent_inverse_forward_max_relative"] < 1e-4
                 if "longer" in row:
@@ -109,6 +207,13 @@ def main():
             elif folder == "stage_e_phase_routing_stress_v1":
                 assert row["selection_candidates"] == config["probe_budget"] == 242
                 assert all(0 <= row[scope]["directed_recall"] <= 1 for scope in ("test", "double_length"))
+            elif folder == "stage_e_joint_mixed_keys_v1":
+                assert row["route_probes"] == 192 and row["gain_probes"] == 2 * config["calibration_points"]
+                for scope in ("test", "double_length"):
+                    assert row[scope]["inverse_forward_relative"] < 1e-4
+                    assert row[scope]["forward_inverse_independent_relative"] < 1e-4
+                    for head in ("head_0", "head_1"):
+                        assert 0 <= row[scope][head]["directed_recall"] <= 1
             else:
                 assert test["roundtrip_relative_l2"] < 1e-4
                 assert test["independent_roundtrip_relative_l2"] < 1e-4
@@ -132,12 +237,20 @@ def main():
         ("benchmark_gram_lift_cuda_20261202T181759Z.json", 20, 60),
         ("benchmark_spectral_factorizations_cuda_20261202T183551Z.json", 8, 24),
         ("benchmark_fit_stacks_cuda_20261202T190950Z.json", 20, 60),
+        ("benchmark_pair_polar_stacks_cuda_20261202T201559Z.json", 16, 48),
     )
     for filename, expected_shapes, expected_paths in timings:
         records = load_json(RESULTS / filename)["records"]
         assert len(records) == expected_shapes
         assert sum(len(row["measurements"]) for row in records) == expected_paths
         assert_finite(records)
+        if filename.startswith("benchmark_pair_polar_stacks"):
+            assert len({(row["implementation"], row["batch"], row["tokens"], row["features"]) for row in records}) == 16
+            for row in records:
+                assert set(row["measurements"]) == {"forward", "inverse", "forward_backward"}
+                assert all(item["status"] == "ok" for item in row["measurements"].values())
+                for item in row["numerical"].values():
+                    assert max(item["inverse_forward_relative"], item["forward_inverse_relative"]) < 1e-4
     audit = load_json(RESULTS / "benchmark_later_cuda_20261202T175702Z_numerics.json")["records"]
     assert len(audit) == 53 and all(row["finite"] for row in audit)
     shared = load_json(RESULTS / "shared_summary_checks.json")
@@ -156,9 +269,15 @@ def main():
         assert row["full_logdet_additivity_error"] < 1e-10
     target = load_json(RESULTS / "stage_b_anchored_fit_v1" / "teacher_audit.json")
     assert target["forward_logdet_error"] < 1e-12 and target["inverse_logdet_error"] < 1e-12
+    verify_new_audits()
     print(f"{count} complete study rows, {len(candidates)} candidate entries and {len(ids)} requirement rows")
     print(f"{sum(row[1] for row in timings)} GPU model-shape cases, {sum(row[2] for row in timings)} timed paths, "
           f"{len(audit)} additional shape-matched numerical audits")
+
+
+def verify_wall_time(row, config):
+    assert config["wall_time_seconds"] <= row["training_seconds"] <= config["wall_time_seconds"] + 5
+    assert 0 < row["completed_updates"] < config["steps"]
 
 
 if __name__ == "__main__":

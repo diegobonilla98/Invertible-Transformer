@@ -53,6 +53,17 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.anchored_budgeted_checks
 & $python -m experiments.stage_b_anchored_fit
 & $python -m experiments.stage_b_anchored_fixed_gain
+& $python -m experiments.anchored_certificate_checks
+& $python -m experiments.stage_b_centered_budget
+& $python -m experiments.stage_b_exact_angle_budget
+& $python -m experiments.pair_polar_transport_checks
+& $python -m experiments.pair_polar_production_checks
+& $python -m experiments.pair_polar_tail_checks
+& $python -m experiments.stage_b_pair_polar
+& $python -m experiments.banded_pair_polar_checks
+& $python -m experiments.stage_b_banded_pair_polar
+& $python -m experiments.guarded_additive_radius_checks
+& $python -m experiments.discrete_chamber_matching_checks
 & $python -m experiments.stage_b_budgeted_flow
 & $python -m experiments.stage_b_budgeted_context
 & $python -m experiments.precision_paths
@@ -81,6 +92,8 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.phase_polynomial_moment_checks
 & $python -m experiments.stage_e_phase_routing_stress
 & $python -m experiments.phase_routing_calibration
+& $python -m experiments.stage_e_joint_mixed_keys
+& $python -m experiments.joint_mixed_orientation_audit
 & $python -m experiments.stage_d_mnist
 & $python -m experiments.stage_d_mnist_extension
 & $python -m experiments.stage_d_mnist_spectral
@@ -92,6 +105,14 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.stage_d_paired_exchange
 & $python -m experiments.stage_d_grouped_fibre
 & $python -m experiments.stage_d_wall_budget
+& $python -m experiments.stage_d_positional_spline
+& $python -m experiments.pair_polar_image_occupancy
+& $python -m experiments.stage_d_pair_polar
+& $python -m experiments.stage_d_kmnist
+& $python -m experiments.stage_d_banded_pair_polar
+& $python -m experiments.banded_image_diagnostics
+& $python -m experiments.trained_pair_polar_precision
+& $python -m experiments.plot_pair_polar_comparison
 & $python -m experiments.trained_extension_jacobians
 & $python -m experiments.trained_fit_precision
 & $python -m experiments.plot_development
@@ -102,9 +123,12 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.benchmark_gram_lift
 & $python -m experiments.benchmark_spectral_factorizations
 & $python -m experiments.benchmark_fit_stacks
+& $python -m experiments.benchmark_captured_training
+& $python -m experiments.benchmark_fused_knots
+& $python -m experiments.benchmark_pair_polar_stacks
 & $python -m experiments.verify_artifacts
 ```
 
-Stage A and pilot training used PyTorch 2.11.0+cu130, NumPy 1.26.4, SciPy 1.14.1 and SymPy 1.14.0 on Windows. The accelerator was a 6 GB RTX 4050 Laptop GPU. Synthetic pilot data are generated locally. The image studies download the official MNIST and Fashion-MNIST splits and check the compressed-file hashes. They save seed-specific sample grids and local model checkpoints. [Lean check and scope](proofs/formal/README.md)
+Stage A and pilot training used PyTorch 2.11.0+cu130, NumPy 1.26.4, SciPy 1.14.1 and SymPy 1.14.0 on Windows. The accelerator was a 6 GB RTX 4050 Laptop GPU. The fused RQS pilot used Triton 3.4.0, and the shared spline implementation defaults to native PyTorch. The image studies verify archive checksums for MNIST, Fashion-MNIST and Kuzushiji-MNIST. Training writes local model checkpoints, and official-test studies save fixed-seed sample grids. [Lean checks and scope](proofs/formal/README.md) · [Runtime study](research/runtime_graphs.md)
 
 To render the manuscript from the repository root, use `pandoc manuscript/recoverable_attention.md --from markdown+tex_math_single_backslash --pdf-engine=pdflatex --output manuscript/recoverable_attention.pdf`.

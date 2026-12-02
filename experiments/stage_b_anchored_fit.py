@@ -89,9 +89,9 @@ def measure(model, x, x_loc, y, y_loc):
     }
 
 
-def fit(name, seed, x, expected, expected_ld, test, longer):
+def fit(name, seed, x, expected, expected_ld, test, longer, factory=build_model, diagnostics=None):
     torch.manual_seed(seed)
-    model = build_model(name)
+    model = factory(name)
     optimizer = torch.optim.AdamW(model.parameters(), lr=CONFIG["learning_rate"])
     generator = torch.Generator().manual_seed(seed + 50055)
     map_scale = (x - expected).square().mean()
@@ -105,12 +105,15 @@ def fit(name, seed, x, expected, expected_ld, test, longer):
         optimizer.zero_grad(set_to_none=True)
         objective.backward()
         optimizer.step()
-    return {"seed": seed, "model": name, "parameters": sum(parameter.numel() for parameter in model.parameters()),
-            "training_seconds": time.perf_counter() - started, "test": measure(model, *test),
-            "longer": measure(model, *longer)}
+    row = {"seed": seed, "model": name, "parameters": sum(parameter.numel() for parameter in model.parameters()),
+           "training_seconds": time.perf_counter() - started, "test": measure(model, *test),
+           "longer": measure(model, *longer)}
+    if diagnostics is not None:
+        row["context_diagnostics"] = diagnostics(model, test[0])
+    return row
 
 
-def run_study(output, models):
+def run_study(output, models, factory=build_model, diagnostics=None):
     torch.set_num_threads(CONFIG["threads"])
     output.mkdir(parents=True, exist_ok=True)
     config = output / "config.json"
@@ -133,7 +136,8 @@ def run_study(output, models):
             for name in models:
                 if (seed, name) in completed:
                     continue
-                row = fit(name, seed, x, expected, ld, (a, ai, b, bi), (longer_a, ai, longer_b, bi))
+                row = fit(name, seed, x, expected, ld, (a, ai, b, bi), (longer_a, ai, longer_b, bi),
+                          factory=factory, diagnostics=diagnostics)
                 stream.write(json.dumps(row, allow_nan=False) + "\n")
                 rows.append(row)
                 print(seed, name, row["test"]["receiver_relative_mse"], row["longer"]["receiver_relative_mse"],

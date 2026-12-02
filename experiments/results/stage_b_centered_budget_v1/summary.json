@@ -1,0 +1,74 @@
+{
+  "standard_equal": {
+    "test": {
+      "forward_relative_mse": 0.032237072785695396,
+      "independent_inverse_relative_mse": 0.2080103059609731,
+      "receiver_relative_mse": 0.15745291113853455,
+      "inverse_receiver_relative_mse": 0.43998711307843524,
+      "forward_inverse_max_relative": 3.526357943428593e-07,
+      "independent_inverse_forward_max_relative": 3.47588724025627e-07,
+      "logdet_closure_max": 1.9073486328125e-06,
+      "forward_logdet_rmse_per_coordinate": 0.004057076293975115,
+      "inverse_logdet_rmse_per_coordinate": 0.0016581069212406874
+    },
+    "longer": {
+      "forward_relative_mse": 0.032237072785695396,
+      "independent_inverse_relative_mse": 0.20801032582918802,
+      "receiver_relative_mse": 0.15745291113853455,
+      "inverse_receiver_relative_mse": 0.43998711307843524,
+      "forward_inverse_max_relative": 3.5263683647220506e-07,
+      "independent_inverse_forward_max_relative": 3.4758881876465847e-07,
+      "logdet_closure_max": 4.0690104166666664e-05,
+      "forward_logdet_rmse_per_coordinate": 0.004933522703746955,
+      "inverse_logdet_rmse_per_coordinate": 0.004846207642306884
+    }
+  },
+  "centered_equal": {
+    "test": {
+      "forward_relative_mse": 0.016419665267070133,
+      "independent_inverse_relative_mse": 0.24266958236694336,
+      "receiver_relative_mse": 0.07635586212078731,
+      "inverse_receiver_relative_mse": 0.6326126853624979,
+      "forward_inverse_max_relative": 3.7618288691495155e-07,
+      "independent_inverse_forward_max_relative": 3.8103013366708183e-07,
+      "logdet_closure_max": 1.9073486328125e-06,
+      "forward_logdet_rmse_per_coordinate": 0.003024342625091473,
+      "inverse_logdet_rmse_per_coordinate": 0.0017059235833585262
+    },
+    "longer": {
+      "forward_relative_mse": 0.01641966464618842,
+      "independent_inverse_relative_mse": 0.2426696022351583,
+      "receiver_relative_mse": 0.07635585467020671,
+      "inverse_receiver_relative_mse": 0.6326126853624979,
+      "forward_inverse_max_relative": 3.947795998252938e-07,
+      "independent_inverse_forward_max_relative": 3.76754447491597e-07,
+      "logdet_closure_max": 6.103515625e-05,
+      "forward_logdet_rmse_per_coordinate": 0.003699941715846459,
+      "inverse_logdet_rmse_per_coordinate": 0.0036013899371027946
+    }
+  },
+  "centered_context": {
+    "test": {
+      "forward_relative_mse": 0.01452304826428493,
+      "independent_inverse_relative_mse": 0.20993337531884512,
+      "receiver_relative_mse": 0.05592424919207891,
+      "inverse_receiver_relative_mse": 0.5736671288808187,
+      "forward_inverse_max_relative": 4.1786552174016833e-07,
+      "independent_inverse_forward_max_relative": 3.952901674135016e-07,
+      "logdet_closure_max": 1.9073486328125e-06,
+      "forward_logdet_rmse_per_coordinate": 0.00637069499740998,
+      "inverse_logdet_rmse_per_coordinate": 0.014699128766854605
+    },
+    "longer": {
+      "forward_relative_mse": 0.014523048574725786,
+      "independent_inverse_relative_mse": 0.20993338028589884,
+      "receiver_relative_mse": 0.05592425043384234,
+      "inverse_receiver_relative_mse": 0.5736671288808187,
+      "forward_inverse_max_relative": 4.183204396213114e-07,
+      "independent_inverse_forward_max_relative": 3.962960875014687e-07,
+      "logdet_closure_max": 4.0690104166666664e-05,
+      "forward_logdet_rmse_per_coordinate": 0.015047284464041391,
+      "inverse_logdet_rmse_per_coordinate": 0.015336963348090649
+    }
+  }
+}

@@ -88,8 +88,8 @@
       "invariants": ["radius of each complex feature pair", "learned scalar route key within each head"],
       "proof": "proofs/derivations/sorted_routing.md",
       "evidence": "experiments/results/stage_e_mixed_routing_v1/summary.json",
-      "related_evidence": ["experiments/results/stage_e_sorted_v1/summary.json", "experiments/results/stage_e_heads_v1/summary.json", "experiments/results/stage_e_phase_moment_routing_v1/summary.json"],
-      "decision": "On the matched three-dimensional teacher, likelihood search recovered a signed off-bank key and freezing it gave directed recall 0.9951 at length 12 and 0.9913 at length 24. On a distinct eight-dimensional teacher, phase-moment initialization and refinement improved on the equal-budget random search but recovered fewer than half the directed edges at length 24. Search cost, out-of-family applicability and the proven length-dependent conditioning remain limitations."
+      "related_evidence": ["experiments/results/stage_e_sorted_v1/summary.json", "experiments/results/stage_e_heads_v1/summary.json", "experiments/results/stage_e_phase_moment_routing_v1/summary.json", "experiments/results/stage_e_joint_mixed_keys_v1/summary.json", "experiments/results/stage_e_joint_mixed_keys_v1/orientation_audit.json"],
+      "decision": "On the matched three-dimensional teacher, likelihood search recovered a signed off-bank key. On a joint six-dimensional teacher with both keys using all observed powers, the contrast search recovered most directed routes on both aligned heads and assigned all action planes. The weaker antialigned head had a sign failure repaired in an exploratory equal-probe calibration. A symmetric shape makes directed orientation unidentifiable, and length-dependent conditioning remains a limitation."
     },
     {
       "id": "butterfly_relative_edge",
@@ -213,6 +213,53 @@
       "decision": "Retain as an exact full-rank value exchange with zero logdet beyond shared-summary bottlenecks. Contextual accuracy improved on the supplied 16-token graph, with mixed gains on transfer and no learned graph result."
     },
     {
+      "id": "pair_polar_transport",
+      "parent": "paired_token_rotation",
+      "source": "src/candidates/pair_polar_transport.py",
+      "definition": "Use guarded pair-polar frames in noncausal attention over token pairs, then change both log row norms and the correlation coordinate with independent bounded-slope splines",
+      "inverse": "Recover each pair frame and the unchanged guards, recompute the contextual tables, invert three scalar quadratics, and restore the Cartesian rows by a two-by-two positive square root",
+      "invariants": ["pair row-polar frame at full row rank", "pair feature row span and rank", "compact coordinate guards"],
+      "proof": "proofs/derivations/pair_polar_transport.md",
+      "evidence": "experiments/results/pair_polar_production_checks.json",
+      "related_evidence": ["experiments/results/pair_polar_transport_checks.json", "experiments/results/stage_b_pair_polar_v1.json", "experiments/results/pair_polar_image_occupancy.json"],
+      "decision": "Retain as an exact volume-changing local value-exchange primitive. A full-feature-rank local witness coexists with a remote block rank bound of three. Both contextual controls beat static on the supervised teacher with comparable full and mean-query fits. Guard support limits activity near rank loss and on some image activations."
+    },
+    {
+      "id": "banded_pair_polar_transport",
+      "parent": "pair_polar_transport",
+      "source": "src/candidates/banded_pair_polar_transport.py",
+      "definition": "Concatenate guarded polar-frame descriptors from disjoint feature bands and use one multi-head conditioner to select three bounded-slope Gram-coordinate splines per band",
+      "inverse": "Recover all local frames and guards from the output, rebuild one context per token pair, and invert all scalar quadratics in parallel before two-by-two Cartesian reconstruction",
+      "invariants": ["pair row-polar frame at full row rank within each band", "feature row span and rank of each band in each pair", "per-band compact coordinate guards"],
+      "proof": "proofs/derivations/banded_pair_polar_transport.md",
+      "evidence": "experiments/results/banded_pair_polar_checks.json",
+      "related_evidence": ["experiments/results/stage_b_banded_pair_polar_v1.json", "experiments/results/stage_d_banded_pair_polar_v1/summary.json", "experiments/results/banded_image_diagnostics.json"],
+      "registered_evaluation": "research/banded_pair_polar_image_protocol.md",
+      "decision": "Retain as a scoped capacity extension. Remote rank reached three, six and nine with one, two and three width-three bands. A fixed-width fanout witness grows in norm as the square root of band count. Joint conditioning beat unbanded and independent controls on the three-seed CPU cross-band teacher, including the unbanded row-span error floor, while underresponding to the isolated donor. Two, four and eight bands increased mean BPD and update cost in the registered Fashion-MNIST development comparison."
+    },
+    {
+      "id": "guarded_additive_radius",
+      "parent": "pair_polar_transport",
+      "source": "src/candidates/guarded_additive_radius.py",
+      "definition": "Use noncausal attention over tapered unit directions and recoverable guards to select bounded additive changes of flattened token-pair radii, with constant radial displacement in each active tail",
+      "inverse": "Recover the unchanged signatures, recompute the gains, and invert each radial scalar in parallel using the same stable quadratic root in both transition halves and a translation inverse in the tail",
+      "invariants": ["direction and zero status of every token", "guard of each pair", "flattened pair direction on its nonzero stratum in one layer"],
+      "proof": "proofs/derivations/guarded_additive_radius.md",
+      "evidence": "experiments/results/guarded_additive_radius_checks.json",
+      "decision": "Retain as a tail-context control. The full determinant is exact despite guard-input derivatives across pairs, and both global derivative bounds are independent of length and input radius. A fixed-angular donor intervention retains a nonzero receiver gap beyond the pair-polar guard. The remote action has rank at most one, donor magnitudes are invisible beyond the guard plateau, and trained density utility is untested."
+    },
+    {
+      "id": "discrete_chamber_matching",
+      "parent": "paired_token_rotation",
+      "source": "experiments/discrete_chamber_matching_checks.py",
+      "definition": "Pair tokens by adjacent prefix ranks within sign classes, apply recoverable Gram-driven rotations in halfspace charts, and smooth sign walls with an invariant energy collar",
+      "inverse": "Recover the sign classes and prefix ranks, recompute pair feature Grams and the invariant collar, reverse the angles inside the same chart",
+      "invariants": ["sign label at every token", "latent pair feature Gram", "latent collar energy"],
+      "proof": "proofs/derivations/discrete_chamber_matching.md",
+      "evidence": "experiments/results/discrete_chamber_matching_checks.json",
+      "decision": "Retain as a full-rank content-dependent routing existence result with an audited smooth ambient inverse. A fixed global collar has vanishing activity as length grows. An expanding quarter-turn plateau forces unbounded derivative norms in the class of half-line charts analyzed, and groupwise collars limit direct dynamic exchange to the supplied groups."
+    },
+    {
       "id": "contextual_moving_fibre_spline",
       "parent": "moving_fibre_spline",
       "source": "src/candidates/contextual_moving_fibre_spline.py",
@@ -276,7 +323,8 @@
       "invariants": ["zero-padding prefix for compatible matchings in position-free mode"],
       "proof": "proofs/derivations/anchored_budgeted_fit.md",
       "evidence": "experiments/results/anchored_budgeted_checks.json",
-      "decision": "Retain as a certified linear-sequence architecture with exact additive full logdet across compatible zero padding and global depth-uniform conditioning. Current transfer scope is sparse inputs under known pair layouts."
+      "related_evidence": ["experiments/results/stage_b_anchored_fit_v1/summary.json", "experiments/results/stage_b_anchored_fixed_gain_v1/summary.json", "experiments/results/anchored_certificate_checks.json", "experiments/results/stage_b_centered_budget_v1/summary.json", "experiments/results/stage_b_exact_angle_budget_v1/summary.json"],
+      "decision": "Retain as a certified linear-sequence architecture with exact additive full logdet across compatible zero padding. Centered learned-weight certificates and exact shear-budget allocation improve aggregate forward receiver fit on one sparse teacher. The headwise and centered certificates gave similar fits with the same exact context-heavy allocation, and the forward and independent inverse metrics respond differently to budget allocation."
     },
     {
       "id": "arithmetic_head_average",

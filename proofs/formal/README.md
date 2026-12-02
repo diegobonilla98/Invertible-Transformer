@@ -25,3 +25,9 @@ The chain rule, determinant factorization, numerical implementation and expressi
 ~~~powershell
 lean proofs/formal/SharedSummary.lean
 ~~~
+
+[GuardedFibre.lean](GuardedFibre.lean) checks recoverable guards and both inverse compositions for a parallel chart with any finite or infinite index type. Assume each frozen coordinate action preserves its plateau, fixes its exterior and comes with a two-sided scalar inverse. A whole-vector controller may depend jointly on every guard and a preserved frame. The forward and inverse guard lemmas use no axioms. The function identities use Lean's Quot.sound via function extensionality. Lean 4.3.0 compiled the file and exited 0. The real scalar spline formulas, polar frame, smooth extension and determinant remain covered by conventional proofs. [Pair-polar derivation](../derivations/pair_polar_transport.md)
+
+~~~powershell
+lean proofs/formal/GuardedFibre.lean
+~~~
