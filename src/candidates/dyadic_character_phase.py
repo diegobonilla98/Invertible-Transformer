@@ -10,7 +10,7 @@ from src.candidates.overlap_cycle_phase import _bounded_coordinates, _complex_pr
 
 class DyadicCharacterPhase(nn.Module):
     def __init__(self, width=8, limit=0.9, positional=True, context="factored",
-                 geometry="dyadic", readout_scale=2.0, include_global=True, max_interval=None):
+                 geometry="dyadic", readout_scale=2.0, include_global=True, max_interval=None, guard_exponent=None):
         super().__init__()
         if width < 1 or not 0 < limit < 1 or not 0 < readout_scale < math.inf:
             raise ValueError("use positive finite widths and scales and a limit in (0, 1)")
@@ -18,6 +18,8 @@ class DyadicCharacterPhase(nn.Module):
             raise ValueError("choose a supported context and dyadic layout")
         if max_interval is not None and (type(max_interval) is not int or max_interval < 1):
             raise ValueError("use a positive integer interval cap")
+        if guard_exponent is not None and not 0.5 < guard_exponent < math.inf:
+            raise ValueError("use a finite guard exponent above one half")
         self.width = width
         self.limit = limit
         self.positional = positional
@@ -26,6 +28,7 @@ class DyadicCharacterPhase(nn.Module):
         self.readout_scale = readout_scale
         self.include_global = include_global
         self.max_interval = max_interval
+        self.guard_exponent = guard_exponent
         self.project = nn.Linear(6 + 6 * int(positional), 4 * width)
         self.readout = nn.Linear(2 * width, 2)
         nn.init.zeros_(self.readout.weight)
@@ -57,7 +60,11 @@ class DyadicCharacterPhase(nn.Module):
         log_average_positive = positive - log_span
         log_average_negative = negative - log_span
         normalizer = torch.logaddexp(torch.zeros_like(log_average_positive), log_average_positive)
-        log_guard = math.log(4) - 2 * normalizer - log_average_negative
+        if self.guard_exponent is None:
+            log_guard = math.log(4) - 2 * normalizer - log_average_negative
+        else:
+            reciprocal_normalizer = torch.logaddexp(torch.zeros_like(log_average_negative), log_average_negative)
+            log_guard = self.guard_exponent * (math.log(4) - normalizer - reciprocal_normalizer)
         return torch.where(live, log_guard.clamp_max(0).exp(), 0)
 
     def _has_global(self, planes):

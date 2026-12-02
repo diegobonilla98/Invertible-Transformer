@@ -459,6 +459,52 @@
       "decision": "Retain for truly overlapping independently invertible heads with an explicit product determinant. Joint fits beat serial controls on the supplied two-character family. General learned characters and image competitiveness remain unresolved."
     },
     {
+      "id": "overlap_cycle_phase",
+      "parent": "overlapping_character_heads",
+      "source": "src/candidates/overlap_cycle_phase.py",
+      "definition": "Place plus and minus incidence columns on every edge and apply simultaneous circle quotient updates with an invariant radius-attention controller",
+      "inverse": "Recover softened phase characters and invariant amplitudes from the output, negate all circle shifts, and distribute the corrections by the sparse transpose lift",
+      "invariants": ["all plane radii", "chosen incidence geometry", "angular directions in the fixed lift complement"],
+      "proof": "proofs/derivations/extensive_character_conditioning.md",
+      "evidence": "experiments/results/overlap_cycle_phase_checks.json",
+      "related_evidence": ["experiments/results/stage_e_extensive_phase_cycle_v1/summary.json", "experiments/results/benchmark_overlap_cycle_capture_cuda_v1.json", "experiments/results/stage_e_jena_wind_v1/summary.json"],
+      "decision": "Retain for extensive overlapping learned phase factors and a high-rank long bank cut. The fixed layout and runtime benefit have limited scope and held wind likelihood trails both coupling controls."
+    },
+    {
+      "id": "dyadic_character_phase",
+      "parent": "overlapping_character_heads",
+      "source": "src/candidates/dyadic_character_phase.py",
+      "definition": "Form integer Haar detail characters on binary forest supports and an optional full-sequence phase product, using conditioning guards with global derivative bounds",
+      "inverse": "Recover all phase characters and radii, apply the negative circle centers, and synthesize the rotations in a top-down pass",
+      "invariants": ["all plane radii", "fixed dyadic layout", "phase complement for geometries missing character rows"],
+      "proof": "proofs/derivations/extensive_character_conditioning.md",
+      "evidence": "experiments/results/dyadic_character_phase_checks.json",
+      "related_evidence": ["experiments/results/stage_e_dyadic_phase_v1/summary.json", "experiments/results/dyadic_guard_exponents_checks.json"],
+      "decision": "Retain for linear work and length-uniform conditioning despite overlapping scales. The known teacher hierarchy transfers to unseen levels. The Gaussian law weakens the top phase response and generic data-driven hierarchy selection remains open."
+    },
+    {
+      "id": "localized_phase_radial",
+      "parent": "radial_phase_transport",
+      "source": "src/candidates/localized_phase_radial.py",
+      "definition": "Use shared flat annular phase gates and explicit compact radial translation charts to preserve tails in every composition",
+      "inverse": "Recompute the unchanged quantities and negate circle amplitudes and radial translation times with explicit reconstruction",
+      "invariants": ["identity outside the common compact annulus product", "plane-zero strata"],
+      "proof": "proofs/derivations/localized_forward_kl.md",
+      "evidence": "experiments/results/localized_forward_kl_checks.json",
+      "decision": "Retain as an exact localized family with forward KL closure for the finite base-entropy class. Practical synthesis depth and near-boundary guard strength remain open."
+    },
+    {
+      "id": "global_rms_radial",
+      "parent": "compact_pair_radial",
+      "source": "src/candidates/global_rms_radial.py",
+      "definition": "Warp one global RMS or one RMS per token with bounded quadratic splines parameterized through recoverable direction and eligibility descriptors",
+      "inverse": "Recompute invariant guarded directions and solve the scalar inverse in each sample or token independently",
+      "invariants": ["direction of each radial group", "guarded eligibility descriptors", "identity outside the radial band"],
+      "proof": "proofs/derivations/global_rms_radial.md",
+      "evidence": "experiments/results/global_rms_radial_checks.json",
+      "decision": "Retain as a complementary contextual magnitude layer with independently verified Cartesian Jacobians. Standalone direction marginals remain fixed."
+    },
+    {
       "id": "arithmetic_head_average",
       "parent": "exponential_seed",
       "source": "experiments/discovery.py",

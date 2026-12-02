@@ -1,0 +1,62 @@
+{
+  "dense_coupling": {
+    "mean_nll_nats_per_coord": 0.775199850887255,
+    "seed_sd": 0.0050466094095828005,
+    "mean_updates": 645.6666666666666,
+    "paired_minus_dense_mean": 0.0,
+    "paired_month_bootstrap_95": [
+      0.0,
+      0.0
+    ]
+  },
+  "sample_radial": {
+    "mean_nll_nats_per_coord": 0.7950105143138786,
+    "seed_sd": 0.00013699944153204103,
+    "mean_updates": 308.6666666666667,
+    "paired_minus_dense_mean": 0.019810663426623625,
+    "paired_month_bootstrap_95": [
+      0.011775775739120751,
+      0.02737821719093645
+    ]
+  },
+  "static_token_radial": {
+    "mean_nll_nats_per_coord": 0.8156181395151257,
+    "seed_sd": 0.00010316257887557401,
+    "mean_updates": 437.0,
+    "paired_minus_dense_mean": 0.040418288627870724,
+    "paired_month_bootstrap_95": [
+      0.03635615753982495,
+      0.04480641502917114
+    ]
+  },
+  "dynamic_token_radial": {
+    "mean_nll_nats_per_coord": 0.8108710056426478,
+    "seed_sd": 0.0007603192136301757,
+    "mean_updates": 309.3333333333333,
+    "paired_minus_dense_mean": 0.03567115475539289,
+    "paired_month_bootstrap_95": [
+      0.03140944972922958,
+      0.04047627759982406
+    ]
+  },
+  "radial_cycle": {
+    "mean_nll_nats_per_coord": 0.8107778603831927,
+    "seed_sd": 0.0010758186002271662,
+    "mean_updates": 299.0,
+    "paired_minus_dense_mean": 0.03557800949593774,
+    "paired_month_bootstrap_95": [
+      0.030852457834900864,
+      0.04074877127173755
+    ]
+  },
+  "radial_torus": {
+    "mean_nll_nats_per_coord": 0.8099562816954906,
+    "seed_sd": 2.601064083059343e-05,
+    "mean_updates": 319.0,
+    "paired_minus_dense_mean": 0.03475643080823562,
+    "paired_month_bootstrap_95": [
+      0.029704875925865317,
+      0.04020573851512738
+    ]
+  }
+}

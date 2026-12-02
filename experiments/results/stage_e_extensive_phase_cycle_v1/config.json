@@ -1,0 +1,41 @@
+{
+  "config": {
+    "seeds": [
+      2131,
+      2137,
+      2141
+    ],
+    "train_tokens": 32,
+    "held_tokens": [
+      32,
+      128,
+      512
+    ],
+    "train_examples": 12288,
+    "held_examples": 3072,
+    "steps": 650,
+    "batch": 96,
+    "lr": 0.012,
+    "cpu_threads": 3,
+    "teacher_local_axis_scale": 0.35,
+    "width": 12,
+    "dense_width": 6,
+    "dense_layers": 4,
+    "limit": 0.9,
+    "matched_seconds": 12.0,
+    "budgets": [
+      "updates",
+      "wall_time"
+    ]
+  },
+  "models": [
+    "banked_factored",
+    "banked_mean",
+    "banked_local",
+    "adjacent_factored",
+    "independent_banks",
+    "dense_coupling"
+  ],
+  "torch": "2.11.0+cu130",
+  "numpy": "1.26.4"
+}

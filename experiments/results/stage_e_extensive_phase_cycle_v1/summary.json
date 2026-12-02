@@ -1,0 +1,78 @@
+{
+  "updates": {
+    "banked_factored": {
+      "mean_512_excess_nats_per_plane": 0.016019546065561167,
+      "seed_sd": 0.005506644760955595,
+      "mean_updates": 650.0,
+      "mean_train_seconds": 3.0824961333346437
+    },
+    "banked_mean": {
+      "mean_512_excess_nats_per_plane": 0.03524935706479305,
+      "seed_sd": 0.0008576855101534561,
+      "mean_updates": 650.0,
+      "mean_train_seconds": 2.2473386999966656
+    },
+    "banked_local": {
+      "mean_512_excess_nats_per_plane": 0.04224203167729949,
+      "seed_sd": 0.002267750489348936,
+      "mean_updates": 650.0,
+      "mean_train_seconds": 2.26744706666553
+    },
+    "adjacent_factored": {
+      "mean_512_excess_nats_per_plane": 0.07005392279858086,
+      "seed_sd": 0.0002867401841459026,
+      "mean_updates": 650.0,
+      "mean_train_seconds": 3.0614021999984593
+    },
+    "independent_banks": {
+      "mean_512_excess_nats_per_plane": 0.07005363227657213,
+      "seed_sd": 0.0002831440990816043,
+      "mean_updates": 650.0,
+      "mean_train_seconds": 3.0006545666668294
+    },
+    "dense_coupling": {
+      "mean_512_excess_nats_per_plane": 0.07058762087722749,
+      "seed_sd": 0.00019776413379043689,
+      "mean_updates": 650.0,
+      "mean_train_seconds": 10.773387700004
+    }
+  },
+  "wall_time": {
+    "banked_factored": {
+      "mean_512_excess_nats_per_plane": 0.011640239453350257,
+      "seed_sd": 0.0030740007250193583,
+      "mean_updates": 2525.3333333333335,
+      "mean_train_seconds": 12.003222233334478
+    },
+    "banked_mean": {
+      "mean_512_excess_nats_per_plane": 0.02441837010879529,
+      "seed_sd": 0.0036755980579951625,
+      "mean_updates": 3529.6666666666665,
+      "mean_train_seconds": 12.001400500002395
+    },
+    "banked_local": {
+      "mean_512_excess_nats_per_plane": 0.03250824238247358,
+      "seed_sd": 0.00037772189100553397,
+      "mean_updates": 3521.0,
+      "mean_train_seconds": 12.002086966669594
+    },
+    "adjacent_factored": {
+      "mean_512_excess_nats_per_plane": 0.0700696135839822,
+      "seed_sd": 0.0002864785876046671,
+      "mean_updates": 2615.0,
+      "mean_train_seconds": 12.003305766666017
+    },
+    "independent_banks": {
+      "mean_512_excess_nats_per_plane": 0.07007148718561713,
+      "seed_sd": 0.0002993646520649499,
+      "mean_updates": 2488.0,
+      "mean_train_seconds": 12.002328366666916
+    },
+    "dense_coupling": {
+      "mean_512_excess_nats_per_plane": 0.07070830802048374,
+      "seed_sd": 0.0003013206982193109,
+      "mean_updates": 748.3333333333334,
+      "mean_train_seconds": 12.013776766667434
+    }
+  }
+}

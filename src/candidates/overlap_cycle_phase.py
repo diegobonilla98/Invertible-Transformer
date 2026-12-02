@@ -20,6 +20,11 @@ def _complex_product(a, b):
     return torch.stack((ar * br - ai * bi, ar * bi + ai * br), dim=-1)
 
 
+def _complex_conjugate(z):
+    real, imaginary = z.unbind(dim=-1)
+    return torch.stack((real, -imaginary), dim=-1)
+
+
 def _bounded_coordinates(planes, floor):
     peak = planes.detach().abs().amax(dim=-1, keepdim=True).clamp_min(floor)
     scaled = planes / peak
@@ -69,7 +74,7 @@ class OverlapCyclePhase(nn.Module):
         normalized = _bounded_coordinates(edges, self.floor)
         outgoing_plus, outgoing_minus = normalized.unbind(dim=-2)
         incoming_plus = outgoing_plus.roll(stride, dims=-2)
-        incoming_minus = outgoing_minus.roll(stride, dims=-2) * normalized.new_tensor((1.0, -1.0))
+        incoming_minus = _complex_conjugate(outgoing_minus.roll(stride, dims=-2))
         character = _complex_product(_complex_product(outgoing_plus, outgoing_minus),
                                      _complex_product(incoming_plus, incoming_minus))
         energies = _bounded_coordinates(edges, 1.0).square().sum(dim=-1)
@@ -102,7 +107,7 @@ class OverlapCyclePhase(nn.Module):
             edges = planes[..., :2 * vertices, :].unflatten(-2, (vertices, 2))
         character, descriptor, envelope = self._head_state(edges, stride)
         center = direction * envelope.unsqueeze(-1) * self._center(descriptor)
-        offset_x, offset_y = _complex_product(character, center * center.new_tensor((1.0, -1.0))).unbind(dim=-1)
+        offset_x, offset_y = _complex_product(character, _complex_conjugate(center)).unbind(dim=-1)
         delta = -2 * torch.atan2(offset_y, 1 + offset_x)
         neighbor = delta.roll(-stride, dims=-1)
         rotation = 0.25 * torch.stack((delta + neighbor, delta - neighbor), dim=-1)

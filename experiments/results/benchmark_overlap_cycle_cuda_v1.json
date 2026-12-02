@@ -1,0 +1,2542 @@
+{
+  "environment": {
+    "device": "cuda",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_total_mib": 6140.5,
+    "float32_matmul_precision": "highest",
+    "dtype": "float32",
+    "heads": 2,
+    "seed": 20261202,
+    "warmup": 3,
+    "bursts": 5,
+    "calls_per_burst": 4,
+    "cpu_threads": 2
+  },
+  "scope": "Standalone layer and four-block flows with deterministic nonidentity random mixer parameters and GPU-resident FP32 states.",
+  "records": [
+    {
+      "implementation": "cycle_single",
+      "tokens": 32,
+      "features": 2,
+      "batch": 16,
+      "depth": 1,
+      "learnable_parameters": 530,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 3.6800249999942025,
+          "wall_ms_samples": [
+            3.962750000937376,
+            3.505149999909918,
+            3.963850000218372,
+            3.6800249999942025,
+            3.3620499998505693
+          ],
+          "cuda_event_ms_median": 3.654927968978882,
+          "cuda_event_ms_samples": [
+            3.654927968978882,
+            3.4567759037017822,
+            3.952064037322998,
+            3.66975998878479,
+            3.350287914276123
+          ],
+          "peak_cuda_tensor_extra_mib": 0.1279296875
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 2.8946250004082685,
+          "wall_ms_samples": [
+            2.8115750010329066,
+            3.141324999887729,
+            2.8946250004082685,
+            2.6591000005282694,
+            3.1030999998620246
+          ],
+          "cuda_event_ms_median": 2.8853759765625,
+          "cuda_event_ms_samples": [
+            2.7980799674987793,
+            3.132159948348999,
+            2.8853759765625,
+            2.6498560905456543,
+            3.0937600135803223
+          ],
+          "peak_cuda_tensor_extra_mib": 0.1279296875
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 10.57099999889033,
+          "wall_ms_samples": [
+            12.595849999343045,
+            8.74682500034396,
+            12.277375000849133,
+            10.57099999889033,
+            9.382324999023695
+          ],
+          "cuda_event_ms_median": 10.5518159866333,
+          "cuda_event_ms_samples": [
+            12.578559875488281,
+            8.740863800048828,
+            12.266495704650879,
+            10.5518159866333,
+            9.371647834777832
+          ],
+          "peak_cuda_tensor_extra_mib": 0.25
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 4.337115200314656e-08,
+          "forward_inverse_relative": 4.8626201731849505e-08,
+          "max_absolute_logdet_closure": 1.430511474609375e-06
+        },
+        "low_rank": {
+          "inverse_forward_relative": 5.148631387896785e-08,
+          "forward_inverse_relative": 5.089652077572282e-08,
+          "max_absolute_logdet_closure": 2.6226043701171875e-06
+        }
+      }
+    },
+    {
+      "implementation": "coupling_single",
+      "tokens": 32,
+      "features": 2,
+      "batch": 16,
+      "depth": 1,
+      "learnable_parameters": 484,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 0.5635500001517357,
+          "wall_ms_samples": [
+            0.6665250002697576,
+            0.5604749985650415,
+            0.5635500001517357,
+            0.5102250015625032,
+            0.9533749998809071
+          ],
+          "cuda_event_ms_median": 0.5550079941749573,
+          "cuda_event_ms_samples": [
+            0.6566240191459656,
+            0.5504239797592163,
+            0.5550079941749573,
+            0.5017679929733276,
+            0.939520001411438
+          ],
+          "peak_cuda_tensor_extra_mib": 0.2939453125
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 0.5063000007794471,
+          "wall_ms_samples": [
+            0.6918500002939254,
+            0.5278000007820083,
+            0.5022250006732065,
+            0.5063000007794471,
+            0.4894249996141298
+          ],
+          "cuda_event_ms_median": 0.4979200065135956,
+          "cuda_event_ms_samples": [
+            0.677839994430542,
+            0.5191599726676941,
+            0.49403199553489685,
+            0.4979200065135956,
+            0.4822399914264679
+          ],
+          "peak_cuda_tensor_extra_mib": 0.2939453125
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 1.8277500003023306,
+          "wall_ms_samples": [
+            1.7484750005678507,
+            1.8990500011568656,
+            1.8277500003023306,
+            1.993449999645236,
+            1.7746749999787426
+          ],
+          "cuda_event_ms_median": 1.8211840391159058,
+          "cuda_event_ms_samples": [
+            1.7331759929656982,
+            1.889024019241333,
+            1.8211840391159058,
+            1.983232021331787,
+            1.7651280164718628
+          ],
+          "peak_cuda_tensor_extra_mib": 0.9033203125
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 4.98675198912224e-08,
+          "forward_inverse_relative": 5.101769318116567e-08,
+          "max_absolute_logdet_closure": 0.0
+        },
+        "low_rank": {
+          "inverse_forward_relative": 4.259957009367099e-08,
+          "forward_inverse_relative": 4.605162473581004e-08,
+          "max_absolute_logdet_closure": 0.0
+        }
+      }
+    },
+    {
+      "implementation": "cycle_flow",
+      "tokens": 32,
+      "features": 2,
+      "batch": 16,
+      "depth": 4,
+      "learnable_parameters": 2160,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 20.866400000159047,
+          "wall_ms_samples": [
+            16.389475000323728,
+            19.19702499981213,
+            24.20292499846255,
+            24.618224999358063,
+            20.866400000159047
+          ],
+          "cuda_event_ms_median": 20.855623245239258,
+          "cuda_event_ms_samples": [
+            16.366592407226562,
+            19.17568016052246,
+            24.18454360961914,
+            24.607208251953125,
+            20.855623245239258
+          ],
+          "peak_cuda_tensor_extra_mib": 0.13720703125
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 24.346174999664072,
+          "wall_ms_samples": [
+            24.346174999664072,
+            18.11272499980987,
+            20.222350000040024,
+            24.490900001183036,
+            24.78144999986398
+          ],
+          "cuda_event_ms_median": 24.329736709594727,
+          "cuda_event_ms_samples": [
+            24.329736709594727,
+            18.101551055908203,
+            20.211223602294922,
+            24.471040725708008,
+            24.76188087463379
+          ],
+          "peak_cuda_tensor_extra_mib": 0.1328125
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 65.46397500096646,
+          "wall_ms_samples": [
+            65.46397500096646,
+            62.4141749995033,
+            62.12477499866509,
+            71.31220000155736,
+            72.18832500075223
+          ],
+          "cuda_event_ms_median": 65.4130630493164,
+          "cuda_event_ms_samples": [
+            65.4130630493164,
+            62.400001525878906,
+            62.09076690673828,
+            71.2783203125,
+            72.168701171875
+          ],
+          "peak_cuda_tensor_extra_mib": 1.091796875
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 1.049297324584586e-07,
+          "forward_inverse_relative": 1.0477381806595076e-07,
+          "max_absolute_logdet_closure": 1.9073486328125e-06
+        },
+        "low_rank": {
+          "inverse_forward_relative": 1.1238577002359307e-07,
+          "forward_inverse_relative": 8.213654467681408e-08,
+          "max_absolute_logdet_closure": 1.9073486328125e-06
+        }
+      }
+    },
+    {
+      "implementation": "softmax_flow",
+      "tokens": 32,
+      "features": 2,
+      "batch": 16,
+      "depth": 4,
+      "learnable_parameters": 1976,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 5.688175000614137,
+          "wall_ms_samples": [
+            4.959924999639043,
+            5.688175000614137,
+            6.0517249985423405,
+            5.050325000411249,
+            6.070524999813642
+          ],
+          "cuda_event_ms_median": 5.675519943237305,
+          "cuda_event_ms_samples": [
+            4.94595193862915,
+            5.675519943237305,
+            6.038328170776367,
+            5.039872169494629,
+            6.055424213409424
+          ],
+          "peak_cuda_tensor_extra_mib": 0.30322265625
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 6.688624998787418,
+          "wall_ms_samples": [
+            6.181900000228779,
+            7.1999249994405545,
+            6.688624998787418,
+            8.061949998591444,
+            6.388824998794007
+          ],
+          "cuda_event_ms_median": 6.678271770477295,
+          "cuda_event_ms_samples": [
+            6.167352199554443,
+            7.19001579284668,
+            6.678271770477295,
+            8.043720245361328,
+            6.37772798538208
+          ],
+          "peak_cuda_tensor_extra_mib": 0.298828125
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 16.26547500018205,
+          "wall_ms_samples": [
+            15.65295000000333,
+            16.26547500018205,
+            16.435724999610102,
+            15.761724998810678,
+            17.334899999696063
+          ],
+          "cuda_event_ms_median": 16.252695083618164,
+          "cuda_event_ms_samples": [
+            15.596287727355957,
+            16.252695083618164,
+            16.42180824279785,
+            15.749832153320312,
+            17.32326316833496
+          ],
+          "peak_cuda_tensor_extra_mib": 1.86669921875
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 1.0183802601204661e-07,
+          "forward_inverse_relative": 1.0110111503536245e-07,
+          "max_absolute_logdet_closure": 5.960464477539063e-08
+        },
+        "low_rank": {
+          "inverse_forward_relative": 1.1514678988078231e-07,
+          "forward_inverse_relative": 1.08685810573661e-07,
+          "max_absolute_logdet_closure": 2.384185791015625e-07
+        }
+      }
+    },
+    {
+      "implementation": "linear_coupling_flow",
+      "tokens": 32,
+      "features": 2,
+      "batch": 16,
+      "depth": 4,
+      "learnable_parameters": 1976,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 7.750574999590754,
+          "wall_ms_samples": [
+            7.713650000368943,
+            10.009125000578933,
+            7.866724999985308,
+            6.521825000163517,
+            7.750574999590754
+          ],
+          "cuda_event_ms_median": 7.740416049957275,
+          "cuda_event_ms_samples": [
+            7.697112083435059,
+            9.98528003692627,
+            7.8471760749816895,
+            6.511616230010986,
+            7.740416049957275
+          ],
+          "peak_cuda_tensor_extra_mib": 0.50634765625
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 7.6005749997420935,
+          "wall_ms_samples": [
+            9.323800000856863,
+            7.4284750007791445,
+            10.528574999625562,
+            7.595875000333763,
+            7.6005749997420935
+          ],
+          "cuda_event_ms_median": 7.589672088623047,
+          "cuda_event_ms_samples": [
+            9.308648109436035,
+            7.418367862701416,
+            10.517760276794434,
+            7.584527969360352,
+            7.589672088623047
+          ],
+          "peak_cuda_tensor_extra_mib": 0.501953125
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 24.270399999295478,
+          "wall_ms_samples": [
+            22.63567500085628,
+            27.53620000112278,
+            26.912600000287057,
+            23.18924999963201,
+            24.270399999295478
+          ],
+          "cuda_event_ms_median": 24.25547981262207,
+          "cuda_event_ms_samples": [
+            22.61631965637207,
+            27.521240234375,
+            26.895111083984375,
+            23.177688598632812,
+            24.25547981262207
+          ],
+          "peak_cuda_tensor_extra_mib": 2.23291015625
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 1.0533400995882403e-07,
+          "forward_inverse_relative": 1.0976683029184642e-07,
+          "max_absolute_logdet_closure": 2.384185791015625e-07
+        },
+        "low_rank": {
+          "inverse_forward_relative": 9.516902821360418e-08,
+          "forward_inverse_relative": 1.0316509246877104e-07,
+          "max_absolute_logdet_closure": 1.1920928955078125e-07
+        }
+      }
+    },
+    {
+      "implementation": "cycle_single",
+      "tokens": 512,
+      "features": 2,
+      "batch": 8,
+      "depth": 1,
+      "learnable_parameters": 530,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 3.859050000755815,
+          "wall_ms_samples": [
+            2.811124999425374,
+            3.312799999548588,
+            3.859050000755815,
+            4.035025000121095,
+            4.453249999642139
+          ],
+          "cuda_event_ms_median": 3.849015951156616,
+          "cuda_event_ms_samples": [
+            2.7980799674987793,
+            3.3036398887634277,
+            3.849015951156616,
+            4.0220160484313965,
+            4.443136215209961
+          ],
+          "peak_cuda_tensor_extra_mib": 0.93408203125
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 3.115399998932844,
+          "wall_ms_samples": [
+            3.3670499997242587,
+            2.94272499922954,
+            3.115399998932844,
+            3.4846999988076277,
+            2.9268250000313856
+          ],
+          "cuda_event_ms_median": 3.1040000915527344,
+          "cuda_event_ms_samples": [
+            3.347968101501465,
+            2.928895950317383,
+            3.1040000915527344,
+            3.4734079837799072,
+            2.9176480770111084
+          ],
+          "peak_cuda_tensor_extra_mib": 0.93408203125
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 12.58149999921443,
+          "wall_ms_samples": [
+            12.58149999921443,
+            10.368275001383154,
+            12.626724999790895,
+            13.114774999849033,
+            9.826350000366801
+          ],
+          "cuda_event_ms_median": 12.564536094665527,
+          "cuda_event_ms_samples": [
+            12.564536094665527,
+            10.357248306274414,
+            12.605208396911621,
+            13.102264404296875,
+            9.815728187561035
+          ],
+          "peak_cuda_tensor_extra_mib": 1.87353515625
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 3.592638364580125e-08,
+          "forward_inverse_relative": 3.485817856585527e-08,
+          "max_absolute_logdet_closure": 1.9073486328125e-06
+        },
+        "low_rank": {
+          "inverse_forward_relative": 3.739752330034207e-08,
+          "forward_inverse_relative": 3.478240273580013e-08,
+          "max_absolute_logdet_closure": 3.0517578125e-05
+        }
+      }
+    },
+    {
+      "implementation": "coupling_single",
+      "tokens": 512,
+      "features": 2,
+      "batch": 8,
+      "depth": 1,
+      "learnable_parameters": 484,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 0.7755499991617398,
+          "wall_ms_samples": [
+            0.8133999999699881,
+            2.2378499998012558,
+            0.7755499991617398,
+            0.7025750001048436,
+            0.599974999204278
+          ],
+          "cuda_event_ms_median": 0.766431987285614,
+          "cuda_event_ms_samples": [
+            0.7956479787826538,
+            2.2271599769592285,
+            0.766431987285614,
+            0.6947839856147766,
+            0.5928959846496582
+          ],
+          "peak_cuda_tensor_extra_mib": 2.353515625
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 0.6682999992335681,
+          "wall_ms_samples": [
+            0.5623500001092907,
+            0.5614500005322043,
+            0.6682999992335681,
+            0.9602250011084834,
+            0.95517499903508
+          ],
+          "cuda_event_ms_median": 0.6609920263290405,
+          "cuda_event_ms_samples": [
+            0.5519359707832336,
+            0.5552639961242676,
+            0.6609920263290405,
+            0.9492480158805847,
+            0.942296028137207
+          ],
+          "peak_cuda_tensor_extra_mib": 2.353515625
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 2.9280250000738306,
+          "wall_ms_samples": [
+            3.0084999998507556,
+            2.9280250000738306,
+            2.9568749996542465,
+            2.2753000012016855,
+            2.4913249999372056
+          ],
+          "cuda_event_ms_median": 2.9127678871154785,
+          "cuda_event_ms_samples": [
+            2.9911038875579834,
+            2.9127678871154785,
+            2.940416097640991,
+            2.261967897415161,
+            2.4829440116882324
+          ],
+          "peak_cuda_tensor_extra_mib": 5.83056640625
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 4.95969203484492e-08,
+          "forward_inverse_relative": 4.9957868952787976e-08,
+          "max_absolute_logdet_closure": 0.0
+        },
+        "low_rank": {
+          "inverse_forward_relative": 4.818591392563576e-08,
+          "forward_inverse_relative": 6.016040288159274e-08,
+          "max_absolute_logdet_closure": 0.0
+        }
+      }
+    },
+    {
+      "implementation": "cycle_flow",
+      "tokens": 512,
+      "features": 2,
+      "batch": 8,
+      "depth": 4,
+      "learnable_parameters": 2160,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 16.630899999654503,
+          "wall_ms_samples": [
+            19.68292499987001,
+            28.316175001236843,
+            16.630899999654503,
+            15.665924998756964,
+            14.812175000770367
+          ],
+          "cuda_event_ms_median": 16.62058448791504,
+          "cuda_event_ms_samples": [
+            19.664640426635742,
+            28.29694366455078,
+            16.62058448791504,
+            15.65670394897461,
+            14.802687644958496
+          ],
+          "peak_cuda_tensor_extra_mib": 0.998046875
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 20.265425000616233,
+          "wall_ms_samples": [
+            16.790399999081274,
+            16.723024999009795,
+            21.61507500022708,
+            20.265425000616233,
+            24.22202500019921
+          ],
+          "cuda_event_ms_median": 20.254535675048828,
+          "cuda_event_ms_samples": [
+            16.77516746520996,
+            16.7139835357666,
+            21.605119705200195,
+            20.254535675048828,
+            24.211687088012695
+          ],
+          "peak_cuda_tensor_extra_mib": 0.96630859375
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 45.1274499991996,
+          "wall_ms_samples": [
+            45.1274499991996,
+            45.70710000007239,
+            47.03035000056843,
+            42.58057500010182,
+            44.687524999972084
+          ],
+          "cuda_event_ms_median": 45.105918884277344,
+          "cuda_event_ms_samples": [
+            45.105918884277344,
+            45.686527252197266,
+            47.01774215698242,
+            42.5689582824707,
+            44.66739273071289
+          ],
+          "peak_cuda_tensor_extra_mib": 8.0849609375
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 1.897394383831852e-07,
+          "forward_inverse_relative": 1.884213673974955e-07,
+          "max_absolute_logdet_closure": 6.103515625e-05
+        },
+        "low_rank": {
+          "inverse_forward_relative": 1.6254973900231562e-07,
+          "forward_inverse_relative": 9.649087218122077e-08,
+          "max_absolute_logdet_closure": 3.0517578125e-05
+        }
+      }
+    },
+    {
+      "implementation": "softmax_flow",
+      "tokens": 512,
+      "features": 2,
+      "batch": 8,
+      "depth": 4,
+      "learnable_parameters": 1976,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 6.818325000494951,
+          "wall_ms_samples": [
+            7.558999999673688,
+            8.859349998601829,
+            6.497375001345063,
+            6.818325000494951,
+            6.479874999058666
+          ],
+          "cuda_event_ms_median": 6.809599876403809,
+          "cuda_event_ms_samples": [
+            7.54636812210083,
+            8.848383903503418,
+            6.482944011688232,
+            6.809599876403809,
+            6.467072010040283
+          ],
+          "peak_cuda_tensor_extra_mib": 2.41748046875
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 7.945999999719788,
+          "wall_ms_samples": [
+            7.763800000248011,
+            7.945999999719788,
+            8.013275000848807,
+            8.785999998508487,
+            7.5629000002663815
+          ],
+          "cuda_event_ms_median": 7.935743808746338,
+          "cuda_event_ms_samples": [
+            7.748608112335205,
+            7.935743808746338,
+            7.997439861297607,
+            8.760319709777832,
+            7.55020809173584
+          ],
+          "peak_cuda_tensor_extra_mib": 2.3857421875
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 15.982324999640696,
+          "wall_ms_samples": [
+            15.990474999853177,
+            15.982324999640696,
+            15.742550000140909,
+            15.504175000387477,
+            18.21869999912451
+          ],
+          "cuda_event_ms_median": 15.974143981933594,
+          "cuda_event_ms_samples": [
+            15.974167823791504,
+            15.974143981933594,
+            15.73476791381836,
+            15.496952056884766,
+            18.203439712524414
+          ],
+          "peak_cuda_tensor_extra_mib": 13.1357421875
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 1.0175664755252001e-07,
+          "forward_inverse_relative": 9.94288456013237e-08,
+          "max_absolute_logdet_closure": 9.5367431640625e-07
+        },
+        "low_rank": {
+          "inverse_forward_relative": 9.618791807497473e-08,
+          "forward_inverse_relative": 1.233407829204225e-07,
+          "max_absolute_logdet_closure": 7.62939453125e-06
+        }
+      }
+    },
+    {
+      "implementation": "linear_coupling_flow",
+      "tokens": 512,
+      "features": 2,
+      "batch": 8,
+      "depth": 4,
+      "learnable_parameters": 1976,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 7.8818000001774635,
+          "wall_ms_samples": [
+            8.775475000220467,
+            8.124949999910314,
+            7.8818000001774635,
+            6.645299999945564,
+            7.055075000607758
+          ],
+          "cuda_event_ms_median": 7.8712239265441895,
+          "cuda_event_ms_samples": [
+            8.757455825805664,
+            8.108287811279297,
+            7.8712239265441895,
+            6.635024070739746,
+            7.0448479652404785
+          ],
+          "peak_cuda_tensor_extra_mib": 3.91064453125
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 8.418974999585771,
+          "wall_ms_samples": [
+            8.347499999217689,
+            8.813075000944082,
+            9.24105000012787,
+            8.418974999585771,
+            8.10842499959108
+          ],
+          "cuda_event_ms_median": 8.401351928710938,
+          "cuda_event_ms_samples": [
+            8.331024169921875,
+            8.801535606384277,
+            9.219327926635742,
+            8.401351928710938,
+            8.09883975982666
+          ],
+          "peak_cuda_tensor_extra_mib": 3.87890625
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 21.62352500090492,
+          "wall_ms_samples": [
+            20.576625000103377,
+            19.11127499988652,
+            22.467775001132395,
+            25.42712499962363,
+            21.62352500090492
+          ],
+          "cuda_event_ms_median": 21.612031936645508,
+          "cuda_event_ms_samples": [
+            20.55526351928711,
+            19.09511947631836,
+            22.456384658813477,
+            25.415679931640625,
+            21.612031936645508
+          ],
+          "peak_cuda_tensor_extra_mib": 17.13427734375
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 9.727266103709553e-08,
+          "forward_inverse_relative": 9.621095387046807e-08,
+          "max_absolute_logdet_closure": 9.5367431640625e-07
+        },
+        "low_rank": {
+          "inverse_forward_relative": 9.712243098647377e-08,
+          "forward_inverse_relative": 1.150817183770414e-07,
+          "max_absolute_logdet_closure": 3.814697265625e-06
+        }
+      }
+    },
+    {
+      "implementation": "cycle_single",
+      "tokens": 2048,
+      "features": 2,
+      "batch": 4,
+      "depth": 1,
+      "learnable_parameters": 530,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 3.5286999991512857,
+          "wall_ms_samples": [
+            3.5286999991512857,
+            3.1442500003322493,
+            3.7837750005564885,
+            3.1903250001050765,
+            3.8384750005207025
+          ],
+          "cuda_event_ms_median": 3.506216049194336,
+          "cuda_event_ms_samples": [
+            3.506216049194336,
+            3.134536027908325,
+            3.7670719623565674,
+            3.1761279106140137,
+            3.8236799240112305
+          ],
+          "peak_cuda_tensor_extra_mib": 1.87158203125
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 3.457574999629287,
+          "wall_ms_samples": [
+            3.457574999629287,
+            4.1440250006417045,
+            3.4089000000676606,
+            3.202699999746983,
+            3.686375001052511
+          ],
+          "cuda_event_ms_median": 3.4414079189300537,
+          "cuda_event_ms_samples": [
+            3.4414079189300537,
+            4.1312479972839355,
+            3.3960399627685547,
+            3.1930880546569824,
+            3.6763761043548584
+          ],
+          "peak_cuda_tensor_extra_mib": 1.87158203125
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 10.974024999086396,
+          "wall_ms_samples": [
+            10.276724999130238,
+            12.212100000397186,
+            10.974024999086396,
+            11.128624999400927,
+            10.129125001185457
+          ],
+          "cuda_event_ms_median": 10.963456153869629,
+          "cuda_event_ms_samples": [
+            10.255887985229492,
+            12.200448036193848,
+            10.963456153869629,
+            11.116543769836426,
+            10.117815971374512
+          ],
+          "peak_cuda_tensor_extra_mib": 3.73681640625
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 4.593595193114197e-08,
+          "forward_inverse_relative": 4.3889201606361894e-08,
+          "max_absolute_logdet_closure": 1.52587890625e-05
+        },
+        "low_rank": {
+          "inverse_forward_relative": 4.881314197291431e-08,
+          "forward_inverse_relative": 4.935382591497728e-08,
+          "max_absolute_logdet_closure": 0.0001220703125
+        }
+      }
+    },
+    {
+      "implementation": "coupling_single",
+      "tokens": 2048,
+      "features": 2,
+      "batch": 4,
+      "depth": 1,
+      "learnable_parameters": 484,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 2.3443000009137904,
+          "wall_ms_samples": [
+            2.338725000299746,
+            2.34742500106222,
+            2.3273500009963755,
+            2.3443000009137904,
+            2.3866750016168226
+          ],
+          "cuda_event_ms_median": 2.3319039344787598,
+          "cuda_event_ms_samples": [
+            2.314239978790283,
+            2.3347198963165283,
+            2.3160319328308105,
+            2.3319039344787598,
+            2.366208076477051
+          ],
+          "peak_cuda_tensor_extra_mib": 4.7265625
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 2.3613499997736653,
+          "wall_ms_samples": [
+            2.3565499996038852,
+            2.38185000125668,
+            2.373625000473112,
+            2.3613499997736653,
+            2.345400000194786
+          ],
+          "cuda_event_ms_median": 2.3408639430999756,
+          "cuda_event_ms_samples": [
+            2.327807903289795,
+            2.3603439331054688,
+            2.348031997680664,
+            2.3408639430999756,
+            2.3319039344787598
+          ],
+          "peak_cuda_tensor_extra_mib": 4.7265625
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 9.415950000402518,
+          "wall_ms_samples": [
+            9.405774999322603,
+            9.4667749999644,
+            9.51580000037211,
+            9.3760250001651,
+            9.415950000402518
+          ],
+          "cuda_event_ms_median": 9.385984420776367,
+          "cuda_event_ms_samples": [
+            9.37722396850586,
+            9.433856010437012,
+            9.487872123718262,
+            9.349120140075684,
+            9.385984420776367
+          ],
+          "peak_cuda_tensor_extra_mib": 10.41259765625
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 4.968124756032921e-08,
+          "forward_inverse_relative": 5.008942238760028e-08,
+          "max_absolute_logdet_closure": 0.0
+        },
+        "low_rank": {
+          "inverse_forward_relative": 4.9618385844496515e-08,
+          "forward_inverse_relative": 6.106082395263002e-08,
+          "max_absolute_logdet_closure": 0.0
+        }
+      }
+    },
+    {
+      "implementation": "cycle_flow",
+      "tokens": 2048,
+      "features": 2,
+      "batch": 4,
+      "depth": 4,
+      "learnable_parameters": 2160,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 16.909624999243533,
+          "wall_ms_samples": [
+            15.452449999429518,
+            15.532699999312172,
+            19.18347500031814,
+            17.406400000254507,
+            16.909624999243533
+          ],
+          "cuda_event_ms_median": 16.895544052124023,
+          "cuda_event_ms_samples": [
+            15.437824249267578,
+            15.523112297058105,
+            19.172927856445312,
+            17.39289665222168,
+            16.895544052124023
+          ],
+          "peak_cuda_tensor_extra_mib": 1.998046875
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 19.111974999759695,
+          "wall_ms_samples": [
+            19.111974999759695,
+            18.211474998679478,
+            17.344425001283525,
+            20.82920000066224,
+            21.79147499919054
+          ],
+          "cuda_event_ms_median": 19.09324836730957,
+          "cuda_event_ms_samples": [
+            19.09324836730957,
+            18.198183059692383,
+            17.334272384643555,
+            20.818376541137695,
+            21.784832000732422
+          ],
+          "peak_cuda_tensor_extra_mib": 1.93505859375
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 48.451725000631995,
+          "wall_ms_samples": [
+            46.10000000138825,
+            48.451725000631995,
+            54.095900000902475,
+            53.50637500123412,
+            46.7305000001943
+          ],
+          "cuda_event_ms_median": 48.42572784423828,
+          "cuda_event_ms_samples": [
+            46.07571029663086,
+            48.42572784423828,
+            54.07878494262695,
+            53.48548889160156,
+            46.70822525024414
+          ],
+          "peak_cuda_tensor_extra_mib": 16.1083984375
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 2.359121964445876e-07,
+          "forward_inverse_relative": 2.295822696396499e-07,
+          "max_absolute_logdet_closure": 0.000244140625
+        },
+        "low_rank": {
+          "inverse_forward_relative": 1.7994163670209673e-07,
+          "forward_inverse_relative": 9.73014238070391e-08,
+          "max_absolute_logdet_closure": 0.0001220703125
+        }
+      }
+    },
+    {
+      "implementation": "softmax_flow",
+      "tokens": 2048,
+      "features": 2,
+      "batch": 4,
+      "depth": 4,
+      "learnable_parameters": 1976,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 15.07987500008312,
+          "wall_ms_samples": [
+            19.654675001220312,
+            19.081924998317845,
+            15.07987500008312,
+            12.104925001040101,
+            11.747525000828318
+          ],
+          "cuda_event_ms_median": 15.048447608947754,
+          "cuda_event_ms_samples": [
+            19.619056701660156,
+            19.052032470703125,
+            15.048447608947754,
+            12.071680068969727,
+            11.71174430847168
+          ],
+          "peak_cuda_tensor_extra_mib": 4.85302734375
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 11.683299999276642,
+          "wall_ms_samples": [
+            12.253050001163501,
+            11.489299999084324,
+            11.810200001491467,
+            11.683299999276642,
+            11.576849999983096
+          ],
+          "cuda_event_ms_median": 11.659008026123047,
+          "cuda_event_ms_samples": [
+            12.227583885192871,
+            11.45907211303711,
+            11.782655715942383,
+            11.659008026123047,
+            11.553024291992188
+          ],
+          "peak_cuda_tensor_extra_mib": 4.7900390625
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 42.405725000207894,
+          "wall_ms_samples": [
+            43.57135000100243,
+            42.405725000207894,
+            42.299750000893255,
+            42.541850001725834,
+            41.983375000199885
+          ],
+          "cuda_event_ms_median": 42.37150573730469,
+          "cuda_event_ms_samples": [
+            43.530494689941406,
+            42.37150573730469,
+            42.27230453491211,
+            42.504703521728516,
+            41.94892883300781
+          ],
+          "peak_cuda_tensor_extra_mib": 25.4970703125
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 1.0111133263990268e-07,
+          "forward_inverse_relative": 1.0265092242889295e-07,
+          "max_absolute_logdet_closure": 1.52587890625e-05
+        },
+        "low_rank": {
+          "inverse_forward_relative": 9.607896345187328e-08,
+          "forward_inverse_relative": 1.3496837425464037e-07,
+          "max_absolute_logdet_closure": 1.52587890625e-05
+        }
+      }
+    },
+    {
+      "implementation": "linear_coupling_flow",
+      "tokens": 2048,
+      "features": 2,
+      "batch": 4,
+      "depth": 4,
+      "learnable_parameters": 1976,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 8.938599999964936,
+          "wall_ms_samples": [
+            8.938599999964936,
+            9.574199999406119,
+            7.832925000911928,
+            10.340399998312932,
+            7.960324999658042
+          ],
+          "cuda_event_ms_median": 8.922368049621582,
+          "cuda_event_ms_samples": [
+            8.922368049621582,
+            9.56339168548584,
+            7.822336196899414,
+            10.330368041992188,
+            7.953911781311035
+          ],
+          "peak_cuda_tensor_extra_mib": 7.826171875
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 10.59572499980277,
+          "wall_ms_samples": [
+            9.62970000000496,
+            9.249675000319257,
+            11.427174998971168,
+            10.945224999886705,
+            10.59572499980277
+          ],
+          "cuda_event_ms_median": 10.584832191467285,
+          "cuda_event_ms_samples": [
+            9.612119674682617,
+            9.236224174499512,
+            11.410943984985352,
+            10.930215835571289,
+            10.584832191467285
+          ],
+          "peak_cuda_tensor_extra_mib": 7.76318359375
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 22.25367500068387,
+          "wall_ms_samples": [
+            20.769249998920714,
+            26.396474999273778,
+            23.44249999987369,
+            22.25367500068387,
+            21.072699999422184
+          ],
+          "cuda_event_ms_median": 22.23151206970215,
+          "cuda_event_ms_samples": [
+            20.744447708129883,
+            26.382080078125,
+            23.418367385864258,
+            22.23151206970215,
+            21.060352325439453
+          ],
+          "peak_cuda_tensor_extra_mib": 34.20654296875
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 1.0294324681581202e-07,
+          "forward_inverse_relative": 1.0099924452333653e-07,
+          "max_absolute_logdet_closure": 1.9073486328125e-06
+        },
+        "low_rank": {
+          "inverse_forward_relative": 9.552513802191243e-08,
+          "forward_inverse_relative": 1.219298013666048e-07,
+          "max_absolute_logdet_closure": 3.814697265625e-06
+        }
+      }
+    },
+    {
+      "implementation": "cycle_single",
+      "tokens": 4096,
+      "features": 2,
+      "batch": 4,
+      "depth": 1,
+      "learnable_parameters": 530,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 3.860625000015716,
+          "wall_ms_samples": [
+            3.561125000487664,
+            3.739375000805012,
+            3.860625000015716,
+            4.5522250002250075,
+            4.539499999737018
+          ],
+          "cuda_event_ms_median": 3.8453760147094727,
+          "cuda_event_ms_samples": [
+            3.545599937438965,
+            3.728127956390381,
+            3.8453760147094727,
+            4.53766393661499,
+            4.525824069976807
+          ],
+          "peak_cuda_tensor_extra_mib": 4.48876953125
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 4.121500000110245,
+          "wall_ms_samples": [
+            4.121500000110245,
+            4.2257249988324475,
+            4.312774999561952,
+            4.103375000340748,
+            4.102550001334748
+          ],
+          "cuda_event_ms_median": 4.102399826049805,
+          "cuda_event_ms_samples": [
+            4.102399826049805,
+            4.209191799163818,
+            4.300032138824463,
+            4.091864109039307,
+            4.090879917144775
+          ],
+          "peak_cuda_tensor_extra_mib": 4.48876953125
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 12.677099999564234,
+          "wall_ms_samples": [
+            15.132874999835622,
+            17.189599999255734,
+            12.677099999564234,
+            10.490125001524575,
+            12.271375000636908
+          ],
+          "cuda_event_ms_median": 12.665127754211426,
+          "cuda_event_ms_samples": [
+            15.104000091552734,
+            17.175296783447266,
+            12.665127754211426,
+            10.477312088012695,
+            12.260095596313477
+          ],
+          "peak_cuda_tensor_extra_mib": 8.21337890625
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 4.515124274462323e-08,
+          "forward_inverse_relative": 4.4482568739567796e-08,
+          "max_absolute_logdet_closure": 4.57763671875e-05
+        },
+        "low_rank": {
+          "inverse_forward_relative": 4.673281139844221e-08,
+          "forward_inverse_relative": 4.8040440958629915e-08,
+          "max_absolute_logdet_closure": 0.0003662109375
+        }
+      }
+    },
+    {
+      "implementation": "coupling_single",
+      "tokens": 4096,
+      "features": 2,
+      "batch": 4,
+      "depth": 1,
+      "learnable_parameters": 484,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 8.310000001074513,
+          "wall_ms_samples": [
+            8.287074999316246,
+            8.34134999968228,
+            8.34522500008461,
+            8.310000001074513,
+            8.308549999128445
+          ],
+          "cuda_event_ms_median": 8.281599998474121,
+          "cuda_event_ms_samples": [
+            8.255231857299805,
+            8.31334400177002,
+            8.31668758392334,
+            8.281599998474121,
+            8.281344413757324
+          ],
+          "peak_cuda_tensor_extra_mib": 10.203125
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 8.313075000842218,
+          "wall_ms_samples": [
+            8.273949999420438,
+            8.348825000211946,
+            8.39507500131731,
+            8.313075000842218,
+            8.310749999509426
+          ],
+          "cuda_event_ms_median": 8.285183906555176,
+          "cuda_event_ms_samples": [
+            8.243712425231934,
+            8.321736335754395,
+            8.367615699768066,
+            8.285183906555176,
+            8.284159660339355
+          ],
+          "peak_cuda_tensor_extra_mib": 10.203125
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 34.711099999185535,
+          "wall_ms_samples": [
+            34.63707499940938,
+            34.792974998708814,
+            34.66302499873564,
+            34.76105000117968,
+            34.711099999185535
+          ],
+          "cuda_event_ms_median": 34.68132781982422,
+          "cuda_event_ms_samples": [
+            34.60276794433594,
+            34.75892639160156,
+            34.634151458740234,
+            34.733280181884766,
+            34.68132781982422
+          ],
+          "peak_cuda_tensor_extra_mib": 21.57275390625
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 4.9064727392078566e-08,
+          "forward_inverse_relative": 5.0217419556020104e-08,
+          "max_absolute_logdet_closure": 0.0
+        },
+        "low_rank": {
+          "inverse_forward_relative": 4.824813615300627e-08,
+          "forward_inverse_relative": 5.8814158876430156e-08,
+          "max_absolute_logdet_closure": 0.0
+        }
+      }
+    },
+    {
+      "implementation": "cycle_flow",
+      "tokens": 4096,
+      "features": 2,
+      "batch": 4,
+      "depth": 4,
+      "learnable_parameters": 2160,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 21.97619999969902,
+          "wall_ms_samples": [
+            19.674000001032255,
+            22.041424999770243,
+            21.691899999495945,
+            21.97619999969902,
+            23.947850000695325
+          ],
+          "cuda_event_ms_median": 21.957632064819336,
+          "cuda_event_ms_samples": [
+            19.65932846069336,
+            22.035200119018555,
+            21.674240112304688,
+            21.957632064819336,
+            23.933439254760742
+          ],
+          "peak_cuda_tensor_extra_mib": 4.740234375
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 22.15957499902288,
+          "wall_ms_samples": [
+            21.2336000004143,
+            22.15957499902288,
+            25.01572499932081,
+            22.701125000821776,
+            19.231950000175857
+          ],
+          "cuda_event_ms_median": 22.14886474609375,
+          "cuda_event_ms_samples": [
+            21.21623992919922,
+            22.14886474609375,
+            24.99350357055664,
+            22.69081687927246,
+            19.22171974182129
+          ],
+          "peak_cuda_tensor_extra_mib": 4.61474609375
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 48.73485000098299,
+          "wall_ms_samples": [
+            53.26199999944947,
+            54.05744999916351,
+            45.2148499989562,
+            46.56299999987823,
+            48.73485000098299
+          ],
+          "cuda_event_ms_median": 48.725990295410156,
+          "cuda_event_ms_samples": [
+            53.20680618286133,
+            54.02888870239258,
+            45.19036102294922,
+            46.549503326416016,
+            48.725990295410156
+          ],
+          "peak_cuda_tensor_extra_mib": 32.9052734375
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 2.684082289761136e-07,
+          "forward_inverse_relative": 2.6967316557602317e-07,
+          "max_absolute_logdet_closure": 0.00048828125
+        },
+        "low_rank": {
+          "inverse_forward_relative": 2.021368743498897e-07,
+          "forward_inverse_relative": 9.075950657688736e-08,
+          "max_absolute_logdet_closure": 0.00048828125
+        }
+      }
+    },
+    {
+      "implementation": "softmax_flow",
+      "tokens": 4096,
+      "features": 2,
+      "batch": 4,
+      "depth": 4,
+      "learnable_parameters": 1976,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 34.81017499871086,
+          "wall_ms_samples": [
+            40.172125000026426,
+            34.62387500076147,
+            34.81017499871086,
+            34.77877499972237,
+            34.87605000009353
+          ],
+          "cuda_event_ms_median": 34.7789192199707,
+          "cuda_event_ms_samples": [
+            40.13827133178711,
+            34.59532928466797,
+            34.7789192199707,
+            34.74662399291992,
+            34.844688415527344
+          ],
+          "peak_cuda_tensor_extra_mib": 10.45458984375
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 35.56715000013355,
+          "wall_ms_samples": [
+            35.271574999569566,
+            35.56715000013355,
+            35.85075000046345,
+            35.58957499990356,
+            35.441500000160886
+          ],
+          "cuda_event_ms_median": 35.53276824951172,
+          "cuda_event_ms_samples": [
+            35.23993682861328,
+            35.53276824951172,
+            35.822078704833984,
+            35.55552673339844,
+            35.40300750732422
+          ],
+          "peak_cuda_tensor_extra_mib": 10.3291015625
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 144.44524999998976,
+          "wall_ms_samples": [
+            144.44524999998976,
+            144.2287000008946,
+            143.77275000151712,
+            144.87614999961806,
+            145.34124999954656
+          ],
+          "cuda_event_ms_median": 144.41136169433594,
+          "cuda_event_ms_samples": [
+            144.41136169433594,
+            144.18917846679688,
+            143.73910522460938,
+            144.83737182617188,
+            145.30404663085938
+          ],
+          "peak_cuda_tensor_extra_mib": 52.0947265625
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 9.932843880733344e-08,
+          "forward_inverse_relative": 9.80791341476106e-08,
+          "max_absolute_logdet_closure": 7.62939453125e-06
+        },
+        "low_rank": {
+          "inverse_forward_relative": 1.0069553724179059e-07,
+          "forward_inverse_relative": 1.1970986690812424e-07,
+          "max_absolute_logdet_closure": 7.62939453125e-06
+        }
+      }
+    },
+    {
+      "implementation": "linear_coupling_flow",
+      "tokens": 4096,
+      "features": 2,
+      "batch": 4,
+      "depth": 4,
+      "learnable_parameters": 1976,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 10.263425001539872,
+          "wall_ms_samples": [
+            11.722949999239063,
+            10.263425001539872,
+            9.076999998796964,
+            11.699774999215151,
+            9.064699999726145
+          ],
+          "cuda_event_ms_median": 10.249728202819824,
+          "cuda_event_ms_samples": [
+            11.707344055175781,
+            10.249728202819824,
+            9.064023971557617,
+            11.686911582946777,
+            9.050111770629883
+          ],
+          "peak_cuda_tensor_extra_mib": 16.396484375
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 12.046325000483193,
+          "wall_ms_samples": [
+            14.609974999984843,
+            17.74147499963874,
+            12.046325000483193,
+            8.84237500031304,
+            8.20762500006822
+          ],
+          "cuda_event_ms_median": 12.032256126403809,
+          "cuda_event_ms_samples": [
+            14.573103904724121,
+            17.718015670776367,
+            12.032256126403809,
+            8.83198356628418,
+            8.196864128112793
+          ],
+          "peak_cuda_tensor_extra_mib": 16.27099609375
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 19.817525000689784,
+          "wall_ms_samples": [
+            19.817525000689784,
+            17.898849999255617,
+            27.4430499994196,
+            19.161649999659858,
+            25.39532499940833
+          ],
+          "cuda_event_ms_median": 19.799039840698242,
+          "cuda_event_ms_samples": [
+            19.799039840698242,
+            17.887487411499023,
+            27.431167602539062,
+            19.141904830932617,
+            25.375743865966797
+          ],
+          "peak_cuda_tensor_extra_mib": 70.43310546875
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 9.997672378858624e-08,
+          "forward_inverse_relative": 1.0087207868991754e-07,
+          "max_absolute_logdet_closure": 7.62939453125e-06
+        },
+        "low_rank": {
+          "inverse_forward_relative": 9.764293196212748e-08,
+          "forward_inverse_relative": 1.1686487511042287e-07,
+          "max_absolute_logdet_closure": 3.0517578125e-05
+        }
+      }
+    },
+    {
+      "implementation": "cycle_single",
+      "tokens": 8192,
+      "features": 2,
+      "batch": 1,
+      "depth": 1,
+      "learnable_parameters": 530,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 3.522099999827333,
+          "wall_ms_samples": [
+            3.728775000126916,
+            3.250074998504715,
+            3.136199999062228,
+            3.522099999827333,
+            3.6023749999003485
+          ],
+          "cuda_event_ms_median": 3.513047933578491,
+          "cuda_event_ms_samples": [
+            3.7130239009857178,
+            3.2376561164855957,
+            3.126807928085327,
+            3.513047933578491,
+            3.590208053588867
+          ],
+          "peak_cuda_tensor_extra_mib": 1.9404296875
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 3.5021500007133,
+          "wall_ms_samples": [
+            3.3852500000648433,
+            3.0743999996047933,
+            3.5021500007133,
+            3.7454499997693347,
+            3.57475000055274
+          ],
+          "cuda_event_ms_median": 3.49183988571167,
+          "cuda_event_ms_samples": [
+            3.3646080493927,
+            3.063728094100952,
+            3.49183988571167,
+            3.731656074523926,
+            3.560960054397583
+          ],
+          "peak_cuda_tensor_extra_mib": 1.9404296875
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 10.627375000694883,
+          "wall_ms_samples": [
+            9.543624999423628,
+            9.51109999914479,
+            11.638349998975173,
+            15.162200001213932,
+            10.627375000694883
+          ],
+          "cuda_event_ms_median": 10.61580753326416,
+          "cuda_event_ms_samples": [
+            9.524991989135742,
+            9.499135971069336,
+            11.625215530395508,
+            15.149239540100098,
+            10.61580753326416
+          ],
+          "peak_cuda_tensor_extra_mib": 3.7587890625
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 4.206818715601912e-08,
+          "forward_inverse_relative": 4.1959715701977984e-08,
+          "max_absolute_logdet_closure": 3.0517578125e-05
+        },
+        "low_rank": {
+          "inverse_forward_relative": 4.597238500991807e-08,
+          "forward_inverse_relative": 7.457054351789338e-08,
+          "max_absolute_logdet_closure": 0.00048828125
+        }
+      }
+    },
+    {
+      "implementation": "coupling_single",
+      "tokens": 8192,
+      "features": 2,
+      "batch": 1,
+      "depth": 1,
+      "learnable_parameters": 484,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 8.36242500008666,
+          "wall_ms_samples": [
+            8.36242500008666,
+            8.32675000128802,
+            8.335874999829684,
+            8.491275000778842,
+            8.466499999485677
+          ],
+          "cuda_event_ms_median": 8.328960418701172,
+          "cuda_event_ms_samples": [
+            8.328960418701172,
+            8.29593563079834,
+            8.29798412322998,
+            8.464127540588379,
+            8.434687614440918
+          ],
+          "peak_cuda_tensor_extra_mib": 4.84375
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 8.452100000795326,
+          "wall_ms_samples": [
+            8.425524998529,
+            8.530099999916274,
+            8.410050000748015,
+            8.47040000007837,
+            8.452100000795326
+          ],
+          "cuda_event_ms_median": 8.42086410522461,
+          "cuda_event_ms_samples": [
+            8.387031555175781,
+            8.49612045288086,
+            8.380928039550781,
+            8.442367553710938,
+            8.42086410522461
+          ],
+          "peak_cuda_tensor_extra_mib": 4.84375
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 35.70802499962156,
+          "wall_ms_samples": [
+            35.598700000264216,
+            35.6476750002912,
+            35.70802499962156,
+            35.72602499843924,
+            35.840675000144984
+          ],
+          "cuda_event_ms_median": 35.678768157958984,
+          "cuda_event_ms_samples": [
+            35.55820083618164,
+            35.60993576049805,
+            35.678768157958984,
+            35.69160079956055,
+            35.812049865722656
+          ],
+          "peak_cuda_tensor_extra_mib": 10.41259765625
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 4.8286004528108606e-08,
+          "forward_inverse_relative": 4.8752166748045056e-08,
+          "max_absolute_logdet_closure": 0.0
+        },
+        "low_rank": {
+          "inverse_forward_relative": 4.6928128938361624e-08,
+          "forward_inverse_relative": 3.757248023816828e-08,
+          "max_absolute_logdet_closure": 0.0
+        }
+      }
+    },
+    {
+      "implementation": "cycle_flow",
+      "tokens": 8192,
+      "features": 2,
+      "batch": 1,
+      "depth": 4,
+      "learnable_parameters": 2160,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 22.808624999015592,
+          "wall_ms_samples": [
+            22.808624999015592,
+            28.717250001136563,
+            26.447349999216385,
+            20.388524999361834,
+            20.838649999859626
+          ],
+          "cuda_event_ms_median": 22.78937530517578,
+          "cuda_event_ms_samples": [
+            22.78937530517578,
+            28.703744888305664,
+            26.43097686767578,
+            20.374271392822266,
+            20.82360076904297
+          ],
+          "peak_cuda_tensor_extra_mib": 2.06689453125
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 19.54949999890232,
+          "wall_ms_samples": [
+            19.164775001627277,
+            18.672174999665003,
+            19.783550000283867,
+            20.153425000899006,
+            19.54949999890232
+          ],
+          "cuda_event_ms_median": 19.53536033630371,
+          "cuda_event_ms_samples": [
+            19.148544311523438,
+            18.66111946105957,
+            19.773439407348633,
+            20.1395206451416,
+            19.53536033630371
+          ],
+          "peak_cuda_tensor_extra_mib": 2.00390625
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 61.47189999865077,
+          "wall_ms_samples": [
+            51.85940000046685,
+            61.82914999953937,
+            64.01882500176725,
+            53.507374999753665,
+            61.47189999865077
+          ],
+          "cuda_event_ms_median": 61.458465576171875,
+          "cuda_event_ms_samples": [
+            51.81101608276367,
+            61.82067108154297,
+            63.99692916870117,
+            53.491966247558594,
+            61.458465576171875
+          ],
+          "peak_cuda_tensor_extra_mib": 16.1962890625
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 1.661704800426378e-07,
+          "forward_inverse_relative": 1.666160045488141e-07,
+          "max_absolute_logdet_closure": 0.00048828125
+        },
+        "low_rank": {
+          "inverse_forward_relative": 1.4454593610935262e-07,
+          "forward_inverse_relative": 8.397673667559502e-08,
+          "max_absolute_logdet_closure": 0.000732421875
+        }
+      }
+    },
+    {
+      "implementation": "softmax_flow",
+      "tokens": 8192,
+      "features": 2,
+      "batch": 1,
+      "depth": 4,
+      "learnable_parameters": 1976,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 35.293275001095026,
+          "wall_ms_samples": [
+            44.32837500098685,
+            35.09899999880872,
+            35.16952499921899,
+            35.31452500101295,
+            35.293275001095026
+          ],
+          "cuda_event_ms_median": 35.25649642944336,
+          "cuda_event_ms_samples": [
+            44.293983459472656,
+            35.06940841674805,
+            35.13915252685547,
+            35.284271240234375,
+            35.25649642944336
+          ],
+          "peak_cuda_tensor_extra_mib": 4.97021484375
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 35.68635000010545,
+          "wall_ms_samples": [
+            35.68635000010545,
+            36.049399999683374,
+            35.5398250012513,
+            35.733350001464714,
+            35.62489999967511
+          ],
+          "cuda_event_ms_median": 35.650543212890625,
+          "cuda_event_ms_samples": [
+            35.650543212890625,
+            36.01740646362305,
+            35.51007843017578,
+            35.7022705078125,
+            35.59065628051758
+          ],
+          "peak_cuda_tensor_extra_mib": 4.9072265625
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 146.31904999987455,
+          "wall_ms_samples": [
+            146.31904999987455,
+            145.20850000008068,
+            147.69739999974263,
+            146.4882000000216,
+            145.79775000129302
+          ],
+          "cuda_event_ms_median": 146.2773895263672,
+          "cuda_event_ms_samples": [
+            146.2773895263672,
+            145.17477416992188,
+            147.6618194580078,
+            146.44241333007812,
+            145.76637268066406
+          ],
+          "peak_cuda_tensor_extra_mib": 25.4970703125
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 1.0136557904161236e-07,
+          "forward_inverse_relative": 1.0154536767004174e-07,
+          "max_absolute_logdet_closure": 0.0
+        },
+        "low_rank": {
+          "inverse_forward_relative": 9.335897033224683e-08,
+          "forward_inverse_relative": 1.1372264197007098e-07,
+          "max_absolute_logdet_closure": 0.0
+        }
+      }
+    },
+    {
+      "implementation": "linear_coupling_flow",
+      "tokens": 8192,
+      "features": 2,
+      "batch": 1,
+      "depth": 4,
+      "learnable_parameters": 1976,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 7.350224999754573,
+          "wall_ms_samples": [
+            6.617799999730778,
+            6.916849999470287,
+            8.710475000043516,
+            7.587824999063741,
+            7.350224999754573
+          ],
+          "cuda_event_ms_median": 7.341815948486328,
+          "cuda_event_ms_samples": [
+            6.598392009735107,
+            6.909696102142334,
+            8.695551872253418,
+            7.576831817626953,
+            7.341815948486328
+          ],
+          "peak_cuda_tensor_extra_mib": 7.2529296875
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 9.334649999800604,
+          "wall_ms_samples": [
+            8.082950000243727,
+            9.102750000238302,
+            9.394750000865315,
+            9.334649999800604,
+            11.050350000004983
+          ],
+          "cuda_event_ms_median": 9.324543952941895,
+          "cuda_event_ms_samples": [
+            8.061440467834473,
+            9.086440086364746,
+            9.3821439743042,
+            9.324543952941895,
+            11.02182388305664
+          ],
+          "peak_cuda_tensor_extra_mib": 7.18994140625
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 19.834299999274663,
+          "wall_ms_samples": [
+            19.834299999274663,
+            19.47554999969725,
+            25.51839999978256,
+            21.022200000516023,
+            17.0985999993718
+          ],
+          "cuda_event_ms_median": 19.81260871887207,
+          "cuda_event_ms_samples": [
+            19.81260871887207,
+            19.46086311340332,
+            25.494272232055664,
+            21.010927200317383,
+            17.087488174438477
+          ],
+          "peak_cuda_tensor_extra_mib": 31.31201171875
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 1.0200677991178964e-07,
+          "forward_inverse_relative": 1.018456856627381e-07,
+          "max_absolute_logdet_closure": 3.0517578125e-05
+        },
+        "low_rank": {
+          "inverse_forward_relative": 9.43650206863822e-08,
+          "forward_inverse_relative": 7.548696601133997e-08,
+          "max_absolute_logdet_closure": 0.0
+        }
+      }
+    },
+    {
+      "implementation": "cycle_single",
+      "tokens": 1024,
+      "features": 16,
+      "batch": 4,
+      "depth": 1,
+      "learnable_parameters": 530,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 3.0917750009393785,
+          "wall_ms_samples": [
+            3.0853999996907078,
+            2.916575000199373,
+            3.396699999939301,
+            4.5740749992546625,
+            3.0917750009393785
+          ],
+          "cuda_event_ms_median": 3.079911947250366,
+          "cuda_event_ms_samples": [
+            3.0714879035949707,
+            2.9073920249938965,
+            3.3799679279327393,
+            4.563968181610107,
+            3.079911947250366
+          ],
+          "peak_cuda_tensor_extra_mib": 8.158203125
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 3.546249999999418,
+          "wall_ms_samples": [
+            3.589900001315982,
+            4.116475000046194,
+            3.546249999999418,
+            3.0330499994306592,
+            3.090525000516209
+          ],
+          "cuda_event_ms_median": 3.536384105682373,
+          "cuda_event_ms_samples": [
+            3.5737600326538086,
+            4.105279922485352,
+            3.536384105682373,
+            3.0236799716949463,
+            3.072767972946167
+          ],
+          "peak_cuda_tensor_extra_mib": 8.158203125
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 10.452224998516613,
+          "wall_ms_samples": [
+            9.462474999963888,
+            10.452224998516613,
+            10.845474998859572,
+            9.715849999338388,
+            10.688549999031238
+          ],
+          "cuda_event_ms_median": 10.438400268554688,
+          "cuda_event_ms_samples": [
+            9.443575859069824,
+            10.438400268554688,
+            10.829567909240723,
+            9.704504013061523,
+            10.672639846801758
+          ],
+          "peak_cuda_tensor_extra_mib": 15.66650390625
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 5.601382468967131e-08,
+          "forward_inverse_relative": 5.662334245926104e-08,
+          "max_absolute_logdet_closure": 6.103515625e-05
+        },
+        "low_rank": {
+          "inverse_forward_relative": 6.187982393157654e-08,
+          "forward_inverse_relative": 5.531794045054994e-08,
+          "max_absolute_logdet_closure": 0.000244140625
+        }
+      }
+    },
+    {
+      "implementation": "coupling_single",
+      "tokens": 1024,
+      "features": 16,
+      "batch": 4,
+      "depth": 1,
+      "learnable_parameters": 1904,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 0.7863499995437451,
+          "wall_ms_samples": [
+            0.7809500002622372,
+            0.7863499995437451,
+            0.8015250004973495,
+            0.8134250001603505,
+            0.7615999984409427
+          ],
+          "cuda_event_ms_median": 0.7687680125236511,
+          "cuda_event_ms_samples": [
+            0.7659519910812378,
+            0.7687680125236511,
+            0.7825919985771179,
+            0.7974720001220703,
+            0.7500720024108887
+          ],
+          "peak_cuda_tensor_extra_mib": 3.33203125
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 0.8027749991015298,
+          "wall_ms_samples": [
+            0.8410749996983213,
+            0.8114499996736413,
+            0.763399999414105,
+            0.8027749991015298,
+            0.767400000768248
+          ],
+          "cuda_event_ms_median": 0.7927839756011963,
+          "cuda_event_ms_samples": [
+            0.8286719918251038,
+            0.7984079718589783,
+            0.7564799785614014,
+            0.7927839756011963,
+            0.7569040060043335
+          ],
+          "peak_cuda_tensor_extra_mib": 3.33203125
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 3.092675000516465,
+          "wall_ms_samples": [
+            3.092675000516465,
+            3.193450000253506,
+            3.535824998834869,
+            3.0729749996680766,
+            3.0149750000418862
+          ],
+          "cuda_event_ms_median": 3.0699520111083984,
+          "cuda_event_ms_samples": [
+            3.0699520111083984,
+            3.176192045211792,
+            3.5133440494537354,
+            3.062000036239624,
+            3.003391981124878
+          ],
+          "peak_cuda_tensor_extra_mib": 7.00439453125
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 4.881578163917766e-08,
+          "forward_inverse_relative": 4.988328683452892e-08,
+          "max_absolute_logdet_closure": 0.0
+        },
+        "low_rank": {
+          "inverse_forward_relative": 4.894830851753795e-08,
+          "forward_inverse_relative": 4.493870164878899e-08,
+          "max_absolute_logdet_closure": 0.0
+        }
+      }
+    },
+    {
+      "implementation": "cycle_flow",
+      "tokens": 1024,
+      "features": 16,
+      "batch": 4,
+      "depth": 4,
+      "learnable_parameters": 3336,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 18.765999999232008,
+          "wall_ms_samples": [
+            15.292599999156664,
+            21.005350001360057,
+            18.765999999232008,
+            18.80067500133009,
+            17.000625000946457
+          ],
+          "cuda_event_ms_median": 18.75663185119629,
+          "cuda_event_ms_samples": [
+            15.27841567993164,
+            20.995328903198242,
+            18.75663185119629,
+            18.790912628173828,
+            16.99020004272461
+          ],
+          "peak_cuda_tensor_extra_mib": 8.65966796875
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 20.86777499971504,
+          "wall_ms_samples": [
+            23.143100001107086,
+            20.86777499971504,
+            21.02007499888714,
+            20.642425000914955,
+            18.543250000220723
+          ],
+          "cuda_event_ms_median": 20.85652732849121,
+          "cuda_event_ms_samples": [
+            23.126272201538086,
+            20.85652732849121,
+            21.006080627441406,
+            20.624887466430664,
+            18.53286361694336
+          ],
+          "peak_cuda_tensor_extra_mib": 8.4091796875
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 43.767099999968195,
+          "wall_ms_samples": [
+            42.47337499873538,
+            56.39112499920884,
+            54.02102500011097,
+            43.767099999968195,
+            42.0302750007977
+          ],
+          "cuda_event_ms_median": 43.75398254394531,
+          "cuda_event_ms_samples": [
+            42.41258239746094,
+            56.37575912475586,
+            53.989376068115234,
+            43.75398254394531,
+            42.01872634887695
+          ],
+          "peak_cuda_tensor_extra_mib": 65.5048828125
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 1.6696081672762375e-07,
+          "forward_inverse_relative": 1.8085121666899795e-07,
+          "max_absolute_logdet_closure": 0.00048828125
+        },
+        "low_rank": {
+          "inverse_forward_relative": 2.1840773456460738e-07,
+          "forward_inverse_relative": 1.5582899948185513e-07,
+          "max_absolute_logdet_closure": 0.0009765625
+        }
+      }
+    },
+    {
+      "implementation": "softmax_flow",
+      "tokens": 1024,
+      "features": 16,
+      "batch": 4,
+      "depth": 4,
+      "learnable_parameters": 8832,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 6.203425000421703,
+          "wall_ms_samples": [
+            5.96087500161957,
+            6.559575000210316,
+            5.621700000119745,
+            6.203425000421703,
+            6.629524999880232
+          ],
+          "cuda_event_ms_median": 6.190336227416992,
+          "cuda_event_ms_samples": [
+            5.946112155914307,
+            6.55128812789917,
+            5.613560199737549,
+            6.190336227416992,
+            6.6211838722229
+          ],
+          "peak_cuda_tensor_extra_mib": 3.83349609375
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 7.464349999281694,
+          "wall_ms_samples": [
+            7.464349999281694,
+            7.837100001779618,
+            7.496175001506344,
+            7.267124999998487,
+            6.594374999622232
+          ],
+          "cuda_event_ms_median": 7.447296142578125,
+          "cuda_event_ms_samples": [
+            7.447296142578125,
+            7.823855876922607,
+            7.485392093658447,
+            7.256319999694824,
+            6.584239959716797
+          ],
+          "peak_cuda_tensor_extra_mib": 3.75244140625
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 21.926375000475673,
+          "wall_ms_samples": [
+            21.090725000249222,
+            18.639450001501245,
+            21.926375000475673,
+            30.087699999057804,
+            24.142974998540012
+          ],
+          "cuda_event_ms_median": 21.907712936401367,
+          "cuda_event_ms_samples": [
+            21.07187271118164,
+            18.628864288330078,
+            21.907712936401367,
+            30.06443977355957,
+            24.121015548706055
+          ],
+          "peak_cuda_tensor_extra_mib": 28.3154296875
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 1.0276538375819655e-07,
+          "forward_inverse_relative": 1.0423943308524031e-07,
+          "max_absolute_logdet_closure": 7.62939453125e-06
+        },
+        "low_rank": {
+          "inverse_forward_relative": 1.0687334395242942e-07,
+          "forward_inverse_relative": 9.680987034244026e-08,
+          "max_absolute_logdet_closure": 6.103515625e-05
+        }
+      }
+    },
+    {
+      "implementation": "linear_coupling_flow",
+      "tokens": 1024,
+      "features": 16,
+      "batch": 4,
+      "depth": 4,
+      "learnable_parameters": 8832,
+      "contains_logdet": true,
+      "attention_operators_in_forward": [],
+      "measurements": {
+        "forward": {
+          "status": "ok",
+          "wall_ms_median": 10.294699999576551,
+          "wall_ms_samples": [
+            9.670524999819463,
+            15.16894999986107,
+            12.23717500033672,
+            8.640075000585057,
+            10.294699999576551
+          ],
+          "cuda_event_ms_median": 10.28121566772461,
+          "cuda_event_ms_samples": [
+            9.652480125427246,
+            15.155896186828613,
+            12.219648361206055,
+            8.626432418823242,
+            10.28121566772461
+          ],
+          "peak_cuda_tensor_extra_mib": 5.71630859375
+        },
+        "inverse": {
+          "status": "ok",
+          "wall_ms_median": 9.798600000067381,
+          "wall_ms_samples": [
+            11.823024999102927,
+            12.136250001276494,
+            9.798600000067381,
+            9.320724999270169,
+            8.956425001088064
+          ],
+          "cuda_event_ms_median": 9.785856246948242,
+          "cuda_event_ms_samples": [
+            11.804608345031738,
+            12.121343612670898,
+            9.785856246948242,
+            9.312224388122559,
+            8.94106388092041
+          ],
+          "peak_cuda_tensor_extra_mib": 5.4658203125
+        },
+        "forward_backward": {
+          "status": "ok",
+          "wall_ms_median": 21.086700000523706,
+          "wall_ms_samples": [
+            20.480675000726478,
+            24.170550001144875,
+            24.05784999973548,
+            20.671250000305008,
+            21.086700000523706
+          ],
+          "cuda_event_ms_median": 21.07494354248047,
+          "cuda_event_ms_samples": [
+            20.461368560791016,
+            24.159263610839844,
+            24.047103881835938,
+            20.659631729125977,
+            21.07494354248047
+          ],
+          "peak_cuda_tensor_extra_mib": 34.45751953125
+        }
+      },
+      "numerical": {
+        "generic": {
+          "inverse_forward_relative": 1.0432997044063086e-07,
+          "forward_inverse_relative": 1.0376466974548748e-07,
+          "max_absolute_logdet_closure": 1.52587890625e-05
+        },
+        "low_rank": {
+          "inverse_forward_relative": 1.0280982820631834e-07,
+          "forward_inverse_relative": 9.440142179073518e-08,
+          "max_absolute_logdet_closure": 6.103515625e-05
+        }
+      }
+    }
+  ]
+}

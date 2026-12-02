@@ -1,0 +1,156 @@
+{
+  "seed": 69437,
+  "device": "cpu",
+  "torch": "2.11.0+cu130",
+  "axes": [
+    0.53,
+    -1.31
+  ],
+  "structure": {
+    "8": {
+      "heads": 4,
+      "local_support_per_head": 4,
+      "physical_bank_distance": 4
+    },
+    "16": {
+      "heads": 8,
+      "local_support_per_head": 4,
+      "physical_bank_distance": 8
+    },
+    "128": {
+      "heads": 64,
+      "local_support_per_head": 4,
+      "physical_bank_distance": 64
+    }
+  },
+  "reference": {
+    "1": {
+      "ambient_max": 1.7763568394002505e-15,
+      "logdet_max": 3.1086244689504383e-15,
+      "center_max": 5.550525556886518e-16
+    },
+    "-1": {
+      "ambient_max": 2.275957200481571e-15,
+      "logdet_max": 3.552713678800501e-15,
+      "center_max": 3.898306166456213e-16
+    },
+    "conditional_density_error": 0.0,
+    "full_density_error": 1.1546319456101628e-14,
+    "distinct_oracle_gauge_state_change": 0.32805193235522645,
+    "distinct_gauge_character_error": 6.206335383118183e-16
+  },
+  "jacobians": [
+    {
+      "name": "normal",
+      "forward_inverse_max_absolute": 2.220446049250313e-16,
+      "independent_inverse_forward_max_absolute": 2.220446049250313e-16,
+      "forward_logdet_error": 8.326672684688674e-17,
+      "inverse_logdet_error": 1.0547118733938987e-15,
+      "independent_inverse_logdet_error": 8.881784197001252e-16,
+      "logdet_closure": 3.3306690738754696e-16,
+      "ambient_jacobian_product_error": 4.986555785418814e-16
+    },
+    {
+      "name": "zero_and_near_zero",
+      "forward_inverse_max_absolute": 1.1102230246251565e-16,
+      "independent_inverse_forward_max_absolute": 2.220446049250313e-16,
+      "forward_logdet_error": 1.942890293094024e-16,
+      "inverse_logdet_error": 2.7755575615628914e-16,
+      "independent_inverse_logdet_error": 8.881784197001252e-16,
+      "logdet_closure": 1.1102230246251565e-16,
+      "ambient_jacobian_product_error": 5.492482861162209e-16
+    },
+    {
+      "name": "extreme_values_without_jacobian",
+      "relative_error": 2.074646971771515e-16,
+      "logdet_closure": 8.673617379884035e-17
+    }
+  ],
+  "conditional_moments": {
+    "samples": 262144,
+    "max_individual_phase_moment": 2.5855615480824996e-05,
+    "max_character_moment_error": 0.00033737734953521406,
+    "head_pair_joint_moment_error": 0.00017889965235637042
+  },
+  "analytic_scopes": {
+    "checked_scopes": 4352,
+    "partial_scope": [
+      0,
+      3,
+      4,
+      7
+    ],
+    "partial_scope_retained_heads": [
+      0
+    ],
+    "partial_scope_gap": 0.38475724665302774,
+    "short_contiguous_scope_gap": 0.6877226112563696
+  },
+  "population": [
+    {
+      "tokens": 8,
+      "factors": 4,
+      "sample_count": 16384,
+      "analytic_gain_nats_per_sequence": 0.5261206420026592,
+      "analytic_gain_nats_per_plane": 0.0657650802503324,
+      "observed_gain_nats_per_plane": 0.06562255728091443,
+      "analytic_independent_bank_floor_nats_per_plane": 0.06569519317594989,
+      "analytic_bank_likelihood_gain_per_sequence": 0.0005590965950598979,
+      "analytic_bank_likelihood_gain_log10_lower": -3.252693879926166,
+      "product_discrepancy_se_per_plane": 0.0009864574850492597,
+      "independent_banks_discrepancy_se_per_plane": 0.0009829113440395381
+    },
+    {
+      "tokens": 16,
+      "factors": 8,
+      "sample_count": 8192,
+      "analytic_gain_nats_per_sequence": 1.0690835974022233,
+      "analytic_gain_nats_per_plane": 0.06681772483763895,
+      "observed_gain_nats_per_plane": 0.06640404794259347,
+      "analytic_independent_bank_floor_nats_per_plane": 0.0668177070270916,
+      "analytic_bank_likelihood_gain_per_sequence": 2.8496875774013986e-07,
+      "analytic_bank_likelihood_gain_log10_lower": -6.545202965237607,
+      "product_discrepancy_se_per_plane": 0.000987264673325294,
+      "independent_banks_discrepancy_se_per_plane": 0.0009872605795241461
+    },
+    {
+      "tokens": 64,
+      "factors": 32,
+      "sample_count": 4096,
+      "analytic_gain_nats_per_sequence": 4.424987533583631,
+      "analytic_gain_nats_per_plane": 0.06914043021224424,
+      "observed_gain_nats_per_plane": 0.06867719224368804,
+      "analytic_independent_bank_floor_nats_per_plane": 0.06914043021224424,
+      "analytic_bank_likelihood_gain_per_sequence": 8.192031121419511e-27,
+      "analytic_bank_likelihood_gain_log10_lower": -26.08660840648603,
+      "product_discrepancy_se_per_plane": 0.0007081070318152278,
+      "independent_banks_discrepancy_se_per_plane": 0.0007081070318152277
+    },
+    {
+      "tokens": 256,
+      "factors": 128,
+      "sample_count": 2048,
+      "analytic_gain_nats_per_sequence": 17.859557313067825,
+      "analytic_gain_nats_per_plane": 0.06976389575417119,
+      "observed_gain_nats_per_plane": 0.06981905646399872,
+      "analytic_independent_bank_floor_nats_per_plane": 0.06976389575417119,
+      "analytic_bank_likelihood_gain_per_sequence": 1.3382674325651026e-103,
+      "analytic_bank_likelihood_gain_log10_lower": -102.8734570906925,
+      "product_discrepancy_se_per_plane": 0.0005085128368268095,
+      "independent_banks_discrepancy_se_per_plane": 0.0005085128368268095
+    },
+    {
+      "tokens": 1024,
+      "factors": 512,
+      "sample_count": 1024,
+      "analytic_gain_nats_per_sequence": 72.12768216193064,
+      "analytic_gain_nats_per_plane": 0.07043718961126039,
+      "observed_gain_nats_per_plane": 0.07079393167171923,
+      "analytic_independent_bank_floor_nats_per_plane": 0.07043718961126039,
+      "analytic_bank_likelihood_gain_per_sequence": 0.0,
+      "analytic_bank_likelihood_gain_log10_lower": -423.1820597376116,
+      "product_discrepancy_se_per_plane": 0.0003536751242341001,
+      "independent_banks_discrepancy_se_per_plane": 0.0003536751242341001
+    }
+  ]
+}

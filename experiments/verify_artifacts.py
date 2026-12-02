@@ -400,6 +400,99 @@ def verify_phase_depth_and_hyperedges():
     return len(phase_rows) + len(dynamic_rows) + 6 + 9
 
 
+def verify_extensive_phase():
+    cycle = load_json(RESULTS / "overlap_cycle_phase_checks.json")
+    assert_finite(cycle)
+    assert len(cycle["jacobians"]) == 36
+    assert max(row["logdet_error"] for row in cycle["jacobians"]) < 1e-10
+    assert max(row["jacobian_chain_error"] for row in cycle["jacobians"]) < 1e-10
+    assert cycle["remote_context"]["factored_remote_block_norm"] > 0
+    assert cycle["remote_context"]["local_remote_block_norm"] == 0
+    exchange = load_json(RESULTS / "overlap_cycle_exchange_checks.json")
+    assert_finite(exchange)
+    for row in exchange["production_cartesian_ad"]:
+        assert row["one_direction_rank"] == row["planes"] // 2 - 1
+        assert row["singulars_over_0_2"] >= row["planes"] // 4
+    dyadic = load_json(RESULTS / "dyadic_character_phase_checks.json")
+    assert_finite(dyadic)
+    assert len(dyadic["closure"]) >= 10
+    for row in dyadic["closure"]:
+        assert row["ambient"]["forward_logdet_error"] < 1e-10
+        assert row["ambient"]["independent_inverse_forward_max"] < 1e-10
+    localized = load_json(RESULTS / "localized_forward_kl_checks.json")
+    assert_finite(localized)
+    for row in localized["map_checks"].values():
+        assert row["ambient_logdet_max_abs_error"] < 1e-10 and row["outside_support_max_abs"] == 0
+    teacher = load_json(RESULTS / "extensive_phase_cycle_teacher_checks.json")
+    assert_finite(teacher)
+    assert teacher["analytic_scopes"]["checked_scopes"] == 4352
+    assert max(row["forward_logdet_error"] for row in teacher["jacobians"] if "forward_logdet_error" in row) < 1e-10
+    assert max(row["logdet_closure"] for row in teacher["jacobians"]) < 1e-10
+    moment = load_json(RESULTS / "extensive_phase_moment_checks.json")
+    assert_finite(moment)
+    for row in moment["rows"]:
+        assert row["train_only"]["oriented_row_recall"] == 1
+        assert row["new_arrangement"]["fresh_train_only"]["permutation_recovery"] == 1
+    for source in ("global_rms_radial_checks", "extensive_character_conditioning_checks",
+                   "dyadic_guard_exponents_checks", "jena_wind_radius_diagnostic"):
+        assert_finite(load_json(RESULTS / f"{source}.json"))
+
+    studies = (("stage_e_extensive_phase_cycle_v1", 36), ("stage_e_dyadic_phase_v1", 15),
+               ("stage_e_jena_wind_v1", 18), ("stage_e_jena_radial_v1", 18))
+    for study, count in studies:
+        config = load_json(RESULTS / study / "config.json")
+        settings = config.get("config", config.get("settings"))
+        fitted = [json.loads(line) for line in (RESULTS / study / "runs.jsonl").read_text(encoding="utf-8").splitlines()]
+        expected = {(seed, name, budget) for seed in settings["seeds"] for name in config["models"]
+                    for budget in settings.get("budgets", [None])}
+        assert len(fitted) == count
+        assert {(row["seed"], row["name"], row.get("budget")) for row in fitted} == expected
+        assert_finite(fitted)
+        assert_finite(load_json(RESULTS / study / "summary.json"))
+        if study.startswith("stage_e_jena"):
+            for row in fitted:
+                assert 15 <= row["train_seconds"] < 16
+                assert len(row["validation"]["window_nll"]) == 408
+                assert row["validation"]["closure_real_max"] < 2e-4
+                if study == "stage_e_jena_wind_v1":
+                    assert len(row["test"]["window_nll"]) == 816
+                else:
+                    assert "test" not in row
+        elif study == "stage_e_extensive_phase_cycle_v1":
+            for row in fitted:
+                result = row["heldout"]["512"]
+                assert result["independent_inverse_forward_max"] < 1e-4
+                if row["name"] == "banked_factored":
+                    assert result["excess_nats_per_plane"] < 0.027
+        else:
+            for row in fitted:
+                gamma, exponential = (row["heldout"][shape]["512"] for shape in ("2", "1"))
+                assert max(gamma["inverse_forward_max"], exponential["inverse_forward_max"]) < 1e-4
+                if row["name"] == "dyadic_joint":
+                    assert gamma["excess_nats_per_plane"] < 0.003
+                    assert exponential["excess_nats_per_plane"] < 0.003
+    return sum(count for _, count in studies)
+
+
+def verify_phase_capture():
+    capture = load_json(RESULTS / "benchmark_overlap_cycle_capture_cuda_v1.json")
+    updates = load_json(RESULTS / "benchmark_overlap_cycle_updates_cuda_v1.json")
+    for suite, count in ((capture, 14), (updates, 9)):
+        assert_finite(suite)
+        assert len({(row["name"], tuple(row["shape"])) for row in suite["records"]}) == count
+    for row in capture["records"]:
+        assert {"forward", "inverse", "forward_backward"} == set(row["replay"]["measurements"])
+        if row["name"].startswith("cycle"):
+            for label in ("forward", "inverse", "prior_output_retention", "unsupported_shape_eager_fallback"):
+                assert max(row["numerical"][label].values()) == 0
+            for label in ("forward_vjp", "inverse_vjp"):
+                assert max(row["numerical"][label].values()) == 0
+    for row in updates["records"]:
+        assert max(row["loss_absolute_error"]) < 2e-6
+        assert row["heldout_state_absolute_error"] < 1e-4
+    return len(capture["records"]), len(updates["records"])
+
+
 def main():
     count = 0
     for folder, expected_count in COMPLETE_STUDIES.items():
@@ -506,6 +599,7 @@ def main():
         ("benchmark_fit_stacks_cuda_20261202T190950Z.json", 20, 60),
         ("benchmark_pair_polar_stacks_cuda_20261202T201559Z.json", 16, 48),
         ("benchmark_harmonic_feature_edges_cuda_v1.json", 16, 48),
+        ("benchmark_overlap_cycle_cuda_v1.json", 30, 90),
     )
     for filename, expected_shapes, expected_paths in timings:
         records = load_json(RESULTS / filename)["records"]
@@ -541,9 +635,12 @@ def main():
     verify_routing_and_fusion()
     count += verify_radial_and_anisotropic()
     count += verify_phase_depth_and_hyperedges()
+    count += verify_extensive_phase()
+    capture, updates = verify_phase_capture()
     print(f"{count} complete study rows, {len(candidates)} candidate entries and {len(ids)} requirement rows")
     print(f"{sum(row[1] for row in timings)} GPU model-shape cases, {sum(row[2] for row in timings)} timed paths, "
           f"{len(audit)} additional shape-matched numerical audits")
+    print(f"{capture} paired eager and CUDA graph model-shape cases, {updates} paired full optimizer-update cases")
 
 
 def verify_wall_time(row, config):

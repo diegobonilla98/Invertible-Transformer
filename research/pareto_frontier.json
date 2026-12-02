@@ -240,6 +240,24 @@
       "limit": "Finite fixed dictionary and fixed head count. The two-head fit has stronger intended responses but excess cross-response compared with the analytical teacher."
     },
     {
+      "objective": "Extensive long-range conditional likelihood with overlapping invertible heads",
+      "candidate": "overlap_cycle_phase",
+      "evidence": "experiments/results/stage_e_extensive_phase_cycle_v1/summary.json",
+      "limit": "Known character geometry in the principal comparison. Strong gains over equal-time controls on the teacher, with no transfer of the likelihood advantage to held real wind."
+    },
+    {
+      "objective": "Linear-work multiscale contextual phase updates with size-uniform bounds",
+      "candidate": "dyadic_character_phase",
+      "evidence": "experiments/results/stage_e_dyadic_phase_v1/summary.json",
+      "limit": "A prescribed hierarchy and known radial laws. Full-support balanced lifts lose angular strength under Gaussian radii and dynamics preserve each plane radius within a layer."
+    },
+    {
+      "objective": "Global forward KL approximation by exact finite compositions with fixed tails",
+      "candidate": "localized_phase_radial",
+      "evidence": "experiments/results/localized_forward_kl_checks.json",
+      "limit": "The target must have finite forward KL to the base, and the proof gives no useful generic depth estimate."
+    },
+    {
       "objective": "Likelihood at fixed wall time with a common positional spline shell and optimized execution",
       "candidate": "attention_coupling_baseline",
       "evidence": "experiments/results/stage_d_kmnist_v1/summary.json",
