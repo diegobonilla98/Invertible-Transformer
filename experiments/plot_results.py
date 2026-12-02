@@ -16,6 +16,12 @@ DISPLAY = {
     "balanced_wrong_head": "Wrong feature matching", "graph_affine": "Graph-informed affine",
     "exact_oracle": "Exact two-endpoint oracle",
 }
+PUBLIC_DISPLAY = {
+    "balanced_edge": "Balanced edge", "matched_coupling": "Matched coupling", "feature_only": "Feature only",
+    "mixed_torus": "Mean-mode torus", "amplitude": "Complementary radial", "angular_amplitude": "Angular + radial",
+    "projective": "Projective pair", "spectral_conjugated": "Spectral conjugation", "spectral_premix": "Spectral premix",
+    "spectral_static": "Static spectral", "spectral_coupling": "Spectral + coupling", "learned_modes": "Learned modes",
+}
 
 
 def bars(ax, rows, tasks, models, metric, ylabel):
@@ -78,6 +84,35 @@ def plot_phase(folder, filename):
     plt.close(figure)
 
 
+def plot_public(folders, filename, dataset):
+    rows = []
+    for folder in folders:
+        summary = ROOT / "results" / folder / "summary.json"
+        if not summary.exists():
+            return
+        rows.extend(json.loads(summary.read_text(encoding="utf-8")))
+    key = "uniform_dequantization_upper_bound_bpd"
+    if any(row[key]["seeds"] < 3 for row in rows):
+        return
+    rows.sort(key=lambda row: row[key]["mean"])
+    labels = [PUBLIC_DISPLAY[row["model"]] for row in rows]
+    plotted_height = 2.8 + 0.21 * len(rows)
+    figure, axes = plt.subplots(1, 2, sharey=True, figsize=(9.8, plotted_height), layout="constrained")
+    methods = ((key, "Uniform-dequantization upper bound (bits/dim)"), ("train_seconds", "Training wall time (s)"))
+    for ax, (measure, label) in zip(axes, methods):
+        for index, row in enumerate(rows):
+            estimate = row[measure]
+            color = COLORS[3] if "coupling" in row["model"] else COLORS[0]
+            ax.errorbar(estimate["mean"], index, xerr=estimate["sample_sd"], color=color, fmt="o", capsize=3)
+        ax.set_yticks(range(len(labels)), labels)
+        ax.set_xlabel(label)
+        ax.grid(axis="x", alpha=0.25)
+    axes[0].invert_yaxis()
+    figure.suptitle(f"{dataset} · 10,000 official test images, three training seeds")
+    figure.savefig(ROOT / "plots" / filename, dpi=180)
+    plt.close(figure)
+
+
 def main():
     plt.rcParams.update({"font.family": "DejaVu Sans", "axes.spines.top": False, "axes.spines.right": False})
     (ROOT / "plots").mkdir(exist_ok=True)
@@ -88,6 +123,9 @@ def main():
         phase = ROOT / "results" / folder
         if (phase / "summary.json").exists():
             plot_phase(phase, filename)
+    plot_public(("stage_d_mnist_v1", "stage_d_mnist_extension_v1", "stage_d_mnist_spectral_v1"),
+                "stage_d_mnist_comparison.png", "MNIST")
+    plot_public(("stage_d_fashion_v1",), "stage_d_fashion_comparison.png", "Fashion-MNIST")
 
 
 if __name__ == "__main__":

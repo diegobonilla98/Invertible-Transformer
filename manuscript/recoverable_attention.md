@@ -114,6 +114,25 @@ A more general action uses \(A_z=I+\gamma ab^\top\) with unit-bounded directions
 
 Nonlocal conditioning derivatives cancel from these determinants because all pair totals are invariant. Dampening the contextual coefficient by inverse pair scale gives a finite uniform-in-input bound for fixed matching and parameters. Same-pair compositions are still one projective linear action on each fixed-total sphere. Their conditional directions from a Gaussian base form angular central Gaussians, so some smooth antipodally symmetric targets have positive total-variation distance from every depth in that restricted class. [Linear-project flows on the sphere](https://arxiv.org/html/2510.04762v1#S3.SS2)
 
+## 3.4 Trainable sequence blocks
+
+A block is \(B_\ell=M_\ell\circ W_\ell\circ L_\ell\), where \(M_\ell\) is a reversible contextual mixer, \(L_\ell(X)=(XQ_\ell)\operatorname{diag}(e^{\sigma_\ell})+\mathbf1 b_\ell^\top\), and \(Q_\ell\) is orthogonal by a feature-space Cayley parameterization. The shared scalar map in feature \(j\) is \(W_{\ell j}(x)=x\sqrt{(1+a_{\ell j}x^2)/(1+x^2)}\) with \(a_{\ell j}>0\). Its inverse uses the nonnegative root of \(a u^2+(1-v)u-v=0\) for \(u=x^2\), \(v=W_{\ell j}(x)^2\), and retains the sign. If \(u=x^2\), its derivative is
+
+\[
+W_{\ell j}'(x)=
+\sqrt{\frac{1+a_{\ell j}u}{1+u}}\,
+\frac{1+2a_{\ell j}u+a_{\ell j}u^2}{(1+u)(1+a_{\ell j}u)} .
+\]
+
+Thus \(B_\ell^{-1}=L_\ell^{-1}\circ W_\ell^{-1}\circ M_\ell^{-1}\). At a block input \(X_\ell\), the logdet is the sum of \(N\sum_j\sigma_{\ell j}\), the scalar logderivatives at \(L_\ell(X_\ell)\), and the mixing logdet at \(W_\ell(L_\ell(X_\ell))\). In the \(L\)-block stack \(F=B_L\circ\cdots\circ B_1\) the inverse reverses the order. For a standard Gaussian \(Z=F(X)\),
+
+\[
+\log p_X(X)=-\tfrac12\|Z\|_F^2-\tfrac{ND}{2}\log(2\pi)
+ +\sum_{\ell=1}^{L}\log|\det DB_\ell(X_\ell)|.
+\]
+
+All reported stacks use trainable PyTorch operators in this form or direct compositions of the same mixer and feature maps. The forward and inverse run on the given state and learned parameters without retaining intermediate activations for reconstruction.
+
 # 4. Experimental evidence
 
 The numerical evaluator forms the full Jacobian with automatic differentiation. It tests both round trips on independent inputs, the inverse Jacobian product, the two logdets and derivatives with respect to inputs and parameters. Cases include zero, repeated tokens, rank-one input and large-scale input. It measures conditioning by singular values and deliberately optimizes parameters and inputs to find larger distortion. The code and recorded cases accompany this report.
@@ -130,13 +149,25 @@ The graph-informed affine comparator has a population diagonal-conditional-Gauss
 
 On the independently implemented content-sorted teacher, a three-key training-data likelihood search selected the correct radial key in all three seeds. The fitted model had 0.000103 excess nats per coordinate. Gradient-only training started at equal weights and recovered more than 98% of active test routes in two seeds. The third recovered 3.95%. Here the bank contains the true key, and the teacher induces the same sparse sorted-matching structure as the candidate.
 
+In a two-head extension requiring different keys, a four-choice training-only bank selected both keys correctly in all three seeds and recalled every active edge at lengths 12 and 24. At length 12 it left 0.000102 excess nats per coordinate. The tied-key control left 0.010376, with an independently calculated missing-edge lower bound of 0.009685. Gradient-only cold starts had roughly 15--16% active recall per head and 0.019301 excess nats. The result supports head specialization with a constrained key bank and identifies a remaining optimization problem for continuous routing.
+
 To isolate the conditioner we generated a second phase teacher whose gains change sign with pair-dependent attention over remote edge radii. All learned models use the same supplied graph, balanced circular action and 366 trainable parameters. At 16 tokens, local, pooled, linear and softmax conditioning had mean excess nats per coordinate of 0.03378, 0.01592, 0.01214 and 0.00380, respectively, over three seeds. The corresponding sample standard deviations were 0.00057, 0.00096, 0.00113 and 0.00088. Holding the selected pair fixed while changing remote radii can flip the target gain. The teacher favors the ability to represent a softmax interaction and does not establish general task superiority.
 
 On all 10,000 official MNIST test images, mean uniform-dequantization upper bounds after 500 updates were 1.851 bits per pixel dimension for matched attention coupling, 1.951 for mean-mode torus, 2.190 for balanced edges and 2.221 for feature-only transport. Every model used the same exact logit chart and four blocks. The comparison spans three seeds, four-by-four raster patches, a Gaussian base, and modest model sizes. This pilot supports the importance of a richer amplitude and feature transport for public data. [TorchVision MNIST source](https://github.com/pytorch/vision/blob/main/torchvision/datasets/mnist.py) · [Uniform dequantization comparison](https://proceedings.mlr.press/v97/ho19a.html)
 
 A matched follow-up found 2.226 bits per dimension for complementary radial blocks, 2.205 for their angular composition, and 2.170 for the projective operator. A controlled synthetic teacher with both phase and amplitude changes showed 0.00555 excess nats per coordinate for the composition and 0.00587 for the angular-only model. Their seed spreads exceed this difference. The validated amplitude mechanism therefore gave no clear advantage in these pilots.
 
+Conjugating angular attention by a rank-25 real Fourier chart improved the best noncoupling result to 1.910 bits per dimension. The same-parameter premix scored 2.006, the static spectral control 2.341, and spectral-augmented coupling 1.947. The original matched coupling remained best at 1.851. The static invertible chart itself contributes no volume factor under conjugation. Repeated exploration on the same test split leaves this improvement to be confirmed independently.
+
+![Official MNIST test likelihood upper bounds and training time, with means and sample standard deviations across three seeds. Blue denotes coupling controls.](experiments/plots/stage_d_mnist_comparison.png){width=100%}
+
+In a separately registered confirmation on the 10,000 Fashion-MNIST test images, matched coupling reached \(4.119\pm0.023\) bits per dimension, fixed Fourier conjugation \(4.246\pm0.018\), and learned modal orientation \(4.254\pm0.019\). The deviations are sample standard deviations across the three training seeds. All three arms used the same 500-step budget and the model choices were fixed before this confirmation. The learned rotation inside the Fourier span validated numerically but gave no density improvement here. [Fashion-MNIST data and checksums](https://github.com/zalandoresearch/fashion-mnist#get-the-data)
+
+FP64 power iteration on two test inputs at the actual 49-token shape gave condition-number lower bounds of 1,232 and 1,328 for the trained mean-mode torus stack. The original coupling estimates were 189 and 177. These observations concern a single training seed and two examples, but establish that per-layer stability is insufficient as a full-stack certification.
+
 At batch eight, length 4,096 and width 64, linear angular attention took 3.53 ms forward and 3.46 ms inverse on an RTX 4050 Laptop GPU. The corresponding softmax operator took 33.55 and 33.66 ms. The linear operator used 236.53 MiB extra tensor memory through backward, compared with 196.50 MiB for efficient SDPA in the softmax variant. Ordinary SDPA led at length 16. These are matched-shape operator timings across different function classes, separate from likelihood.
+
+The follow-up hardware sweep at the same largest shape took 7.94 ms forward, 7.78 ms inverse, and 19.06 ms through backward for static linear relative-phase attention. Static softmax took 11.16, 10.83, and 42.13 ms. These operators attend over pairs, around half as many positions as ordinary self-attention. Sorted linear relative attention had overlapping forward timing ranges and a 22.64 ms backward median. Its worst FP32 round trip was \(1.47\cdot10^{-4}\), compared with \(2.31\cdot10^{-7}\) across the other reversible candidates in this sweep. The result supports static linear routing's hardware-fidelity advantages in this setting.
 
 # 5. Scope and prior art
 

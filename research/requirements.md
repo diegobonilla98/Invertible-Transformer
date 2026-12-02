@@ -12,14 +12,14 @@ Status applies to the present candidate set. **Proven** means a stated mathemati
 | 6 | Efficient exact full logdet | Proven for all implemented candidates. Complexity includes the conditioner. |
 | 7 | Strong theoretical expressivity | Proven in the fixed-size translated-seed closure. Partial for finite, shared-parameter contextual stacks. |
 | 8 | Volume-preserving and changing transforms | Proven. Seed/Cayley preserve volume. The radial, feature, Lorentz and torus families can change it. |
-| 9 | Conditioning and stable inverse | Partial. Bounded static balanced edges and several other primitives. Raw exponential and contextual Lorentz can have unbounded distortion. The specific length-adaptive sorting route has a worst-case lower bound proportional to sequence length. |
+| 9 | Conditioning and stable inverse | Partial. Bounded static balanced edges and several other primitives. Raw exponential and contextual Lorentz can have unbounded distortion. Length-adaptive sorting has a linear-in-length lower bound, and trained mean-mode torus showed condition lower bounds above 1,200 on two audited images. |
 | 10 | Genuine contextual self-attention | Proven pair-dependent Q/K weights for torus. Gram-Cayley uses skew bilinear token scores. Positional fibre uses pooled weighting, Lorentz pools pair attention. |
 | 11 | Global noncausal interactions | Proven receptive field; local influence depends on the admitted parameters and input. |
-| 12 | No obligatory preserved conditioning partition | Proven in the Cartesian sense for the named candidates. Partial if interpreted as no invariant reduced representation. |
+| 12 | No obligatory preserved conditioning partition | Proven for whole updated Cartesian token/channel groups where pairing covers all coordinates. Incompatible with any local smooth preserved coordinate for a nonstationary autonomous-flow primitive. Invariant-based constructions have local fibre splits at regular rank. |
 | 13 | No autoregressive order | Proven for the implemented exact actions. |
 | 14 | No mandatory iterative inversion | Proven. Bounded algebraic formulas or finite matrix solves. |
 | 15 | Directly recover parameters or bypass recovery | Proven by R1 and the angular inverse derivations. |
-| 16 | Joint multi-head invertibility and specialization | Proven joint invertibility, including independent routes per feature group. Meaningful learned head specialization remains unresolved. |
+| 16 | Joint multi-head invertibility and specialization | Proven joint invertibility. Training-only finite key selection found different routes for both heads in all three synthetic seeds, and tied keys incurred a predictable likelihood gap. Continuous gradient-only and real-data specialization remain unresolved. |
 | 17 | Exchange information across tokens without irreversible averaging | Proven full-rank cross-token derivative examples for seed and mixed angular charts. Balanced edges move both endpoint phases. Reliable unrestricted routing remains open. |
 | 18 | Rich contextual transformations | Supported for controlled rotations and exact relative-phase density modelling with known or recoverable synthetic routes. Broad finite-depth effectiveness remains unresolved. |
 | 19 | Parallel forward and inverse | Proven within layers. Deep layers still have sequential dependency. |
@@ -38,5 +38,5 @@ Status applies to the present candidate set. **Proven** means a stated mathemati
 | 32 | Standard gradient training | Supported by finite-difference checks and GPU training. |
 | 33 | Meaningful theoretical contribution | Conventional proofs and a narrow Lean formalization exist. Priority and independent review remain open. |
 | 34 | Distinction from Transformer flows | Construction-level distinctions documented. The starting seed is an existing attention formula. Priority of extensions remains unresolved. |
-| 35 | Credible competitive density modelling | Unresolved. Relative-phase models beat Gaussian and graph-informed affine controls on specified synthetic targets. Matched attention coupling leads on broader synthetic densities and the controlled MNIST pilot. |
+| 35 | Credible competitive density modelling | Unresolved. The strongest direct contextual candidate reached 1.910 versus 1.851 for coupling on MNIST. The independent Fashion-MNIST confirmation also favoured coupling, at 4.119 versus 4.246. |
 | 36 | General architectural primitive | Partial. The R1 identity applies across several distinct geometries. Evidence beyond synthetic sequence tasks remains unresolved. |

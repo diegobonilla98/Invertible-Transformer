@@ -1,0 +1,30 @@
+{
+  "tokens": 12,
+  "features": 8,
+  "train_size": 4096,
+  "test_size": 1024,
+  "batch_size": 96,
+  "steps": 240,
+  "learning_rate": 0.006,
+  "seeds": [
+    113,
+    227,
+    349
+  ],
+  "route_cutoff": 0.25,
+  "teacher_strength": 1.65,
+  "source_feature_roll": 1,
+  "bank_probe_strength": 1.35,
+  "bank_samples": 768,
+  "models": [
+    "exact_oracle",
+    "known_specialized",
+    "tied_key",
+    "gradient_tied",
+    "gradient_key",
+    "selected_key"
+  ],
+  "torch": "2.11.0+cu130",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+}

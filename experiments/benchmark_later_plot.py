@@ -20,7 +20,8 @@ LABELS = {
 
 
 def main():
-    source = sorted((ROOT / "results").glob("benchmark_later_cuda_*.json"))[-1]
+    source = sorted(path for path in (ROOT / "results").glob("benchmark_later_cuda_*.json")
+                    if not path.stem.endswith("_numerics"))[-1]
     output = render(source, COLORS, LABELS, ("ordinary_sdpa",))
     print(output)
 

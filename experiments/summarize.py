@@ -57,7 +57,7 @@ def main():
             primary = "forward_nmse" if "forward_nmse" in metrics else "excess_nats_per_coordinate"
             print(" ".join(row[name] for name in dimensions),
                   f"{metrics[primary]['mean']:.6f}", f"sd={metrics[primary]['sample_sd']}", row["parameters"])
-    for folder in ("stage_d_mnist_v1", "stage_d_mnist_extension_v1", "stage_d_mnist_spectral_v1"):
+    for folder in ("stage_d_mnist_v1", "stage_d_mnist_extension_v1", "stage_d_mnist_spectral_v1", "stage_d_fashion_v1"):
         mnist = ROOT / folder / "runs.jsonl"
         if not mnist.exists():
             continue
@@ -77,7 +77,8 @@ def main():
                     r["test"]["max_test_batch_inverse_forward_relative"] for r in group),
                 "worst_image_logdet_closure": max(r["test"]["max_per_image_logdet_closure"] for r in group),
             })
-            print("MNIST", name, f"{bpd['mean']:.6f}", f"sd={bpd['sample_sd']}")
+            print("Fashion-MNIST" if "fashion" in folder else "MNIST", name, f"{bpd['mean']:.6f}",
+                  f"sd={bpd['sample_sd']}")
         (mnist.parent / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
 
 

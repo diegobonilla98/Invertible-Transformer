@@ -120,7 +120,18 @@
       "invariants": ["radii in the current mixed chart for the conjugated action"],
       "proof": "proofs/derivations/spectral_torus.md",
       "evidence": "experiments/results/spectral_torus_checks.json",
-      "decision": "Verified exact linear scaling, full informal bounds and pairwise Jacobian tracks. Static and contextual controls are distinct."
+      "decision": "Best current noncoupling MNIST candidate at 1.910 versus 1.851 for matched coupling. Fashion-MNIST confirmed the gap; the learned mode orientation did not improve the fixed chart."
+    },
+    {
+      "id": "bounded_singular_value",
+      "parent": "recoverable_action",
+      "source": "src/candidates/singular_value.py",
+      "definition": "Apply the bounded algebraic scalar warp to each singular value of the entire token matrix",
+      "inverse": "Invert the scalar squared-amplitude relation in the output singular frame",
+      "invariants": ["rank", "column and row spans", "singular subspaces"],
+      "proof": "proofs/derivations/singular_value_transport.md",
+      "evidence": "experiments/results/singular_value_transport_checks.json",
+      "decision": "Proven shape-changing Gram lift with a stable full logdet and first-order analytic VJP at repeated spectra. CPU checked; density and GPU cost remain open."
     },
     {
       "id": "arithmetic_head_average",

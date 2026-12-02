@@ -31,6 +31,8 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.radial_pair_checks
 & $python -m experiments.projective_pair_checks
 & $python -m experiments.spectral_torus_checks
+& $python -m experiments.learned_modes_checks
+& $python -m experiments.singular_value_transport_checks
 & $python -m experiments.precision_paths
 & $python -m experiments.expressivity_convergence
 & $python -m experiments.roundoff_adversarial
@@ -43,15 +45,18 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.stage_e_context
 & $python -m experiments.joint_teacher_checks
 & $python -m experiments.stage_e_joint
+& $python -m experiments.stage_e_heads
 & $python -m experiments.stage_d_mnist
 & $python -m experiments.stage_d_mnist_extension
 & $python -m experiments.stage_d_mnist_spectral
+& $python -m experiments.stage_d_fashion
 & $python -m experiments.summarize
 & $python -m experiments.plot_results
 & $python -m experiments.benchmark
+& $python -m experiments.benchmark_later
 & $python -m experiments.verify_artifacts
 ```
 
-Stage A and pilot training used PyTorch 2.11.0+cu130, NumPy 1.26.4, SciPy 1.14.1 and SymPy 1.14.0 on Windows. The accelerator was a 6 GB RTX 4050 Laptop GPU. Synthetic pilot data are generated locally. The MNIST run downloads the official splits from the TorchVision mirror and checks the compressed-file hashes. It saves seed-specific sample grids and local model checkpoints. [Lean check and scope](proofs/formal/README.md)
+Stage A and pilot training used PyTorch 2.11.0+cu130, NumPy 1.26.4, SciPy 1.14.1 and SymPy 1.14.0 on Windows. The accelerator was a 6 GB RTX 4050 Laptop GPU. Synthetic pilot data are generated locally. The image studies download the official MNIST and Fashion-MNIST splits and check the compressed-file hashes. They save seed-specific sample grids and local model checkpoints. [Lean check and scope](proofs/formal/README.md)
 
 To render the manuscript from the repository root, use `pandoc manuscript/recoverable_attention.md --from markdown+tex_math_single_backslash --pdf-engine=pdflatex --output manuscript/recoverable_attention.pdf`.

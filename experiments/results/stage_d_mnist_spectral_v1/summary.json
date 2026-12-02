@@ -1,0 +1,74 @@
+[
+  {
+    "model": "spectral_conjugated",
+    "parameters": 11680,
+    "uniform_dequantization_upper_bound_bpd": {
+      "mean": 1.9099659302393595,
+      "sample_sd": 0.007483214971550843,
+      "seeds": 3
+    },
+    "test_images": 10000,
+    "train_seconds": {
+      "mean": 36.756752599998435,
+      "sample_sd": 0.7168780513247349,
+      "seeds": 3
+    },
+    "worst_test_batch_forward_inverse_relative": 8.532604738320515e-07,
+    "worst_test_batch_inverse_forward_relative": 1.9891820102202473e-06,
+    "worst_image_logdet_closure": 0.000244140625
+  },
+  {
+    "model": "spectral_coupling",
+    "parameters": 12632,
+    "uniform_dequantization_upper_bound_bpd": {
+      "mean": 1.947058206685384,
+      "sample_sd": 0.004279053162495902,
+      "seeds": 3
+    },
+    "test_images": 10000,
+    "train_seconds": {
+      "mean": 19.903714766665264,
+      "sample_sd": 1.487629871073825,
+      "seeds": 3
+    },
+    "worst_test_batch_forward_inverse_relative": 6.016740030645451e-07,
+    "worst_test_batch_inverse_forward_relative": 9.97920778900152e-07,
+    "worst_image_logdet_closure": 0.00018310546875
+  },
+  {
+    "model": "spectral_premix",
+    "parameters": 11680,
+    "uniform_dequantization_upper_bound_bpd": {
+      "mean": 2.005661757659912,
+      "sample_sd": 0.012219029272461308,
+      "seeds": 3
+    },
+    "test_images": 10000,
+    "train_seconds": {
+      "mean": 36.16841609999877,
+      "sample_sd": 2.1263472665582754,
+      "seeds": 3
+    },
+    "worst_test_batch_forward_inverse_relative": 9.435004244551237e-07,
+    "worst_test_batch_inverse_forward_relative": 2.5705887765070656e-06,
+    "worst_image_logdet_closure": 0.000244140625
+  },
+  {
+    "model": "spectral_static",
+    "parameters": 2816,
+    "uniform_dequantization_upper_bound_bpd": {
+      "mean": 2.341375376256307,
+      "sample_sd": 0.003397724135574447,
+      "seeds": 3
+    },
+    "test_images": 10000,
+    "train_seconds": {
+      "mean": 13.025979033331774,
+      "sample_sd": 1.012264261475417,
+      "seeds": 3
+    },
+    "worst_test_batch_forward_inverse_relative": 5.934991804679157e-07,
+    "worst_test_batch_inverse_forward_relative": 6.97727784881863e-07,
+    "worst_image_logdet_closure": 0.0001220703125
+  }
+]

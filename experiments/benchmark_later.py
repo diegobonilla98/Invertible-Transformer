@@ -77,6 +77,60 @@ def run(device, batches, lengths, depth_shape):
     return {"environment": environment, "records": records}
 
 
+@torch.no_grad()
+def verify_numerics(source):
+    observed = json.loads(source.read_text(encoding="utf-8"))
+    device = observed["environment"]["device"]
+    benchmark_environment(device, observed["environment"]["heads"])
+    builders = {name: constructor for name, constructor, _ in specifications()}
+    records = []
+    for row in observed["records"]:
+        name, depth = row["implementation"], row["depth"]
+        batch, tokens, features = row["batch"], row["tokens"], row["features"]
+        constructor = builders[name]
+        config = row["model_config"]
+        if depth == 1:
+            model = constructor(**config).to(device)
+        else:
+            model = SequenceFlow(features, lambda: constructor(**config), depth).to(device)
+        generator = torch.Generator(device=device).manual_seed(SEED + 100000 * batch + 100 * tokens + features)
+        x = torch.randn((batch, tokens, features), device=device, generator=generator)
+        y = torch.randn((batch, tokens, features), device=device, generator=generator)
+        sample = dict(implementation=name, depth=depth, batch=batch, tokens=tokens, features=features)
+        if name == "ordinary_sdpa":
+            sample["finite"] = bool(torch.isfinite(model(x)).all())
+        else:
+            mapped, forward_ld = model(x)
+            back, inverse_ld = model.inverse(mapped)
+            preimage, arbitrary_inverse_ld = model.inverse(y)
+            double, arbitrary_forward_ld = model(preimage)
+            sample.update({
+                "finite": all(bool(value.isfinite().all()) for value in (
+                    mapped, back, preimage, double, forward_ld, inverse_ld, arbitrary_inverse_ld, arbitrary_forward_ld
+                )),
+                "forward_inverse_relative_l2": float((back - x).norm() / (x.norm() + 1e-8)),
+                "inverse_forward_relative_l2": float((double - y).norm() / (y.norm() + 1e-8)),
+                "max_abs_logdet_closure": float(torch.maximum(
+                    (forward_ld + inverse_ld).abs().max(), (arbitrary_forward_ld + arbitrary_inverse_ld).abs().max()
+                )),
+            })
+            sample["max_abs_logdet_closure_per_coordinate"] = sample["max_abs_logdet_closure"] / (tokens * features)
+            if name == "relative_linear_sorted" and depth == 1:
+                blocks = x.reshape(batch, tokens, model.heads, model.channels, 2).transpose(-4, -3)
+                sample["route_fraction_above_1e_3"] = float((model._routing(blocks).gate > 1e-3).float().mean())
+            assert max(sample["forward_inverse_relative_l2"], sample["inverse_forward_relative_l2"]) < 1e-3, sample
+            assert sample["max_abs_logdet_closure_per_coordinate"] < 1e-4, sample
+        assert sample["finite"], sample
+        records.append(sample)
+        del model
+    result = {"source": source.name, "records": records}
+    output = source.with_name(f"{source.stem}_numerics.json")
+    with output.open("x", encoding="utf-8") as file:
+        file.write(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    print(output, flush=True)
+    return output
+
+
 def main():
     if DEVICE == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA is unavailable. Set DEVICE to cpu to run a CPU suite.")
@@ -92,6 +146,7 @@ def main():
     with output.open("x", encoding="utf-8") as file:
         file.write(json.dumps(results, indent=2, allow_nan=False) + "\n")
     print(output, flush=True)
+    verify_numerics(output)
 
 
 if __name__ == "__main__":

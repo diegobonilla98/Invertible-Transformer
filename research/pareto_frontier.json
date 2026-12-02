@@ -47,6 +47,12 @@
       "limit": "Pair-total conditioning loses remote angular information; alternating charts are necessary for broader density modelling."
     },
     {
+      "objective": "Best controlled public density fit among directly invertible contextual candidates",
+      "candidate": "spectral_torus",
+      "evidence": "experiments/results/stage_d_mnist_spectral_v1/summary.json",
+      "limit": "Still behind original matched attention coupling. The independent Fashion-MNIST confirmation also favours coupling; learned mode orientation did not improve the pilot."
+    },
+    {
       "objective": "Best pilot density fit",
       "candidate": "attention_coupling_baseline",
       "evidence": "experiments/results/stage_bc_pilot_v1/summary.json",

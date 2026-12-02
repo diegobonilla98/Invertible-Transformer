@@ -12,8 +12,11 @@ COMPLETE_STUDIES = {
     "stage_e_sorted_v1": 18,
     "stage_e_context_v1": 15,
     "stage_e_joint_v1": 15,
+    "stage_e_heads_v1": 18,
     "stage_d_mnist_v1": 12,
     "stage_d_mnist_extension_v1": 9,
+    "stage_d_mnist_spectral_v1": 12,
+    "stage_d_fashion_v1": 9,
 }
 
 
@@ -45,7 +48,7 @@ def main():
         assert_finite(runs)
         for row in runs:
             test = row["test"]
-            if folder.startswith("stage_d_mnist"):
+            if folder.startswith("stage_d_"):
                 assert test["official_test_images"] == 10_000
                 assert test["max_test_batch_forward_inverse_relative"] < 1e-4
                 assert test["max_test_batch_inverse_forward_relative"] < 1e-4
@@ -60,7 +63,19 @@ def main():
     coverage = (ROOT / "research" / "requirements.md").read_text(encoding="utf-8").splitlines()
     ids = [int(line.split("|")[1].strip()) for line in coverage if line.startswith("| ") and line.split("|")[1].strip().isdigit()]
     assert ids == list(range(1, 37))
+    timings = (
+        ("benchmark_cuda_20261202T171632Z.json", 148, 464),
+        ("benchmark_later_cuda_20261202T175702Z.json", 53, 151),
+    )
+    for filename, expected_shapes, expected_paths in timings:
+        records = load_json(RESULTS / filename)["records"]
+        assert len(records) == expected_shapes
+        assert sum(len(row["measurements"]) for row in records) == expected_paths
+        assert_finite(records)
+    audit = load_json(RESULTS / "benchmark_later_cuda_20261202T175702Z_numerics.json")["records"]
+    assert len(audit) == 53 and all(row["finite"] for row in audit)
     print(f"{count} complete study rows, {len(candidates)} candidate entries and {len(ids)} requirement rows")
+    print("201 GPU model-shape cases, 615 timed paths, 53 shape-matched numerical audits")
 
 
 if __name__ == "__main__":
