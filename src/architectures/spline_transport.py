@@ -80,19 +80,20 @@ def rational_quadratic_spline(values, x_knots, y_knots, derivatives, bound, dire
 
 
 class SplineTransport(nn.Module):
-    def __init__(self, features, bins=8, bound=3.0):
+    def __init__(self, features, bins=8, bound=3.0, knot_builder=spline_knots):
         super().__init__()
         if features < 1 or bins < 2 or not math.isfinite(bound) or bound <= 0:
             raise ValueError("features and bound must be positive and bins must be at least two")
         self.features = features
         self.bins = bins
         self.bound = bound
+        self.knot_builder = knot_builder
         self.log_widths = nn.Parameter(torch.zeros(features, bins))
         self.log_heights = nn.Parameter(torch.zeros(features, bins))
         self.log_derivatives = nn.Parameter(torch.zeros(features, bins - 1))
 
     def _knots(self, logits):
-        return spline_knots(logits, self.bound)
+        return self.knot_builder(logits, self.bound)
 
     def _warp(self, x, direction):
         if x.ndim < 2 or x.shape[-1] != self.features:
@@ -118,10 +119,10 @@ class SplineTransport(nn.Module):
 
 
 class SplineFeatureTransport(FeatureTransport):
-    def __init__(self, features, bins=8, bound=3.0):
+    def __init__(self, features, bins=8, bound=3.0, knot_builder=spline_knots):
         super().__init__(features)
         del self.shape
-        self.spline = SplineTransport(features, bins=bins, bound=bound)
+        self.spline = SplineTransport(features, bins=bins, bound=bound, knot_builder=knot_builder)
 
     def _warp(self, x, direction):
         return self.spline._warp(x, direction)

@@ -7,11 +7,12 @@ from src.candidates.contextual_moving_fibre_spline import ContextualMovingFibreS
 
 class GroupedMovingFibreSpline(ContextualMovingFibreSpline):
     def __init__(self, features, group_size=4, bins=8, bound=3.0, width=8, positional=True, mean_query=False,
-                 heads=2, initial_a=1.0, log_bound=0.9):
+                 heads=2, initial_a=1.0, log_bound=0.9, knot_builder=spline_knots):
         super().__init__(features, bins, bound, width, positional, mean_query, heads, initial_a, log_bound)
         if group_size < 1:
             raise ValueError("group size must be positive")
         self.group_size = group_size
+        self.knot_builder = knot_builder
 
     def _group_context(self, unit, damped_residual, angular_gate, tokens):
         groups, group_size = unit.shape[-2:]
@@ -39,7 +40,7 @@ class GroupedMovingFibreSpline(ContextualMovingFibreSpline):
         knot_offsets = knots.unflatten(-1, (2, self.bins)).movedim(-2, 0)
         base_knots = torch.stack((self.log_widths, self.log_heights)).to(values)
         base_knots = base_knots.reshape(2, *([1] * (values.ndim - 1)), self.features - 1, self.bins)
-        x_knots, y_knots = spline_knots(base_knots + knot_offsets, self.bound, gate=gate).unbind(0)
+        x_knots, y_knots = self.knot_builder(base_knots + knot_offsets, self.bound, gate=gate).unbind(0)
         slopes = spline_derivatives(self.log_derivatives.to(values) + derivatives, gate=gate)
         return rational_quadratic_spline(
             values[..., None], x_knots, y_knots, slopes, self.bound, direction, displacement=True

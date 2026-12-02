@@ -1,0 +1,7 @@
+# Independent Kuzushiji-MNIST comparison
+
+Compare all four prespecified Fashion-MNIST architectures on Kuzushiji-MNIST using the official 60,000 training and 10,000 test images. Keep dimensions, positional shell, pairing, guard radii, spline bins, attention widths, initialization conventions, optimizer and fused CUDA execution unchanged. Train for 30 seconds of steady updates per model with batch 64, an identical 10,000-update safety cap and new seeds 401, 419 and 443. Reverse execution order for the middle seed. Evaluate uniform-dequantization BPD and independent inverse reconstruction on the test split and save fixed-seed, uncurated sample grids. Report all paired BPD differences without tuning any model on these results. Training outcomes on this dataset are independent of the earlier Fashion-MNIST development data. They are conditional on this compute budget, hardware and model size.
+
+The archive uses the updated official KMNIST files. The loader checks the published torchvision resource MD5 for each archive, uncompressed IDX dimensions and image count, and a patch roundtrip. Normalization uses 2,048 training examples. For every comparison the test images use the same fixed dequantization seed. [Dataset source](https://github.com/rois-codh/kmnist) · [Dataset paper](https://arxiv.org/abs/1812.01718) · [Torchvision checksums](https://github.com/pytorch/vision/blob/main/torchvision/datasets/mnist.py)
+
+Run `python -m experiments.stage_d_kmnist` on CUDA. [Runner](../experiments/stage_d_kmnist.py)
