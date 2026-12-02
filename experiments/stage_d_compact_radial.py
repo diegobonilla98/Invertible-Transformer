@@ -40,7 +40,7 @@ def build_radial_primitive(features, level):
     )
 
 
-def build_model(name):
+def build_model(name, radial_factory=build_radial_primitive):
     if name in REFERENCES:
         return use_fused_feature_evaluator(reference_model(REFERENCES[name]))
     features = TIME_CONFIG["patch_size"]**2
@@ -49,7 +49,7 @@ def build_model(name):
     def mixer_factory():
         level = next(stages)
         with torch.random.fork_rng(devices=[]):
-            radial = build_radial_primitive(features, level)
+            radial = radial_factory(features, level)
         radial = LatticeGroupedFibre(radial, TIME_CONFIG["pair_lattice_size"], level % 2 == 1)
         if level not in TIME_CONFIG["radial_directional_blocks"] or name == "radial_only":
             return radial
