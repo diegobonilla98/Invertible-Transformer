@@ -10,7 +10,8 @@ from src.candidates.grouped_quadratic_fibre import quadratic_spline_displacement
 
 class PairPolarTransport(nn.Module):
     def __init__(self, features, heads=2, width=8, bins=4, inner=(0.65, 0.65, 0.60), outer=(1.50, 1.50, 1.50),
-                 max_deviation=0.8, positional=False, mean_query=False, shift=0, initial_amount=0.0):
+                 max_deviation=0.8, positional=False, mean_query=False, shift=0, initial_amount=0.0,
+                 spline_builder=quadratic_spline_displacement):
         super().__init__()
         if features < 2 or heads < 1 or width < 1 or bins < 3 or not 0 < max_deviation < 1:
             raise ValueError("pair polar transport needs two features, positive attention widths, three bins and a slope budget in (0, 1)")
@@ -28,6 +29,7 @@ class PairPolarTransport(nn.Module):
         self.positional = positional
         self.mean_query = mean_query
         self.shift = shift
+        self.spline_builder = spline_builder
         self.register_buffer("inner", torch.tensor(inner, dtype=torch.float64), persistent=False)
         self.register_buffer("outer", torch.tensor(outer, dtype=torch.float64), persistent=False)
         self.register_buffer("regular_frame", torch.eye(2, features), persistent=False)
@@ -124,7 +126,7 @@ class PairPolarTransport(nn.Module):
         regular_pairs = torch.where(regular[..., None, None], pairs, 0)
         frame = inverse_root @ regular_pairs
         tables = self._tables(frame, guard)
-        displacement, point_logdet = quadratic_spline_displacement(
+        displacement, point_logdet = self.spline_builder(
             coordinates / inner, tables, guard[..., None, None], 1.0, self.max_deviation, direction
         )
         movement = inner * displacement[..., 0]

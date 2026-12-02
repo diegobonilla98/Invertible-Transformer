@@ -7,7 +7,7 @@ from src.candidates.torus import TorusAttention
 
 
 class SpectralTransport(nn.Module):
-    def __init__(self, features, rank=4, limit=1.0, learned_modes=False):
+    def __init__(self, features, rank=4, limit=1.0, learned_modes=False, reference_tokens=None):
         super().__init__()
         if features < 1 or rank < 1:
             raise ValueError("features and rank must be positive")
@@ -20,21 +20,31 @@ class SpectralTransport(nn.Module):
         initial[0].fill_(0.4)
         self.log_scale = nn.Parameter(initial)
         self.mode_rotation = nn.Parameter(torch.zeros(rank, rank)) if learned_modes else None
+        if reference_tokens is not None and (not isinstance(reference_tokens, int) or reference_tokens < 1):
+            raise ValueError("reference length must be a positive integer")
+        reference = None if reference_tokens is None else self._raw_basis(reference_tokens, None, torch.float64)
+        self.register_buffer("reference_basis", reference, persistent=False)
+
+    def _raw_basis(self, tokens, device, dtype):
+        modes = torch.arange(min(self.rank, tokens), device=device)
+        positions = torch.arange(tokens, device=device)
+        frequencies = (modes + 1) // 2
+        phases = ((positions[:, None] * frequencies) % tokens).to(dtype) * (2 * math.pi / tokens)
+        basis = torch.where(modes % 2 == 1, phases.cos(), phases.sin()) * math.sqrt(2 / tokens)
+        dc = modes == 0
+        nyquist = (tokens % 2 == 0) & (modes == tokens - 1)
+        alternating = (1 - 2 * (positions % 2)).to(dtype)
+        basis = torch.where(dc, 1 / math.sqrt(tokens), basis)
+        return torch.where(nyquist, alternating[:, None] / math.sqrt(tokens), basis)
 
     def _basis(self, x):
         if x.ndim < 2 or x.shape[-2] < 1 or x.shape[-1] != self.features:
             raise ValueError("expected a nonempty sequence with the configured feature count")
         tokens = x.shape[-2]
-        modes = torch.arange(min(self.rank, tokens), device=x.device)
-        positions = torch.arange(tokens, device=x.device)
-        frequencies = (modes + 1) // 2
-        phases = ((positions[:, None] * frequencies) % tokens).to(x.dtype) * (2 * math.pi / tokens)
-        basis = torch.where(modes % 2 == 1, phases.cos(), phases.sin()) * math.sqrt(2 / tokens)
-        dc = modes == 0
-        nyquist = (tokens % 2 == 0) & (modes == tokens - 1)
-        alternating = (1 - 2 * (positions % 2)).to(x.dtype)
-        basis = torch.where(dc, 1 / math.sqrt(tokens), basis)
-        basis = torch.where(nyquist, alternating[:, None] / math.sqrt(tokens), basis)
+        if self.reference_basis is not None and self.reference_basis.shape[0] == tokens:
+            basis = self.reference_basis.to(x)
+        else:
+            basis = self._raw_basis(tokens, x.device, x.dtype)
         if self.mode_rotation is not None:
             mode_count = basis.shape[-1]
             raw = self.mode_rotation[:mode_count, :mode_count].to(x)
@@ -68,9 +78,9 @@ class SpectralTransport(nn.Module):
 
 class SpectralTorus(nn.Module):
     def __init__(self, features, rank=4, width=8, kernel="linear", positional=True, heads=2,
-                 conjugate=True, learned_modes=False):
+                 conjugate=True, learned_modes=False, reference_tokens=None):
         super().__init__()
-        self.chart = SpectralTransport(features, rank, learned_modes=learned_modes)
+        self.chart = SpectralTransport(features, rank, learned_modes=learned_modes, reference_tokens=reference_tokens)
         self.mixer = TorusAttention(features, heads=heads, width=width, kernel=kernel,
                                     positional=positional, elliptic=True)
         self.conjugate = conjugate
