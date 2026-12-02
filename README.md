@@ -47,6 +47,14 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.butterfly_checks
 & $python -m experiments.shared_summary_checks
 & $python -m experiments.transport_cut_checks
+& $python -m experiments.budgeted_fit_checks
+& $python -m experiments.weighted_paired_rotation_checks
+& $python -m experiments.stage_b_weighted_pair
+& $python -m experiments.anchored_budgeted_checks
+& $python -m experiments.stage_b_anchored_fit
+& $python -m experiments.stage_b_anchored_fixed_gain
+& $python -m experiments.stage_b_budgeted_flow
+& $python -m experiments.stage_b_budgeted_context
 & $python -m experiments.precision_paths
 & $python -m experiments.expressivity_convergence
 & $python -m experiments.roundoff_adversarial
@@ -83,6 +91,7 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.stage_d_gram_followup
 & $python -m experiments.stage_d_paired_exchange
 & $python -m experiments.stage_d_grouped_fibre
+& $python -m experiments.stage_d_wall_budget
 & $python -m experiments.trained_extension_jacobians
 & $python -m experiments.trained_fit_precision
 & $python -m experiments.plot_development

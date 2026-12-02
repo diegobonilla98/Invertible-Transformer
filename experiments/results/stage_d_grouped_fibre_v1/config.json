@@ -1,0 +1,38 @@
+{
+  "patch_size": 4,
+  "depth": 4,
+  "batch_size": 64,
+  "steps": 500,
+  "learning_rate": 0.0025,
+  "seeds": [
+    113,
+    227,
+    349
+  ],
+  "models": [
+    "grouped_rqs",
+    "grouped_quadratic_mean",
+    "grouped_quadratic"
+  ],
+  "normalization_seed": 35100,
+  "dequantization_seed": 111007,
+  "split_seed": 109743,
+  "development_count": 6000,
+  "bins": 8,
+  "bound": 3.0,
+  "spectral_rank": 25,
+  "spectral_width": 20,
+  "singular_backend": "gram",
+  "fibre_group_size": 7,
+  "fibre_heads": 2,
+  "fibre_rqs_width": 3,
+  "fibre_quadratic_width": 5,
+  "fibre_max_slope_deviation": 0.8,
+  "dataset": "Fashion-MNIST official training split only",
+  "training_count": 54000,
+  "split_sha256": "a4196de09cc90a674455896808933e4fd859a7c9b75b0991f79f578cc91f35eb",
+  "train_archive_md5": "8d4fb7e6c68d591d4c3dfef9ec88bf0d",
+  "torch": "2.11.0+cu130",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+}

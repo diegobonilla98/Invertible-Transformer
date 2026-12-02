@@ -1,0 +1,23 @@
+{
+  "static_patch_pairs": {
+    "seeds": 3,
+    "parameters": 13096,
+    "mean_development_bpd": 3.8757648883395723,
+    "sd_development_bpd": 0.005073573714740171,
+    "mean_training_seconds": 61.75741343333357
+  },
+  "mean_query_patch_pairs": {
+    "seeds": 3,
+    "parameters": 14664,
+    "mean_development_bpd": 3.871957878112793,
+    "sd_development_bpd": 0.02035254235896389,
+    "mean_training_seconds": 69.79865520000264
+  },
+  "linear_patch_pairs": {
+    "seeds": 3,
+    "parameters": 14664,
+    "mean_development_bpd": 3.883467328389486,
+    "sd_development_bpd": 0.023001822151283595,
+    "mean_training_seconds": 68.67027316666888
+  }
+}

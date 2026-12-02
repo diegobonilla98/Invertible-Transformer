@@ -1,0 +1,26 @@
+{
+  "fixed_angle_limit_9": {
+    "test": {
+      "forward_relative_mse": 0.004151094472035766,
+      "independent_inverse_relative_mse": 0.13069268812735876,
+      "receiver_relative_mse": 0.012137005416055521,
+      "inverse_receiver_relative_mse": 0.3518052597840627,
+      "forward_inverse_max_relative": 3.929095366099015e-07,
+      "independent_inverse_forward_max_relative": 3.6708635775539733e-07,
+      "logdet_closure_max": 1.9073486328125e-06,
+      "forward_logdet_rmse_per_coordinate": 0.0023223696431765952,
+      "inverse_logdet_rmse_per_coordinate": 0.002661440676699082
+    },
+    "longer": {
+      "forward_relative_mse": 0.004151094083984693,
+      "independent_inverse_relative_mse": 0.13069268564383188,
+      "receiver_relative_mse": 0.012137005416055521,
+      "inverse_receiver_relative_mse": 0.3518052597840627,
+      "forward_inverse_max_relative": 3.9777425323942833e-07,
+      "independent_inverse_forward_max_relative": 3.6706426461326675e-07,
+      "logdet_closure_max": 6.103515625e-05,
+      "forward_logdet_rmse_per_coordinate": 0.002182983288851877,
+      "inverse_logdet_rmse_per_coordinate": 0.002071126907443007
+    }
+  }
+}

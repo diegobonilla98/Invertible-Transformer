@@ -1,0 +1,9 @@
+{
+  "oracle_zero_padding_disagreement": 0.0,
+  "inverse_forward_relative": 8.545880476580325e-17,
+  "forward_inverse_independent_relative": 1.3470234125730206e-16,
+  "forward_logdet_error": 9.159339953157541e-16,
+  "inverse_logdet_error": 1.700029006457271e-16,
+  "inverse_jacobian_product_error": 1.1876182704871824e-16,
+  "condition": 1.9064165520694334
+}

@@ -24,20 +24,26 @@ class FeatureTransport(nn.Module):
         a = torch.exp(0.9 * torch.tanh(self.shape.to(x)))
         return rational_warp(x, a, direction)
 
+    def _feature_scale(self, x):
+        return torch.tanh(self.log_scale.to(x))
+
+    def _feature_bias(self, x):
+        return self.bias.to(x)
+
     def forward(self, x):
         dtype = x.dtype
         x = x.float() if dtype in (torch.float16, torch.bfloat16) else x
-        scale = torch.tanh(self.log_scale.to(x))
-        y = (x @ self._rotation(1, x)) * torch.exp(scale) + self.bias.to(x)
+        scale = self._feature_scale(x)
+        y = (x @ self._rotation(1, x)) * torch.exp(scale) + self._feature_bias(x)
         y, logdet = self._warp(y, 1)
         return y.to(dtype), logdet + x.shape[-2] * scale.sum()
 
     def inverse(self, y):
         dtype = y.dtype
         y = y.float() if dtype in (torch.float16, torch.bfloat16) else y
-        scale = torch.tanh(self.log_scale.to(y))
+        scale = self._feature_scale(y)
         x, logdet = self._warp(y, -1)
-        x = ((x - self.bias.to(x)) * torch.exp(-scale)) @ self._rotation(-1, x)
+        x = ((x - self._feature_bias(x)) * torch.exp(-scale)) @ self._rotation(-1, x)
         return x.to(dtype), logdet - y.shape[-2] * scale.sum()
 
 

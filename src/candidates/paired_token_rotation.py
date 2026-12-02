@@ -34,8 +34,17 @@ class PairedTokenRotation(nn.Module):
     def _context(self, query, key, value):
         return bounded_attention(query, key, value, self.kernel)
 
+    def _context_with_statistics(self, query, key, value, descriptions):
+        return self._context(query, key, value)
+
     def _pairing(self, positions):
         return butterfly_order(positions, self.level), positions.numel() // 2
+
+    def _context_scale(self, like):
+        return self.context_limit
+
+    def _recipient_scale(self, inverse_radius):
+        return inverse_radius
 
     def _angles(self, pair):
         split = pair.reshape(*pair.shape[:-1], self.heads, self.features // self.heads)
@@ -49,10 +58,12 @@ class PairedTokenRotation(nn.Module):
         projection = F.linear(descriptions, self.project.weight.to(pair), self.project.bias.to(pair))
         projection = projection.reshape(*projection.shape[:-1], 3, self.heads, self.width)
         query, key, value = (part.transpose(-2, -3).tanh() for part in projection.unbind(dim=-3))
-        context = self._context(query, key, value).transpose(-2, -3).flatten(-2)
+        context = self._context_with_statistics(query, key, value, descriptions).transpose(-2, -3).flatten(-2)
         offset = F.linear(context, self.output.weight.to(pair), self.output.bias.to(pair)).tanh()
-        return math.pi * self.base_angle.to(pair).tanh() + self.context_limit * offset * (
-            reciprocal * inverse_norm).squeeze(-1)
+        inverse_radius = (reciprocal * inverse_norm).squeeze(-1)
+        return math.pi * self.base_angle.to(pair).tanh() + self._context_scale(pair) * offset * self._recipient_scale(
+            inverse_radius
+        )
 
     def _transform(self, inputs, sign):
         if inputs.ndim < 2 or inputs.shape[-1] != self.features or inputs.shape[-2] < 1:

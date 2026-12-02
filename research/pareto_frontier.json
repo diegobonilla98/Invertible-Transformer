@@ -132,6 +132,24 @@
       "limit": "Matched adversarial search yielded much smaller observed condition numbers. The bound is on constituent scalar slopes and scoped ambient derivatives. Deep trained stacks require separate evaluation."
     },
     {
+      "objective": "Uniform full-stack conditioning at arbitrary finite depth",
+      "candidate": "budgeted_sequence_flow",
+      "evidence": "experiments/results/budgeted_fit_checks.json",
+      "limit": "Real-arithmetic certificate with a global distortion budget. Context response and local volume transport are restricted. BF16 rounding errors accumulate despite the certificate."
+    },
+    {
+      "objective": "Unmasked sparse-source response that survives added zero pairs at fixed widths",
+      "candidate": "weighted_paired_rotation",
+      "evidence": "experiments/results/weighted_paired_rotation_checks.json",
+      "limit": "Energy weighting supplies source selectivity under bounded total active energy. General learned sparse detection and density value remain open."
+    },
+    {
+      "objective": "Exact state and likelihood behaviour of a full budgeted flow under compatible zero padding",
+      "candidate": "anchored_budgeted_sparse_flow",
+      "evidence": "experiments/results/anchored_budgeted_checks.json",
+      "limit": "Zero anchoring and virtual mass preserve a compatible prefix. A new matching, length-dependent positions or nonzero padding can change the map."
+    },
+    {
       "objective": "Best fit in the initial exploratory Fashion-MNIST development comparison",
       "candidate": "attention_coupling_baseline",
       "evidence": "experiments/results/stage_d_gram_lift_v1/summary.json",

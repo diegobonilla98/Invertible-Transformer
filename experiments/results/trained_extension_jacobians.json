@@ -1,0 +1,497 @@
+{
+  "scope": "exact VJP evaluated at unit vectors selected by finite-difference power iterations",
+  "observations": [
+    {
+      "model": "extra_pointwise_spline",
+      "seed": 113,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 41.19363551130921,
+          "inverse_operator_norm_lower_bound": 8.977830729089582,
+          "condition_lower_bound": 369.8294867363477
+        },
+        {
+          "forward_operator_norm_lower_bound": 27.00138362824496,
+          "inverse_operator_norm_lower_bound": 27.436238675219585,
+          "condition_lower_bound": 740.8164057856952
+        }
+      ]
+    },
+    {
+      "model": "moving_fibre_spline",
+      "seed": 113,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 40.13059867497316,
+          "inverse_operator_norm_lower_bound": 10.196055221611319,
+          "condition_lower_bound": 409.1738001663483
+        },
+        {
+          "forward_operator_norm_lower_bound": 31.049445462049356,
+          "inverse_operator_norm_lower_bound": 19.250533270734646,
+          "condition_lower_bound": 597.718382905042
+        }
+      ]
+    },
+    {
+      "model": "weighted_two_probe",
+      "seed": 113,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 47.45665606712655,
+          "inverse_operator_norm_lower_bound": 10.289069786478926,
+          "condition_lower_bound": 488.28484610759364
+        },
+        {
+          "forward_operator_norm_lower_bound": 44.064115455695415,
+          "inverse_operator_norm_lower_bound": 16.063146350184116,
+          "condition_lower_bound": 707.8083353562453
+        }
+      ]
+    },
+    {
+      "model": "directional_probe",
+      "seed": 113,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 41.94346206970944,
+          "inverse_operator_norm_lower_bound": 13.607079284578564,
+          "condition_lower_bound": 570.7280138522501
+        },
+        {
+          "forward_operator_norm_lower_bound": 38.391243019076235,
+          "inverse_operator_norm_lower_bound": 36.05059164339648,
+          "condition_lower_bound": 1384.027024763113
+        }
+      ]
+    },
+    {
+      "model": "normalized_singular",
+      "seed": 113,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 47.519604019788716,
+          "inverse_operator_norm_lower_bound": 13.469854440225438,
+          "condition_lower_bound": 640.0821492037056
+        },
+        {
+          "forward_operator_norm_lower_bound": 46.69845576855783,
+          "inverse_operator_norm_lower_bound": 19.849636983838185,
+          "condition_lower_bound": 926.947394711697
+        }
+      ]
+    },
+    {
+      "model": "extra_pointwise_spline",
+      "seed": 227,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 38.9869724263338,
+          "inverse_operator_norm_lower_bound": 17.45136395339545,
+          "condition_lower_bound": 680.375845252944
+        },
+        {
+          "forward_operator_norm_lower_bound": 42.14915548578881,
+          "inverse_operator_norm_lower_bound": 13.6483822798661,
+          "condition_lower_bound": 575.267786843561
+        }
+      ]
+    },
+    {
+      "model": "moving_fibre_spline",
+      "seed": 227,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 39.56317016203737,
+          "inverse_operator_norm_lower_bound": 17.344435529242748,
+          "condition_lower_bound": 686.2008542079176
+        },
+        {
+          "forward_operator_norm_lower_bound": 41.35458547842735,
+          "inverse_operator_norm_lower_bound": 24.3283945796725,
+          "condition_lower_bound": 1006.0906731979752
+        }
+      ]
+    },
+    {
+      "model": "weighted_two_probe",
+      "seed": 227,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 38.951314101144256,
+          "inverse_operator_norm_lower_bound": 15.775178708258816,
+          "condition_lower_bound": 614.4639408670722
+        },
+        {
+          "forward_operator_norm_lower_bound": 48.08527505047313,
+          "inverse_operator_norm_lower_bound": 17.683026704303064,
+          "condition_lower_bound": 850.2932028012742
+        }
+      ]
+    },
+    {
+      "model": "directional_probe",
+      "seed": 227,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 48.31836081152171,
+          "inverse_operator_norm_lower_bound": 10.014852585647859,
+          "condition_lower_bound": 483.90126070753433
+        },
+        {
+          "forward_operator_norm_lower_bound": 38.398975147523814,
+          "inverse_operator_norm_lower_bound": 16.74754774596327,
+          "condition_lower_bound": 643.0886696792121
+        }
+      ]
+    },
+    {
+      "model": "normalized_singular",
+      "seed": 227,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 45.87906347310911,
+          "inverse_operator_norm_lower_bound": 18.346532753531182,
+          "condition_lower_bound": 841.7217407107324
+        },
+        {
+          "forward_operator_norm_lower_bound": 40.47595655762906,
+          "inverse_operator_norm_lower_bound": 23.06819124115139,
+          "condition_lower_bound": 933.7071065399228
+        }
+      ]
+    },
+    {
+      "model": "extra_pointwise_spline",
+      "seed": 349,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 42.43819156286968,
+          "inverse_operator_norm_lower_bound": 24.755350591931897,
+          "condition_lower_bound": 1050.5723106264052
+        },
+        {
+          "forward_operator_norm_lower_bound": 35.07836347360131,
+          "inverse_operator_norm_lower_bound": 63.16318280580094,
+          "condition_lower_bound": 2215.66108461141
+        }
+      ]
+    },
+    {
+      "model": "moving_fibre_spline",
+      "seed": 349,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 38.50816227839921,
+          "inverse_operator_norm_lower_bound": 18.228610374754656,
+          "condition_lower_bound": 701.9502864207637
+        },
+        {
+          "forward_operator_norm_lower_bound": 38.20598086894669,
+          "inverse_operator_norm_lower_bound": 22.97090485502613,
+          "condition_lower_bound": 877.625951433523
+        }
+      ]
+    },
+    {
+      "model": "weighted_two_probe",
+      "seed": 349,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 46.132903947511544,
+          "inverse_operator_norm_lower_bound": 16.51056001702288,
+          "condition_lower_bound": 761.680079384941
+        },
+        {
+          "forward_operator_norm_lower_bound": 38.58649441870314,
+          "inverse_operator_norm_lower_bound": 65.03284014905759,
+          "condition_lower_bound": 2509.3893234440243
+        }
+      ]
+    },
+    {
+      "model": "directional_probe",
+      "seed": 349,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 38.44148080602164,
+          "inverse_operator_norm_lower_bound": 23.387996924968704,
+          "condition_lower_bound": 899.0692348824775
+        },
+        {
+          "forward_operator_norm_lower_bound": 39.57555831037639,
+          "inverse_operator_norm_lower_bound": 26.530498244058577,
+          "condition_lower_bound": 1049.9592802610787
+        }
+      ]
+    },
+    {
+      "model": "normalized_singular",
+      "seed": 349,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 49.519865841225,
+          "inverse_operator_norm_lower_bound": 24.65786734830541,
+          "condition_lower_bound": 1221.0542830188062
+        },
+        {
+          "forward_operator_norm_lower_bound": 46.0351595188696,
+          "inverse_operator_norm_lower_bound": 27.55347616772382,
+          "condition_lower_bound": 1268.4286706805378
+        }
+      ]
+    },
+    {
+      "model": "static_patch_pairs",
+      "seed": 113,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 43.5670929106235,
+          "inverse_operator_norm_lower_bound": 10.175726035386724,
+          "condition_lower_bound": 443.3268016167439
+        },
+        {
+          "forward_operator_norm_lower_bound": 32.548068998226974,
+          "inverse_operator_norm_lower_bound": 21.30931286802895,
+          "condition_lower_bound": 693.5769855334122
+        }
+      ]
+    },
+    {
+      "model": "mean_query_patch_pairs",
+      "seed": 113,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 45.464127750188396,
+          "inverse_operator_norm_lower_bound": 10.53381672977626,
+          "condition_lower_bound": 478.9107894996197
+        },
+        {
+          "forward_operator_norm_lower_bound": 29.291737305022927,
+          "inverse_operator_norm_lower_bound": 21.83447380056938,
+          "condition_lower_bound": 639.5696707596838
+        }
+      ]
+    },
+    {
+      "model": "linear_patch_pairs",
+      "seed": 113,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 39.79515047949238,
+          "inverse_operator_norm_lower_bound": 8.979667432508991,
+          "condition_lower_bound": 357.34721673249226
+        },
+        {
+          "forward_operator_norm_lower_bound": 30.216942225176243,
+          "inverse_operator_norm_lower_bound": 22.279314769004493,
+          "condition_lower_bound": 673.2127671915246
+        }
+      ]
+    },
+    {
+      "model": "static_patch_pairs",
+      "seed": 227,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 39.998141482298415,
+          "inverse_operator_norm_lower_bound": 16.28597889518779,
+          "condition_lower_bound": 651.4088880274472
+        },
+        {
+          "forward_operator_norm_lower_bound": 50.269535255429474,
+          "inverse_operator_norm_lower_bound": 21.19901745410839,
+          "condition_lower_bound": 1065.6647552897664
+        }
+      ]
+    },
+    {
+      "model": "mean_query_patch_pairs",
+      "seed": 227,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 46.523669901085,
+          "inverse_operator_norm_lower_bound": 15.972666421732487,
+          "condition_lower_bound": 743.1070600448268
+        },
+        {
+          "forward_operator_norm_lower_bound": 37.72048050234411,
+          "inverse_operator_norm_lower_bound": 23.07008274922299,
+          "condition_lower_bound": 870.214606529531
+        }
+      ]
+    },
+    {
+      "model": "linear_patch_pairs",
+      "seed": 227,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 40.7719287337565,
+          "inverse_operator_norm_lower_bound": 16.172415901757738,
+          "condition_lower_bound": 659.3805885991369
+        },
+        {
+          "forward_operator_norm_lower_bound": 33.281279657879146,
+          "inverse_operator_norm_lower_bound": 23.601404395970278,
+          "condition_lower_bound": 785.484940020985
+        }
+      ]
+    },
+    {
+      "model": "static_patch_pairs",
+      "seed": 349,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 39.166313985377286,
+          "inverse_operator_norm_lower_bound": 17.830299598515445,
+          "condition_lower_bound": 698.3471125288025
+        },
+        {
+          "forward_operator_norm_lower_bound": 39.37705197010811,
+          "inverse_operator_norm_lower_bound": 29.331685996593475,
+          "condition_lower_bound": 1154.9953238587536
+        }
+      ]
+    },
+    {
+      "model": "mean_query_patch_pairs",
+      "seed": 349,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 39.88096991661466,
+          "inverse_operator_norm_lower_bound": 21.164733461957557,
+          "condition_lower_bound": 844.070098489497
+        },
+        {
+          "forward_operator_norm_lower_bound": 35.25873976554935,
+          "inverse_operator_norm_lower_bound": 28.674429786243753,
+          "condition_lower_bound": 1011.0242577586854
+        }
+      ]
+    },
+    {
+      "model": "linear_patch_pairs",
+      "seed": 349,
+      "development_indices": [
+        0,
+        47
+      ],
+      "bounds": [
+        {
+          "forward_operator_norm_lower_bound": 37.41904828416839,
+          "inverse_operator_norm_lower_bound": 16.6272915480839,
+          "condition_lower_bound": 622.1774252726964
+        },
+        {
+          "forward_operator_norm_lower_bound": 41.63917633920864,
+          "inverse_operator_norm_lower_bound": 23.498941755975014,
+          "condition_lower_bound": 978.4765795618367
+        }
+      ]
+    }
+  ],
+  "median_estimate": {
+    "extra_pointwise_spline": 710.5961255193197,
+    "moving_fibre_spline": 694.0755703143407,
+    "weighted_two_probe": 734.7442073705931,
+    "directional_probe": 771.0789522808448,
+    "normalized_singular": 930.3272506258099,
+    "static_patch_pairs": 695.9620490311074,
+    "mean_query_patch_pairs": 793.5885792671619,
+    "linear_patch_pairs": 666.2966778953307
+  },
+  "iterations": 18,
+  "fd_step": 3e-05
+}

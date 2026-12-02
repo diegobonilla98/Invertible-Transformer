@@ -246,6 +246,39 @@
       "decision": "Retain as a tighter slope-bounded fibre. It substantially lowers observed adversarial distortion and improves aggregate synthetic fit over RQS under the matched-size protocol. The remote intervention remains unsuccessful and real sequence quality is open."
     },
     {
+      "id": "budgeted_sequence_flow",
+      "parent": "paired_token_rotation",
+      "source": "src/architectures/budgeted_fit.py",
+      "definition": "Full reversible sequence stack sharing a fixed log-distortion budget across bounded-slope feature shells and recoverable paired contextual rotations",
+      "inverse": "Invert each paired rotation using the output pair Gram, then undo the explicit scalar spline, affine scales and feature Cayley chart in reverse layer order",
+      "invariants": [],
+      "proof": "proofs/derivations/budgeted_fit.md",
+      "evidence": "experiments/results/budgeted_fit_checks.json",
+      "decision": "Retain as a certified globally conditioned complete architecture. It keeps both operator norms below exp(total log budget) for every finite depth. Finite-precision errors still accumulate, and the budget restricts context magnitude and allowable volume change."
+    },
+    {
+      "id": "weighted_paired_rotation",
+      "parent": "paired_token_rotation",
+      "source": "src/candidates/weighted_paired_rotation.py",
+      "definition": "Pair rotations whose global linear Q/K weighting uses recoverable source energy and whose angle is damped by the recipient energy",
+      "inverse": "Recover invariant pair Grams, reconstruct attention and negate all angles",
+      "invariants": ["pair/head feature Gram within each layer", "headwise global feature Gram across a fixed-grouping stack"],
+      "proof": "proofs/derivations/weighted_paired_rotation.md",
+      "evidence": "experiments/results/weighted_paired_rotation_checks.json",
+      "decision": "Retain as a length-uniform sparse-source response with linear arithmetic, exact determinant and independent numerical audits. Controlled sparse padding avoids dilution; densely active contexts can still dilute individual sources."
+    },
+    {
+      "id": "anchored_budgeted_sparse_flow",
+      "parent": "weighted_paired_rotation",
+      "source": "src/architectures/budgeted_fit.py",
+      "definition": "Budgeted weighted contextual stack with a zero-anchored feature chart and virtual invariant source mass",
+      "inverse": "Recover the weighted pair rotations from pair Grams, then use zero-anchored analytic spline and feature inverse in reverse order",
+      "invariants": ["zero-padding prefix for compatible matchings in position-free mode"],
+      "proof": "proofs/derivations/anchored_budgeted_fit.md",
+      "evidence": "experiments/results/anchored_budgeted_checks.json",
+      "decision": "Retain as a certified linear-sequence architecture with exact additive full logdet across compatible zero padding and global depth-uniform conditioning. Current transfer scope is sparse inputs under known pair layouts."
+    },
+    {
       "id": "arithmetic_head_average",
       "parent": "exponential_seed",
       "source": "experiments/discovery.py",

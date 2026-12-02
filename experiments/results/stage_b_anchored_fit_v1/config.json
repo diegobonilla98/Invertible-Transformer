@@ -1,0 +1,29 @@
+{
+  "seeds": [
+    113,
+    227,
+    349
+  ],
+  "models": [
+    "weighted_3",
+    "weighted_9",
+    "uniform_9"
+  ],
+  "depth": 2,
+  "width": 6,
+  "features": 4,
+  "heads": 2,
+  "bins": 6,
+  "bound": 3.0,
+  "source_floor": 0.18,
+  "train_examples": 2400,
+  "test_examples": 256,
+  "batch_size": 64,
+  "steps": 240,
+  "learning_rate": 0.0075,
+  "logdet_weight": 0.2,
+  "threads": 2,
+  "longer_tokens": 512,
+  "torch": "2.11.0+cu130",
+  "device": "cpu"
+}

@@ -23,6 +23,9 @@ MODEL_LABELS = {
     "static_patch_pairs": "Static patch rotation",
     "mean_query_patch_pairs": "Mean-query patch rotation",
     "linear_patch_pairs": "Full-query patch rotation",
+    "grouped_rqs": "Grouped rational-quadratic",
+    "grouped_quadratic_mean": "Grouped quadratic · mean query",
+    "grouped_quadratic": "Grouped quadratic · full queries",
 }
 COLORS = ("#003e78", "#00917c", "#b2521d")
 
@@ -60,12 +63,13 @@ def main():
     initial = load_study("stage_d_gram_lift_v1")
     followup = load_study("stage_d_gram_followup_v1")
     exchange = load_study("stage_d_paired_exchange_v1")
-    figure, axes = plt.subplots(2, 1, figsize=(7.1, 5.85), height_ratios=(6, 9.5), layout="constrained")
+    fibres = load_study("stage_d_grouped_fibre_v1")
+    figure, axes = plt.subplots(2, 1, figsize=(7.1, 6.35), height_ratios=(6, 12.5), layout="constrained")
     axes[0].set_title("Feature shell and first Gram lifts", loc="left", fontsize=11, fontweight="semibold")
     draw(axes[0], initial, 3.74, 4.26)
     axes[1].set_title("Matched refinements on the same development split", loc="left", fontsize=11,
                       fontweight="semibold")
-    compared = {**followup, **exchange, "spline_coupling": initial["spline_coupling"]}
+    compared = {**followup, **exchange, **fibres, "spline_coupling": initial["spline_coupling"]}
     lower = min(3.75, min(min(values) for values in compared.values()) - 0.01)
     upper = max(3.9, max(max(values) for values in compared.values()) + 0.01)
     draw(axes[1], compared, lower, upper)
