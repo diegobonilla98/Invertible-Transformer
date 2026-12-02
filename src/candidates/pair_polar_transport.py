@@ -68,7 +68,8 @@ class PairPolarTransport(nn.Module):
         coordinates = torch.cat((log_lengths, safe_correlation.atanh()[..., None]), dim=-1)
         coordinates = torch.where(regular[..., None], coordinates, 0)
         ramp = ((outer - coordinates.abs()) / (outer - inner)).clamp(0, 1)
-        guard = (ramp.square() * (3 - 2 * ramp)).prod(dim=-1) * regular
+        guard_a, guard_b, guard_c = (ramp.square() * (3 - 2 * ramp)).unbind(-1)
+        guard = guard_a * guard_b * guard_c * regular
         return coordinates, guard, regular, inner
 
     @staticmethod
