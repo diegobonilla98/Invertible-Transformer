@@ -19,3 +19,12 @@ def bounded_attention(query, key, value, kernel):
     context = key.mT @ (value / query.shape[-2])
     normalization = query @ key.mean(dim=-2, keepdim=True).mT
     return (query @ context) / normalization
+
+
+def signed_factor_attention(query, key, value, correlation=0.8, smoothing=0.5):
+    query = query * (smoothing**2 + query.square().sum(dim=-1, keepdim=True)).rsqrt()
+    key = key * (smoothing**2 + key.square().sum(dim=-1, keepdim=True)).rsqrt()
+    moment = key.mT @ (value / key.shape[-2])
+    numerator = value.mean(dim=-2, keepdim=True) + correlation * (query @ moment)
+    denominator = 1 + correlation * (query @ key.mean(dim=-2, keepdim=True).mT)
+    return numerator / denominator

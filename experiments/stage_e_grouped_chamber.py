@@ -45,6 +45,7 @@ def model_direction(model):
     return torch.cat(((1 - square).reshape(1), 2 * tail)) / (1 + square)
 
 
+@torch.no_grad()
 def projection_error(model, truth):
     cosine = (model_direction(model).double() @ truth).abs().clamp(0, 1)
     return float(cosine.acos() * (180 / math.pi))

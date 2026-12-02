@@ -4,7 +4,7 @@ import torch
 from torch import nn
 from torch.nn.functional import linear, pad
 
-from src.candidates.attention_kernel import bounded_attention, two_harmonics
+from src.candidates.attention_kernel import bounded_attention, signed_factor_attention, two_harmonics
 
 
 def _softplus(values):
@@ -30,7 +30,7 @@ def _sign_pairs(positive):
 class GroupedChamberTransport(nn.Module):
     def __init__(self, features, group_size=4, shift=0, heads=2, width=8, inner=0.85, outer=4.0, coordinate=0,
                  learned_projection=False, matching="sign", context="attention", positional=False,
-                 initial_angle=math.pi / 2, context_limit=0.45, local_limit=0.0):
+                 initial_angle=math.pi / 2, context_limit=0.45, local_limit=0.0, attention_kind="positive"):
         super().__init__()
         if features < 1 or heads < 1 or width < 1 or not isinstance(group_size, int) or group_size < 1:
             raise ValueError("features and attention dimensions must be positive, with an integer group size")
@@ -40,12 +40,15 @@ class GroupedChamberTransport(nn.Module):
             raise ValueError("expected a finite energy collar with 0 < inner < outer")
         if matching not in ("sign", "static") or context not in ("attention", "pooled"):
             raise ValueError("matching must be sign or static, and context must be attention or pooled")
+        if attention_kind not in ("positive", "signed"):
+            raise ValueError("attention kind must be positive or signed")
         if not -math.pi < initial_angle < math.pi or not 0 <= context_limit <= math.pi or not 0 <= local_limit <= math.pi:
             raise ValueError("initial angle must lie inside (-pi, pi), and limits must lie inside [0, pi]")
         self.features, self.group_size, self.shift = features, group_size, shift
         self.heads, self.width = heads, width
         self.inner, self.outer = inner, outer
         self.coordinate, self.matching, self.context = coordinate, matching, context
+        self.attention_kind = attention_kind
         self.positional, self.context_limit = positional, context_limit
         self.local_limit = local_limit
         self.radius = math.sqrt(outer)
@@ -144,7 +147,11 @@ class GroupedChamberTransport(nn.Module):
         query, key, value = (part.transpose(-3, -2) for part in projection.unbind(-3))
         if self.context == "pooled":
             query = query.mean(dim=-2, keepdim=True).expand_as(query)
-        context = bounded_attention(query, key, value, "linear").transpose(-3, -2).flatten(-2)
+        if self.attention_kind == "signed":
+            context = signed_factor_attention(query, key, value)
+        else:
+            context = bounded_attention(query, key, value, "linear")
+        context = context.transpose(-3, -2).flatten(-2)
         offsets = self._bounded_linear(context, self.readout).squeeze(-1).tanh()
         count, size = pair_power.shape[-3:-1]
         padding = count * size - tokens
