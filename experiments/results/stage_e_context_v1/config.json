@@ -1,0 +1,24 @@
+{
+  "tokens": 16,
+  "features": 6,
+  "train_size": 4096,
+  "test_size": 1536,
+  "batch_size": 96,
+  "steps": 360,
+  "learning_rate": 0.006,
+  "seeds": [
+    113,
+    227,
+    349
+  ],
+  "models": [
+    "local",
+    "pool",
+    "linear",
+    "softmax",
+    "oracle"
+  ],
+  "torch": "2.11.0+cu130",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+}

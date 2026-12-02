@@ -1,0 +1,56 @@
+{
+  "updated": "2026-12-02",
+  "proof_gate": "Only proven compositions or constructions may enter the numerical frontier. Passing numerical screens cannot repair a failed proof.",
+  "executable_screen": "experiments/results/discovery_v1/frontier.json",
+  "later_generation_screen": "experiments/results/discovery_v2/frontier.json",
+  "comparative_axes": [
+    {
+      "objective": "Fast fixed-rank token mixing",
+      "candidate": "gram_cayley",
+      "evidence": "experiments/benchmark_notes.md",
+      "limit": "Full Gram and column span are fixed per mixer; supervised strength was teacher-aligned."
+    },
+    {
+      "objective": "Positional Gram-fibre recovery",
+      "candidate": "positional_gram_fibre",
+      "evidence": "experiments/results/stage_bc_pilot_v1/summary.json",
+      "limit": "Fixed low-dimensional dictionary and preserved Gram shape."
+    },
+    {
+      "objective": "Token-specific Q/K attention with parallel analytical likelihood",
+      "candidate": "sphere_attention",
+      "evidence": "proofs/derivations/torus.md",
+      "limit": "Fixed radius and phase blindness in a single chart."
+    },
+    {
+      "objective": "Phase-aware cross-token differential in an invertible chart",
+      "candidate": "mixed_sphere_attention",
+      "evidence": "proofs/derivations/mixed_torus.md",
+      "limit": "Capacity theorem assumes enough positional/attention width. Empirical strength remains under study."
+    },
+    {
+      "objective": "Two-endpoint angular dependence with an analytical target density",
+      "candidate": "balanced_relative_edge",
+      "evidence": "experiments/results/stage_e_relative_v1/summary.json",
+      "limit": "Wrong matching eliminates the observed advantage. MNIST showed limited usefulness of this phase bias alone."
+    },
+    {
+      "objective": "Recoverable content-selected routing with subquadratic cost",
+      "candidate": "sorted_relative_edge",
+      "evidence": "experiments/results/stage_e_sorted_v1/summary.json",
+      "limit": "Cold gradient training can fail. The cutoff used to sustain activation has a worst-case linear-in-length conditioning bound from below."
+    },
+    {
+      "objective": "Content and amplitude exchange in one bounded exact action",
+      "candidate": "rank_one_projective",
+      "evidence": "experiments/results/projective_pair_checks.json",
+      "limit": "Pair-total conditioning loses remote angular information; alternating charts are necessary for broader density modelling."
+    },
+    {
+      "objective": "Best pilot density fit",
+      "candidate": "attention_coupling_baseline",
+      "evidence": "experiments/results/stage_bc_pilot_v1/summary.json",
+      "limit": "Uses a preserved feature partition per layer."
+    }
+  ]
+}

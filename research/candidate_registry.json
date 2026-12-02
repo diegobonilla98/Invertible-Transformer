@@ -1,0 +1,137 @@
+{
+  "scope": "Research candidate definitions and lineage. Per-generation executable records live in experiments/results/discovery_v1.",
+  "candidates": [
+    {
+      "id": "exponential_seed",
+      "parent": null,
+      "source": "src/candidates/seed.py",
+      "definition": "exp(X M X^T) X, with M antisymmetric",
+      "inverse": "Apply the negative score exponent computed from the output",
+      "invariants": ["feature Gram", "token column span", "score", "rank"],
+      "proof": "proofs/derivations/seed.md",
+      "evidence": "experiments/results/stage_a_micro.json",
+      "decision": "Retain as mathematical baseline. The forward core is prior art and is not uniformly conditioned."
+    },
+    {
+      "id": "gram_cayley",
+      "parent": "exponential_seed",
+      "source": "src/candidates/seed.py",
+      "definition": "Adaptive sum of low-rank antisymmetric factors, compact Cayley action",
+      "inverse": "Change all skew strengths' signs and solve the same-sized system",
+      "invariants": ["projected and full feature Gram", "token column span", "rank"],
+      "proof": "proofs/derivations/seed.md",
+      "evidence": "experiments/results/stage_bc_pilot_v1/summary.json",
+      "decision": "Retain as efficient contextual mixer and score-rotation specialist. Density results favor coupling."
+    },
+    {
+      "id": "positional_gram_fibre",
+      "parent": "gram_cayley",
+      "source": "src/candidates/fibre.py",
+      "definition": "Gram-conditioned low-rank positional Cayley after contextual quadratic radial warp",
+      "inverse": "Undo positional Cayley, then solve the positive radial quadratic",
+      "invariants": ["normalized feature Gram", "rank"],
+      "proof": "proofs/derivations/fibre.md",
+      "evidence": "experiments/results/stage_bc_pilot_v1/summary.json",
+      "decision": "Retain as positional and volume-changing baseline. Pure depth cannot change Gram shape."
+    },
+    {
+      "id": "sphere_attention",
+      "parent": null,
+      "source": "src/candidates/torus.py",
+      "definition": "Multihead Q/K conditioner reads invariant per-token squared radii and selects angular actions",
+      "inverse": "Recompute invariant attention and change action sign, with optional elliptic conjugation",
+      "invariants": ["radius of each feature block at each token"],
+      "proof": "proofs/derivations/torus.md",
+      "evidence": "experiments/results/stage_a_torus_elliptic_fused.json",
+      "decision": "Retain elliptic mode for stable experiments. Pure fixed-chart families cannot model conditional phase dependence."
+    },
+    {
+      "id": "mixed_sphere_attention",
+      "parent": "sphere_attention",
+      "source": "src/architectures/hybrid.py",
+      "definition": "Conjugate a sphere action by an invertible, learned token mean-mode scaling",
+      "inverse": "Reuse the same chart and invert its angular map",
+      "invariants": ["radii in the current mixed chart"],
+      "proof": "proofs/derivations/mixed_torus.md",
+      "evidence": "experiments/results/stage_a_mixed_torus.json",
+      "decision": "Cross-token phase perception and full-rank derivatives are possible. Train to establish whether capacity is usable."
+    },
+    {
+      "id": "lorentz_attention",
+      "parent": "recoverable_action",
+      "source": "src/candidates/lorentz.py",
+      "definition": "Invariant Minkowski scores select a common exact boost for each head",
+      "inverse": "Recover the scores and negate the boosts",
+      "invariants": ["pairwise Lorentz Gram in each head"],
+      "proof": "proofs/derivations/recoverable_actions.md",
+      "evidence": "experiments/results/stage_a_extended.json",
+      "decision": "Retain as a contrasting nonorthogonal construction. Pooled update rank and unbounded Euclidean conditioning limit priority."
+    },
+    {
+      "id": "balanced_relative_edge",
+      "parent": "sphere_attention",
+      "source": "src/candidates/edge.py",
+      "definition": "Contextual circle Möbius map of an edge's relative phase with magnitude-balanced counter-motion of both endpoints",
+      "inverse": "Recover radii and attention parameters, negate the coefficient, and apply both counter-rotations",
+      "invariants": ["radius of each feature pair at both endpoints"],
+      "proof": "proofs/derivations/edge.md",
+      "evidence": "experiments/results/stage_e_relative_v1/summary.json",
+      "decision": "Strong synthetic matched phase model. Relative-phase marginal changes and both endpoints move. Wrong route or feature mapping removes the gain."
+    },
+    {
+      "id": "sorted_relative_edge",
+      "parent": "balanced_relative_edge",
+      "source": "src/candidates/routing.py",
+      "definition": "Recoverable learned scalar keys choose disjoint sorted edges with symmetric smooth gates",
+      "inverse": "Recompute invariant keys, gates and edge descriptors, then reverse rotations",
+      "invariants": ["radius of each complex feature pair", "learned scalar route key within each head"],
+      "proof": "proofs/derivations/sorted_routing.md",
+      "evidence": "experiments/results/stage_e_sorted_v1/summary.json",
+      "decision": "Trainable from non-oracle initialization in two of three seeds; all finite-key selections worked. Uniform-in-length conditioning fails for the tested cutoff scaling."
+    },
+    {
+      "id": "complementary_radial",
+      "parent": "balanced_relative_edge",
+      "source": "src/candidates/radial_pair.py",
+      "definition": "Normalized contextual multiplicative action on two endpoint energy shares",
+      "inverse": "Invert the inferred positive odds multiplier while holding pair energy fixed",
+      "invariants": ["total energy per pair and feature group", "endpoint directions"],
+      "proof": "proofs/derivations/radial_pair.md",
+      "evidence": "experiments/results/radial_pair_checks.json",
+      "decision": "Validated exact reallocation and tail damping. Composing with phase had a small inconclusive effect on the first joint teacher; public pilot trails coupling."
+    },
+    {
+      "id": "rank_one_projective",
+      "parent": "complementary_radial",
+      "source": "src/candidates/projective_pair.py",
+      "definition": "A normalized contextual rank-one linear action jointly mixes endpoint features and amplitudes",
+      "inverse": "Recover pair energy, apply Sherman–Morrison inverse, and normalize to original radius",
+      "invariants": ["total energy per pair and feature group"],
+      "proof": "proofs/derivations/projective_pair.md",
+      "evidence": "experiments/results/projective_pair_checks.json",
+      "decision": "Validated cross-endpoint signal transfer and bounded damped blocks. Pure fixed chart stacks remain one angular central Gaussian per pair; MNIST pilot did not close the gap."
+    },
+    {
+      "id": "spectral_torus",
+      "parent": "mixed_sphere_attention",
+      "source": "src/architectures/spectral_torus.py",
+      "definition": "Learned diagonal real Fourier chart with elliptic Q/K angular motion or explicit spectral premixing",
+      "inverse": "Negate the positive-chart log scales and reverse the angular transform in the appropriate order",
+      "invariants": ["radii in the current mixed chart for the conjugated action"],
+      "proof": "proofs/derivations/spectral_torus.md",
+      "evidence": "experiments/results/spectral_torus_checks.json",
+      "decision": "Verified exact linear scaling, full informal bounds and pairwise Jacobian tracks. Static and contextual controls are distinct."
+    },
+    {
+      "id": "arithmetic_head_average",
+      "parent": "exponential_seed",
+      "source": "experiments/discovery.py",
+      "definition": "Average independently invertible token maps as conventional head outputs",
+      "inverse": "Impossible for arbitrary admissible heads",
+      "invariants": [],
+      "proof": "research/counterexamples.md",
+      "evidence": "experiments/results/discovery_v1/population.json",
+      "decision": "Rejected by exact collision."
+    }
+  ]
+}

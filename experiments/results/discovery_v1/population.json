@@ -1,0 +1,539 @@
+[
+  {
+    "id": "seed",
+    "generation": 0,
+    "modules": [
+      "seed"
+    ],
+    "parent": null,
+    "mutation": "founder",
+    "proof_dependencies": [
+      "S1\u2013S5"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 5.047906781622316e-09,
+      "worst_condition": 437369.3334903992,
+      "max_tested_off_token_derivative_change": 98.7212165939816,
+      "max_tested_span_drift": 5.382739924238344e-15,
+      "observed_volume_change": false,
+      "cpu_roundtrip_median_microseconds": 3434.31875,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "positional_fibre",
+    "generation": 0,
+    "modules": [
+      "positional_fibre"
+    ],
+    "parent": null,
+    "mutation": "founder",
+    "proof_dependencies": [
+      "F1\u2013F5"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 3.6637359812630166e-15,
+      "worst_condition": 1.1275192414334545,
+      "max_tested_off_token_derivative_change": 0.008183051556370844,
+      "max_tested_span_drift": 0.02945471310859469,
+      "observed_volume_change": true,
+      "cpu_roundtrip_median_microseconds": 1728.91875,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "torus_softmax",
+    "generation": 0,
+    "modules": [
+      "torus_softmax"
+    ],
+    "parent": null,
+    "mutation": "founder",
+    "proof_dependencies": [
+      "Torus"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 1.4155343563970746e-15,
+      "worst_condition": 2.1602462556561077,
+      "max_tested_off_token_derivative_change": 0.043838225615136256,
+      "max_tested_span_drift": 0.10692398204399449,
+      "observed_volume_change": true,
+      "cpu_roundtrip_median_microseconds": 2297.0375,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "lorentz_softmax",
+    "generation": 0,
+    "modules": [
+      "lorentz_softmax"
+    ],
+    "parent": null,
+    "mutation": "founder",
+    "proof_dependencies": [
+      "R1/R3"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 1.5543122344752192e-15,
+      "worst_condition": 2.0700355626447444,
+      "max_tested_off_token_derivative_change": 0.013722503030032822,
+      "max_tested_span_drift": 0.1389256366072821,
+      "observed_volume_change": true,
+      "cpu_roundtrip_median_microseconds": 7383.60625,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "compact_exponential",
+    "generation": 1,
+    "modules": [
+      "compact_exponential"
+    ],
+    "parent": "seed",
+    "mutation": "feature_side_exponential",
+    "proof_dependencies": [
+      "S1\u2013S5"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 3.0782254330908205e-09,
+      "worst_condition": 437369.3335221559,
+      "max_tested_off_token_derivative_change": 98.72121659396991,
+      "max_tested_span_drift": 1.0800099228940094e-15,
+      "observed_volume_change": false,
+      "cpu_roundtrip_median_microseconds": 711.14375,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "unbounded_cayley",
+    "generation": 1,
+    "modules": [
+      "unbounded_cayley"
+    ],
+    "parent": "seed",
+    "mutation": "rational_map_replacement",
+    "proof_dependencies": [
+      "S6\u2013S7/R1"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 2.117014896718672e-12,
+      "worst_condition": 18.44490525753253,
+      "max_tested_off_token_derivative_change": 0.26026328296555584,
+      "max_tested_span_drift": 2.0553603753290014e-15,
+      "observed_volume_change": false,
+      "cpu_roundtrip_median_microseconds": 666.61875,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "adaptive_cayley",
+    "generation": 1,
+    "modules": [
+      "adaptive_cayley"
+    ],
+    "parent": "unbounded_cayley",
+    "mutation": "normalize_generator_and_condition_heads",
+    "proof_dependencies": [
+      "S6\u2013S7/R1"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 1.5265566588595902e-15,
+      "worst_condition": 1.326253201878344,
+      "max_tested_off_token_derivative_change": 0.01131174114635902,
+      "max_tested_span_drift": 1.252522541959869e-15,
+      "observed_volume_change": false,
+      "cpu_roundtrip_median_microseconds": 856.45625,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "torus_linear",
+    "generation": 1,
+    "modules": [
+      "torus_linear"
+    ],
+    "parent": "torus_softmax",
+    "mutation": "factor_associative_kernel",
+    "proof_dependencies": [
+      "Torus"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 9.992007221626409e-16,
+      "worst_condition": 2.1511709046400624,
+      "max_tested_off_token_derivative_change": 0.05597478694053969,
+      "max_tested_span_drift": 0.10671781906155955,
+      "observed_volume_change": true,
+      "cpu_roundtrip_median_microseconds": 2466.59375,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "torus_elliptic",
+    "generation": 1,
+    "modules": [
+      "torus_elliptic"
+    ],
+    "parent": "torus_linear",
+    "mutation": "conjugate_compact_action",
+    "proof_dependencies": [
+      "Torus"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 1.2455314557513475e-15,
+      "worst_condition": 1.3685872342571905,
+      "max_tested_off_token_derivative_change": 0.03213007671047679,
+      "max_tested_span_drift": 0.01404026445322798,
+      "observed_volume_change": true,
+      "cpu_roundtrip_median_microseconds": 2493.0249999999996,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "lorentz_linear",
+    "generation": 1,
+    "modules": [
+      "lorentz_linear"
+    ],
+    "parent": "lorentz_softmax",
+    "mutation": "factor_invariant_kernel",
+    "proof_dependencies": [
+      "R1/R3"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 2.220446049250313e-15,
+      "worst_condition": 2.0678793752135793,
+      "max_tested_off_token_derivative_change": 0.012099183053619346,
+      "max_tested_span_drift": 0.13926514173394058,
+      "observed_volume_change": true,
+      "cpu_roundtrip_median_microseconds": 2489.725,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "feature__positional_fibre",
+    "generation": 2,
+    "modules": [
+      "feature",
+      "positional_fibre"
+    ],
+    "parent": "positional_fibre",
+    "mutation": "prepend_pointwise_transport",
+    "proof_dependencies": [
+      "E1 feature warp",
+      "F1\u2013F5"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 2.6645352591003757e-15,
+      "worst_condition": 1.5452939237045986,
+      "max_tested_off_token_derivative_change": 0.009528547733291377,
+      "max_tested_span_drift": 0.08793380695768431,
+      "observed_volume_change": true,
+      "cpu_roundtrip_median_microseconds": 2776.03125,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "positional_fibre__adaptive_cayley",
+    "generation": 2,
+    "modules": [
+      "positional_fibre",
+      "adaptive_cayley"
+    ],
+    "parent": "positional_fibre",
+    "mutation": "compose_complementary_invariants",
+    "proof_dependencies": [
+      "F1\u2013F5",
+      "S6\u2013S7/R1"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 3.7192471324942744e-15,
+      "worst_condition": 1.1215886975133833,
+      "max_tested_off_token_derivative_change": 0.013921698433827755,
+      "max_tested_span_drift": 0.023878473101507508,
+      "observed_volume_change": true,
+      "cpu_roundtrip_median_microseconds": 2687.5,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "feature__unbounded_cayley",
+    "generation": 2,
+    "modules": [
+      "feature",
+      "unbounded_cayley"
+    ],
+    "parent": "unbounded_cayley",
+    "mutation": "prepend_pointwise_transport",
+    "proof_dependencies": [
+      "E1 feature warp",
+      "S6\u2013S7/R1"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 2.9198865547641617e-13,
+      "worst_condition": 32.00661964606966,
+      "max_tested_off_token_derivative_change": 0.12106584078469909,
+      "max_tested_span_drift": 0.1297834631468121,
+      "observed_volume_change": true,
+      "cpu_roundtrip_median_microseconds": 1074.44375,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "unbounded_cayley__adaptive_cayley",
+    "generation": 2,
+    "modules": [
+      "unbounded_cayley",
+      "adaptive_cayley"
+    ],
+    "parent": "unbounded_cayley",
+    "mutation": "compose_complementary_invariants",
+    "proof_dependencies": [
+      "S6\u2013S7/R1",
+      "S6\u2013S7/R1"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 9.784393909376969e-11,
+      "worst_condition": 73.23619492133345,
+      "max_tested_off_token_derivative_change": 1.4950172611478538,
+      "max_tested_span_drift": 9.97638742881944e-15,
+      "observed_volume_change": false,
+      "cpu_roundtrip_median_microseconds": 1264.15,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "feature__adaptive_cayley",
+    "generation": 2,
+    "modules": [
+      "feature",
+      "adaptive_cayley"
+    ],
+    "parent": "adaptive_cayley",
+    "mutation": "prepend_pointwise_transport",
+    "proof_dependencies": [
+      "E1 feature warp",
+      "S6\u2013S7/R1"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 1.3322676295501878e-15,
+      "worst_condition": 1.643274160820237,
+      "max_tested_off_token_derivative_change": 0.0076598160117237355,
+      "max_tested_span_drift": 0.12833157441162554,
+      "observed_volume_change": true,
+      "cpu_roundtrip_median_microseconds": 1805.975,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "adaptive_cayley__positional_fibre",
+    "generation": 2,
+    "modules": [
+      "adaptive_cayley",
+      "positional_fibre"
+    ],
+    "parent": "adaptive_cayley",
+    "mutation": "compose_complementary_invariants",
+    "proof_dependencies": [
+      "S6\u2013S7/R1",
+      "F1\u2013F5"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 2.55351295663786e-15,
+      "worst_condition": 1.298926971089313,
+      "max_tested_off_token_derivative_change": 0.012892600596758109,
+      "max_tested_span_drift": 0.029558905246804323,
+      "observed_volume_change": true,
+      "cpu_roundtrip_median_microseconds": 2208.79375,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "feature__adaptive_cayley__feature",
+    "generation": 2,
+    "modules": [
+      "feature",
+      "adaptive_cayley",
+      "feature"
+    ],
+    "parent": "adaptive_cayley",
+    "mutation": "place_between_feature_mixing",
+    "proof_dependencies": [
+      "E1 feature warp",
+      "S6\u2013S7/R1",
+      "E1 feature warp"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 3.552713678800501e-15,
+      "worst_condition": 1.9378963601564114,
+      "max_tested_off_token_derivative_change": 0.004092254300727674,
+      "max_tested_span_drift": 0.09564905679922951,
+      "observed_volume_change": true,
+      "cpu_roundtrip_median_microseconds": 2364.83125,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "feature__positional_fibre__feature",
+    "generation": 2,
+    "modules": [
+      "feature",
+      "positional_fibre",
+      "feature"
+    ],
+    "parent": "positional_fibre",
+    "mutation": "place_between_feature_mixing",
+    "proof_dependencies": [
+      "E1 feature warp",
+      "F1\u2013F5",
+      "E1 feature warp"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 5.329070518200751e-15,
+      "worst_condition": 1.812765033845747,
+      "max_tested_off_token_derivative_change": 0.007302955163165614,
+      "max_tested_span_drift": 0.03797464246363202,
+      "observed_volume_change": true,
+      "cpu_roundtrip_median_microseconds": 3976.8375,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "feature__torus_elliptic__feature",
+    "generation": 2,
+    "modules": [
+      "feature",
+      "torus_elliptic",
+      "feature"
+    ],
+    "parent": "torus_elliptic",
+    "mutation": "place_between_feature_mixing",
+    "proof_dependencies": [
+      "E1 feature warp",
+      "Torus",
+      "E1 feature warp"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 3.1086244689504383e-15,
+      "worst_condition": 2.748779859942241,
+      "max_tested_off_token_derivative_change": 0.027178982900257706,
+      "max_tested_span_drift": 0.2720995701622746,
+      "observed_volume_change": true,
+      "cpu_roundtrip_median_microseconds": 4235.61875,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "feature__lorentz_linear__feature",
+    "generation": 2,
+    "modules": [
+      "feature",
+      "lorentz_linear",
+      "feature"
+    ],
+    "parent": "lorentz_linear",
+    "mutation": "place_between_feature_mixing",
+    "proof_dependencies": [
+      "E1 feature warp",
+      "R1/R3",
+      "E1 feature warp"
+    ],
+    "evaluation": {
+      "gate": "passed_numerical_screen",
+      "worst_discrepancy": 4.6629367034256575e-15,
+      "worst_condition": 2.826199905333827,
+      "max_tested_off_token_derivative_change": 0.016859425891815855,
+      "max_tested_span_drift": 0.2445302296612055,
+      "observed_volume_change": true,
+      "cpu_roundtrip_median_microseconds": 5477.05625,
+      "seeds": [
+        17,
+        91
+      ]
+    }
+  },
+  {
+    "id": "average_opposing_seed_heads",
+    "generation": 1,
+    "parent": "seed",
+    "mutation": "arithmetic_head_aggregation",
+    "proof_obligation": "global injectivity",
+    "failure_witness": "N=D=2, skew score yields opposing quarter turns at X=I; both I and 0 map to 0",
+    "gate": "rejected_by_counterexample"
+  }
+]

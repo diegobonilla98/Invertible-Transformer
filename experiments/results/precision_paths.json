@@ -1,0 +1,74 @@
+{
+  "low_precision_models": [
+    {
+      "mode": "amplitude",
+      "dtype": "torch.float16",
+      "state_dtype_retained": true,
+      "logdet_dtype": "torch.float32",
+      "forward_inverse": 0.00015325727872550488,
+      "inverse_forward_independent": 7.706395990680903e-05,
+      "max_logdet_closure": 3.647804260253906e-05
+    },
+    {
+      "mode": "amplitude",
+      "dtype": "torch.bfloat16",
+      "state_dtype_retained": true,
+      "logdet_dtype": "torch.float32",
+      "forward_inverse": 0.0006740321987308562,
+      "inverse_forward_independent": 0.0006123575731180608,
+      "max_logdet_closure": 0.0010279789566993713
+    },
+    {
+      "mode": "angular_amplitude",
+      "dtype": "torch.float16",
+      "state_dtype_retained": true,
+      "logdet_dtype": "torch.float32",
+      "forward_inverse": 0.00025770944193936884,
+      "inverse_forward_independent": 0.000296734127914533,
+      "max_logdet_closure": 6.309151649475098e-05
+    },
+    {
+      "mode": "angular_amplitude",
+      "dtype": "torch.bfloat16",
+      "state_dtype_retained": true,
+      "logdet_dtype": "torch.float32",
+      "forward_inverse": 0.001702978741377592,
+      "inverse_forward_independent": 0.00143448228482157,
+      "max_logdet_closure": 0.0017821788787841797
+    },
+    {
+      "mode": "projective",
+      "dtype": "torch.float16",
+      "state_dtype_retained": true,
+      "logdet_dtype": "torch.float32",
+      "forward_inverse": 4.856270970776677e-05,
+      "inverse_forward_independent": 5.176949343876913e-05,
+      "max_logdet_closure": 5.3748488426208496e-05
+    },
+    {
+      "mode": "projective",
+      "dtype": "torch.bfloat16",
+      "state_dtype_retained": true,
+      "logdet_dtype": "torch.float32",
+      "forward_inverse": 0.0005851371097378433,
+      "inverse_forward_independent": 0.000393828988308087,
+      "max_logdet_closure": 0.0005713105201721191
+    }
+  ],
+  "near_sharp_limit": [
+    {
+      "mode": "RadialPairAttention",
+      "limit": 0.9999999999,
+      "logdet_dtype": "torch.float64",
+      "roundtrip": 0.0,
+      "logdet_closure": 0.0
+    },
+    {
+      "mode": "ProjectivePairAttention",
+      "limit": 0.9999999999,
+      "logdet_dtype": "torch.float64",
+      "roundtrip": 1.091393603182858e-19,
+      "logdet_closure": 3.330666800138715e-06
+    }
+  ]
+}

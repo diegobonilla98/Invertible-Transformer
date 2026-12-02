@@ -1,0 +1,537 @@
+{
+  "seed": 77433,
+  "cases": {
+    "softmax_hyperbolic": {
+      "configurations": {
+        "1": {
+          "inverse_forward_relative": 0.0,
+          "forward_inverse_independent_relative": 3.183008461756189e-17,
+          "forward_logdet_error": 9.159339953157541e-16,
+          "forward_full_logdet": -0.12880636515697094,
+          "inverse_logdet_error": 7.494005416219807e-16,
+          "logdet_closure": 8.326672684688674e-17,
+          "forward_jacobian_sign": 1.0,
+          "inverse_jacobian_sign": 1.0,
+          "inverse_jacobian_product_error": 1.664083855022617e-16,
+          "sigma_min": 0.881803825148642,
+          "sigma_max": 1.077529276553105,
+          "condition": 1.2219603111513726,
+          "cross_token_blocks": [
+            [
+              2.1903221453562622
+            ]
+          ],
+          "cross_token_change_first_from_last": 0.08539950653153967,
+          "gram_drift": 0.14470917916176917,
+          "column_span_drift": 0.0,
+          "permutation_error": 0.0
+        },
+        "3": {
+          "inverse_forward_relative": 1.2868202273076285e-16,
+          "forward_inverse_independent_relative": 2.6050319386678145e-16,
+          "forward_logdet_error": 1.1102230246251565e-16,
+          "forward_full_logdet": -0.1371081970630637,
+          "inverse_logdet_error": 2.498001805406602e-16,
+          "logdet_closure": 8.326672684688674e-17,
+          "forward_jacobian_sign": 1.0,
+          "inverse_jacobian_sign": 1.0,
+          "inverse_jacobian_product_error": 1.666560357877989e-16,
+          "sigma_min": 0.8422197291046878,
+          "sigma_max": 1.0873759466029929,
+          "condition": 1.2910834417983958,
+          "cross_token_blocks": [
+            [
+              2.24761132910488,
+              0.03846767651815685,
+              0.016457504419910497
+            ],
+            [
+              0.037519199673505595,
+              2.2301260182825877,
+              0.032307952443646454
+            ],
+            [
+              0.023732023893971443,
+              0.017967964884261316,
+              2.1959038031556215
+            ]
+          ],
+          "cross_token_change_first_from_last": 0.04018622188236661,
+          "gram_drift": 0.0872324837665403,
+          "column_span_drift": 1.1409624690154328e-15,
+          "permutation_error": 0.010728428816778029
+        },
+        "5": {
+          "inverse_forward_relative": 7.839917946913333e-17,
+          "forward_inverse_independent_relative": 1.2274871716696734e-16,
+          "forward_logdet_error": 1.2212453270876722e-15,
+          "forward_full_logdet": -0.4577996908394192,
+          "inverse_logdet_error": 1.7763568394002505e-15,
+          "logdet_closure": 1.1102230246251565e-16,
+          "forward_jacobian_sign": 1.0,
+          "inverse_jacobian_sign": 1.0,
+          "inverse_jacobian_product_error": 1.6659963210951595e-16,
+          "sigma_min": 0.8739378307377172,
+          "sigma_max": 1.0556417955699715,
+          "condition": 1.2079140625813996,
+          "cross_token_blocks": [
+            [
+              2.2422959535916354,
+              0.029472600185240887,
+              0.007643226140807129,
+              0.01614028454301843,
+              0.026326280645424867
+            ],
+            [
+              0.009072076242760038,
+              2.166037304210665,
+              0.005337384197396025,
+              0.004250922382047168,
+              0.002435033253119237
+            ],
+            [
+              0.012693436864836621,
+              0.01808036664334208,
+              2.177744511958133,
+              0.02238223667129515,
+              0.010573382495205202
+            ],
+            [
+              0.015025621115357013,
+              0.026973662716099637,
+              0.007049095966023334,
+              2.2263746169023007,
+              0.022772634153454284
+            ],
+            [
+              0.002332654845106715,
+              0.002982459127232297,
+              0.0012335101122500376,
+              0.004801964088021896,
+              2.1853214246445343
+            ]
+          ],
+          "cross_token_change_first_from_last": 0.01049768983012436,
+          "gram_drift": 0.08249586438098049,
+          "column_span_drift": 1.0144532983214477e-15,
+          "permutation_error": 0.007988564749071841
+        }
+      },
+      "contextuality": {
+        "first_token_displacement_from_remote_radial_change": 0.007360666635875549,
+        "first_token_displacement_from_remote_phase_change": 0.0,
+        "query_specific_weight_row_difference": 0.1017798346746936,
+        "dense_kernel_equivalence": 1.439468533057216e-16,
+        "remote_phase_jacobian_max": 1.734723475976807e-18
+      },
+      "fixed_position_token_only_permutation_mismatch": 0.004353903088127997,
+      "forward_gradients": {
+        "input_relative_discrepancy": 7.141880857083149e-11,
+        "parameter_relative_discrepancy": 3.477870422012203e-11
+      },
+      "inverse_gradients": {
+        "input_relative_discrepancy": 1.753626426684022e-10,
+        "parameter_relative_discrepancy": 8.297513997412308e-11
+      }
+    },
+    "softmax_elliptic": {
+      "configurations": {
+        "1": {
+          "inverse_forward_relative": 1.6110057088799493e-16,
+          "forward_inverse_independent_relative": 2.0959353720125468e-16,
+          "forward_logdet_error": 6.314393452555578e-16,
+          "forward_full_logdet": 0.029336147246062413,
+          "inverse_logdet_error": 4.163336342344337e-17,
+          "logdet_closure": 0.0,
+          "forward_jacobian_sign": 1.0,
+          "inverse_jacobian_sign": 1.0,
+          "inverse_jacobian_product_error": 1.1146305791136612e-16,
+          "sigma_min": 0.9859512528344735,
+          "sigma_max": 1.028302909695915,
+          "condition": 1.0429551225171492,
+          "cross_token_blocks": [
+            [
+              2.249658314073118
+            ]
+          ],
+          "cross_token_change_first_from_last": 0.025731351653291,
+          "gram_drift": 0.1467264746609289,
+          "column_span_drift": 0.0,
+          "permutation_error": 0.0
+        },
+        "3": {
+          "inverse_forward_relative": 1.0307928493589949e-16,
+          "forward_inverse_independent_relative": 1.1197766573170618e-16,
+          "forward_logdet_error": 8.673617379884035e-17,
+          "forward_full_logdet": 0.003947273097671381,
+          "inverse_logdet_error": 6.123573870198129e-16,
+          "logdet_closure": 1.734723475976807e-18,
+          "forward_jacobian_sign": 1.0,
+          "inverse_jacobian_sign": 1.0,
+          "inverse_jacobian_product_error": 1.7217816198001477e-16,
+          "sigma_min": 0.9752636157940825,
+          "sigma_max": 1.0240771603103078,
+          "condition": 1.0500516411416416,
+          "cross_token_blocks": [
+            [
+              2.2383964778777345,
+              0.009678002162737656,
+              0.0051826119996196945
+            ],
+            [
+              0.002289749749832062,
+              2.2363851724185317,
+              0.005962112542574403
+            ],
+            [
+              0.001568044749340773,
+              0.006685435695091786,
+              2.2362699901258374
+            ]
+          ],
+          "cross_token_change_first_from_last": 0.0049227323891141645,
+          "gram_drift": 0.04003004808821333,
+          "column_span_drift": 3.031162705401521e-16,
+          "permutation_error": 0.0
+        },
+        "5": {
+          "inverse_forward_relative": 9.432902255077581e-17,
+          "forward_inverse_independent_relative": 1.7508011404451159e-16,
+          "forward_logdet_error": 6.47051856539349e-16,
+          "forward_full_logdet": -0.013235744780733655,
+          "inverse_logdet_error": 1.6740081543176188e-15,
+          "logdet_closure": 1.734723475976807e-18,
+          "forward_jacobian_sign": 1.0,
+          "inverse_jacobian_sign": 1.0,
+          "inverse_jacobian_product_error": 1.3036585239902208e-16,
+          "sigma_min": 0.9736382238484159,
+          "sigma_max": 1.0237911346035165,
+          "condition": 1.0515108276633445,
+          "cross_token_blocks": [
+            [
+              2.2350436274801133,
+              0.003391489148174763,
+              0.005867005687565146,
+              0.005471532928916362,
+              0.0021163419362204014
+            ],
+            [
+              0.002970118119661715,
+              2.2320855197319434,
+              0.006680395702729823,
+              0.0067188604149372305,
+              0.0025723951214451117
+            ],
+            [
+              0.0020357178491723273,
+              0.002642292415819304,
+              2.2362008957257116,
+              0.004659998784744871,
+              0.0015580149575165406
+            ],
+            [
+              0.004635187646364346,
+              0.00230032929273977,
+              0.007471200598873792,
+              2.2356160262936564,
+              0.0019576719136206134
+            ],
+            [
+              0.002446758678637809,
+              0.0018318786663740127,
+              0.0043857396142932305,
+              0.003907971245909867,
+              2.2371696822932625
+            ]
+          ],
+          "cross_token_change_first_from_last": 0.000854924291224163,
+          "gram_drift": 0.025538189559989988,
+          "column_span_drift": 7.649297504693041e-16,
+          "permutation_error": 0.002145742447639459
+        }
+      },
+      "contextuality": {
+        "first_token_displacement_from_remote_radial_change": 0.002967405815727956,
+        "first_token_displacement_from_remote_phase_change": 0.0,
+        "query_specific_weight_row_difference": 0.08221736543329414,
+        "dense_kernel_equivalence": 1.5123667549660064e-16,
+        "remote_phase_jacobian_max": 2.4252965857641694e-19
+      },
+      "fixed_position_token_only_permutation_mismatch": 0.0019042266316497566,
+      "forward_gradients": {
+        "input_relative_discrepancy": 7.424870726800547e-11,
+        "parameter_relative_discrepancy": 1.0031198518521088e-11
+      },
+      "inverse_gradients": {
+        "input_relative_discrepancy": 1.1488275241234816e-11,
+        "parameter_relative_discrepancy": 2.419054929879829e-11
+      }
+    },
+    "linear_hyperbolic": {
+      "configurations": {
+        "1": {
+          "inverse_forward_relative": 1.5879071666044685e-16,
+          "forward_inverse_independent_relative": 2.40102374264136e-16,
+          "forward_logdet_error": 4.440892098500626e-16,
+          "forward_full_logdet": 0.17523995697760933,
+          "inverse_logdet_error": 1.942890293094024e-16,
+          "logdet_closure": 1.1102230246251565e-16,
+          "forward_jacobian_sign": 1.0,
+          "inverse_jacobian_sign": 1.0,
+          "inverse_jacobian_product_error": 1.0948116954575885e-16,
+          "sigma_min": 0.9496770968297507,
+          "sigma_max": 1.136116078243934,
+          "condition": 1.1963182875911835,
+          "cross_token_blocks": [
+            [
+              2.3249490557544603
+            ]
+          ],
+          "cross_token_change_first_from_last": 0.10077603325974736,
+          "gram_drift": 0.24015425339844035,
+          "column_span_drift": 0.0,
+          "permutation_error": 0.0
+        },
+        "3": {
+          "inverse_forward_relative": 2.8543137079261873e-16,
+          "forward_inverse_independent_relative": 1.3922206548081858e-16,
+          "forward_logdet_error": 1.1102230246251565e-16,
+          "forward_full_logdet": -0.14998668539689042,
+          "inverse_logdet_error": 7.216449660063518e-16,
+          "logdet_closure": 0.0,
+          "forward_jacobian_sign": 1.0,
+          "inverse_jacobian_sign": 1.0,
+          "inverse_jacobian_product_error": 1.3272104447595985e-16,
+          "sigma_min": 0.9237057943512584,
+          "sigma_max": 1.0518511380610303,
+          "condition": 1.138729609030732,
+          "cross_token_blocks": [
+            [
+              2.2734811781500888,
+              0.03224435182919905,
+              0.025614981314803175
+            ],
+            [
+              0.01026176318058832,
+              2.1470006060669133,
+              0.02867778199743758
+            ],
+            [
+              0.003796058809116395,
+              0.0061724336458282006,
+              2.2273780801510057
+            ]
+          ],
+          "cross_token_change_first_from_last": 0.027606096003662133,
+          "gram_drift": 0.07814726105447675,
+          "column_span_drift": 1.7868756108081514e-16,
+          "permutation_error": 0.0055746882277823515
+        },
+        "5": {
+          "inverse_forward_relative": 2.540527086647013e-16,
+          "forward_inverse_independent_relative": 1.3490951502720838e-16,
+          "forward_logdet_error": 1.3877787807814457e-15,
+          "forward_full_logdet": 0.46324951499899186,
+          "inverse_logdet_error": 8.881784197001252e-16,
+          "logdet_closure": 0.0,
+          "forward_jacobian_sign": 1.0,
+          "inverse_jacobian_sign": 1.0,
+          "inverse_jacobian_product_error": 2.0181060990569077e-16,
+          "sigma_min": 0.9499301922482,
+          "sigma_max": 1.0798899758158307,
+          "condition": 1.1368098252146874,
+          "cross_token_blocks": [
+            [
+              2.2961764844732584,
+              0.009576054545224316,
+              0.006927931252184538,
+              0.015502614159566367,
+              0.009401135075085372
+            ],
+            [
+              0.00683760522227312,
+              2.274080062580225,
+              0.0038323014894176815,
+              0.011054091676632101,
+              0.004476511327871643
+            ],
+            [
+              0.02337498961599536,
+              0.026043512097364153,
+              2.270217411828085,
+              0.021567328913358455,
+              0.028205456907014963
+            ],
+            [
+              0.01622806073241919,
+              0.015157092585361277,
+              0.009991560628913319,
+              2.3008463775497274,
+              0.016098441957590515
+            ],
+            [
+              0.0010755309824029753,
+              0.0012163905782095143,
+              0.0005334348019814145,
+              0.0020490939374227988,
+              2.2601408856033647
+            ]
+          ],
+          "cross_token_change_first_from_last": 0.009767127687548062,
+          "gram_drift": 0.08418104477575153,
+          "column_span_drift": 5.142586061446514e-16,
+          "permutation_error": 0.0020195634509261443
+        }
+      },
+      "contextuality": {
+        "first_token_displacement_from_remote_radial_change": 0.008745353034262191,
+        "first_token_displacement_from_remote_phase_change": 0.0,
+        "query_specific_weight_row_difference": 0.009491383746616216,
+        "dense_kernel_equivalence": 4.439684941382809e-16,
+        "remote_phase_jacobian_max": 1.21217487951527e-19
+      },
+      "fixed_position_token_only_permutation_mismatch": 0.0029858504782750506,
+      "forward_gradients": {
+        "input_relative_discrepancy": 5.3527110600206525e-12,
+        "parameter_relative_discrepancy": 2.8576036737878897e-11
+      },
+      "inverse_gradients": {
+        "input_relative_discrepancy": 2.5982598109765647e-11,
+        "parameter_relative_discrepancy": 4.328937960771889e-12
+      }
+    },
+    "linear_elliptic": {
+      "configurations": {
+        "1": {
+          "inverse_forward_relative": 2.060647070006096e-17,
+          "forward_inverse_independent_relative": 7.023411087158706e-17,
+          "forward_logdet_error": 4.111294638065033e-16,
+          "forward_full_logdet": 0.011206451251585012,
+          "inverse_logdet_error": 4.978656376053436e-16,
+          "logdet_closure": 5.204170427930421e-18,
+          "forward_jacobian_sign": 1.0,
+          "inverse_jacobian_sign": 1.0,
+          "inverse_jacobian_product_error": 1.2221991898062867e-16,
+          "sigma_min": 0.9773015820644521,
+          "sigma_max": 1.0328634507852121,
+          "condition": 1.0568523265903154,
+          "cross_token_blocks": [
+            [
+              2.2419105593845723
+            ]
+          ],
+          "cross_token_change_first_from_last": 0.020357277478608275,
+          "gram_drift": 0.07149087509429547,
+          "column_span_drift": 0.0,
+          "permutation_error": 0.0
+        },
+        "3": {
+          "inverse_forward_relative": 1.1273635025722518e-16,
+          "forward_inverse_independent_relative": 1.0152126980240575e-16,
+          "forward_logdet_error": 7.45931094670027e-17,
+          "forward_full_logdet": 0.008679245980053756,
+          "inverse_logdet_error": 1.6479873021779667e-16,
+          "logdet_closure": 5.204170427930421e-18,
+          "forward_jacobian_sign": 1.0,
+          "inverse_jacobian_sign": 1.0,
+          "inverse_jacobian_product_error": 1.5212965450101943e-16,
+          "sigma_min": 0.9749057274915439,
+          "sigma_max": 1.0283029449074395,
+          "condition": 1.05477167269628,
+          "cross_token_blocks": [
+            [
+              2.2371240303180953,
+              0.016900470855859318,
+              0.012715915197838578
+            ],
+            [
+              0.009185935855669673,
+              2.2380349121378043,
+              0.008613904661225502
+            ],
+            [
+              0.011169321417879787,
+              0.015655465932915034,
+              2.23754685798388
+            ]
+          ],
+          "cross_token_change_first_from_last": 0.006436600453659022,
+          "gram_drift": 0.03299057267036998,
+          "column_span_drift": 4.861113926182841e-16,
+          "permutation_error": 0.0018396214555995226
+        },
+        "5": {
+          "inverse_forward_relative": 8.983168370711036e-17,
+          "forward_inverse_independent_relative": 1.4913850974281955e-16,
+          "forward_logdet_error": 1.97758476261356e-16,
+          "forward_full_logdet": -0.011454196102159857,
+          "inverse_logdet_error": 5.637851296924623e-16,
+          "logdet_closure": 5.204170427930421e-18,
+          "forward_jacobian_sign": 1.0,
+          "inverse_jacobian_sign": 1.0,
+          "inverse_jacobian_product_error": 1.319030810703063e-16,
+          "sigma_min": 0.9749649481764041,
+          "sigma_max": 1.0241044435196105,
+          "condition": 1.050401294359472,
+          "cross_token_blocks": [
+            [
+              2.2337115169569444,
+              0.005468299300573918,
+              0.013554193748386107,
+              0.006398679958015026,
+              0.005710789365955526
+            ],
+            [
+              0.006535547902785065,
+              2.2347555409448945,
+              0.013188253808915149,
+              0.006739286865742966,
+              0.005962127209999996
+            ],
+            [
+              0.002237037309732219,
+              0.0023426364553653907,
+              2.2363743101056732,
+              0.0014522437918690209,
+              0.0016387873579555878
+            ],
+            [
+              0.006733839494991733,
+              0.005755142844624965,
+              0.013529238119039432,
+              2.236511573603752,
+              0.006103568356403432
+            ],
+            [
+              0.00707785275204214,
+              0.006090458247699811,
+              0.014128134812793118,
+              0.007477822489607089,
+              2.235106256883299
+            ]
+          ],
+          "cross_token_change_first_from_last": 0.0043184767301328655,
+          "gram_drift": 0.026506142362211296,
+          "column_span_drift": 7.010524846607894e-16,
+          "permutation_error": 0.0011826861288365405
+        }
+      },
+      "contextuality": {
+        "first_token_displacement_from_remote_radial_change": 0.007506201550520411,
+        "first_token_displacement_from_remote_phase_change": 0.0,
+        "query_specific_weight_row_difference": 0.012163713027099387,
+        "dense_kernel_equivalence": 3.0240867822170696e-16,
+        "remote_phase_jacobian_max": 2.439454888092385e-19
+      },
+      "fixed_position_token_only_permutation_mismatch": 0.0017666809951718556,
+      "forward_gradients": {
+        "input_relative_discrepancy": 4.5081260700766423e-11,
+        "parameter_relative_discrepancy": 2.5391468634038294e-10
+      },
+      "inverse_gradients": {
+        "input_relative_discrepancy": 1.240636085517488e-10,
+        "parameter_relative_discrepancy": 6.290425339230071e-11
+      }
+    }
+  }
+}

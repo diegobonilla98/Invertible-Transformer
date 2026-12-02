@@ -1,0 +1,131 @@
+{
+  "seed": 20261202,
+  "exact_checks": {
+    "even_adjacent_two_heads": {
+      "forward_relative_error": 1.1717504063968333e-16,
+      "inverse_relative_error": 1.0953399010854143e-16,
+      "forward_logdet_error": 5.134781488891349e-16,
+      "inverse_logdet_error": 9.298117831235686e-16,
+      "logdet_closure": 2.7755575615628914e-17,
+      "jacobian_product_error": 2.1277323706602934e-16,
+      "pair_total_relative_error": 1.8839656940677294e-16,
+      "max_parameter_gradient": 0.9563654371143651,
+      "all_gradients_finite": true
+    },
+    "odd_bipartite_shift": {
+      "forward_relative_error": 7.428386837793594e-17,
+      "inverse_relative_error": 9.599397145904068e-17,
+      "forward_logdet_error": 2.0122792321330962e-16,
+      "inverse_logdet_error": 4.163336342344337e-16,
+      "logdet_closure": 1.3877787807814457e-17,
+      "jacobian_product_error": 1.544053049915393e-16,
+      "pair_total_relative_error": 1.6229391638407715e-16,
+      "max_parameter_gradient": 0.5516256596446463,
+      "all_gradients_finite": true
+    },
+    "zero": {
+      "forward_relative_error": 0.0,
+      "inverse_relative_error": 1.3814217312431984e-16,
+      "forward_logdet_error": 0.0,
+      "inverse_logdet_error": 0.0,
+      "logdet_closure": 0.0,
+      "jacobian_product_error": 0.0,
+      "pair_total_relative_error": 0.0,
+      "max_parameter_gradient": 0.0,
+      "all_gradients_finite": true
+    },
+    "singleton": {
+      "forward_relative_error": 0.0,
+      "inverse_relative_error": 0.0,
+      "forward_logdet_error": 0.0,
+      "inverse_logdet_error": 0.0,
+      "logdet_closure": 0.0,
+      "jacobian_product_error": 0.0,
+      "pair_total_relative_error": 0.0,
+      "max_parameter_gradient": 0.0,
+      "all_gradients_finite": true
+    },
+    "scalar_groups": {
+      "forward_relative_error": 1.125106727177584e-16,
+      "inverse_relative_error": 1.5874140936869519e-16,
+      "forward_logdet_error": 5.828670879282072e-16,
+      "inverse_logdet_error": 3.608224830031759e-16,
+      "logdet_closure": 0.0,
+      "jacobian_product_error": 1.2013695627197012e-16,
+      "pair_total_relative_error": 1.9739147967458338e-16,
+      "max_parameter_gradient": 0.2650149301950508,
+      "all_gradients_finite": true
+    }
+  },
+  "conditioning": [
+    {
+      "magnitude": 1,
+      "undamped": {
+        "remote_partial": 0.0183487699909057,
+        "jacobian_condition": 1.0970062301261
+      },
+      "damped": {
+        "remote_partial": 0.012886866659132822,
+        "jacobian_condition": 1.0590210652312246
+      }
+    },
+    {
+      "magnitude": 8,
+      "undamped": {
+        "remote_partial": 0.1636852075091473,
+        "jacobian_condition": 1.3662083946321875
+      },
+      "damped": {
+        "remote_partial": 0.02534363019722815,
+        "jacobian_condition": 1.055557149692903
+      }
+    },
+    {
+      "magnitude": 64,
+      "undamped": {
+        "remote_partial": 1.3114604831470698,
+        "jacobian_condition": 8.099865529986342
+      },
+      "damped": {
+        "remote_partial": 0.026569580329781236,
+        "jacobian_condition": 1.0567449780206581
+      }
+    },
+    {
+      "magnitude": 512,
+      "undamped": {
+        "remote_partial": 10.491931064453492,
+        "jacobian_condition": 400.231151509017
+      },
+      "damped": {
+        "remote_partial": 0.026696247645097183,
+        "jacobian_condition": 1.056890361349728
+      }
+    },
+    {
+      "magnitude": 4096,
+      "undamped": {
+        "remote_partial": 83.93547941525031,
+        "jacobian_condition": 25488.89445169374
+      },
+      "damped": {
+        "remote_partial": 0.026711613966866388,
+        "jacobian_condition": 1.0569085295690617
+      }
+    }
+  ],
+  "precision": {
+    "torch.float32": {
+      "roundtrip_relative_error": 5.034429406691743e-08,
+      "max_logdet_closure": 5.960464477539063e-08
+    },
+    "torch.float16": {
+      "roundtrip_relative_error": 4.4650925701716915e-05,
+      "max_logdet_closure": 3.381073474884033e-05
+    },
+    "torch.bfloat16": {
+      "roundtrip_relative_error": 0.00040429114596918225,
+      "max_logdet_closure": 0.0006033629179000854
+    }
+  }
+}

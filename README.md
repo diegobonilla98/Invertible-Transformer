@@ -1,0 +1,57 @@
+# Fully Invertible Transformer research
+
+This repository investigates exact contextual sequence diffeomorphisms on real-valued tokens. The starting map is the identity-value core of Zhang and Martens’ Orthogonal Self-Attention. The current program includes a full nonlinear determinant for that core, recoverable group actions, independently tested alternatives, and controlled experiments with exact density oracles.
+
+- [Research status and decisions](research/research_log.md)
+- [Live specification matrix](research/requirements.md)
+- [Theorems and dependency index](research/theorems.md)
+- [Candidate registry](research/candidate_registry.json)
+- [Primary literature and priority assessment](research/novelty_assessment.md)
+- [Independent adversarial review](research/adversarial_review.md)
+- [Open mathematical and experimental work](research/next_experiments.md)
+- [Scientific report](manuscript/recoverable_attention.pdf) and [editable source](manuscript/recoverable_attention.md)
+
+## Reproduce
+
+Run from the repository root with the `python311` environment. Experiment modules expose settings as constants. The GPU pilots append one complete result per seed and model, and resume after interruption. Timing claims use the separate benchmark with exclusive GPU access.
+
+```powershell
+$python = 'C:/Users/diego/anaconda3/envs/python311/python.exe'
+$env:PYTHONUTF8 = '1'
+& $python -m experiments.symbolic
+& $python -m experiments.stage_a
+& $python -m experiments.stage_a_extended
+& $python -m experiments.torus_checks
+& $python -m experiments.torus_elliptic
+& $python -m experiments.phase_teacher_checks
+& $python -m experiments.edge_checks
+& $python -m experiments.routing_checks
+& $python -m experiments.sorted_teacher_checks
+& $python -m experiments.context_phase_teacher_checks
+& $python -m experiments.radial_pair_checks
+& $python -m experiments.projective_pair_checks
+& $python -m experiments.spectral_torus_checks
+& $python -m experiments.precision_paths
+& $python -m experiments.expressivity_convergence
+& $python -m experiments.roundoff_adversarial
+& $python -m experiments.discovery
+& $python -m experiments.discovery_v2
+& $python -m experiments.stage_bc
+& $python -m experiments.stage_e_phase
+& $python -m experiments.stage_e_relative
+& $python -m experiments.stage_e_sorted
+& $python -m experiments.stage_e_context
+& $python -m experiments.joint_teacher_checks
+& $python -m experiments.stage_e_joint
+& $python -m experiments.stage_d_mnist
+& $python -m experiments.stage_d_mnist_extension
+& $python -m experiments.stage_d_mnist_spectral
+& $python -m experiments.summarize
+& $python -m experiments.plot_results
+& $python -m experiments.benchmark
+& $python -m experiments.verify_artifacts
+```
+
+Stage A and pilot training used PyTorch 2.11.0+cu130, NumPy 1.26.4, SciPy 1.14.1 and SymPy 1.14.0 on Windows. The accelerator was a 6 GB RTX 4050 Laptop GPU. Synthetic pilot data are generated locally. The MNIST run downloads the official splits from the TorchVision mirror and checks the compressed-file hashes. It saves seed-specific sample grids and local model checkpoints. [Lean check and scope](proofs/formal/README.md)
+
+To render the manuscript from the repository root, use `pandoc manuscript/recoverable_attention.md --from markdown+tex_math_single_backslash --pdf-engine=pdflatex --output manuscript/recoverable_attention.pdf`.

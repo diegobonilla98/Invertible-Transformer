@@ -1,0 +1,9 @@
+# Hardware measurements for later candidates
+
+This width-64 suite uses the same FP32 eager PyTorch timing and memory harness as the [initial GPU sweep](benchmark_notes.md). The single-layer sweep covers four attention heads, batches 1 and 8, and sequence lengths 16, 256, 1,024 and 4,096. A depth-four reversible case uses batch 4 and 1,024 tokens with the common invertible feature transport between attention operations.
+
+The measured models are balanced relative EdgeAttention with a static bipartite matching and either linear or softmax global attention, balanced relative EdgeAttention with a content-sorted matching and linear global attention, ProjectivePairAttention, SpectralTorus with rank-25 premixing, and ordinary SDPA. Each uses width 16 per head. The edge and projective models perform attention over pairs, so their attention sequence has about half as many positions as ordinary SDPA at the same raw input length. The sorted case uses the length-adaptive isolation cutoff \(0.25/N\). Spectral premixing uses the smaller of 25 and the sequence length as its rank. These are operation comparisons at equal input shape and precision with different parameter counts and interaction classes.
+
+The inverse receives independent Gaussian inputs. Invertible forward, inverse and backward paths include the exact returned logdet. The backward timing includes gradients of both the output probe and the logdet where applicable. Peak memory means the additional live PyTorch tensor peak during a separate call. Each timing records five bursts of four calls following warmup. The raw record also includes CUDA event timings and the observed SDPA forward operator for the softmax variants.
+
+Run the suite with the configured `python311` interpreter and `python -m experiments.benchmark_later`. The output is stored under a separate timestamped filename from the original sweep.

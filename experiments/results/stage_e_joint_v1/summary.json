@@ -1,0 +1,477 @@
+[
+  {
+    "model": "phase_only",
+    "parameters": 690,
+    "train_seconds": {
+      "mean": 3.6966033999997308,
+      "sample_sd": 0.04048864600470518,
+      "seeds": 3
+    },
+    "measures": {
+      "test": {
+        "roundtrip_relative_l2": {
+          "mean": 1.0347768390298977e-07,
+          "sample_sd": 3.481434805175554e-09,
+          "seeds": 3
+        },
+        "independent_roundtrip_relative_l2": {
+          "mean": 1.1545883656557028e-07,
+          "sample_sd": 3.537375856374024e-09,
+          "seeds": 3
+        },
+        "mean_abs_logdet_closure": {
+          "mean": 1.0191967400411765e-06,
+          "sample_sd": 3.7869064228753e-08,
+          "seeds": 3
+        },
+        "nats_per_coordinate": {
+          "mean": 1.3882419268290203,
+          "sample_sd": 0.0006346015286317412,
+          "seeds": 3
+        },
+        "oracle_nats_per_coordinate": {
+          "mean": 1.382373293240865,
+          "sample_sd": 0.0011840448527332059,
+          "seeds": 3
+        },
+        "excess_nats_per_coordinate": {
+          "mean": 0.005868638710429271,
+          "sample_sd": 0.0005564464673153262,
+          "seeds": 3
+        },
+        "gaussian_nats_per_coordinate": {
+          "mean": 1.4182421366373699,
+          "sample_sd": 0.0010218873424520487,
+          "seeds": 3
+        }
+      },
+      "double_length": {
+        "roundtrip_relative_l2": {
+          "mean": 8.474800476202897e-08,
+          "sample_sd": 2.196470528455985e-09,
+          "seeds": 3
+        },
+        "independent_roundtrip_relative_l2": {
+          "mean": 9.083820155334858e-08,
+          "sample_sd": 3.2766511058370395e-09,
+          "seeds": 3
+        },
+        "mean_abs_logdet_closure": {
+          "mean": 1.1041977359127486e-06,
+          "sample_sd": 2.9905241171074135e-08,
+          "seeds": 3
+        },
+        "nats_per_coordinate": {
+          "mean": 1.402145544687907,
+          "sample_sd": 0.0012191381537750342,
+          "seeds": 3
+        },
+        "oracle_nats_per_coordinate": {
+          "mean": 1.397714376449585,
+          "sample_sd": 0.001400222627879714,
+          "seeds": 3
+        },
+        "excess_nats_per_coordinate": {
+          "mean": 0.004431121206531922,
+          "sample_sd": 0.00033855765003655303,
+          "seeds": 3
+        },
+        "gaussian_nats_per_coordinate": {
+          "mean": 1.419681231180827,
+          "sample_sd": 0.0011617089389391762,
+          "seeds": 3
+        }
+      }
+    },
+    "generated_phase_alignment": {
+      "mean": 0.2507740954558055,
+      "sample_sd": 0.00731742649072245,
+      "seeds": 3
+    },
+    "target_alignment": {
+      "mean": 0.2814294695854187,
+      "sample_sd": 0.00415558597364709,
+      "seeds": 3
+    }
+  },
+  {
+    "model": "amplitude_only",
+    "parameters": 738,
+    "train_seconds": {
+      "mean": 2.573784500001542,
+      "sample_sd": 0.1863629863628974,
+      "seeds": 3
+    },
+    "measures": {
+      "test": {
+        "roundtrip_relative_l2": {
+          "mean": 6.862726091109532e-08,
+          "sample_sd": 1.3975383821624969e-10,
+          "seeds": 3
+        },
+        "independent_roundtrip_relative_l2": {
+          "mean": 6.844400483411543e-08,
+          "sample_sd": 2.0757297658004363e-10,
+          "seeds": 3
+        },
+        "mean_abs_logdet_closure": {
+          "mean": 1.4300167568611263e-07,
+          "sample_sd": 8.00360753025994e-09,
+          "seeds": 3
+        },
+        "nats_per_coordinate": {
+          "mean": 1.4164083003997803,
+          "sample_sd": 0.0008544443145155451,
+          "seeds": 3
+        },
+        "oracle_nats_per_coordinate": {
+          "mean": 1.382373293240865,
+          "sample_sd": 0.0011840448527332059,
+          "seeds": 3
+        },
+        "excess_nats_per_coordinate": {
+          "mean": 0.03403502951065699,
+          "sample_sd": 0.0006537069472163965,
+          "seeds": 3
+        },
+        "gaussian_nats_per_coordinate": {
+          "mean": 1.4182421366373699,
+          "sample_sd": 0.0010218873424520487,
+          "seeds": 3
+        }
+      },
+      "double_length": {
+        "roundtrip_relative_l2": {
+          "mean": 6.858101405290047e-08,
+          "sample_sd": 1.8381099595895283e-10,
+          "seeds": 3
+        },
+        "independent_roundtrip_relative_l2": {
+          "mean": 6.849033932591435e-08,
+          "sample_sd": 1.9384796375137915e-10,
+          "seeds": 3
+        },
+        "mean_abs_logdet_closure": {
+          "mean": 2.005747129866601e-07,
+          "sample_sd": 1.3929446981294252e-08,
+          "seeds": 3
+        },
+        "nats_per_coordinate": {
+          "mean": 1.4178845485051472,
+          "sample_sd": 0.0012260554269325822,
+          "seeds": 3
+        },
+        "oracle_nats_per_coordinate": {
+          "mean": 1.397714376449585,
+          "sample_sd": 0.001400222627879714,
+          "seeds": 3
+        },
+        "excess_nats_per_coordinate": {
+          "mean": 0.0201701403905948,
+          "sample_sd": 0.0005381320537263742,
+          "seeds": 3
+        },
+        "gaussian_nats_per_coordinate": {
+          "mean": 1.419681231180827,
+          "sample_sd": 0.0011617089389391762,
+          "seeds": 3
+        }
+      }
+    },
+    "generated_phase_alignment": {
+      "mean": -0.0018910144032512715,
+      "sample_sd": 0.002324400002351094,
+      "seeds": 3
+    },
+    "target_alignment": {
+      "mean": 0.2814294695854187,
+      "sample_sd": 0.00415558597364709,
+      "seeds": 3
+    }
+  },
+  {
+    "model": "phase_amplitude",
+    "parameters": 744,
+    "train_seconds": {
+      "mean": 6.667908866666646,
+      "sample_sd": 0.6669266986665089,
+      "seeds": 3
+    },
+    "measures": {
+      "test": {
+        "roundtrip_relative_l2": {
+          "mean": 1.1294778090586988e-07,
+          "sample_sd": 2.114358901706767e-09,
+          "seeds": 3
+        },
+        "independent_roundtrip_relative_l2": {
+          "mean": 1.2562906211618005e-07,
+          "sample_sd": 3.324672067228424e-09,
+          "seeds": 3
+        },
+        "mean_abs_logdet_closure": {
+          "mean": 8.756825309319538e-07,
+          "sample_sd": 4.98030976005446e-08,
+          "seeds": 3
+        },
+        "nats_per_coordinate": {
+          "mean": 1.3879286050796509,
+          "sample_sd": 0.0004116436585571412,
+          "seeds": 3
+        },
+        "oracle_nats_per_coordinate": {
+          "mean": 1.382373293240865,
+          "sample_sd": 0.0011840448527332059,
+          "seeds": 3
+        },
+        "excess_nats_per_coordinate": {
+          "mean": 0.005555290728807449,
+          "sample_sd": 0.0007845461778772776,
+          "seeds": 3
+        },
+        "gaussian_nats_per_coordinate": {
+          "mean": 1.4182421366373699,
+          "sample_sd": 0.0010218873424520487,
+          "seeds": 3
+        }
+      },
+      "double_length": {
+        "roundtrip_relative_l2": {
+          "mean": 9.99095632892022e-08,
+          "sample_sd": 1.7772129748873566e-09,
+          "seeds": 3
+        },
+        "independent_roundtrip_relative_l2": {
+          "mean": 1.0771974719621842e-07,
+          "sample_sd": 2.07551615426259e-09,
+          "seeds": 3
+        },
+        "mean_abs_logdet_closure": {
+          "mean": 9.89569078531834e-07,
+          "sample_sd": 3.453572866620713e-08,
+          "seeds": 3
+        },
+        "nats_per_coordinate": {
+          "mean": 1.4014224608739216,
+          "sample_sd": 0.0011995264051142779,
+          "seeds": 3
+        },
+        "oracle_nats_per_coordinate": {
+          "mean": 1.397714376449585,
+          "sample_sd": 0.001400222627879714,
+          "seeds": 3
+        },
+        "excess_nats_per_coordinate": {
+          "mean": 0.0037080716186513505,
+          "sample_sd": 0.0004937074608786256,
+          "seeds": 3
+        },
+        "gaussian_nats_per_coordinate": {
+          "mean": 1.419681231180827,
+          "sample_sd": 0.0011617089389391762,
+          "seeds": 3
+        }
+      }
+    },
+    "generated_phase_alignment": {
+      "mean": 0.22074013451735178,
+      "sample_sd": 0.00828101578741786,
+      "seeds": 3
+    },
+    "target_alignment": {
+      "mean": 0.2814294695854187,
+      "sample_sd": 0.00415558597364709,
+      "seeds": 3
+    }
+  },
+  {
+    "model": "graph_affine",
+    "parameters": 778,
+    "train_seconds": {
+      "mean": 4.313718533335002,
+      "sample_sd": 0.11111493182207212,
+      "seeds": 3
+    },
+    "measures": {
+      "test": {
+        "roundtrip_relative_l2": {
+          "mean": 2.5653158293910866e-07,
+          "sample_sd": 6.072961437195611e-08,
+          "seeds": 3
+        },
+        "independent_roundtrip_relative_l2": {
+          "mean": 2.564277394867531e-07,
+          "sample_sd": 6.170192487223582e-08,
+          "seeds": 3
+        },
+        "mean_abs_logdet_closure": {
+          "mean": 6.880145756819427e-08,
+          "sample_sd": 7.964127576551218e-09,
+          "seeds": 3
+        },
+        "nats_per_coordinate": {
+          "mean": 1.4174515803654988,
+          "sample_sd": 0.0007197808565040849,
+          "seeds": 3
+        },
+        "oracle_nats_per_coordinate": {
+          "mean": 1.382373293240865,
+          "sample_sd": 0.0011840448527332059,
+          "seeds": 3
+        },
+        "excess_nats_per_coordinate": {
+          "mean": 0.03507826601465543,
+          "sample_sd": 0.0005489640567901412,
+          "seeds": 3
+        },
+        "gaussian_nats_per_coordinate": {
+          "mean": 1.4182421366373699,
+          "sample_sd": 0.0010218873424520487,
+          "seeds": 3
+        }
+      },
+      "double_length": {
+        "roundtrip_relative_l2": {
+          "mean": 2.5635031401331315e-07,
+          "sample_sd": 6.087103024554055e-08,
+          "seeds": 3
+        },
+        "independent_roundtrip_relative_l2": {
+          "mean": 2.5685183876097045e-07,
+          "sample_sd": 6.12933911935055e-08,
+          "seeds": 3
+        },
+        "mean_abs_logdet_closure": {
+          "mean": 1.2340024587350248e-07,
+          "sample_sd": 2.0138616949890354e-08,
+          "seeds": 3
+        },
+        "nats_per_coordinate": {
+          "mean": 1.4192524751027424,
+          "sample_sd": 0.0013877518993570415,
+          "seeds": 3
+        },
+        "oracle_nats_per_coordinate": {
+          "mean": 1.397714376449585,
+          "sample_sd": 0.001400222627879714,
+          "seeds": 3
+        },
+        "excess_nats_per_coordinate": {
+          "mean": 0.021538124109307926,
+          "sample_sd": 0.0002942239577364115,
+          "seeds": 3
+        },
+        "gaussian_nats_per_coordinate": {
+          "mean": 1.419681231180827,
+          "sample_sd": 0.0011617089389391762,
+          "seeds": 3
+        }
+      }
+    },
+    "generated_phase_alignment": {
+      "mean": -0.0021812676277477294,
+      "sample_sd": 0.005172196334521129,
+      "seeds": 3
+    },
+    "target_alignment": {
+      "mean": 0.2814294695854187,
+      "sample_sd": 0.00415558597364709,
+      "seeds": 3
+    }
+  },
+  {
+    "model": "exact_oracle",
+    "parameters": 0,
+    "train_seconds": {
+      "mean": 9.566666752410432e-06,
+      "sample_sd": 4.657614013307046e-06,
+      "seeds": 3
+    },
+    "measures": {
+      "test": {
+        "roundtrip_relative_l2": {
+          "mean": 1.3119570970350955e-07,
+          "sample_sd": 7.078003839429402e-10,
+          "seeds": 3
+        },
+        "independent_roundtrip_relative_l2": {
+          "mean": 1.530849734384295e-07,
+          "sample_sd": 6.776150648495782e-10,
+          "seeds": 3
+        },
+        "mean_abs_logdet_closure": {
+          "mean": 8.37216987292777e-07,
+          "sample_sd": 1.7236698143780025e-08,
+          "seeds": 3
+        },
+        "nats_per_coordinate": {
+          "mean": 1.3823732535044353,
+          "sample_sd": 0.0011840736330749086,
+          "seeds": 3
+        },
+        "oracle_nats_per_coordinate": {
+          "mean": 1.382373293240865,
+          "sample_sd": 0.0011840448527332059,
+          "seeds": 3
+        },
+        "excess_nats_per_coordinate": {
+          "mean": 1.8109051295548775e-10,
+          "sample_sd": 2.726685906141218e-09,
+          "seeds": 3
+        },
+        "gaussian_nats_per_coordinate": {
+          "mean": 1.4182421366373699,
+          "sample_sd": 0.0010218873424520487,
+          "seeds": 3
+        }
+      },
+      "double_length": {
+        "roundtrip_relative_l2": {
+          "mean": 1.1378188228642709e-07,
+          "sample_sd": 2.265702042182524e-10,
+          "seeds": 3
+        },
+        "independent_roundtrip_relative_l2": {
+          "mean": 1.3033582983249895e-07,
+          "sample_sd": 4.247925155559907e-10,
+          "seeds": 3
+        },
+        "mean_abs_logdet_closure": {
+          "mean": 9.425113868625582e-07,
+          "sample_sd": 3.872088366787795e-09,
+          "seeds": 3
+        },
+        "nats_per_coordinate": {
+          "mean": 1.397714376449585,
+          "sample_sd": 0.001400222627879714,
+          "seeds": 3
+        },
+        "oracle_nats_per_coordinate": {
+          "mean": 1.397714376449585,
+          "sample_sd": 0.001400222627879714,
+          "seeds": 3
+        },
+        "excess_nats_per_coordinate": {
+          "mean": -8.278423132187148e-10,
+          "sample_sd": 2.8371108260213284e-09,
+          "seeds": 3
+        },
+        "gaussian_nats_per_coordinate": {
+          "mean": 1.419681231180827,
+          "sample_sd": 0.0011617089389391762,
+          "seeds": 3
+        }
+      }
+    },
+    "generated_phase_alignment": {
+      "mean": 0.2833253542582194,
+      "sample_sd": 0.0036729119370107156,
+      "seeds": 3
+    },
+    "target_alignment": {
+      "mean": 0.2814294695854187,
+      "sample_sd": 0.00415558597364709,
+      "seeds": 3
+    }
+  }
+]

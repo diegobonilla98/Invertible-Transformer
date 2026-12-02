@@ -1,0 +1,32 @@
+{
+  "features": 6,
+  "tokens": 12,
+  "depth": 3,
+  "batch_size": 96,
+  "train_size": 4096,
+  "test_size": 1024,
+  "steps": 240,
+  "learning_rate": 0.003,
+  "seeds": [
+    113,
+    227,
+    349
+  ],
+  "models": [
+    "gram_fit",
+    "fibre_fit",
+    "feature_only",
+    "coupling_matched",
+    "coupling_wide"
+  ],
+  "tasks": [
+    "score_rotation",
+    "positional_rotation",
+    "relational_recovery",
+    "relational_density",
+    "mixture_density"
+  ],
+  "torch": "2.11.0+cu130",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+}

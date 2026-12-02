@@ -1,0 +1,11 @@
+{
+  "selection_rule": "Pareto with measured conditioning/time and binary tested capacity axes",
+  "sample_scope": "fixed random weights and samples; proof obligations remain independent",
+  "ids": [
+    "positional_fibre",
+    "unbounded_cayley",
+    "adaptive_cayley",
+    "positional_fibre__adaptive_cayley",
+    "feature__unbounded_cayley"
+  ]
+}

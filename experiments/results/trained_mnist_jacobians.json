@@ -1,0 +1,218 @@
+[
+  {
+    "model": "balanced_edge",
+    "study": "stage_d_mnist_v1",
+    "config_seed": 113,
+    "tokens": 49,
+    "features": 16,
+    "test_image_indices": [
+      0,
+      4
+    ],
+    "power_iterations": 12,
+    "initial": [
+      {
+        "forward_operator_norm_lower_bound": 3.9114361558261144,
+        "inverse_operator_norm_lower_bound": 9.354897026686276,
+        "condition_lower_bound": 36.59108246421091
+      },
+      {
+        "forward_operator_norm_lower_bound": 2.5131560850635632,
+        "inverse_operator_norm_lower_bound": 7.992374525372579,
+        "condition_lower_bound": 20.086084672547106
+      }
+    ],
+    "trained": [
+      {
+        "forward_operator_norm_lower_bound": 7.710466060308089,
+        "inverse_operator_norm_lower_bound": 5.020153406190552,
+        "condition_lower_bound": 38.707722455972295
+      },
+      {
+        "forward_operator_norm_lower_bound": 7.739280591909993,
+        "inverse_operator_norm_lower_bound": 5.396036441636694,
+        "condition_lower_bound": 41.76144010599793
+      }
+    ]
+  },
+  {
+    "model": "mixed_torus",
+    "study": "stage_d_mnist_v1",
+    "config_seed": 113,
+    "tokens": 49,
+    "features": 16,
+    "test_image_indices": [
+      0,
+      4
+    ],
+    "power_iterations": 12,
+    "initial": [
+      {
+        "forward_operator_norm_lower_bound": 1.372526665835469,
+        "inverse_operator_norm_lower_bound": 1.3632866984313095,
+        "condition_lower_bound": 1.8711473467757695
+      },
+      {
+        "forward_operator_norm_lower_bound": 1.3782592600539258,
+        "inverse_operator_norm_lower_bound": 1.3443077344151915,
+        "condition_lower_bound": 1.8528045833198512
+      }
+    ],
+    "trained": [
+      {
+        "forward_operator_norm_lower_bound": 33.41285776221653,
+        "inverse_operator_norm_lower_bound": 36.86088586479147,
+        "condition_lower_bound": 1231.6275363895754
+      },
+      {
+        "forward_operator_norm_lower_bound": 58.20376019854846,
+        "inverse_operator_norm_lower_bound": 22.812706078821776,
+        "condition_lower_bound": 1327.7852740917115
+      }
+    ]
+  },
+  {
+    "model": "matched_coupling",
+    "study": "stage_d_mnist_v1",
+    "config_seed": 113,
+    "tokens": 49,
+    "features": 16,
+    "test_image_indices": [
+      0,
+      4
+    ],
+    "power_iterations": 12,
+    "initial": [
+      {
+        "forward_operator_norm_lower_bound": 2.006821852360603,
+        "inverse_operator_norm_lower_bound": 1.9108674552780673,
+        "condition_lower_bound": 3.8347705662167226
+      },
+      {
+        "forward_operator_norm_lower_bound": 1.9039565841121238,
+        "inverse_operator_norm_lower_bound": 1.7916270090068527,
+        "condition_lower_bound": 3.4111800400717085
+      }
+    ],
+    "trained": [
+      {
+        "forward_operator_norm_lower_bound": 12.472592391716885,
+        "inverse_operator_norm_lower_bound": 15.135178084067574,
+        "condition_lower_bound": 188.77490701862138
+      },
+      {
+        "forward_operator_norm_lower_bound": 13.926000427755072,
+        "inverse_operator_norm_lower_bound": 12.706355833154792,
+        "condition_lower_bound": 176.94871676772178
+      }
+    ]
+  },
+  {
+    "model": "projective",
+    "study": "stage_d_mnist_extension_v1",
+    "config_seed": 113,
+    "tokens": 49,
+    "features": 16,
+    "test_image_indices": [
+      0,
+      4
+    ],
+    "power_iterations": 12,
+    "initial": [
+      {
+        "forward_operator_norm_lower_bound": 1.045377531559137,
+        "inverse_operator_norm_lower_bound": 1.0564050385495718,
+        "condition_lower_bound": 1.1043420915255862
+      },
+      {
+        "forward_operator_norm_lower_bound": 1.0476566898263924,
+        "inverse_operator_norm_lower_bound": 1.08054312550353,
+        "condition_lower_bound": 1.1320382340796924
+      }
+    ],
+    "trained": [
+      {
+        "forward_operator_norm_lower_bound": 6.429725511496518,
+        "inverse_operator_norm_lower_bound": 7.546246922428623,
+        "condition_lower_bound": 48.520296353191405
+      },
+      {
+        "forward_operator_norm_lower_bound": 5.969906841692939,
+        "inverse_operator_norm_lower_bound": 7.7445232058483064,
+        "condition_lower_bound": 46.23408207224354
+      }
+    ]
+  },
+  {
+    "model": "spectral_premix",
+    "study": "stage_d_mnist_spectral_v1",
+    "config_seed": 113,
+    "tokens": 49,
+    "features": 16,
+    "test_image_indices": [
+      0,
+      4
+    ],
+    "power_iterations": 12,
+    "initial": [
+      {
+        "forward_operator_norm_lower_bound": 5.407170790388865,
+        "inverse_operator_norm_lower_bound": 1.1275017212919536,
+        "condition_lower_bound": 6.096594373483018
+      },
+      {
+        "forward_operator_norm_lower_bound": 5.2753078475177695,
+        "inverse_operator_norm_lower_bound": 1.1819610731688979,
+        "condition_lower_bound": 6.235208524748411
+      }
+    ],
+    "trained": [
+      {
+        "forward_operator_norm_lower_bound": 37.0518395026679,
+        "inverse_operator_norm_lower_bound": 19.793316061041832,
+        "condition_lower_bound": 733.3787699193008
+      },
+      {
+        "forward_operator_norm_lower_bound": 44.45660648832303,
+        "inverse_operator_norm_lower_bound": 11.064563934688687,
+        "condition_lower_bound": 491.8929648093461
+      }
+    ]
+  },
+  {
+    "model": "spectral_coupling",
+    "study": "stage_d_mnist_spectral_v1",
+    "config_seed": 113,
+    "tokens": 49,
+    "features": 16,
+    "test_image_indices": [
+      0,
+      4
+    ],
+    "power_iterations": 12,
+    "initial": [
+      {
+        "forward_operator_norm_lower_bound": 7.890645521813458,
+        "inverse_operator_norm_lower_bound": 1.8316549923439986,
+        "condition_lower_bound": 14.452940262846438
+      },
+      {
+        "forward_operator_norm_lower_bound": 5.994782513409043,
+        "inverse_operator_norm_lower_bound": 1.7319925385142454,
+        "condition_lower_bound": 10.382918583240137
+      }
+    ],
+    "trained": [
+      {
+        "forward_operator_norm_lower_bound": 9.618761104774698,
+        "inverse_operator_norm_lower_bound": 9.399077193171216,
+        "condition_lower_bound": 90.40747812645024
+      },
+      {
+        "forward_operator_norm_lower_bound": 9.78598308190228,
+        "inverse_operator_norm_lower_bound": 9.99796365381517,
+        "condition_lower_bound": 97.83990316970916
+      }
+    ]
+  }
+]

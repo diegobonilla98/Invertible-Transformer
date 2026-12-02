@@ -1,0 +1,90 @@
+# Independent adversarial review
+
+## Scope and verdict
+
+Reviewed the current positional seed approximation and density arguments, the balanced Cartesian relative-phase transport, content-sorted routing, and the 15 raw runs in the fixed-graph relative-phase experiment. The conventional proofs of E1, E2, the balanced layer's elementary Jacobian, and equal-law oracle survived the audit at their stated scope. The sorted prototype has a genuine length-dependent conditioning obstruction even for fixed parameter scale. The best controlled density result establishes a strong matched phase-geometry inductive bias. Existing records provide insufficient evidence of generally superior Transformer attention, topology recovery on that fixed-graph experiment, or practical approximation efficiency.
+
+## E1 and E2
+
+The bridge from primitive maps to local smooth flows accounts for derivative convergence and incomplete intermediate fields by working on compact trajectory neighborhoods. The central difference in one selected feature annihilates the other-feature velocity terms because the latter are affine in that translated feature. Independent scalar-coordinate translations and \(\mathfrak{sp}(2N)\) on selected column pairs then suffice for the rank-one linear matrix generation. Isolating one cubic term by an anisotropic dilation and iterating the stated one-variable brackets gives polynomial coordinate generators of every degree. Polarization and \(GL^+\) conjugation give all polynomial vector fields. The dilation isotopy for an arbitrary orientation-preserving global diffeomorphism is a compact-open isotopy and is sufficient for the local result. Its endpoint derivative at the origin is positive-determinant and the parametric inverse is smooth by the inverse function theorem. The inverse convergence argument uses a compact neighborhood in addition to the queried compact, which is essential.
+
+The E2 density proof legitimately upgrades local \(C^1\) convergence to total-variation convergence through mass normalization and the overlap identity. The triangular conditional quantile is just an existence argument for ordered smooth approximants and does not impose autoregressive computation on the layer stack. There is no KL convergence assertion. The E1/E2 result requires arbitrary layer-specific positional centers, ability to select any feature pair, and arbitrarily many layers. It therefore applies to the explicitly defined positional seed family at fixed \(N,D\geq2\). It provides no bound on depth, parameter norms, useful neighborhood sizes, or attainable likelihood at the size of the implemented pilots. Generic compact-open diffeomorphism approximation and generic density approximation already have prior art. A prospective contribution is establishing these guarantees for the specific recoverable rank-two seed plus scalar warp. [E1 and E2 derivations](../proofs/derivations/transport_expressivity.md) · [Coupling-flow universality](https://arxiv.org/abs/2006.11469) · [Control-based approximation](https://doi.org/10.1007/s10883-021-09561-2).
+
+## Balanced lift and routing
+
+The balanced two-ended angular lift really has the same output law as the one-sided teacher. Given all radii, input angles under the iid Gaussian are uniform. The relative coordinate acquires the same wrapped-Cauchy law in both maps. The other phase is uniform conditional on the relative phase, and the extra deterministic phase translation in the balanced lift preserves that conditional law. The matchings and feature roll agree and all complex slots in even-length sequences belong to disjoint pairs. This justifies pointwise density equality and also explains why equal densities do not establish pointwise equality of the paired transformations. When the base phase law is nonuniform, the equal-law argument requires new assumptions. A real-arithmetic inverse and full positive Jacobian follow from preserved radii, the Möbius inverse, and triangularity in the local angular and radial coordinates. Holding a fixed matching, the radius-balanced split blocks the large-partner amplification mechanism in the undamped symmetric action. [Balanced proof and envelopes](../proofs/derivations/edge.md).
+
+The smooth sorted-routing proof withstands scrutiny because the implementation multiplies every pairing-dependent descriptor by its route gate before cross-edge attention, and gates its resulting action again. In a neighborhood of a key tie, colliding clusters retain zero scores for their incident pair actions. Those pairs also contribute invariant zero descriptors, so even their changing partner assignments cannot make another active edge's conditioner discontinuous. The fixed rank positions of unaffected pairs are stable in that neighborhood. This is stronger than gating the outgoing action alone, which fails if another edge attends to a discontinuously changed descriptor. Ties in multiple heads are covered head by head. The sorted path drops an odd-length unmatched slot from the descriptor tensor, while the static routes can include its normalized radius. The path's smoothness is a real-arithmetic claim, and reconstruction quantization can still perturb keys and effective gate strengths.
+
+The derivative bound for the readout in the last paragraph of P3 applies to fixed matching. Its length independence does not transfer to the content-sorted setting with an \(O(1/N)\) cutoff. The following explicit stress family establishes this for the actual sorted oracle, even without any learned conditioner.
+
+Let \(N\geq4\), \(\delta=0.25/N\), \(z=i\), \(w>0\) with normalized squared radius \(s^2/(1+s^2)=1/2+1.5\delta\), and all other tokens equal to the real number \(3\). Use one group of two features, fixed oracle strength \(K=1.65\), sorted balanced mode, and no extra right damping. The selected pair occupies the first two ranks and its gate \(g=\psi_\delta(d_{\rm key})^2=1/4\). The other tokens tie at normalized energy \(0.9\) and their edges remain inactive. On the unit radial derivative of \(z\), \(\partial_r d_{\rm key}=-1/2\) at \(r=1\), so \(\partial_r g=-1/\delta\). Here the complex Möbius offset is \(-i t\) with \(t=K g r s/[(1+r^2)\sqrt{1+s^2}]\). The direct derivative of \(r/(1+r^2)\) vanishes at \(1\), so \(\partial_r t\sim-K/(2\sqrt{2}\delta)\). The argument derivative has magnitude asymptotic to \(K/[2\sqrt{2}\delta(1+K^2/128)]\). The two balanced rates both tend to \(1/2\), their derivatives stay bounded, and both endpoint radii tend to one. The norm of the resulting Cartesian Jacobian-vector product divided by \(N\) thus tends to
+
+\[
+\frac{2K}{1+K^2/128}\approx3.231 .
+\]
+
+Background coordinates act as identity in a neighborhood for each \(N\), so the condition number is bounded below by the same growth order. The CPU FP64 JVP norms were \(41.20,79.95,209.18,829.58,3311.20\) at \(N=12,24,64,256,1024\), with reconstruction max absolute errors below \(7\times10^{-14}\) for these unperturbed points. The resulting stress diagnosis concerns full derivatives, even though sampled roundtrips can look excellent. The fixed-cutoff alternative has an activation packing limit. Its stated \([0,1]\) bound applies to normalized unit-interval keys; the learned weighted radial score instead has range width at most the \(\ell_1\) norm of the weight row. [Routing proof and implementation](../proofs/derivations/sorted_routing.md) · [Sorted layer](../src/candidates/edge.py).
+
+The JVP witness is reproducible with the repository's configured Python and this entry point.
+
+~~~python
+import torch
+
+from src.candidates.edge import RelativePhaseOracle
+
+torch.set_num_threads(2)
+for n in (12, 24, 64, 256, 1024):
+    cutoff = 0.25 / n
+    key = 0.5 + 1.5 * cutoff
+    s = (key / (1 - key)) ** 0.5
+    x = torch.zeros(n, 2, dtype=torch.float64)
+    x[2:, 0] = 3
+    x[0, 1] = 1
+    x[1, 0] = s
+    v = torch.zeros_like(x)
+    v[0, 1] = 1
+    model = RelativePhaseOracle(2, strength=1.65, balanced=True, topology="sorted", route_cutoff=0.25).double()
+    y, derivative = torch.autograd.functional.jvp(lambda xx: model(xx)[0], x, v)
+    print(n, float(derivative.norm()), float(derivative.norm() / n),
+          float((model.inverse(y)[0] - x).abs().max()))
+~~~
+
+## Relative-phase experiment interpretation
+
+The raw fixed-graph experiment has three seeds and independent train, test and double-length draws. The model receives the true bipartite phase partner graph and the true one-plane roll in the matched arm. The matched balanced test mean excess NLL was \(0.00031849\) nats per coordinate at length 12, with sample standard deviation \(0.00007738\), and \(0.00033487\) at length 24. The exact no-attention oracle shows that a single scalar strength with the correct known routing and phase geometry represents this entire data-generating density. A learned per-edge global readout is therefore unnecessary for representability on this fixture. Doubling length rebuilds the same hardcoded bipartite rule for the teacher and model, so this measures transfer within the same graph family. [Run configuration](../experiments/results/stage_e_relative_v1/config.json) · [Raw runs](../experiments/results/stage_e_relative_v1/runs.jsonl) · [Experiment code](../experiments/stage_e_relative.py).
+
+The wrong-route and wrong-head results have a structural baseline. Conditional on the radii, two complex phase slots from different true edges are independent uniform. On each wrong matching the candidate factorizes its angular density across its own edges conditional on radii, regardless of contextual conditioning on those radii. All of its wrong edges connect two independent true-edge components at the evaluated even lengths. Its expected log density cannot beat the independent uniform result at any wrong edge by the nonnegativity of KL, and the identity realizes that floor. The Gaussian excess approaches the oracle entropy advantage, \(0.08878988\) nats per coordinate from quadrature. This explains the measured wrong-arm gaps near \(0.0884\). These arms establish necessity of the selected routing *within this layer family*.
+
+The parameter-matched GraphAffine model has 392 parameters to the balanced model's 378, but is a single teacher-graph-aligned affine coupling. Its conditional output law is diagonal Gaussian, so it is intrinsically unable to attain the teacher's conditional wrapped angular law. The best possible diagonal Gaussian conditional with unrestricted functions of the source has excess \(0.02705364\) nats per coordinate from population quadrature. The observed \(0.03175193\) is roughly \(0.0047\) above that lower bound. Much of its contrast to the balanced model is therefore predictable from the geometry of the chosen likelihood family. This comparison supports the matched phase mechanism and cannot by itself isolate an advantage of attention over stronger coupling conditioners.
+
+For the population calculation let \(r,s\) be independent Rayleigh radii for active and source variables from two standard-normal Cartesian coordinates. Given them, the relative phase has wrapped-Cauchy parameter \(\alpha=Krs/[(1+r^2)\sqrt{1+s^2}]\) and its \(j\)-th circular moment is \(\alpha^j\). Therefore the teacher advantage over the Gaussian is \(E[-\log(1-\alpha^2)]/4\) nats per coordinate. Given the source angle \(\theta\) and radius \(s\), the mean of the complex active variable is \(A e^{i\theta}\), with \(A=K sE_r[r^2/(1+r^2)]/\sqrt{1+s^2}\). The second complex moment is \(B e^{2i\theta}\), with \(B=K^2s^2 E_r[(r^2/(1+r^2))^2]/(1+s^2)\); its conditional squared norm still has mean \(2\). The two optimal Cartesian variances are
+
+\[
+\sigma_{x,y}^2=1-A^2/2 \ \pm\ (B-A^2)\cos(2\theta)/2.
+\]
+
+The diagonal Gaussian improvement over the Gaussian is \(-E[\log(\sigma_x^2\sigma_y^2)]/8\) nats per coordinate. The repo's NumPy/SciPy environment gives the quoted quadrature using the following calculation.
+
+~~~python
+import numpy as np
+from scipy.special import roots_laguerre
+
+nodes, weights = roots_laguerre(128)
+r2 = 2 * nodes
+strength = 1.65
+source = np.sqrt(r2 / (1 + r2))
+active = np.sqrt(r2) / (1 + r2)
+alpha = strength * active[:, None] * source[None, :]
+teacher = -(weights[:, None] * weights[None, :] * np.log1p(-alpha ** 2)).sum() / 4
+mean = strength * source * np.dot(weights, r2 / (1 + r2))
+moment = (strength * source) ** 2 * np.dot(weights, (r2 / (1 + r2)) ** 2)
+theta = 2 * np.pi * np.arange(4096) / 4096
+diagonal = (1 - mean[:, None] ** 2 / 2) ** 2 - (moment[:, None] - mean[:, None] ** 2) ** 2 * np.cos(2 * theta)[None, :] ** 2 / 4
+gaussian = -np.dot(weights, np.log(diagonal).mean(axis=-1)) / 8
+print(teacher, gaussian, teacher - gaussian)
+~~~
+
+## Defensible narrative
+
+The strongest supported result is a family of direct, contextual invertible transports with full Euclidean Jacobians and explicit mechanism-dependent limits. In particular, balanced angle redistribution achieves what the symmetric lift's scalar slopes cannot certify, an ambient conditioning bound at fixed matching. Recomputed smooth matching provides a separate content-adaptive primitive, alongside a mathematically real conditioning–activation tension. The fixed-graph teacher demonstrates a controlled benefit of matching phase geometry when the relational structure is supplied in advance. Priority of the specific combinations remains open, and conclusions about topology learning or broad model superiority need separate experiments whose teacher depends on contextual information outside each matched pair and controls with comparably expressive conditional transformers. [Prior work assessment](novelty_assessment.md).

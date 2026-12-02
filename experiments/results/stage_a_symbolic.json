@@ -1,0 +1,10 @@
+{
+  "seed_vector_field": "Matrix([[-a*c*d*m + b*c**2*m, -a*d**2*m + b*c*d*m], [a**2*d*m - a*b*c*m, a*b*d*m - b**2*c*m]])",
+  "seed_vector_field_jacobian": "Matrix([[-c*d*m, c**2*m, -a*d*m + 2*b*c*m, -a*c*m], [-d**2*m, c*d*m, b*d*m, -2*a*d*m + b*c*m], [2*a*d*m - b*c*m, -a*c*m, -a*b*m, a**2*m], [b*d*m, a*d*m - 2*b*c*m, -b**2*m, a*b*m]])",
+  "seed_divergence": "0",
+  "gram_derivative": "Matrix([[0, 0], [0, 0]])",
+  "score_derivative": "Matrix([[0, 0], [0, 0]])",
+  "unbounded_seed_at_rank_one": "Matrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, a**2*m*t], [0, 0, 0, 1]])",
+  "cayley_full_jacobian_determinant": "1",
+  "scalar_squared_radius_derivative": "(alpha*u**2 + 2*alpha*u + 1)/(u + 1)**2"
+}
