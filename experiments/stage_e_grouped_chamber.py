@@ -51,13 +51,13 @@ def projection_error(model, truth):
     return float(cosine.acos() * (180 / math.pi))
 
 
-def build_model(name, truth):
+def build_model(name, truth, attention_kind="positive"):
     model = GroupedChamberTransport(
         CONFIG["features"], group_size=CONFIG["group_size"], inner=CONFIG["inner"], outer=CONFIG["outer"],
         width=CONFIG["width"], heads=CONFIG["heads"], learned_projection=True,
         matching="static" if name == "static_attention" else "sign",
         context="pooled" if name == "known_pooled" else "attention", initial_angle=CONFIG["initial_angle"],
-        context_limit=CONFIG["context_limit"], local_limit=CONFIG["local_limit"],
+        context_limit=CONFIG["context_limit"], local_limit=CONFIG["local_limit"], attention_kind=attention_kind,
     )
     if name.startswith("known_") or name == "static_attention":
         set_probe(model, truth)
@@ -184,9 +184,9 @@ def evaluate_intervention(model, inputs, truth):
     return result
 
 
-def fit(name, task, seed, truth, train, test, longer, do):
+def fit(name, task, seed, truth, train, test, longer, do, attention_kind="positive", query_ablation=False):
     torch.manual_seed(seed)
-    model = build_model(name, truth)
+    model = build_model(name, truth, attention_kind)
     proposal = calibration(model, train["outputs"], name, seed)
     starting_angle = projection_error(model, truth)
     optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=CONFIG["learning_rate"])
@@ -208,11 +208,17 @@ def fit(name, task, seed, truth, train, test, longer, do):
         torch.nn.utils.clip_grad_norm_(model.parameters(), 8)
         optimizer.step()
     elapsed = time.perf_counter() - started
-    return {"model": name, "task": task, "seed": seed, "teacher_key": truth.tolist(), "selection": proposal,
+    result = {"model": name, "task": task, "seed": seed, "teacher_key": truth.tolist(), "selection": proposal,
             "initial_key_error_degrees": starting_angle, "trained_key_error_degrees": projection_error(model, truth),
             "parameters": sum(p.numel() for p in model.parameters()), "training_seconds": elapsed,
             "test": evaluate(model, test), "longer": evaluate(model, longer),
             "intervention": evaluate_intervention(model, *do)}
+    if query_ablation:
+        model.context = "pooled"
+        result["test_mean_query"] = evaluate(model, test)
+        result["longer_mean_query"] = evaluate(model, longer)
+        result["intervention_mean_query"] = evaluate_intervention(model, *do)
+    return result
 
 
 def summarize(rows):
