@@ -33,7 +33,7 @@ class SpectralTransport(nn.Module):
         dc = modes == 0
         nyquist = (tokens % 2 == 0) & (modes == tokens - 1)
         alternating = (1 - 2 * (positions % 2)).to(x.dtype)
-        basis = torch.where(dc, x.new_tensor(1 / math.sqrt(tokens)), basis)
+        basis = torch.where(dc, 1 / math.sqrt(tokens), basis)
         basis = torch.where(nyquist, alternating[:, None] / math.sqrt(tokens), basis)
         if self.mode_rotation is not None:
             mode_count = basis.shape[-1]

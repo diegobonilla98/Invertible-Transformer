@@ -25,7 +25,9 @@ class GroupedMovingFibreSpline(ContextualMovingFibreSpline):
         attended = (query @ moment) / (query @ key_mass)
         if self.mean_query:
             attended = attended.expand_as(key)
-        attended = pad(attended, (0, 0, 0, groups * group_size - tokens))
+        padding = groups * group_size - tokens
+        if padding:
+            attended = pad(attended, (0, 0, 0, padding))
         attended = attended.reshape(*attended.shape[:-2], groups, group_size, self.width).transpose(-4, -3)
         weights = unit[..., None].square() + damped_residual.square()
         mass = weights.sum(dim=-2)[..., None, :, None]
@@ -33,9 +35,11 @@ class GroupedMovingFibreSpline(ContextualMovingFibreSpline):
         return pooled.transpose(-3, -2).flatten(-2)
 
     def _spline_displacement(self, values, offsets, gate, direction):
-        widths, heights, derivatives = offsets.split((self.bins, self.bins, self.bins - 1), dim=-1)
-        x_knots = spline_knots(self.log_widths.to(values) + widths, self.bound, gate=gate)
-        y_knots = spline_knots(self.log_heights.to(values) + heights, self.bound, gate=gate)
+        knots, derivatives = offsets.split((2 * self.bins, self.bins - 1), dim=-1)
+        knot_offsets = knots.unflatten(-1, (2, self.bins)).movedim(-2, 0)
+        base_knots = torch.stack((self.log_widths, self.log_heights)).to(values)
+        base_knots = base_knots.reshape(2, *([1] * (values.ndim - 1)), self.features - 1, self.bins)
+        x_knots, y_knots = spline_knots(base_knots + knot_offsets, self.bound, gate=gate).unbind(0)
         slopes = spline_derivatives(self.log_derivatives.to(values) + derivatives, gate=gate)
         return rational_quadratic_spline(
             values[..., None], x_knots, y_knots, slopes, self.bound, direction, displacement=True
@@ -50,11 +54,12 @@ class GroupedMovingFibreSpline(ContextualMovingFibreSpline):
         group_size = min(self.group_size, tokens)
         groups = (tokens + group_size - 1) // group_size
         padding = groups * group_size - tokens
-        grouped = pad(x, (0, 0, 0, padding)).reshape(*x.shape[:-2], groups, group_size, self.features)
+        padded = pad(x, (0, 0, 0, padding)) if padding else x
+        grouped = padded.reshape(*x.shape[:-2], groups, group_size, self.features)
         projected, logdet, probe, inverse_length, scale, energy, has_probe = self._radial(grouped[..., 0], direction)
-        inverse_square = scale.reciprocal().square()
-        angular_gate = energy / (inverse_square + energy)
         logdet = logdet.sum(dim=-1)
+        if padding or self.features > 1:
+            angular_gate = energy / (scale.reciprocal().square() + energy)
         if padding:
             gain = (self.log_bound * self.shape.to(x).tanh()).expm1()
             logdet = logdet - 0.5 * direction * padding * torch.log1p(gain * angular_gate[..., -1, 0])
@@ -62,7 +67,10 @@ class GroupedMovingFibreSpline(ContextualMovingFibreSpline):
             return projected.flatten(-2)[..., :tokens, None].to(dtype), logdet
         unit = probe * inverse_length
         companions = grouped[..., 1:]
-        column_scale = self._binary_scale(companions.detach().abs().amax(dim=-2).clamp_min(1))
+        column_min, column_max = torch.aminmax(companions.detach(), dim=-2)
+        column_peak = torch.maximum(-column_min, column_max)
+        _, exponent = torch.frexp(column_peak)
+        column_scale = torch.ldexp(torch.ones_like(column_peak), exponent.clamp_min(1) - 1)
         reduced = companions / column_scale[..., None, :]
         coefficient = (probe[..., :, None] * reduced).sum(dim=-2) * inverse_length
         inverse_column_scale = column_scale.reciprocal()
@@ -83,7 +91,7 @@ class GroupedMovingFibreSpline(ContextualMovingFibreSpline):
         denominator = common_scale.reciprocal().square() + scaled_radius_square + scaled_residual_square
         gate = torch.where(active, scaled_radius_square / torch.where(active, denominator, 1), 0)[..., None]
         change, point_logdet = self._spline_displacement(values, offsets, gate, direction)
-        displacement = torch.where(active, change[..., 0], 0)
-        point_logdet = torch.where(active, point_logdet[..., 0], 0).sum(dim=(-2, -1))
+        displacement = change[..., 0]
+        point_logdet = point_logdet[..., 0].sum(dim=(-2, -1))
         mapped = torch.cat((projected[..., None], companions + unit[..., :, None] * displacement[..., None, :]), dim=-1)
         return mapped.flatten(-3, -2)[..., :tokens, :].to(dtype), logdet + point_logdet

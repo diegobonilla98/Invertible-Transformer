@@ -11,6 +11,7 @@ import numpy as np
 import torch
 from PIL import Image
 
+from experiments.captured_flow_update import CapturedFlowUpdate, apply_training_update
 from src.architectures.fit import SequenceFlow
 from src.architectures.hybrid import MixedTorus
 from src.baselines.coupling import AttentionCoupling, IdentityMixer
@@ -147,8 +148,14 @@ def fit(name, seed, train, test, mean, standard, device, model_factory=make_mode
         save_samples=True):
     torch.manual_seed(seed)
     model = model_factory(name).to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=settings["learning_rate"], weight_decay=1e-4)
     random = torch.Generator(device=device).manual_seed(seed + 50055)
+    if settings.get("captured_training"):
+        template_rng = torch.Generator(device=device).manual_seed(seed + 3007)
+        template, _ = preprocess(train[:settings["batch_size"]], template_rng, mean, standard)
+        update = CapturedFlowUpdate(model, template, lr=settings["learning_rate"], weight_decay=1e-4, dimension=784)
+    else:
+        update = None
+        optimizer = torch.optim.AdamW(model.parameters(), lr=settings["learning_rate"], weight_decay=1e-4)
     if device == "cuda":
         torch.cuda.synchronize()
     started = time.perf_counter()
@@ -157,12 +164,11 @@ def fit(name, seed, train, test, mean, standard, device, model_factory=make_mode
     for step in range(settings["steps"]):
         indices = torch.randint(len(train), (settings["batch_size"],), generator=random, device=device)
         x, preprocessing_ld = preprocess(train[indices], random, mean, standard)
-        optimizer.zero_grad(set_to_none=True)
-        z, ld = model(x)
-        loss = -(gaussian_log_density(z) + ld).mean() / 784
-        loss.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 8)
-        optimizer.step()
+        if update is None:
+            optimizer.zero_grad(set_to_none=True)
+            loss = apply_training_update(model, optimizer, x, 784)
+        else:
+            loss = update(x)
         if step % 50 == 49:
             bpd = 8 + (loss.detach() - preprocessing_ld.mean() / 784) / math.log(2)
             losses.append(float(bpd))
@@ -187,6 +193,8 @@ def fit(name, seed, train, test, mean, standard, device, model_factory=make_mode
     }
     if wall_time is not None:
         result["completed_updates"] = step + 1
+    if update is not None:
+        result["cuda_capture_setup_seconds"] = update.setup_seconds
     return result
 
 

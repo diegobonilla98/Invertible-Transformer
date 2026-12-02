@@ -38,7 +38,7 @@ class ContextualMovingFibreSpline(MovingFibreSpline):
         signature = torch.cat((unit[..., None], damped_residual), dim=-1)
         if self.positional:
             indices = torch.arange(unit.shape[-1], dtype=unit.dtype, device=unit.device)
-            phase = indices[..., None] * unit.new_tensor([1.0, 0.07])
+            phase = torch.stack((indices, indices * 0.07), dim=-1)
             position = torch.cat((phase.sin(), phase.cos()), dim=-1).expand(*unit.shape, 4)
             signature = torch.cat((signature, position), dim=-1)
         return signature

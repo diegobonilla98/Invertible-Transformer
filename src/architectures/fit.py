@@ -30,21 +30,28 @@ class FeatureTransport(nn.Module):
     def _feature_bias(self, x):
         return self.bias.to(x)
 
+    def _feature_affine(self, x):
+        return self._feature_scale(x), self._feature_bias(x)
+
+    @staticmethod
+    def _affine_logdet(scale, tokens):
+        return tokens * scale.sum() if scale.ndim == 1 else scale.sum(dim=(-2, -1))
+
     def forward(self, x):
         dtype = x.dtype
         x = x.float() if dtype in (torch.float16, torch.bfloat16) else x
-        scale = self._feature_scale(x)
-        y = (x @ self._rotation(1, x)) * torch.exp(scale) + self._feature_bias(x)
+        scale, bias = self._feature_affine(x)
+        y = (x @ self._rotation(1, x)) * torch.exp(scale) + bias
         y, logdet = self._warp(y, 1)
-        return y.to(dtype), logdet + x.shape[-2] * scale.sum()
+        return y.to(dtype), logdet + self._affine_logdet(scale, x.shape[-2])
 
     def inverse(self, y):
         dtype = y.dtype
         y = y.float() if dtype in (torch.float16, torch.bfloat16) else y
-        scale = self._feature_scale(y)
+        scale, bias = self._feature_affine(y)
         x, logdet = self._warp(y, -1)
-        x = ((x - self._feature_bias(x)) * torch.exp(-scale)) @ self._rotation(-1, x)
-        return x.to(dtype), logdet - y.shape[-2] * scale.sum()
+        x = ((x - bias) * torch.exp(-scale)) @ self._rotation(-1, x)
+        return x.to(dtype), logdet - self._affine_logdet(scale, y.shape[-2])
 
 
 class FlowBlock(nn.Module):
