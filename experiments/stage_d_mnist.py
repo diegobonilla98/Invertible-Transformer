@@ -34,12 +34,12 @@ CONFIG = {
 }
 
 
-def load_images(name, expected_hash):
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path = CACHE / name
+def load_images(name, expected_hash, cache=CACHE, mirror=MIRROR):
+    cache.mkdir(parents=True, exist_ok=True)
+    path = cache / name
     content = path.read_bytes() if path.exists() else None
     if content is None or hashlib.md5(content).hexdigest() != expected_hash:
-        with urllib.request.urlopen(MIRROR + name, timeout=40) as response:
+        with urllib.request.urlopen(mirror + name, timeout=40) as response:
             content = response.read()
         if hashlib.md5(content).hexdigest() != expected_hash:
             raise RuntimeError(f"MNIST checksum mismatch for {name}")

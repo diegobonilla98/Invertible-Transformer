@@ -1,0 +1,7 @@
+# Fashion-MNIST confirmation protocol
+
+This specification was set after the MNIST exploration and before any Fashion-MNIST training or test run. The independent dataset tests whether rank-25 Fourier-conjugated angular attention remains comparable to attention coupling, and whether learning a shared orientation inside the rank-25 chart span helps.
+
+Use the official 60,000 training and 10,000 test images from the source repository and verify both image-archive checksums. The only moments used in preprocessing come from 2,048 training examples. The three fixed designs use 500 updates, 64 images per batch, four blocks and seeds 113, 227 and 349. Keep the four-by-four raster patching, Gaussian base, logit chart, uniform 8-bit dequantization, optimizer and temperature unchanged from MNIST. [Official data and checksums](https://github.com/zalandoresearch/fashion-mnist#get-the-data)
+
+The arms are original matched attention coupling, fixed rank-25 Fourier conjugation with width 20, and learned orientation rank-25 conjugation with width 16. The new width compensates for the learned modal matrix. The primary metric is the exact-density uniform-dequantization upper bound on bits per dimension across the complete test split. Report seed-level means and standard deviations, reconstruction in both directions, sample grids, parameter counts and training time. Use no test-driven configuration changes in this confirmation. Findings can motivate later experiments with their own recorded conditions.

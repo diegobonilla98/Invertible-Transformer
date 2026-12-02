@@ -7,7 +7,7 @@ from src.candidates.torus import TorusAttention
 
 
 class SpectralTransport(nn.Module):
-    def __init__(self, features, rank=4, limit=1.0):
+    def __init__(self, features, rank=4, limit=1.0, learned_modes=False):
         super().__init__()
         if features < 1 or rank < 1:
             raise ValueError("features and rank must be positive")
@@ -19,6 +19,7 @@ class SpectralTransport(nn.Module):
         initial = torch.full((rank, features), 0.25)
         initial[0].fill_(0.4)
         self.log_scale = nn.Parameter(initial)
+        self.mode_rotation = nn.Parameter(torch.zeros(rank, rank)) if learned_modes else None
 
     def _basis(self, x):
         if x.ndim < 2 or x.shape[-2] < 1 or x.shape[-1] != self.features:
@@ -33,7 +34,14 @@ class SpectralTransport(nn.Module):
         nyquist = (tokens % 2 == 0) & (modes == tokens - 1)
         alternating = (1 - 2 * (positions % 2)).to(x.dtype)
         basis = torch.where(dc, x.new_tensor(1 / math.sqrt(tokens)), basis)
-        return torch.where(nyquist, alternating[:, None] / math.sqrt(tokens), basis)
+        basis = torch.where(nyquist, alternating[:, None] / math.sqrt(tokens), basis)
+        if self.mode_rotation is not None:
+            mode_count = basis.shape[-1]
+            raw = self.mode_rotation[:mode_count, :mode_count].to(x)
+            skew = (raw - raw.mT) / math.sqrt(mode_count)
+            identity = torch.eye(mode_count, device=x.device, dtype=x.dtype)
+            basis = basis @ torch.linalg.solve_ex(identity - skew, identity + skew).result
+        return basis
 
     def _bounded_log_scale(self, basis):
         return self.limit * self.log_scale[:basis.shape[-1]].to(basis).tanh()
@@ -59,9 +67,10 @@ class SpectralTransport(nn.Module):
 
 
 class SpectralTorus(nn.Module):
-    def __init__(self, features, rank=4, width=8, kernel="linear", positional=True, heads=2, conjugate=True):
+    def __init__(self, features, rank=4, width=8, kernel="linear", positional=True, heads=2,
+                 conjugate=True, learned_modes=False):
         super().__init__()
-        self.chart = SpectralTransport(features, rank)
+        self.chart = SpectralTransport(features, rank, learned_modes=learned_modes)
         self.mixer = TorusAttention(features, heads=heads, width=width, kernel=kernel,
                                     positional=positional, elliptic=True)
         self.conjugate = conjugate
