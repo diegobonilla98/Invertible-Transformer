@@ -7,6 +7,30 @@ from torch.nn import functional as F
 from src.candidates.routing import sorted_routing
 
 
+def butterfly_schedule(tokens):
+    if not isinstance(tokens, int) or tokens < 1:
+        raise ValueError("tokens must be a positive integer")
+    levels = tuple(range((tokens - 1).bit_length()))
+    if tokens & (tokens - 1):
+        return levels + levels[-2::-1]
+    return levels
+
+
+def butterfly_order(positions, level):
+    tokens = positions.numel()
+    if level >= (tokens - 1).bit_length():
+        return positions
+    stride = 1 << level
+    full_blocks, remainder = divmod(tokens, 2 * stride)
+    overlap = max(remainder - stride, 0)
+    edges = positions[:full_blocks * stride + overlap]
+    left = (edges // stride) * (2 * stride) + edges % stride
+    paired = torch.stack((left, left + stride), dim=-1).flatten()
+    unmatched_start = full_blocks * (2 * stride) + overlap
+    unmatched_count = remainder - 2 * overlap
+    return torch.cat((paired, positions[unmatched_start:unmatched_start + unmatched_count]))
+
+
 class _EdgeAction(nn.Module):
     def __init__(
         self,
@@ -19,12 +43,15 @@ class _EdgeAction(nn.Module):
         balanced,
         damp_partner,
         route_cutoff,
+        butterfly_level=0,
     ):
         super().__init__()
         if features < 2 or heads < 1 or features % (2 * heads):
             raise ValueError("features must be divisible by twice the positive head count")
-        if topology not in ("adjacent", "bipartite", "sorted"):
-            raise ValueError("topology must be adjacent, bipartite, or sorted")
+        if topology not in ("adjacent", "bipartite", "sorted", "butterfly"):
+            raise ValueError("topology must be adjacent, bipartite, sorted, or butterfly")
+        if not isinstance(butterfly_level, int) or butterfly_level < 0:
+            raise ValueError("butterfly_level must be a nonnegative integer")
         if balanced and not relative:
             raise ValueError("balanced phase updates require the relative mode")
         self.features = features
@@ -32,6 +59,7 @@ class _EdgeAction(nn.Module):
         self.channels = features // (2 * heads)
         self.shift = shift
         self.topology = topology
+        self.butterfly_level = butterfly_level
         self.partner_feature_shift = partner_feature_shift
         self.relative = relative
         self.balanced = balanced
@@ -78,6 +106,8 @@ class _EdgeAction(nn.Module):
         offsets = self.shift + torch.arange(self.heads, device=x.device)[:, None]
         if self.topology == "adjacent":
             order = positions
+        elif self.topology == "butterfly":
+            order = butterfly_order(positions, self.butterfly_level)
         else:
             pairs = tokens // 2
             order = torch.stack((positions[:pairs] + (tokens + 1) // 2, positions[:pairs]), dim=-1).flatten()
@@ -192,9 +222,11 @@ class EdgeAttention(_EdgeAction):
         balanced=False,
         route_cutoff=0.25,
         exclude_self=False,
+        butterfly_level=0,
     ):
         super().__init__(
-            features, heads, shift, topology, partner_feature_shift, relative, balanced, damp_partner, route_cutoff
+            features, heads, shift, topology, partner_feature_shift, relative, balanced, damp_partner, route_cutoff,
+            butterfly_level,
         )
         if width < 1:
             raise ValueError("width must be positive")
