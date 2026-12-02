@@ -97,15 +97,82 @@ class _SingularValueMap(torch.autograd.Function):
         return grad_x, grad_a, None
 
 
+class _GramSpectralMap(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, x, a, inverse):
+        scale = x.abs().amax(dim=(-2, -1), keepdim=True).clamp_min(1)
+        reduced = x / scale
+        eigenvalues, vectors = torch.linalg.eigh(reduced.mT @ reduced)
+        singular = eigenvalues.clamp_min(0).sqrt() * scale[..., 0]
+        if inverse:
+            singular = _inverse_singular(singular, a)
+        _, delta, ratio, gram_differences = _spectral_terms(singular, a)
+        residual_scale = (a - 1) * (1 - delta) / (1 + ratio)
+        if inverse:
+            residual_scale = -residual_scale / ratio
+        coordinates = x @ vectors
+        output = x + (coordinates * residual_scale[..., None, :]) @ vectors.mT
+        shape_factor = x.shape[-2] - x.shape[-1] - 1
+        logdet = gram_differences.log().triu().sum(dim=(-2, -1)) + shape_factor * ratio.log().sum(dim=-1)
+        ctx.inverse = inverse
+        ctx.shape_factor = shape_factor
+        ctx.set_materialize_grads(False)
+        ctx.save_for_backward(vectors, coordinates, a, delta, ratio, gram_differences, residual_scale)
+        return output, -logdet if inverse else logdet
+
+    @staticmethod
+    @once_differentiable
+    def backward(ctx, grad_output, grad_logdet):
+        vectors, coordinates, a, delta, ratio, gram_differences, residual_scale = ctx.saved_tensors
+        diagonal = gram_differences.diagonal(dim1=-2, dim2=-1)
+        pair_delta = delta[..., :, None] * delta[..., None, :]
+        grad_x = None
+        grad_a = torch.zeros_like(a)
+        if grad_output is not None:
+            projected = grad_output @ vectors
+            product = coordinates.mT @ projected
+            symmetric = 0.5 * (product + product.mT)
+            loewner = (a - 1) * pair_delta / (ratio[..., :, None] + ratio[..., None, :])
+            parameter_derivative = (1 - delta) / (2 * ratio)
+            if ctx.inverse:
+                ratio_product = ratio[..., :, None] * ratio[..., None, :]
+                loewner = -loewner / (ratio_product * gram_differences)
+                parameter_derivative = -(1 - delta) / (2 * ratio * diagonal)
+            gram_gradient = coordinates @ (2 * loewner * symmetric)
+            grad_x = grad_output + (projected * residual_scale[..., None, :] + gram_gradient) @ vectors.mT
+            grad_a = grad_a + (product.diagonal(dim1=-2, dim2=-1) * parameter_derivative).sum()
+        if grad_logdet is not None:
+            ratio_inverse_square = ratio.square().reciprocal()
+            gram_gradient = (delta[..., None, :] / gram_differences).sum(dim=-1) + delta / diagonal
+            delta_gradient = (1 - a) * (gram_gradient + 0.5 * ctx.shape_factor * ratio_inverse_square)
+            eigenvalue_gradient = -delta.square() * delta_gradient
+            parameter_logdet = ((1 - pair_delta) / gram_differences).triu().sum(dim=(-2, -1))
+            parameter_logdet = parameter_logdet + 0.5 * ctx.shape_factor * (
+                (1 - delta) * ratio_inverse_square
+            ).sum(dim=-1)
+            if ctx.inverse:
+                parameter_path = delta * (1 - delta).square() * delta_gradient / diagonal
+                parameter_logdet = -parameter_logdet - parameter_path.sum(dim=-1)
+                eigenvalue_gradient = -eigenvalue_gradient / diagonal
+            weighted = 2 * grad_logdet[..., None] * eigenvalue_gradient
+            logdet_gradient = (coordinates * weighted[..., None, :]) @ vectors.mT
+            grad_x = logdet_gradient if grad_x is None else grad_x + logdet_gradient
+            grad_a = grad_a + (grad_logdet * parameter_logdet).sum()
+        return grad_x, grad_a, None
+
+
 class SingularValueTransport(nn.Module):
-    def __init__(self, initial_a=1.3, log_bound=0.9):
+    def __init__(self, initial_a=1.3, log_bound=0.9, backend="svd"):
         super().__init__()
         if not math.isfinite(initial_a) or initial_a <= 0 or not math.isfinite(log_bound) or log_bound <= 0:
             raise ValueError("the initial scale and log bound must be positive finite scalars")
         log_shape = math.log(initial_a) / log_bound
         if abs(log_shape) >= 1:
             raise ValueError("the initial scale must lie strictly inside the configured bound")
+        if backend not in ("svd", "gram"):
+            raise ValueError("choose the svd or gram spectral backend")
         self.log_bound = log_bound
+        self.backend = backend
         self.shape = nn.Parameter(torch.tensor(math.atanh(log_shape)))
 
     def _transform(self, inputs, inverse):
@@ -117,7 +184,8 @@ class SingularValueTransport(nn.Module):
         if transpose:
             x = x.mT
         a = (self.log_bound * self.shape.to(x).tanh()).exp()
-        y, logdet = _SingularValueMap.apply(x, a, inverse)
+        operation = _SingularValueMap if self.backend == "svd" else _GramSpectralMap
+        y, logdet = operation.apply(x, a, inverse)
         return (y.mT if transpose else y).to(dtype), logdet
 
     def forward(self, x):

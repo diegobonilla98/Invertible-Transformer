@@ -1,6 +1,7 @@
 import torch
 from torch import nn
 
+from src.architectures.scalar_warp import rational_warp
 from src.candidates.seed import GramCayley
 
 
@@ -21,24 +22,7 @@ class FeatureTransport(nn.Module):
 
     def _warp(self, x, direction):
         a = torch.exp(0.9 * torch.tanh(self.shape.to(x)))
-        if direction == 1:
-            u = x.square()
-            fraction = 1 - (1 + u).reciprocal()
-            y = x * torch.sqrt(1 + (a - 1) * fraction)
-        else:
-            v = x.square()
-            limited = v.clamp_max(1)
-            bias = 1 - limited
-            small = 2 / (torch.sqrt(bias.square() + 4 * a * limited) + bias)
-            reciprocal = v.clamp_min(1).reciprocal()
-            bias = reciprocal - 1
-            large = (torch.sqrt(bias.square() + 4 * a * reciprocal) - bias) / (2 * a)
-            y = x * torch.sqrt(torch.where(v <= 1, small, large))
-            u = y.square()
-            fraction = 1 - (1 + u).reciprocal()
-        jacobian = 0.5 * torch.log1p((a - 1) * fraction)
-        jacobian = jacobian + torch.log1p((a - 1) * fraction / (1 + a * u))
-        return y, direction * jacobian.sum(dim=(-2, -1))
+        return rational_warp(x, a, direction)
 
     def forward(self, x):
         dtype = x.dtype
@@ -58,9 +42,9 @@ class FeatureTransport(nn.Module):
 
 
 class FlowBlock(nn.Module):
-    def __init__(self, features, mixer):
+    def __init__(self, features, mixer, feature_factory=FeatureTransport):
         super().__init__()
-        self.features = FeatureTransport(features)
+        self.features = feature_factory(features)
         self.mixer = mixer
 
     def forward(self, x):
@@ -75,9 +59,9 @@ class FlowBlock(nn.Module):
 
 
 class SequenceFlow(nn.Module):
-    def __init__(self, features, mixer_factory, depth):
+    def __init__(self, features, mixer_factory, depth, feature_factory=FeatureTransport):
         super().__init__()
-        self.layers = nn.ModuleList(FlowBlock(features, mixer_factory()) for _ in range(depth))
+        self.layers = nn.ModuleList(FlowBlock(features, mixer_factory(), feature_factory) for _ in range(depth))
 
     def forward(self, x):
         logdet = x.new_zeros(x.shape[:-2])

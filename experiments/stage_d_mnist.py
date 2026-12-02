@@ -92,8 +92,8 @@ def make_model(name):
 
 
 @torch.no_grad()
-def measure(model, test, mean, standard, device):
-    random = torch.Generator(device=device).manual_seed(CONFIG["dequantization_seed"])
+def measure(model, test, mean, standard, device, split="official_test", settings=CONFIG):
+    random = torch.Generator(device=device).manual_seed(settings["dequantization_seed"])
     bpd_total = 0.0
     bpd_squared = 0.0
     logdet_error = 0.0
@@ -116,7 +116,7 @@ def measure(model, test, mean, standard, device):
     return {
         "uniform_dequantization_upper_bound_bpd": avg,
         "image_standard_error_bpd": math.sqrt(max(0, bpd_squared / len(test) - avg**2) / len(test)),
-        "official_test_images": len(test),
+        f"{split}_images": len(test),
         "max_test_batch_forward_inverse_relative": forward_error,
         "max_test_batch_inverse_forward_relative": inverse_error,
         "max_per_image_logdet_closure": logdet_error,
@@ -143,17 +143,18 @@ def sample_preview(model, mean, standard, device, model_name, seed, plot_folder=
 
 
 def fit(name, seed, train, test, mean, standard, device, model_factory=make_model,
-        results_folder=OUTPUT, plot_folder=None):
+        results_folder=OUTPUT, plot_folder=None, evaluation_split="official_test", settings=CONFIG,
+        save_samples=True):
     torch.manual_seed(seed)
     model = model_factory(name).to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=CONFIG["learning_rate"], weight_decay=1e-4)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=settings["learning_rate"], weight_decay=1e-4)
     random = torch.Generator(device=device).manual_seed(seed + 50055)
     if device == "cuda":
         torch.cuda.synchronize()
     started = time.perf_counter()
     losses = []
-    for step in range(CONFIG["steps"]):
-        indices = torch.randint(len(train), (CONFIG["batch_size"],), generator=random, device=device)
+    for step in range(settings["steps"]):
+        indices = torch.randint(len(train), (settings["batch_size"],), generator=random, device=device)
         x, preprocessing_ld = preprocess(train[indices], random, mean, standard)
         optimizer.zero_grad(set_to_none=True)
         z, ld = model(x)
@@ -167,11 +168,12 @@ def fit(name, seed, train, test, mean, standard, device, model_factory=make_mode
     if device == "cuda":
         torch.cuda.synchronize()
     elapsed = time.perf_counter() - started
-    measurement = measure(model, test, mean, standard, device)
-    sample_preview(model, mean, standard, device, name, seed, plot_folder)
+    measurement = measure(model, test, mean, standard, device, evaluation_split, settings)
+    if save_samples:
+        sample_preview(model, mean, standard, device, name, seed, plot_folder)
     checkpoint = results_folder / f"{name}_{seed}.pt"
     torch.save({"model": model.state_dict(), "logit_mean": mean.cpu(), "logit_std": standard.cpu(),
-                "config": CONFIG, "seed": seed, "name": name}, checkpoint)
+                "config": settings, "seed": seed, "name": name}, checkpoint)
     return {
         "model": name, "seed": seed, "training_seconds": elapsed,
         "parameters": sum(parameter.numel() for parameter in model.parameters()),
