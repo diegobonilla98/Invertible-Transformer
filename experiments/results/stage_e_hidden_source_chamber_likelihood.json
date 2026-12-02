@@ -1,0 +1,707 @@
+{
+  "config": {
+    "device": "cpu",
+    "dtype": "float64",
+    "threads": 2,
+    "seeds": [
+      251,
+      523,
+      919
+    ],
+    "features": 4,
+    "train_tokens": 16,
+    "transfer_tokens": 64,
+    "train_examples": 16384,
+    "test_examples": 12288,
+    "minimum_hidden_component": 0.17,
+    "sign_collar": 0.22,
+    "source_sensitivity": 0.48,
+    "rate_limit": 0.65,
+    "lbfgs_iteration_limit": 36,
+    "lbfgs_evaluation_limit": 55,
+    "gradient_steps": 520,
+    "gradient_batch_size": 160,
+    "gradient_learning_rate": 0.023
+  },
+  "torch": "2.11.0+cu130",
+  "rows": [
+    {
+      "seed": 251,
+      "teacher_axis": [
+        -0.5043229909488112,
+        -0.1722091602441449,
+        0.6391338518345203,
+        0.5545360631804043
+      ],
+      "teacher_source_direction": [
+        -0.36987900050300354,
+        -0.8802008701029523,
+        0.19778721650042524,
+        -0.22207244368880746
+      ],
+      "teacher_rates": [
+        0.379091014258501,
+        -0.29436485884211505
+      ],
+      "moment_axis_error_degrees": 4.130981147468944,
+      "moment_initial_source_error_degrees": 0.7237244689950468,
+      "moment_axis_spectrum": [
+        0.0007689308718670158,
+        0.05197076499228012,
+        0.05633464007660129,
+        0.061132341630269676
+      ],
+      "moment_source_spectrum": [
+        0.7002363248438898,
+        0.01580456292737309
+      ],
+      "moment_seconds": 0.0059997000062139705,
+      "teacher": {
+        "16": {
+          "teacher_mean_log_likelihood_nats_per_sample": -85.41299962309238,
+          "teacher_gain_over_base": {
+            "mean_nats_per_sample": 0.7412677833917053,
+            "standard_error_nats_per_sample": 0.015506725279585054
+          },
+          "closed_density_max_error": 4.263256414560601e-14
+        },
+        "64": {
+          "teacher_mean_log_likelihood_nats_per_sample": -342.0380022525339,
+          "teacher_gain_over_base": {
+            "mean_nats_per_sample": 3.33865107657206,
+            "standard_error_nats_per_sample": 0.0407494520502675
+          },
+          "closed_density_max_error": 1.7053025658242404e-13
+        }
+      },
+      "methods": {
+        "moment_full": {
+          "axis": [
+            0.559750529594501,
+            0.1445566051340902,
+            -0.6297070928799647,
+            -0.5188947000186512
+          ],
+          "source_direction": [
+            -0.3661429282084303,
+            -0.8832184435729787,
+            0.197939698821543,
+            -0.2160657600961295
+          ],
+          "rates": [
+            0.3667536700753343,
+            -0.2827713400583124
+          ],
+          "axis_error_degrees": 4.130981147468944,
+          "source_direction_error_degrees": 0.4407225334236683,
+          "aligned_rates": [
+            0.3667536700753343,
+            -0.2827713400583124
+          ],
+          "aligned_rate_errors": [
+            0.012337344183166676,
+            0.011593518783802659
+          ],
+          "both_rate_signs_correct_up_to_common_reversal": true,
+          "scalar_rate_evaluations": 97,
+          "lbfgs_evaluations": 5,
+          "fit_seconds": 2.280719800000952,
+          "16": {
+            "mean_log_likelihood_nats_per_sample": -85.49624796754631,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 0.08324834445390389,
+              "standard_error_nats_per_sample": 0.004639988720230196
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 0.6580194389378015,
+              "standard_error_nats_per_sample": 0.014773819910540009
+            },
+            "pair_recall": 0.9435628255208334,
+            "source_response_rmse_up_to_common_reversal": 0.004837859780308832
+          },
+          "64": {
+            "mean_log_likelihood_nats_per_sample": -342.40221924936515,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 0.36421699683135494,
+              "standard_error_nats_per_sample": 0.01059990241683248
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 2.9744340797407047,
+              "standard_error_nats_per_sample": 0.03773615899385675
+            },
+            "pair_recall": 0.9436798095703125,
+            "source_response_rmse_up_to_common_reversal": 0.0050355679589712266
+          }
+        },
+        "moment_pooled": {
+          "axis": [
+            0.559750529594501,
+            0.1445566051340902,
+            -0.6297070928799647,
+            -0.5188947000186512
+          ],
+          "source_direction": [
+            -0.33999960661705825,
+            -0.8939286114734101,
+            0.2075295173911803,
+            -0.20548334360928242
+          ],
+          "rates": [
+            0.04530607341534872,
+            0.04530607341534872
+          ],
+          "axis_error_degrees": 4.130981147468944,
+          "source_direction_error_degrees": 2.182897989443122,
+          "aligned_rates": [
+            0.04530607341534872,
+            0.04530607341534872
+          ],
+          "aligned_rate_errors": [
+            0.3337849408431523,
+            0.33967093225746375
+          ],
+          "both_rate_signs_correct_up_to_common_reversal": false,
+          "scalar_rate_evaluations": 51,
+          "lbfgs_evaluations": 9,
+          "fit_seconds": 0.04674930000328459,
+          "16": {
+            "mean_log_likelihood_nats_per_sample": -86.14531066686997,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 0.7323110437775888,
+              "standard_error_nats_per_sample": 0.015196992472280006
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 0.008956739614116475,
+              "standard_error_nats_per_sample": 0.002782837447645051
+            },
+            "pair_recall": 0.9435628255208334,
+            "source_response_rmse_up_to_common_reversal": 0.02414970225541677
+          },
+          "64": {
+            "mean_log_likelihood_nats_per_sample": -345.3379635410126,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 3.299961288478665,
+              "standard_error_nats_per_sample": 0.04005949972755402
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 0.03868978809339487,
+              "standard_error_nats_per_sample": 0.00599343309674006
+            },
+            "pair_recall": 0.9436798095703125,
+            "source_response_rmse_up_to_common_reversal": 0.02491084816224101
+          }
+        },
+        "joint_gradient_full": {
+          "axis": [
+            -0.4943874366954234,
+            -0.16939653739770738,
+            0.6279717058519855,
+            0.5766605693167718
+          ],
+          "source_direction": [
+            0.3919608470766099,
+            0.8774458940368065,
+            -0.17684833267513972,
+            0.21255602703042506
+          ],
+          "rates": [
+            -0.370404469753766,
+            0.29247214653879494
+          ],
+          "axis_error_degrees": 1.5382147144721672,
+          "source_direction_error_degrees": 1.8337194542725999,
+          "aligned_rates": [
+            0.370404469753766,
+            -0.29247214653879494
+          ],
+          "aligned_rate_errors": [
+            0.008686544504734994,
+            0.0018927123033201099
+          ],
+          "both_rate_signs_correct_up_to_common_reversal": true,
+          "initial_axis_error_degrees": 72.60424352280671,
+          "initial_source_direction_error_degrees": 28.92364673374441,
+          "fit_seconds": 1.140576300000248,
+          "16": {
+            "mean_log_likelihood_nats_per_sample": -85.42786378887065,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 0.014864165778281044,
+              "standard_error_nats_per_sample": 0.0020167489792172278
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 0.7264036176134242,
+              "standard_error_nats_per_sample": 0.01529054058490603
+            },
+            "pair_recall": 0.9781901041666666,
+            "source_response_rmse_up_to_common_reversal": 0.02130461762942667
+          },
+          "64": {
+            "mean_log_likelihood_nats_per_sample": -342.1109886986938,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 0.072986446159944,
+              "standard_error_nats_per_sample": 0.003888708837213456
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 3.265664630412116,
+              "standard_error_nats_per_sample": 0.040141398111075546
+            },
+            "pair_recall": 0.9791056315104166,
+            "source_response_rmse_up_to_common_reversal": 0.021060257091500906
+          }
+        }
+      }
+    },
+    {
+      "seed": 523,
+      "teacher_axis": [
+        -0.6936271872013027,
+        -0.1965180835069635,
+        -0.24901709058468566,
+        0.6467244054670409
+      ],
+      "teacher_source_direction": [
+        -0.351793231528461,
+        0.44274971587477097,
+        0.6587671246743234,
+        -0.4962258425272675
+      ],
+      "teacher_rates": [
+        0.3526660726672953,
+        -0.3015734377272691
+      ],
+      "moment_axis_error_degrees": 4.586115530424077,
+      "moment_initial_source_error_degrees": 3.642285419857488,
+      "moment_axis_spectrum": [
+        0.0011513359519360823,
+        0.051698422127499546,
+        0.053454082569263095,
+        0.05853920192709414
+      ],
+      "moment_source_spectrum": [
+        0.6857007650392185,
+        0.018405858301317517
+      ],
+      "moment_seconds": 0.0059408000015537255,
+      "teacher": {
+        "16": {
+          "teacher_mean_log_likelihood_nats_per_sample": -85.35240052938288,
+          "teacher_gain_over_base": {
+            "mean_nats_per_sample": 0.7421670779610308,
+            "standard_error_nats_per_sample": 0.01570346715272224
+          },
+          "closed_density_max_error": 4.263256414560601e-14
+        },
+        "64": {
+          "teacher_mean_log_likelihood_nats_per_sample": -342.1616405589648,
+          "teacher_gain_over_base": {
+            "mean_nats_per_sample": 3.1784047016029446,
+            "standard_error_nats_per_sample": 0.03796534064705751
+          },
+          "closed_density_max_error": 1.7053025658242404e-13
+        }
+      },
+      "methods": {
+        "moment_full": {
+          "axis": [
+            0.6556184687379253,
+            0.25095194583548563,
+            0.2173187409751043,
+            -0.678203589751718
+          ],
+          "source_direction": [
+            -0.35236084911667565,
+            0.4405152265074578,
+            0.6574865749809826,
+            -0.4994993202644377
+          ],
+          "rates": [
+            0.3346971419126787,
+            -0.2870084873397007
+          ],
+          "axis_error_degrees": 4.586115530424077,
+          "source_direction_error_degrees": 0.24085105714639926,
+          "aligned_rates": [
+            0.3346971419126787,
+            -0.2870084873397007
+          ],
+          "aligned_rate_errors": [
+            0.01796893075461664,
+            0.014564950387568387
+          ],
+          "both_rate_signs_correct_up_to_common_reversal": true,
+          "scalar_rate_evaluations": 96,
+          "lbfgs_evaluations": 5,
+          "fit_seconds": 0.04011700000410201,
+          "16": {
+            "mean_log_likelihood_nats_per_sample": -85.44293967349904,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 0.09053914411616033,
+              "standard_error_nats_per_sample": 0.005391378584783319
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 0.6516279338448704,
+              "standard_error_nats_per_sample": 0.01473158177808985
+            },
+            "pair_recall": 0.9373372395833334,
+            "source_response_rmse_up_to_common_reversal": 0.0025739312843124224
+          },
+          "64": {
+            "mean_log_likelihood_nats_per_sample": -342.5365795072328,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 0.37493894826793756,
+              "standard_error_nats_per_sample": 0.010440024471682843
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 2.8034657533350065,
+              "standard_error_nats_per_sample": 0.035022170557356264
+            },
+            "pair_recall": 0.9383595784505209,
+            "source_response_rmse_up_to_common_reversal": 0.0027433025068623043
+          }
+        },
+        "moment_pooled": {
+          "axis": [
+            0.6556184687379253,
+            0.25095194583548563,
+            0.2173187409751043,
+            -0.678203589751718
+          ],
+          "source_direction": [
+            -0.19803440476044984,
+            0.3736501299853765,
+            0.7191255725561848,
+            -0.5513858592572217
+          ],
+          "rates": [
+            0.02621845413656182,
+            0.02621845413656182
+          ],
+          "axis_error_degrees": 4.586115530424077,
+          "source_direction_error_degrees": 10.750475300002922,
+          "aligned_rates": [
+            0.02621845413656182,
+            0.02621845413656182
+          ],
+          "aligned_rate_errors": [
+            0.3264476185307335,
+            0.3277918918638309
+          ],
+          "both_rate_signs_correct_up_to_common_reversal": false,
+          "scalar_rate_evaluations": 49,
+          "lbfgs_evaluations": 16,
+          "fit_seconds": 0.04044969999813475,
+          "16": {
+            "mean_log_likelihood_nats_per_sample": -86.0907152652967,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 0.7383147359138248,
+              "standard_error_nats_per_sample": 0.015610920247425018
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 0.0038523420472058507,
+              "standard_error_nats_per_sample": 0.00162611489270673
+            },
+            "pair_recall": 0.9373372395833334,
+            "source_response_rmse_up_to_common_reversal": 0.11847289370184952
+          },
+          "64": {
+            "mean_log_likelihood_nats_per_sample": -345.3279674957643,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 3.1663269367994715,
+              "standard_error_nats_per_sample": 0.037691167892359
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 0.01207776480347201,
+              "standard_error_nats_per_sample": 0.0033670537309882583
+            },
+            "pair_recall": 0.9383595784505209,
+            "source_response_rmse_up_to_common_reversal": 0.12673142192208162
+          }
+        },
+        "joint_gradient_full": {
+          "axis": [
+            0.6896361007856602,
+            0.21400003734306752,
+            0.24076580324729474,
+            -0.6485660031924287
+          ],
+          "source_direction": [
+            0.3892698413457628,
+            -0.4352577412164908,
+            -0.6457275011147484,
+            0.491991548335808
+          ],
+          "rates": [
+            -0.34873579288959217,
+            0.30029485958593316
+          ],
+          "axis_error_degrees": 1.1358959868559517,
+          "source_direction_error_degrees": 2.3265286456887377,
+          "aligned_rates": [
+            0.34873579288959217,
+            -0.30029485958593316
+          ],
+          "aligned_rate_errors": [
+            0.003930279777703161,
+            0.0012785781413359176
+          ],
+          "both_rate_signs_correct_up_to_common_reversal": true,
+          "initial_axis_error_degrees": 68.4323388134823,
+          "initial_source_direction_error_degrees": 72.53149614495345,
+          "fit_seconds": 1.1843135000017355,
+          "16": {
+            "mean_log_likelihood_nats_per_sample": -85.36158986472446,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 0.009189335341581194,
+              "standard_error_nats_per_sample": 0.0015154465185602465
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 0.7329777426194495,
+              "standard_error_nats_per_sample": 0.015504898802854297
+            },
+            "pair_recall": 0.9844156901041666,
+            "source_response_rmse_up_to_common_reversal": 0.025098817133225135
+          },
+          "64": {
+            "mean_log_likelihood_nats_per_sample": -342.20127134258087,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 0.039630783616056896,
+              "standard_error_nats_per_sample": 0.002884661470385574
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 3.138773917986887,
+              "standard_error_nats_per_sample": 0.037668604094248825
+            },
+            "pair_recall": 0.9844767252604166,
+            "source_response_rmse_up_to_common_reversal": 0.02718541614596629
+          }
+        }
+      }
+    },
+    {
+      "seed": 919,
+      "teacher_axis": [
+        -0.40222205302499586,
+        0.5506127509486626,
+        -0.20774263285479774,
+        0.7013458612180302
+      ],
+      "teacher_source_direction": [
+        0.33567723008336925,
+        -0.6629612229289663,
+        0.2082820738747533,
+        0.6359416575429842
+      ],
+      "teacher_rates": [
+        0.3648526796747967,
+        -0.25686705453949565
+      ],
+      "moment_axis_error_degrees": 3.0160624006400445,
+      "moment_initial_source_error_degrees": 2.320433945723286,
+      "moment_axis_spectrum": [
+        0.0013258205567359793,
+        0.04149618819821347,
+        0.05433518769059591,
+        0.06061072488115531
+      ],
+      "moment_source_spectrum": [
+        0.68206126972055,
+        0.027241983532576557
+      ],
+      "moment_seconds": 0.007818500002031215,
+      "teacher": {
+        "16": {
+          "teacher_mean_log_likelihood_nats_per_sample": -85.442819172886,
+          "teacher_gain_over_base": {
+            "mean_nats_per_sample": 0.6918609572212561,
+            "standard_error_nats_per_sample": 0.015099624332026685
+          },
+          "closed_density_max_error": 4.263256414560601e-14
+        },
+        "64": {
+          "teacher_mean_log_likelihood_nats_per_sample": -341.9973195553612,
+          "teacher_gain_over_base": {
+            "mean_nats_per_sample": 2.9688113336573743,
+            "standard_error_nats_per_sample": 0.03644887272162632
+          },
+          "closed_density_max_error": 1.7053025658242404e-13
+        }
+      },
+      "methods": {
+        "moment_full": {
+          "axis": [
+            -0.4336263696158154,
+            0.5636958650871043,
+            -0.22613248415467455,
+            0.6656419779938346
+          ],
+          "source_direction": [
+            0.33160150233216096,
+            -0.6681035861266812,
+            0.20212242273548653,
+            0.6346846209600949
+          ],
+          "rates": [
+            0.3576821282443366,
+            -0.25129436041826575
+          ],
+          "axis_error_degrees": 3.0160624006400445,
+          "source_direction_error_degrees": 0.5206590382852152,
+          "aligned_rates": [
+            0.3576821282443366,
+            -0.25129436041826575
+          ],
+          "aligned_rate_errors": [
+            0.0071705514304600815,
+            0.005572694121229904
+          ],
+          "both_rate_signs_correct_up_to_common_reversal": true,
+          "scalar_rate_evaluations": 97,
+          "lbfgs_evaluations": 5,
+          "fit_seconds": 0.055288999996264465,
+          "16": {
+            "mean_log_likelihood_nats_per_sample": -85.48847933795217,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 0.04566016506615597,
+              "standard_error_nats_per_sample": 0.0036084712908766837
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 0.6462007921551002,
+              "standard_error_nats_per_sample": 0.01466417651445762
+            },
+            "pair_recall": 0.9583740234375,
+            "source_response_rmse_up_to_common_reversal": 0.005653486837257963
+          },
+          "64": {
+            "mean_log_likelihood_nats_per_sample": -342.1936231950884,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 0.1963036397272031,
+              "standard_error_nats_per_sample": 0.007391586458973411
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 2.772507693930171,
+              "standard_error_nats_per_sample": 0.03509892523727754
+            },
+            "pair_recall": 0.95867919921875,
+            "source_response_rmse_up_to_common_reversal": 0.005982215323020513
+          }
+        },
+        "moment_pooled": {
+          "axis": [
+            -0.4336263696158154,
+            0.5636958650871043,
+            -0.22613248415467455,
+            0.6656419779938346
+          ],
+          "source_direction": [
+            0.2976578585466579,
+            -0.6743377740865694,
+            0.2519484429464558,
+            0.6270489197680238
+          ],
+          "rates": [
+            0.056376564020950856,
+            0.056376564020950856
+          ],
+          "axis_error_degrees": 3.0160624006400445,
+          "source_direction_error_degrees": 3.4194532930260495,
+          "aligned_rates": [
+            0.056376564020950856,
+            0.056376564020950856
+          ],
+          "aligned_rate_errors": [
+            0.3084761156538458,
+            0.3132436185604465
+          ],
+          "both_rate_signs_correct_up_to_common_reversal": false,
+          "scalar_rate_evaluations": 49,
+          "lbfgs_evaluations": 12,
+          "fit_seconds": 0.06372649999684654,
+          "16": {
+            "mean_log_likelihood_nats_per_sample": -86.11750088581978,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 0.6746817129337949,
+              "standard_error_nats_per_sample": 0.01454255212842984
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 0.0171792442874612,
+              "standard_error_nats_per_sample": 0.003449954894517943
+            },
+            "pair_recall": 0.9583740234375,
+            "source_response_rmse_up_to_common_reversal": 0.03926652767305717
+          },
+          "64": {
+            "mean_log_likelihood_nats_per_sample": -344.89045447614427,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 2.8931349207831,
+              "standard_error_nats_per_sample": 0.035472804431549224
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 0.07567641287427407,
+              "standard_error_nats_per_sample": 0.007323465014603906
+            },
+            "pair_recall": 0.95867919921875,
+            "source_response_rmse_up_to_common_reversal": 0.039432832662258756
+          }
+        },
+        "joint_gradient_full": {
+          "axis": [
+            -0.4094047865663052,
+            0.5564891771953857,
+            -0.20475058084772896,
+            0.6933864117817125
+          ],
+          "source_direction": [
+            -0.3547199863036798,
+            0.6857787138590679,
+            -0.2192184912492167,
+            -0.5965103016955675
+          ],
+          "rates": [
+            -0.38403107069916775,
+            0.2456020735706447
+          ],
+          "axis_error_degrees": 0.7211791995557694,
+          "source_direction_error_degrees": 2.8979698043848727,
+          "aligned_rates": [
+            0.38403107069916775,
+            -0.2456020735706447
+          ],
+          "aligned_rate_errors": [
+            0.019178391024371078,
+            0.011264980968850952
+          ],
+          "both_rate_signs_correct_up_to_common_reversal": true,
+          "initial_axis_error_degrees": 26.944073919366485,
+          "initial_source_direction_error_degrees": 67.8158360980926,
+          "fit_seconds": 1.3327018999989377,
+          "16": {
+            "mean_log_likelihood_nats_per_sample": -85.44843089533003,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 0.005611722444048758,
+              "standard_error_nats_per_sample": 0.0010614535543937572
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 0.6862492347772075,
+              "standard_error_nats_per_sample": 0.015200925151849332
+            },
+            "pair_recall": 0.99053955078125,
+            "source_response_rmse_up_to_common_reversal": 0.029748020369481164
+          },
+          "64": {
+            "mean_log_likelihood_nats_per_sample": -342.03108937799146,
+            "teacher_minus_model": {
+              "mean_nats_per_sample": 0.033769822630297576,
+              "standard_error_nats_per_sample": 0.002435897823892871
+            },
+            "model_gain_over_base": {
+              "mean_nats_per_sample": 2.9350415110270767,
+              "standard_error_nats_per_sample": 0.03656763954782485
+            },
+            "pair_recall": 0.9894765218098959,
+            "source_response_rmse_up_to_common_reversal": 0.031918560740855494
+          }
+        }
+      }
+    }
+  ]
+}

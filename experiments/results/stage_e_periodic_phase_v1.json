@@ -1,0 +1,355 @@
+{
+  "config": {
+    "seeds": [
+      887,
+      907,
+      911
+    ],
+    "features": 3,
+    "train_tokens": 16,
+    "transfer_tokens": 64,
+    "train_examples": 8192,
+    "held_examples": 4096,
+    "batch": 96,
+    "steps": 400,
+    "learning_rate": 0.012,
+    "context_limit": 0.85,
+    "teacher_amplitude": 0.75,
+    "base_scales": [
+      0.39,
+      1.85
+    ],
+    "score_center": 0.43,
+    "score_gain": 7.0,
+    "attention_heads": 2,
+    "attention_width": 5
+  },
+  "torch": "2.11.0+cu130",
+  "numpy": "1.26.4",
+  "rows": [
+    {
+      "seed": 887,
+      "model": "first_only",
+      "parameters": 252,
+      "training_seconds": 1.9168912000022829,
+      "heldout": {
+        "16": {
+          "teacher_gap_nats_per_plane": 0.24680426427898078,
+          "teacher_gap_standard_error": 0.002187757722836518,
+          "frozen_first_only_floor_nats_per_plane": 0.24625527696451413,
+          "teacher_gain_nats_per_plane": 0.2467382019913713,
+          "fit_gain_nats_per_plane": -6.606228760948815e-05,
+          "regime_gain_nats_per_plane": [
+            -7.590798984728216e-05,
+            -5.6435273108506565e-05
+          ],
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "logdet_closure_max": 2.1532177925109863e-06
+        },
+        "64": {
+          "teacher_gap_nats_per_plane": 0.2496760650739046,
+          "teacher_gap_standard_error": 0.0011201494914882416,
+          "frozen_first_only_floor_nats_per_plane": 0.2499268568563853,
+          "teacher_gain_nats_per_plane": 0.2495346821040646,
+          "fit_gain_nats_per_plane": -0.0001413829698400093,
+          "regime_gain_nats_per_plane": [
+            -7.012678049222539e-05,
+            -0.00021562296771481912
+          ],
+          "independent_inverse_forward_max": 4.76837158203125e-07,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "logdet_closure_max": 3.635883331298828e-06
+        }
+      }
+    },
+    {
+      "seed": 887,
+      "model": "mixed",
+      "parameters": 252,
+      "training_seconds": 1.8505060999959824,
+      "heldout": {
+        "16": {
+          "teacher_gap_nats_per_plane": 0.015741537606813353,
+          "teacher_gap_standard_error": 0.000562142172220056,
+          "frozen_first_only_floor_nats_per_plane": 0.24625527696451413,
+          "teacher_gain_nats_per_plane": 0.2467382019913713,
+          "fit_gain_nats_per_plane": 0.23099666438455796,
+          "regime_gain_nats_per_plane": [
+            0.21487149835192434,
+            0.2467636664203296
+          ],
+          "independent_inverse_forward_max": 6.109476089477539e-07,
+          "forward_inverse_max": 4.172325134277344e-07,
+          "logdet_closure_max": 3.0994415283203125e-06
+        },
+        "64": {
+          "teacher_gap_nats_per_plane": 0.015642562847285067,
+          "teacher_gap_standard_error": 0.0002816807181799889,
+          "frozen_first_only_floor_nats_per_plane": 0.2499268568563853,
+          "teacher_gain_nats_per_plane": 0.2495346821040646,
+          "fit_gain_nats_per_plane": 0.23389211925677955,
+          "regime_gain_nats_per_plane": [
+            0.21858034290052486,
+            0.24984506670671588
+          ],
+          "independent_inverse_forward_max": 4.76837158203125e-07,
+          "forward_inverse_max": 5.960464477539062e-07,
+          "logdet_closure_max": 9.5367431640625e-06
+        }
+      }
+    },
+    {
+      "seed": 887,
+      "model": "static_mixed",
+      "parameters": 12,
+      "training_seconds": 1.3248317000034149,
+      "heldout": {
+        "16": {
+          "teacher_gap_nats_per_plane": 0.24698691828025582,
+          "teacher_gap_standard_error": 0.002195590931379444,
+          "frozen_first_only_floor_nats_per_plane": 0.24625527696451413,
+          "teacher_gain_nats_per_plane": 0.2467382019913713,
+          "fit_gain_nats_per_plane": -0.0002487162888845281,
+          "regime_gain_nats_per_plane": [
+            0.0036332097419905533,
+            -0.0040444189506527745
+          ],
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 1.8924474716186523e-06
+        },
+        "64": {
+          "teacher_gap_nats_per_plane": 0.24965293583545128,
+          "teacher_gap_standard_error": 0.0011349930295794632,
+          "frozen_first_only_floor_nats_per_plane": 0.2499268568563853,
+          "teacher_gain_nats_per_plane": 0.2495346821040646,
+          "fit_gain_nats_per_plane": -0.00011825373138663053,
+          "regime_gain_nats_per_plane": [
+            0.0036971397571669714,
+            -0.0040934144447849485
+          ],
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "logdet_closure_max": 4.112720489501953e-06
+        }
+      }
+    },
+    {
+      "seed": 907,
+      "model": "first_only",
+      "parameters": 252,
+      "training_seconds": 1.8236670999976923,
+      "heldout": {
+        "16": {
+          "teacher_gap_nats_per_plane": 0.24614786057180876,
+          "teacher_gap_standard_error": 0.002160642527063031,
+          "frozen_first_only_floor_nats_per_plane": 0.24520118412065958,
+          "teacher_gain_nats_per_plane": 0.24594855159659446,
+          "fit_gain_nats_per_plane": -0.00019930897521428884,
+          "regime_gain_nats_per_plane": [
+            -9.750241215846181e-05,
+            -0.0003014142372326268
+          ],
+          "independent_inverse_forward_max": 1.1920928955078125e-07,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "logdet_closure_max": 1.7657876014709473e-06
+        },
+        "64": {
+          "teacher_gap_nats_per_plane": 0.24853390621132468,
+          "teacher_gap_standard_error": 0.0011210083209204117,
+          "frozen_first_only_floor_nats_per_plane": 0.24954100734464255,
+          "teacher_gain_nats_per_plane": 0.24818011588324385,
+          "fit_gain_nats_per_plane": -0.0003537903280808053,
+          "regime_gain_nats_per_plane": [
+            -0.000447142353663591,
+            -0.00026052942209351266
+          ],
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "logdet_closure_max": 5.185604095458984e-06
+        }
+      }
+    },
+    {
+      "seed": 907,
+      "model": "mixed",
+      "parameters": 252,
+      "training_seconds": 1.8358903000043938,
+      "heldout": {
+        "16": {
+          "teacher_gap_nats_per_plane": 0.019827815987162233,
+          "teacher_gap_standard_error": 0.0006250596122280668,
+          "frozen_first_only_floor_nats_per_plane": 0.24520118412065958,
+          "teacher_gain_nats_per_plane": 0.24594855159659446,
+          "fit_gain_nats_per_plane": 0.2261207356094322,
+          "regime_gain_nats_per_plane": [
+            0.21074213352697338,
+            0.24154445828479804
+          ],
+          "independent_inverse_forward_max": 5.364418029785156e-07,
+          "forward_inverse_max": 4.76837158203125e-07,
+          "logdet_closure_max": 2.86102294921875e-06
+        },
+        "64": {
+          "teacher_gap_nats_per_plane": 0.01927623957613387,
+          "teacher_gap_standard_error": 0.0003155659569028608,
+          "frozen_first_only_floor_nats_per_plane": 0.24954100734464255,
+          "teacher_gain_nats_per_plane": 0.24818011588324385,
+          "fit_gain_nats_per_plane": 0.22890387630710998,
+          "regime_gain_nats_per_plane": [
+            0.2123577832991245,
+            0.2454338189070838
+          ],
+          "independent_inverse_forward_max": 4.76837158203125e-07,
+          "forward_inverse_max": 4.76837158203125e-07,
+          "logdet_closure_max": 1.1444091796875e-05
+        }
+      }
+    },
+    {
+      "seed": 907,
+      "model": "static_mixed",
+      "parameters": 12,
+      "training_seconds": 1.3062595999945188,
+      "heldout": {
+        "16": {
+          "teacher_gap_nats_per_plane": 0.24612692678908485,
+          "teacher_gap_standard_error": 0.0021452842063961167,
+          "frozen_first_only_floor_nats_per_plane": 0.24520118412065958,
+          "teacher_gain_nats_per_plane": 0.24594855159659446,
+          "fit_gain_nats_per_plane": -0.00017837519249042089,
+          "regime_gain_nats_per_plane": [
+            -0.024423043287557306,
+            0.02413742640309989
+          ],
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "forward_inverse_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 2.0563602447509766e-06
+        },
+        "64": {
+          "teacher_gap_nats_per_plane": 0.24819054710565533,
+          "teacher_gap_standard_error": 0.0010893439432156649,
+          "frozen_first_only_floor_nats_per_plane": 0.24954100734464255,
+          "teacher_gain_nats_per_plane": 0.24818011588324385,
+          "fit_gain_nats_per_plane": -1.0431222411474202e-05,
+          "regime_gain_nats_per_plane": [
+            -0.02441482254657503,
+            0.024370139319590863
+          ],
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "forward_inverse_max": 4.76837158203125e-07,
+          "logdet_closure_max": 3.814697265625e-06
+        }
+      }
+    },
+    {
+      "seed": 911,
+      "model": "first_only",
+      "parameters": 252,
+      "training_seconds": 1.8135366999995313,
+      "heldout": {
+        "16": {
+          "teacher_gap_nats_per_plane": 0.24629591207292972,
+          "teacher_gap_standard_error": 0.0022158789238031834,
+          "frozen_first_only_floor_nats_per_plane": 0.24514020628416747,
+          "teacher_gain_nats_per_plane": 0.24593851153065194,
+          "fit_gain_nats_per_plane": -0.00035740054227773044,
+          "regime_gain_nats_per_plane": [
+            -0.00015297397762026319,
+            -0.0005618271069351977
+          ],
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "forward_inverse_max": 4.76837158203125e-07,
+          "logdet_closure_max": 2.5853514671325684e-06
+        },
+        "64": {
+          "teacher_gap_nats_per_plane": 0.24890822370646581,
+          "teacher_gap_standard_error": 0.0011561439673421232,
+          "frozen_first_only_floor_nats_per_plane": 0.24899608970678064,
+          "teacher_gain_nats_per_plane": 0.2485111862239585,
+          "fit_gain_nats_per_plane": -0.00039703748250730087,
+          "regime_gain_nats_per_plane": [
+            -0.00029195263081672703,
+            -0.0005093402836069241
+          ],
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "logdet_closure_max": 4.891306161880493e-06
+        }
+      }
+    },
+    {
+      "seed": 911,
+      "model": "mixed",
+      "parameters": 252,
+      "training_seconds": 1.8301468999998178,
+      "heldout": {
+        "16": {
+          "teacher_gap_nats_per_plane": 0.020618128403572897,
+          "teacher_gap_standard_error": 0.0006560647147668918,
+          "frozen_first_only_floor_nats_per_plane": 0.24514020628416747,
+          "teacher_gain_nats_per_plane": 0.24593851153065194,
+          "fit_gain_nats_per_plane": 0.22532038312707905,
+          "regime_gain_nats_per_plane": [
+            0.2110311742135309,
+            0.23960959204062723
+          ],
+          "independent_inverse_forward_max": 4.76837158203125e-07,
+          "forward_inverse_max": 4.6938657760620117e-07,
+          "logdet_closure_max": 3.814697265625e-06
+        },
+        "64": {
+          "teacher_gap_nats_per_plane": 0.020256195525067557,
+          "teacher_gap_standard_error": 0.0003285745123574629,
+          "frozen_first_only_floor_nats_per_plane": 0.24899608970678064,
+          "teacher_gain_nats_per_plane": 0.2485111862239585,
+          "fit_gain_nats_per_plane": 0.22825499069889094,
+          "regime_gain_nats_per_plane": [
+            0.2143243734678459,
+            0.24314245840641183
+          ],
+          "independent_inverse_forward_max": 7.152557373046875e-07,
+          "forward_inverse_max": 4.76837158203125e-07,
+          "logdet_closure_max": 1.1444091796875e-05
+        }
+      }
+    },
+    {
+      "seed": 911,
+      "model": "static_mixed",
+      "parameters": 12,
+      "training_seconds": 1.3082713000039803,
+      "heldout": {
+        "16": {
+          "teacher_gap_nats_per_plane": 0.24620612850461873,
+          "teacher_gap_standard_error": 0.002218471853151618,
+          "frozen_first_only_floor_nats_per_plane": 0.24514020628416747,
+          "teacher_gain_nats_per_plane": 0.24593851153065194,
+          "fit_gain_nats_per_plane": -0.00026761697396674816,
+          "regime_gain_nats_per_plane": [
+            0.002082823974869067,
+            -0.0026180579228025636
+          ],
+          "independent_inverse_forward_max": 1.1920928955078125e-07,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "logdet_closure_max": 1.862645149230957e-06
+        },
+        "64": {
+          "teacher_gap_nats_per_plane": 0.24875247056383246,
+          "teacher_gap_standard_error": 0.001164026295306137,
+          "frozen_first_only_floor_nats_per_plane": 0.24899608970678064,
+          "teacher_gain_nats_per_plane": 0.2485111862239585,
+          "fit_gain_nats_per_plane": -0.0002412843398739521,
+          "regime_gain_nats_per_plane": [
+            0.0020264765126959297,
+            -0.0026648105843375225
+          ],
+          "independent_inverse_forward_max": 2.384185791015625e-07,
+          "forward_inverse_max": 2.384185791015625e-07,
+          "logdet_closure_max": 4.0084123611450195e-06
+        }
+      }
+    }
+  ]
+}

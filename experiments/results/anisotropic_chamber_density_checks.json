@@ -1,0 +1,136 @@
+{
+  "settings": {
+    "device": "cpu",
+    "dtype": "float64",
+    "threads": 2,
+    "count": 24576,
+    "lengths": [
+      16,
+      32
+    ],
+    "train_moment_seed": 104037,
+    "held_out_seed": 201341,
+    "boundary_seed": 95709
+  },
+  "feature_dimension": 4,
+  "angular_amplitude": 0.38,
+  "sign_collar": 0.22,
+  "source_sensitivity": 0.48,
+  "reference_checks": {
+    "errors": {
+      "independent_forward_state": 2.895002891982902e-17,
+      "independent_inverse_state": 9.318302591404506e-17,
+      "independent_gaussian_ellipse_log_prob": 7.105427357601002e-15,
+      "sign_symmetry_error": 0.0,
+      "forward_logdet_error": 1.8735013540549517e-16,
+      "inverse_logdet_error": 1.8735013540549517e-16,
+      "inverse_jacobian_product_error": 1.3343592519067796e-16,
+      "inverse_forward_relative": 9.857560455958776e-18,
+      "forward_inverse_independent_relative": 4.422118870740655e-16,
+      "logdet_closure": 0.0
+    },
+    "fp64_condition_at_audited_input": 1.8750654012088606,
+    "near_sign_seam": [
+      {
+        "distance": 0.01,
+        "left_motion": 4.0137810799823415e-06,
+        "right_motion": 2.9244009404840106e-06
+      },
+      {
+        "distance": 0.001,
+        "left_motion": 4.019261920395554e-10,
+        "right_motion": 2.928394143802653e-10
+      },
+      {
+        "distance": 0.0001,
+        "left_motion": 4.0226081225595584e-14,
+        "right_motion": 2.931795911677717e-14
+      }
+    ],
+    "untouched_first_block_receiver_shift_under_second_block_source_swap": 0.18405902587877007
+  },
+  "population_monte_carlo": {
+    "16": {
+      "examples_fit_moments": 24576,
+      "held_out_examples": 24576,
+      "axis_angle_error_degrees": 1.1464118312055303,
+      "recoverable_pair_accuracy": 0.9840799967447916,
+      "moment_eigenvalues": [
+        0.0008133214766283391,
+        0.09337126743285187,
+        0.09665026219171104,
+        0.10225880656022723
+      ],
+      "predicted_nonzero_moment_eigenvalue": 0.09592249698924891,
+      "relative_moment_discrepancy": 0.04474535508137722,
+      "source_score_mean": 0.005171686224956542,
+      "source_score_abs_mean": 0.7144046530022452,
+      "both_collars_one_fraction": 0.1939697265625,
+      "population_expectation_base_KL_analytic": {
+        "mean_nats_per_sample": 1.6805479476686598,
+        "standard_error_nats_per_sample": 0.01136900298238779
+      },
+      "observed_log_likelihood_difference_vs_base": {
+        "mean_nats_per_sample": 1.6701743835424878,
+        "standard_error_nats_per_sample": 0.018553069861537486
+      },
+      "valid_population_lower_bound_common_angular_offset": {
+        "mean_nats_per_sample": 0.7860828370649126,
+        "standard_error_nats_per_sample": 0.006844878830060329
+      },
+      "valid_population_lower_bound_collar_scaled_offset": {
+        "mean_nats_per_sample": 0.3473980018211537,
+        "standard_error_nats_per_sample": 0.005713940611672891
+      },
+      "observed_log_likelihood_difference_vs_moment_axis": {
+        "mean_nats_per_sample": 0.021334604781655723,
+        "standard_error_nats_per_sample": 0.001599006052616979
+      },
+      "observed_log_likelihood_difference_vs_coordinate_axis": {
+        "mean_nats_per_sample": 2.6659015919366205,
+        "standard_error_nats_per_sample": 0.024660546173646873
+      }
+    },
+    "32": {
+      "examples_fit_moments": 24576,
+      "held_out_examples": 24576,
+      "axis_angle_error_degrees": 0.9761088523780306,
+      "recoverable_pair_accuracy": 0.9863688151041666,
+      "moment_eigenvalues": [
+        0.0006727828179924942,
+        0.09500208910156407,
+        0.09625279968331371,
+        0.09706749663705748
+      ],
+      "predicted_nonzero_moment_eigenvalue": 0.09716278718815989,
+      "relative_moment_discrepancy": 0.020011214318948208,
+      "source_score_mean": -0.004901442252706767,
+      "source_score_abs_mean": 0.7232188830432347,
+      "both_collars_one_fraction": 0.19431559244791666,
+      "population_expectation_base_KL_analytic": {
+        "mean_nats_per_sample": 3.4194499600392967,
+        "standard_error_nats_per_sample": 0.018335052146672953
+      },
+      "observed_log_likelihood_difference_vs_base": {
+        "mean_nats_per_sample": 3.4337008886638927,
+        "standard_error_nats_per_sample": 0.02811798025556954
+      },
+      "valid_population_lower_bound_common_angular_offset": {
+        "mean_nats_per_sample": 1.5817215529085213,
+        "standard_error_nats_per_sample": 0.01046066407352484
+      },
+      "valid_population_lower_bound_collar_scaled_offset": {
+        "mean_nats_per_sample": 0.6879912771326437,
+        "standard_error_nats_per_sample": 0.008059460863066272
+      },
+      "observed_log_likelihood_difference_vs_moment_axis": {
+        "mean_nats_per_sample": 0.035605206485881814,
+        "standard_error_nats_per_sample": 0.0020512839025707075
+      },
+      "observed_log_likelihood_difference_vs_coordinate_axis": {
+        "mean_nats_per_sample": 5.387624154775314,
+        "standard_error_nats_per_sample": 0.03759438368660463
+      }
+    }
+  }
+}

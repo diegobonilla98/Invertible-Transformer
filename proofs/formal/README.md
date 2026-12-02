@@ -32,7 +32,7 @@ lean proofs/formal/SharedSummary.lean
 lean proofs/formal/GuardedFibre.lean
 ~~~
 
-[ConflictMatching.lean](ConflictMatching.lean) checks that two distinct local winners under an asymmetric score comparison cannot share an endpoint, and that two frozen pair actions on disjoint supports commute pointwise. Lean 4.3.0 compiled both. The disjointness theorem has no axioms. The function equality uses the standard Lean classical and quotient axioms reported by the file. The validity of the smooth gates, their invariance and the ambient determinant use the separate conventional proof. [Local competition derivation](../derivations/localized_chamber_transport.md)
+[ConflictMatching.lean](ConflictMatching.lean) checks that two distinct local winners under an asymmetric score comparison cannot share an endpoint, and that two frozen pair actions on disjoint supports commute pointwise. It also checks the two-threshold route used by the noncompact quadrant chart. Assume each priority class is disjoint and every eligible high-priority edge blocks adjacent low-priority edges. Two active edges cannot then share a vertex. Lean 4.3.0 compiled all three statements. Both disjointness theorems have no axioms. The function equality uses the standard Lean classical and quotient axioms reported by the file. The smooth gates, their invariance and the ambient determinant use conventional proofs. [Local competition](../derivations/localized_chamber_transport.md) · [Quadrant chart](../derivations/noncompact_quadrant_route.md)
 
 ~~~powershell
 lean proofs/formal/ConflictMatching.lean

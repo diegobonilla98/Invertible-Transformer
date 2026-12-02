@@ -1,0 +1,23 @@
+{
+  "full_query": {
+    "seeds": 3,
+    "parameters": 9696,
+    "mean_development_bpd": 3.7180081431070966,
+    "sd_development_bpd": 0.01339902440330099,
+    "mean_training_seconds": 15.011557066665167
+  },
+  "mean_query": {
+    "seeds": 3,
+    "parameters": 9696,
+    "mean_development_bpd": 3.721214466518826,
+    "sd_development_bpd": 0.0034052331368356298,
+    "mean_training_seconds": 15.007353199999974
+  },
+  "static_chart": {
+    "seeds": 3,
+    "parameters": 3584,
+    "mean_development_bpd": 3.722861422220866,
+    "sd_development_bpd": 0.018719108542459152,
+    "mean_training_seconds": 15.007751233330055
+  }
+}

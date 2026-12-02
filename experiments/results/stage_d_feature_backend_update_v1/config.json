@@ -1,0 +1,62 @@
+{
+  "patch_size": 4,
+  "depth": 4,
+  "batch_size": 64,
+  "steps": 500,
+  "learning_rate": 0.0025,
+  "seeds": [
+    711,
+    727,
+    751
+  ],
+  "models": [
+    "dense_native",
+    "dense_fused",
+    "direct_native",
+    "direct_fused"
+  ],
+  "normalization_seed": 35100,
+  "dequantization_seed": 111007,
+  "split_seed": 109743,
+  "development_count": 6000,
+  "bins": 8,
+  "bound": 3.0,
+  "spectral_rank": 25,
+  "spectral_width": 20,
+  "singular_backend": "gram",
+  "position_basis": "centralized row/column and second-order spatial polynomials",
+  "reference_tokens": 49,
+  "captured_training": true,
+  "alternate_model_order": true,
+  "pair_inner": [
+    1.55,
+    1.55,
+    1.05
+  ],
+  "pair_outer": [
+    2.6,
+    2.6,
+    2.35
+  ],
+  "pair_width": 10,
+  "hybrid_pair_width": 5,
+  "pair_positional": true,
+  "pair_lattice_size": 7,
+  "pair_bins": 6,
+  "pair_max_deviation": 0.8,
+  "spline_backend": "fused RQS knots and fused quadratic pair chart",
+  "two_torus_blocks": [
+    0,
+    3
+  ],
+  "two_torus_pair_width": 8,
+  "reference_fourier_basis": true,
+  "opt_in_feature_evaluator": "labels ending in fused",
+  "dataset": "Fashion-MNIST official training split only",
+  "training_count": 54000,
+  "split_sha256": "a4196de09cc90a674455896808933e4fd859a7c9b75b0991f79f578cc91f35eb",
+  "train_archive_md5": "8d4fb7e6c68d591d4c3dfef9ec88bf0d",
+  "torch": "2.11.0+cu130",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+}

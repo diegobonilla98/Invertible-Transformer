@@ -27,6 +27,31 @@ theorem winners_disjoint (score : Edge V → S) (outranks : S → S → Prop)
       have reverse : outranks (score f) (score e) := win_f e different ⟨x, fx, ex⟩
       exact strict (score e) (score f) forward reverse
 
+def ThresholdActive (high eligible blocks : Edge V → Prop) (e : Edge V) : Prop :=
+  eligible e ∧ (¬ high e → ∀ f, Conflict e f → high f → ¬ blocks f)
+
+theorem threshold_routes_disjoint (high eligible blocks : Edge V → Prop) [DecidablePred high]
+    (eligible_blocks : ∀ e, eligible e → blocks e)
+    (high_separate : ∀ e f, e ≠ f → high e → high f → ¬ Conflict e f)
+    (low_separate : ∀ e f, e ≠ f → ¬ high e → ¬ high f → ¬ Conflict e f)
+    (e f : Edge V) (different : e ≠ f)
+    (active_e : ThresholdActive high eligible blocks e) (active_f : ThresholdActive high eligible blocks f) :
+    ¬ Conflict e f := by
+  intro common
+  cases (inferInstance : Decidable (high e)) with
+  | isTrue high_e =>
+    cases (inferInstance : Decidable (high f)) with
+    | isTrue high_f => exact high_separate e f different high_e high_f common
+    | isFalse high_f =>
+      have swapped : Conflict f e := by
+        cases common with
+        | intro i shared => exact ⟨i, shared.2, shared.1⟩
+      exact active_f.2 high_f e swapped high_e (eligible_blocks e active_e.1)
+  | isFalse high_e =>
+    cases (inferInstance : Decidable (high f)) with
+    | isTrue high_f => exact active_e.2 high_e f common high_f (eligible_blocks f active_f.1)
+    | isFalse high_f => exact low_separate e f different high_e high_f common
+
 variable [DecidableEq V]
 
 def update (e : Edge V) (action : W × W → W × W) (x : V → W) (i : V) : W :=
@@ -66,6 +91,7 @@ theorem disjoint_updates_commute (e f : Edge V) (a b : W × W → W × W) (x : V
     · rw [update_outside f b x i in_f, update_outside f b (update e a x) i in_f, update_outside e a x i in_e]
 
 #print axioms winners_disjoint
+#print axioms threshold_routes_disjoint
 #print axioms disjoint_updates_commute
 
 end ConflictMatching

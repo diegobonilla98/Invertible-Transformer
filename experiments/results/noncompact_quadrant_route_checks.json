@@ -1,0 +1,284 @@
+{
+  "seed": 64068,
+  "device": "cpu",
+  "torch": "2.11.0+cu130",
+  "full_rank": [
+    {
+      "features": 2,
+      "donor": 0,
+      "minimum_singular": 0.09983341664682817,
+      "maximum_singular": 1.0,
+      "selector_magnitude": 1.1071067811865474,
+      "gates": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "features": 2,
+      "donor": 2,
+      "minimum_singular": 0.09983341664682817,
+      "maximum_singular": 1.0,
+      "selector_magnitude": 1.1071067811865474,
+      "gates": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "features": 4,
+      "donor": 0,
+      "minimum_singular": 0.09983341664682817,
+      "maximum_singular": 1.0,
+      "selector_magnitude": 1.1071067811865474,
+      "gates": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "features": 4,
+      "donor": 2,
+      "minimum_singular": 0.09983341664682817,
+      "maximum_singular": 1.0,
+      "selector_magnitude": 1.1071067811865474,
+      "gates": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "features": 12,
+      "donor": 0,
+      "minimum_singular": 0.09983341664682817,
+      "maximum_singular": 1.0,
+      "selector_magnitude": 1.1071067811865474,
+      "gates": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "features": 12,
+      "donor": 2,
+      "minimum_singular": 0.09983341664682817,
+      "maximum_singular": 1.0,
+      "selector_magnitude": 1.1071067811865474,
+      "gates": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "features": 32,
+      "donor": 0,
+      "minimum_singular": 0.09983341664682817,
+      "maximum_singular": 1.0,
+      "selector_magnitude": 1.1071067811865474,
+      "gates": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "features": 32,
+      "donor": 2,
+      "minimum_singular": 0.09983341664682817,
+      "maximum_singular": 1.0,
+      "selector_magnitude": 1.1071067811865474,
+      "gates": [
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "origin_boundaries": [
+    {
+      "radius": 0,
+      "correction": 0.0,
+      "identity_derivative_error": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "radius": 1e-08,
+      "correction": 2.128475932301844e-16,
+      "identity_derivative_error": 3.920432348521951e-08,
+      "logdet": 0.0
+    },
+    {
+      "radius": 1e-06,
+      "correction": 1.9601997904741295e-12,
+      "identity_derivative_error": 3.920428521240825e-06,
+      "logdet": 0.0
+    },
+    {
+      "radius": 0.0001,
+      "correction": 1.960086879351117e-08,
+      "identity_derivative_error": 0.00039200444525827903,
+      "logdet": 0.0
+    }
+  ],
+  "unbounded_ray": [
+    {
+      "radius": 1,
+      "measured_first_coordinate_motion": 0.08747208925982064,
+      "real_arithmetic_motion": 0.08747208925982064,
+      "ambient_logdet": -0.2513144282809062,
+      "forward_inverse": 7.162729191130042e-17,
+      "independent_inverse_forward": 0.0,
+      "forward_logdet": 1.6653345369377348e-16,
+      "inverse_logdet": 1.1102230246251565e-16,
+      "independent_inverse_logdet": 1.942890293094024e-16,
+      "logdet_closure": 1.1102230246251565e-16,
+      "jacobian_product": 5.551115123125783e-17,
+      "sampled_condition": 1.359713468537975
+    },
+    {
+      "radius": 16,
+      "measured_first_coordinate_motion": 0.17431820399788409,
+      "real_arithmetic_motion": 0.17431820399788364,
+      "ambient_logdet": -0.028059710272123513,
+      "forward_inverse": 7.162729191130042e-17,
+      "independent_inverse_forward": 0.0,
+      "forward_logdet": 1.214306433183765e-16,
+      "inverse_logdet": 1.6306400674181987e-16,
+      "independent_inverse_logdet": 1.8041124150158794e-16,
+      "logdet_closure": 1.0408340855860843e-17,
+      "jacobian_product": 1.1102230246251565e-16,
+      "sampled_condition": 1.1184224087611723
+    },
+    {
+      "radius": 256,
+      "measured_first_coordinate_motion": 0.17499732634541101,
+      "real_arithmetic_motion": 0.17499732634541593,
+      "ambient_logdet": -0.0017375933619216124,
+      "forward_inverse": 7.162729191130042e-17,
+      "independent_inverse_forward": 0.0,
+      "forward_logdet": 8.521829075736065e-17,
+      "inverse_logdet": 4.0766001685454967e-17,
+      "independent_inverse_logdet": 2.1272046624165597e-16,
+      "logdet_closure": 1.3010426069826053e-18,
+      "jacobian_product": 5.551115123125783e-17,
+      "sampled_condition": 1.1184224087611723
+    },
+    {
+      "radius": 4096,
+      "measured_first_coordinate_motion": 0.17499998955585142,
+      "real_arithmetic_motion": 0.17499998955587764,
+      "ambient_logdet": -0.00010851282528060095,
+      "forward_inverse": 7.162729191130042e-17,
+      "independent_inverse_forward": 0.0,
+      "forward_logdet": 9.317362419797304e-17,
+      "inverse_logdet": 1.6443281198458282e-16,
+      "independent_inverse_logdet": 1.227316859253591e-16,
+      "logdet_closure": 6.776263578034403e-20,
+      "jacobian_product": 2.220446049250313e-16,
+      "sampled_condition": 1.1184224087611723
+    },
+    {
+      "radius": 1000000000000.0,
+      "measured_first_coordinate_motion": 0.1749523540758184,
+      "real_arithmetic_motion": 0.17500000000000002,
+      "ambient_logdet": -4.444444444445434e-13,
+      "forward_inverse": 7.162729191130042e-17,
+      "independent_inverse_forward": 0.0,
+      "forward_logdet": 1.0273240321036841e-16,
+      "inverse_logdet": 3.604547493426766e-17,
+      "independent_inverse_logdet": 1.4436576725899352e-16,
+      "logdet_closure": 1.0097419586828951e-28,
+      "jacobian_product": 5.551115123125783e-17,
+      "sampled_condition": 1.1184224087611723
+    },
+    {
+      "radius": 1e+200,
+      "measured_first_coordinate_motion": 0.0,
+      "real_arithmetic_motion": 0.17500000000000004,
+      "ambient_logdet": -4.444444444444442e-201,
+      "forward_inverse": 7.162729191130042e-17,
+      "independent_inverse_forward": 0.0,
+      "forward_logdet": 1.249000902703301e-16,
+      "inverse_logdet": 1.249000902703301e-16,
+      "independent_inverse_logdet": 5.551115123125783e-17,
+      "logdet_closure": 7.252088799648895e-217,
+      "jacobian_product": 5.551115123125783e-17,
+      "sampled_condition": 1.1184224087611723
+    }
+  ],
+  "moderate_budget": {
+    "certified_forward": 1.7247433555626994,
+    "certified_inverse": 1.7376116179669645,
+    "fixtures": [
+      {
+        "competitor_fraction": 0,
+        "forward_norm": 1.0050527007193457,
+        "inverse_norm": 1.0050527007193455
+      },
+      {
+        "competitor_fraction": 0.2,
+        "forward_norm": 1.0703293875298039,
+        "inverse_norm": 1.0703293875298039
+      },
+      {
+        "competitor_fraction": 0.5,
+        "forward_norm": 1.0,
+        "inverse_norm": 1.0
+      },
+      {
+        "competitor_fraction": 0.7,
+        "forward_norm": 1.0,
+        "inverse_norm": 1.0
+      },
+      {
+        "competitor_fraction": 0.9,
+        "forward_norm": 1.0,
+        "inverse_norm": 1.0
+      },
+      {
+        "competitor_fraction": 1,
+        "forward_norm": 1.0,
+        "inverse_norm": 1.0
+      }
+    ]
+  },
+  "joint_vjp": {
+    "forward": {
+      "input_relative_discrepancy": 1.7542428026216067e-10,
+      "parameter_relative_discrepancy": 1.4125602529291871e-11
+    },
+    "inverse": {
+      "input_relative_discrepancy": 9.267393601095686e-11,
+      "parameter_relative_discrepancy": 1.1075805122403297e-10
+    }
+  },
+  "full_contextual_jacobian": {
+    "forward_inverse": 1.0473802119105249e-16,
+    "independent_inverse_forward": 7.467262433913039e-17,
+    "forward_logdet": 5.551115123125783e-17,
+    "inverse_logdet": 1.942890293094024e-16,
+    "independent_inverse_logdet": 8.881784197001252e-16,
+    "logdet_closure": 8.326672684688674e-16,
+    "jacobian_product": 2.220446049250313e-16,
+    "sampled_condition": 21.895180650531053
+  },
+  "negative_gain_at_margin": {
+    "minimum_angular_slope": 0.020000220568917704,
+    "forward_inverse": 8.047079070189444e-16,
+    "independent_inverse_forward": 5.689006684329247e-17,
+    "forward_logdet": 8.881784197001252e-16,
+    "inverse_logdet": 4.440892098500626e-15,
+    "independent_inverse_logdet": 1.6046192152785466e-16,
+    "logdet_closure": 3.8324898810060404e-13,
+    "jacobian_product": 2.738920201750261e-13,
+    "sampled_condition": 50.38811933795307
+  },
+  "unpaired_identity": {
+    "forward_inverse": 0.0,
+    "independent_inverse_forward": 0.0,
+    "forward_logdet": 0.0,
+    "inverse_logdet": 0.0,
+    "independent_inverse_logdet": 0.0,
+    "logdet_closure": 0.0,
+    "jacobian_product": 0.0,
+    "sampled_condition": 1.0
+  }
+}

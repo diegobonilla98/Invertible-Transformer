@@ -39,6 +39,14 @@ COMPLETE_STUDIES = {
     "stage_d_kmnist_v1": 12,
     "stage_d_banded_pair_polar_v1": 21,
     "stage_d_fused_direct_v1": 15,
+    "stage_d_feature_backend_update_v1": 12,
+    "stage_d_feature_backend_time_v1": 12,
+    "stage_d_compact_radial_update_v1": 18,
+    "stage_d_compact_radial_time_v1": 18,
+    "stage_d_radial_phase_time_v1": 15,
+    "stage_d_compact_radial_queries_update_v1": 9,
+    "stage_d_compact_radial_queries_time_v1": 9,
+    "stage_d_periodic_phase_time_v1": 15,
     "stage_d_grouped_chamber_update_v1": 15,
     "stage_d_grouped_chamber_time_v1": 15,
     "stage_e_butterfly_density_v1": 15,
@@ -210,6 +218,116 @@ def verify_routing_and_fusion():
     assert len(image["rows"]) == 12
 
 
+def verify_radial_and_anisotropic():
+    radius = load_json(RESULTS / "compact_pair_radial_checks.json")
+    assert_finite(radius)
+    assert len(radius["jacobians"]) == 5
+    for row in radius["jacobians"].values():
+        for key in ("forward_inverse_max", "inverse_forward_max", "forward_logdet_error", "inverse_logdet_error",
+                    "independent_inverse_logdet_error", "inverse_jacobian_product_max"):
+            assert row[key] < 1e-10
+    phase = load_json(RESULTS / "radial_phase_transport_checks.json")
+    assert_finite(phase)
+    assert set(phase["modes"]) == {"rotation", "mobius"}
+    for mode in phase["modes"].values():
+        assert mode["ambient"]
+        for row in mode["ambient"].values():
+            assert row["inverse_jacobian_product_max"] < 1e-10
+            assert row["independent_inverse_logdet_error"] < 1e-10
+    harmonic = load_json(RESULTS / "harmonic_phase_density_checks.json")
+    assert_finite(harmonic)
+    assert harmonic["quadrature_points"] == 8192 and len(harmonic["rows"]) == 4
+    for row in harmonic["rows"]:
+        assert row["checks"]["forward_inverse"] < 1e-12
+        assert row["checks"]["independent_inverse_forward"] < 1e-12
+        assert row["checks"]["naive_principal_root_alias_fraction"] > 0.999
+        assert abs(row["first_harmonic_controls"][0]["quadrature_kl"] - row["uniform_optimum_kl"]) < 1e-12
+    periodic = load_json(RESULTS / "periodic_mobius_checks.json")
+    assert_finite(periodic)
+    assert set(periodic["jacobians"]) == {"(1,)", "(2,)", "(1, 2)", "(2, 1)"}
+    for shapes in periodic["jacobians"].values():
+        for row in shapes.values():
+            assert row["forward_inverse_max"] < 1e-10
+            assert row["independent_inverse_logdet_error"] < 1e-10
+    phase_graph = load_json(RESULTS / "joint_phase_controllability_checks.json")
+    assert_finite(phase_graph)
+    graph_rows = phase_graph["algebra"]["connected"]
+    assert sum(row["checked_fourier_fields"] for row in graph_rows) == 18175
+    assert all(row["second_harmonic_constructions"] == row["directed_shears"] for row in graph_rows)
+    assert phase_graph["algebra"]["disconnected_available_shears"] == 8
+    commutator = phase_graph["commutator"]["estimates"]
+    assert all(a["scaled_error"] > 1.8 * b["scaled_error"] for a, b in zip(commutator, commutator[1:]))
+    phase_modules = load_json(RESULTS / "joint_phase_module_checks.json")
+    assert_finite(phase_modules)
+    assert {(row["planes"], row["shift"]) for row in phase_modules["commutators"]} == {
+        (planes, shift) for planes in (5, 7) for shift in (0, 1)
+    }
+    for row in phase_modules["commutators"]:
+        assert row["steps"][-1]["bracket_error"] < row["steps"][0]["bracket_error"] / 5
+        assert max(step["normalized_unrelated_movement"] for step in row["steps"]) < 1e-9
+        for key in ("edge_ambient", "commutator_ambient"):
+            assert row[key]["independent_inverse_logdet_error"] < 1e-10
+            assert row[key]["ambient_jacobian_product_error"] < 1e-10
+    periodic_fit = load_json(RESULTS / "stage_e_periodic_phase_v1.json")
+    assert_finite(periodic_fit)
+    assert len({(row["seed"], row["model"]) for row in periodic_fit["rows"]}) == 9
+    assert periodic_fit["config"]["train_tokens"] == 16 and periodic_fit["config"]["transfer_tokens"] == 64
+    for row in periodic_fit["rows"]:
+        for evaluation in row["heldout"].values():
+            assert evaluation["independent_inverse_forward_max"] < 1e-5
+            assert evaluation["forward_inverse_max"] < 1e-5
+            if row["model"] == "mixed":
+                assert evaluation["teacher_gap_nats_per_plane"] < 0.2 * evaluation["frozen_first_only_floor_nats_per_plane"]
+    quadrant = load_json(RESULTS / "noncompact_quadrant_route_checks.json")
+    assert_finite(quadrant)
+    assert {(row["features"], row["donor"]) for row in quadrant["full_rank"]} == {
+        (features, donor) for features in (2, 4, 12, 32) for donor in (0, 2)
+    }
+    assert all(abs(row["minimum_singular"] - math.sin(0.1)) < 1e-12 for row in quadrant["full_rank"])
+    for scope in ("full_contextual_jacobian", "negative_gain_at_margin", "unpaired_identity"):
+        assert all(quadrant[scope][key] < 1e-10 for key in ("forward_inverse", "independent_inverse_forward",
+                   "forward_logdet", "inverse_logdet", "independent_inverse_logdet", "jacobian_product"))
+    occupancy = load_json(RESULTS / "stage_d_compact_radial_occupancy_v1.json")
+    assert_finite(occupancy)
+    assert occupancy["images"] == 512 and len(occupancy["stages"]) == 4
+    assert min(row["radial_active_fraction"] for row in occupancy["stages"]) > 0.98
+    diagnostic = load_json(RESULTS / "compact_radial_image_diagnostics.json")
+    assert_finite(diagnostic)
+    assert diagnostic["split_sha256"] == occupancy["split_sha256"]
+    assert len({(row["model"], row["seed"]) for row in diagnostic["rows"]}) == 9
+    assert all(len(row["stages"]) == 4 for row in diagnostic["rows"])
+    counts = []
+    for stem, expected in (("anisotropic", 4), ("hidden_source", 3)):
+        fit = load_json(RESULTS / f"stage_e_{stem}_chamber_likelihood.json")
+        assert_finite(fit)
+        assert fit["config"]["train_tokens"] == 16 and fit["config"]["transfer_tokens"] == 64
+        assert [row["seed"] for row in fit["rows"]] == fit["config"]["seeds"]
+        for row in fit["rows"]:
+            assert len(row["methods"]) == expected
+            for scope in ("16", "64"):
+                assert row["teacher"][scope]["closed_density_max_error"] < 1e-10
+                for method in row["methods"].values():
+                    assert 0 <= method[scope]["pair_recall"] <= 1
+                full, pooled = (row["methods"][name][scope] for name in ("moment_full", "moment_pooled"))
+                assert full["pair_recall"] == pooled["pair_recall"]
+                assert (full["teacher_minus_model"]["mean_nats_per_sample"]
+                        < pooled["teacher_minus_model"]["mean_nats_per_sample"])
+        counts.append(len(fit["rows"]) * expected)
+    quadrant_fit = load_json(RESULTS / "stage_e_noncompact_quadrant_likelihood_v1.json")
+    assert_finite(quadrant_fit)
+    assert [row["seed"] for row in quadrant_fit["records"]] == quadrant_fit["config"]["seeds"]
+    assert quadrant_fit["config"]["train_tokens"] == 8 and quadrant_fit["config"]["transfer_tokens"] == 32
+    for row in quadrant_fit["records"]:
+        assert row["selected_phase_at_train_length"] == "phase_0"
+        assert row["arms"]["phase_0"]["trainable_parameters"] == row["arms"]["phase_1"]["trainable_parameters"] == 2
+        for scope in ("matched", "transfer"):
+            assert row["comparisons"][scope]["phase_1_minus_phase_0_nats_per_coordinate"] > 0.02
+            assert row["arms"]["phase_0"][scope]["logdet_closure_max_absolute"] < 1e-10
+            assert row["arms"]["phase_0"][scope]["independent_inverse_forward_max_relative"] < 1e-10
+        counts.append(sum(arm["trainable_parameters"] > 0 for arm in row["arms"].values()))
+    return sum(counts) + len(periodic_fit["rows"])
+
+
 def main():
     count = 0
     for folder, expected_count in COMPLETE_STUDIES.items():
@@ -348,6 +466,7 @@ def main():
     assert target["forward_logdet_error"] < 1e-12 and target["inverse_logdet_error"] < 1e-12
     verify_new_audits()
     verify_routing_and_fusion()
+    count += verify_radial_and_anisotropic()
     print(f"{count} complete study rows, {len(candidates)} candidate entries and {len(ids)} requirement rows")
     print(f"{sum(row[1] for row in timings)} GPU model-shape cases, {sum(row[2] for row in timings)} timed paths, "
           f"{len(audit)} additional shape-matched numerical audits")

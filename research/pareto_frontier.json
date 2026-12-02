@@ -162,6 +162,24 @@
       "limit": "The fixed dyadic candidate graph sends the full feature derivative from a different distant donor when one sign changes. The proved witness uses specific chart centers. Radial collars need growing support for tight per-layer distortion, and arbitrary data-dependent graph learning remains open."
     },
     {
+      "objective": "Width-independent conditioning for local full-rank routing on unbounded regions",
+      "candidate": "noncompact_quadrant_route",
+      "evidence": "experiments/results/noncompact_quadrant_route_checks.json",
+      "limit": "Norm damping reduces transfer strength with increasing payload norm. Route candidates come from a supplied path. The known-base likelihood fit validates two gains and one binary priority phase."
+    },
+    {
+      "objective": "Change each pair-plane radius and physical phase with one scalar inverse",
+      "candidate": "radial_phase_transport",
+      "evidence": "experiments/results/radial_phase_transport_checks.json",
+      "limit": "The phase change is coupled to radial movement, while the chart phase remains recoverable and invariant."
+    },
+    {
+      "objective": "Exact reversible contextual higher-harmonic phase volume at fixed radii",
+      "candidate": "periodic_mobius",
+      "evidence": "experiments/results/stage_e_periodic_phase_v1.json",
+      "limit": "Matched first-harmonic and static controls stay at the uniform floor on the declared scale-regime teacher. All fixed-radius and fixed-pairing models preserve conditional phase factorization."
+    },
+    {
       "objective": "Feature-specific attendable moving-fibre volumes with exact inverse",
       "candidate": "contextual_moving_fibre_spline",
       "evidence": "experiments/results/contextual_moving_fibre_spline_checks.json",

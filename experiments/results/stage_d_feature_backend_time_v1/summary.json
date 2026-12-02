@@ -1,0 +1,30 @@
+{
+  "dense_native": {
+    "seeds": 3,
+    "parameters": 14400,
+    "mean_development_bpd": 3.5923350906372074,
+    "sd_development_bpd": 0.03546812282722054,
+    "mean_training_seconds": 15.021994600002168
+  },
+  "dense_fused": {
+    "seeds": 3,
+    "parameters": 14400,
+    "mean_development_bpd": 3.5597314495510526,
+    "sd_development_bpd": 0.028569744758131115,
+    "mean_training_seconds": 15.012333899995914
+  },
+  "direct_native": {
+    "seeds": 3,
+    "parameters": 16812,
+    "mean_development_bpd": 3.7073633295694988,
+    "sd_development_bpd": 0.01857223868938996,
+    "mean_training_seconds": 15.044959833333754
+  },
+  "direct_fused": {
+    "seeds": 3,
+    "parameters": 16812,
+    "mean_development_bpd": 3.6945840064154734,
+    "sd_development_bpd": 0.011828167386088204,
+    "mean_training_seconds": 15.05704853333494
+  }
+}

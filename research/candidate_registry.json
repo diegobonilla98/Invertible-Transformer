@@ -351,6 +351,54 @@
       "decision": "Retain as a certified linear-sequence architecture with exact additive full logdet across compatible zero padding. Centered learned-weight certificates and exact shear-budget allocation improve aggregate forward receiver fit on one sparse teacher. The headwise and centered certificates gave similar fits with the same exact context-heavy allocation, and the forward and independent inverse metrics respond differently to budget allocation."
     },
     {
+      "id": "noncompact_quadrant_route",
+      "parent": "localized_chamber_matching",
+      "source": "src/candidates/noncompact_quadrant_route.py",
+      "definition": "Use alternating compatibility thresholds and a bounded angular warp on positive plateau distances, with a damped rotation on the remaining payload",
+      "inverse": "Recover gates, plateau signs, pair radius, payload norm and the angular guard; reverse the payload rotation and solve a monotone quadratic on the recovered angle bin",
+      "invariants": ["soft plateau labels", "effective local matching", "radius of the two plateau distances", "joint pair payload norm", "outer angular guard"],
+      "proof": "proofs/derivations/noncompact_quadrant_route.md",
+      "evidence": "experiments/results/noncompact_quadrant_route_checks.json",
+      "related_evidence": ["experiments/results/stage_e_noncompact_quadrant_likelihood_v1.json"],
+      "decision": "Retain for full-rank switching at bounded input scales and volume change at unbounded radii with global width-independent bounds. A matched two-parameter density experiment identifies the actual priority phase. Large payload transfer weakens under fixed damping, and the graph is prescribed."
+    },
+    {
+      "id": "compact_pair_radial",
+      "parent": "guarded_additive_radius",
+      "source": "src/candidates/compact_pair_radial.py",
+      "definition": "Warp one radius per feature of a paired token plane with parallel quadratic splines conditioned on joint tapered directions",
+      "inverse": "Recover all directions and invariant guard values before independently inverting the active splines on their radius intervals",
+      "invariants": ["Cartesian pair-plane directions", "support interval membership", "tapered direction signatures"],
+      "proof": "proofs/derivations/compact_pair_radial.md",
+      "evidence": "experiments/results/compact_pair_radial_checks.json",
+      "related_evidence": ["experiments/results/stage_d_compact_radial_time_v1/summary.json"],
+      "decision": "Retain as a cheaper full-rank local contextual chart with explicit width-normalized bounds. High radial occupancy and more changing coordinates did not beat the matched pair-polar reference in image likelihood."
+    },
+    {
+      "id": "radial_phase_transport",
+      "parent": "compact_pair_radial",
+      "source": "src/candidates/radial_phase_transport.py",
+      "definition": "Use a radius-dependent circle Möbius or Cayley rotation chart to move the physical phase and radius with one bounded quadratic spline",
+      "inverse": "Recover the chart phase and guard from the output, invert the single scalar radius and reconstruct the physical phase using the original chart",
+      "invariants": ["chart phase", "radial support interval membership", "tapered chart signatures"],
+      "proof": "proofs/derivations/radial_phase_transport.md",
+      "evidence": "experiments/results/radial_phase_transport_checks.json",
+      "related_evidence": ["experiments/results/stage_d_radial_phase_time_v1/summary.json"],
+      "decision": "Retain as a one-solve physical phase and radius construction. Phase motion is limited by radial displacement and a real fixed-orientation Möbius stack preserves a sign vector across chart choices. Both tested phase variants trailed plain radial on equal-time image development."
+    },
+    {
+      "id": "periodic_mobius",
+      "parent": "radial_phase_transport",
+      "source": "src/candidates/periodic_mobius.py",
+      "definition": "Apply branch-safe harmonic lifts of circle Möbius maps in matched Cartesian feature planes, with learned amplitudes from recoverable radii",
+      "inverse": "Recover all radii and amplitudes from output, negate amplitudes, and replay closed-form harmonic factors in reverse order",
+      "invariants": ["pair-plane radii", "conditional phase factorization at fixed pairing", "deck symmetry for a pure single harmonic"],
+      "proof": "proofs/derivations/periodic_mobius.md",
+      "evidence": "experiments/results/periodic_mobius_checks.json",
+      "related_evidence": ["experiments/results/stage_e_periodic_phase_v1.json"],
+      "decision": "Retain for independent contextual angular volume changes, one-circle harmonic expressivity and a matched synthetic likelihood gain. Fixed pairing with radius-only control does not generate conditional phase dependence across planes."
+    },
+    {
       "id": "arithmetic_head_average",
       "parent": "exponential_seed",
       "source": "experiments/discovery.py",
