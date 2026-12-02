@@ -80,7 +80,8 @@ def rational_quadratic_spline(values, x_knots, y_knots, derivatives, bound, dire
 
 
 class SplineTransport(nn.Module):
-    def __init__(self, features, bins=8, bound=3.0, knot_builder=spline_knots):
+    def __init__(self, features, bins=8, bound=3.0, knot_builder=spline_knots,
+                 evaluator=rational_quadratic_spline):
         super().__init__()
         if features < 1 or bins < 2 or not math.isfinite(bound) or bound <= 0:
             raise ValueError("features and bound must be positive and bins must be at least two")
@@ -88,6 +89,7 @@ class SplineTransport(nn.Module):
         self.bins = bins
         self.bound = bound
         self.knot_builder = knot_builder
+        self.evaluator = evaluator
         self.log_widths = nn.Parameter(torch.zeros(features, bins))
         self.log_heights = nn.Parameter(torch.zeros(features, bins))
         self.log_derivatives = nn.Parameter(torch.zeros(features, bins - 1))
@@ -102,7 +104,7 @@ class SplineTransport(nn.Module):
         y_knots = self._knots(self.log_heights.to(x))
         derivatives = spline_derivatives(self.log_derivatives.to(x))
         values = x.reshape(-1, self.features).mT.contiguous()
-        mapped, point_logdet = rational_quadratic_spline(values, x_knots, y_knots, derivatives, self.bound, direction)
+        mapped, point_logdet = self.evaluator(values, x_knots, y_knots, derivatives, self.bound, direction)
         return mapped.mT.reshape(x.shape), point_logdet.mT.reshape(x.shape).sum(dim=(-2, -1))
 
     def _transform(self, inputs, direction):
