@@ -1,0 +1,252 @@
+{
+  "torch": "2.11.0+cu130",
+  "numpy": "1.26.4",
+  "orthogonal_chart": [
+    {
+      "tokens": 1,
+      "forward_reference": 0.0,
+      "inverse_reference": 0.0,
+      "forward_inverse": 0.0,
+      "inverse_forward": 0.0,
+      "relative_norm_error": 0.0
+    },
+    {
+      "tokens": 2,
+      "forward_reference": 2.220446049250313e-16,
+      "inverse_reference": 4.440892098500626e-16,
+      "forward_inverse": 4.440892098500626e-16,
+      "inverse_forward": 8.881784197001252e-16,
+      "relative_norm_error": 0.0
+    },
+    {
+      "tokens": 3,
+      "forward_reference": 6.661338147750939e-16,
+      "inverse_reference": 1.1102230246251565e-15,
+      "forward_inverse": 8.881784197001252e-16,
+      "inverse_forward": 8.881784197001252e-16,
+      "relative_norm_error": 2.220446049250313e-16
+    },
+    {
+      "tokens": 5,
+      "forward_reference": 8.881784197001252e-16,
+      "inverse_reference": 8.881784197001252e-16,
+      "forward_inverse": 4.440892098500626e-16,
+      "inverse_forward": 8.881784197001252e-16,
+      "relative_norm_error": 0.0
+    },
+    {
+      "tokens": 16,
+      "forward_reference": 3.3306690738754696e-15,
+      "inverse_reference": 2.9976021664879227e-15,
+      "forward_inverse": 8.881784197001252e-16,
+      "inverse_forward": 5.551115123125783e-16,
+      "relative_norm_error": 2.220446049250313e-16
+    },
+    {
+      "tokens": 63,
+      "forward_reference": 3.907985046680551e-14,
+      "inverse_reference": 2.7255975254547593e-14,
+      "forward_inverse": 1.7763568394002505e-15,
+      "inverse_forward": 2.220446049250313e-15,
+      "relative_norm_error": 0.0
+    },
+    {
+      "tokens": 128,
+      "forward_reference": 6.228524640494726e-14,
+      "inverse_reference": 5.134781488891349e-14,
+      "forward_inverse": 8.881784197001252e-16,
+      "inverse_forward": 1.7763568394002505e-15,
+      "relative_norm_error": 0.0
+    },
+    {
+      "tokens": 257,
+      "forward_reference": 1.7430501486614958e-13,
+      "inverse_reference": 1.3589129821411916e-13,
+      "forward_inverse": 1.7763568394002505e-15,
+      "inverse_forward": 2.6645352591003757e-15,
+      "relative_norm_error": 2.220446049250313e-16
+    }
+  ],
+  "full_jacobians": [
+    {
+      "mixer": "GlobalRMSRadialTransport",
+      "tokens": 5,
+      "conjugate": false,
+      "forward_inverse": 0.0,
+      "inverse_forward": 2.7755575615628914e-17,
+      "logdet_error": 5.551115123125783e-17,
+      "logdet_closure": 1.6653345369377348e-16,
+      "jacobian_chain": 4.440892098500626e-16
+    },
+    {
+      "mixer": "GlobalRMSRadialTransport",
+      "tokens": 5,
+      "conjugate": true,
+      "forward_inverse": 4.440892098500626e-16,
+      "inverse_forward": 6.661338147750939e-16,
+      "logdet_error": 0.0,
+      "logdet_closure": 8.881784197001252e-16,
+      "jacobian_chain": 3.3306690738754696e-16
+    },
+    {
+      "mixer": "GlobalRMSRadialTransport",
+      "tokens": 8,
+      "conjugate": false,
+      "forward_inverse": 0.0,
+      "inverse_forward": 1.1102230246251565e-16,
+      "logdet_error": 6.661338147750939e-16,
+      "logdet_closure": 3.3306690738754696e-16,
+      "jacobian_chain": 6.661338147750939e-16
+    },
+    {
+      "mixer": "GlobalRMSRadialTransport",
+      "tokens": 8,
+      "conjugate": true,
+      "forward_inverse": 1.3322676295501878e-15,
+      "inverse_forward": 8.881784197001252e-16,
+      "logdet_error": 2.220446049250313e-15,
+      "logdet_closure": 8.881784197001252e-16,
+      "jacobian_chain": 9.992007221626409e-16
+    },
+    {
+      "mixer": "GlobalRMSRadialTransport",
+      "tokens": 15,
+      "conjugate": false,
+      "forward_inverse": 2.220446049250313e-16,
+      "inverse_forward": 6.938893903907228e-18,
+      "logdet_error": 4.440892098500626e-16,
+      "logdet_closure": 0.0,
+      "jacobian_chain": 4.440892098500626e-16
+    },
+    {
+      "mixer": "GlobalRMSRadialTransport",
+      "tokens": 15,
+      "conjugate": true,
+      "forward_inverse": 1.3322676295501878e-15,
+      "inverse_forward": 1.1102230246251565e-15,
+      "logdet_error": 7.993605777301127e-15,
+      "logdet_closure": 1.7763568394002505e-15,
+      "jacobian_chain": 1.1102230246251565e-15
+    },
+    {
+      "mixer": "OverlapCyclePhase",
+      "tokens": 5,
+      "conjugate": false,
+      "forward_inverse": 2.220446049250313e-16,
+      "inverse_forward": 1.6653345369377348e-16,
+      "logdet_error": 1.1102230246251565e-16,
+      "logdet_closure": 3.3306690738754696e-16,
+      "jacobian_chain": 2.220446049250313e-16
+    },
+    {
+      "mixer": "OverlapCyclePhase",
+      "tokens": 5,
+      "conjugate": true,
+      "forward_inverse": 4.440892098500626e-16,
+      "inverse_forward": 8.881784197001252e-16,
+      "logdet_error": 3.3306690738754696e-16,
+      "logdet_closure": 1.6653345369377348e-16,
+      "jacobian_chain": 4.440892098500626e-16
+    },
+    {
+      "mixer": "OverlapCyclePhase",
+      "tokens": 8,
+      "conjugate": false,
+      "forward_inverse": 2.220446049250313e-16,
+      "inverse_forward": 2.220446049250313e-16,
+      "logdet_error": 4.440892098500626e-16,
+      "logdet_closure": 0.0,
+      "jacobian_chain": 6.661338147750939e-16
+    },
+    {
+      "mixer": "OverlapCyclePhase",
+      "tokens": 8,
+      "conjugate": true,
+      "forward_inverse": 6.661338147750939e-16,
+      "inverse_forward": 8.881784197001252e-16,
+      "logdet_error": 2.1094237467877974e-15,
+      "logdet_closure": 4.440892098500626e-16,
+      "jacobian_chain": 5.551115123125783e-16
+    },
+    {
+      "mixer": "OverlapCyclePhase",
+      "tokens": 15,
+      "conjugate": false,
+      "forward_inverse": 2.220446049250313e-16,
+      "inverse_forward": 2.220446049250313e-16,
+      "logdet_error": 1.5543122344752192e-15,
+      "logdet_closure": 6.106226635438361e-16,
+      "jacobian_chain": 1.2271934167334265e-15
+    },
+    {
+      "mixer": "OverlapCyclePhase",
+      "tokens": 15,
+      "conjugate": true,
+      "forward_inverse": 8.881784197001252e-16,
+      "inverse_forward": 1.7763568394002505e-15,
+      "logdet_error": 1.021405182655144e-14,
+      "logdet_closure": 1.2212453270876722e-15,
+      "jacobian_chain": 9.992007221626409e-16
+    },
+    {
+      "mixer": "AttentionSplineCoupling",
+      "tokens": 5,
+      "conjugate": false,
+      "forward_inverse": 1.1102230246251565e-16,
+      "inverse_forward": 2.220446049250313e-16,
+      "logdet_error": 0.0,
+      "logdet_closure": 3.3306690738754696e-16,
+      "jacobian_chain": 4.440892098500626e-16
+    },
+    {
+      "mixer": "AttentionSplineCoupling",
+      "tokens": 5,
+      "conjugate": true,
+      "forward_inverse": 7.771561172376096e-16,
+      "inverse_forward": 5.48172618408671e-16,
+      "logdet_error": 0.0,
+      "logdet_closure": 2.9976021664879227e-15,
+      "jacobian_chain": 7.771561172376096e-16
+    },
+    {
+      "mixer": "AttentionSplineCoupling",
+      "tokens": 8,
+      "conjugate": false,
+      "forward_inverse": 2.220446049250313e-16,
+      "inverse_forward": 1.1102230246251565e-16,
+      "logdet_error": 4.996003610813204e-16,
+      "logdet_closure": 1.0269562977782698e-15,
+      "jacobian_chain": 4.440892098500626e-16
+    },
+    {
+      "mixer": "AttentionSplineCoupling",
+      "tokens": 8,
+      "conjugate": true,
+      "forward_inverse": 6.661338147750939e-16,
+      "inverse_forward": 1.0130785099704553e-15,
+      "logdet_error": 3.552713678800501e-15,
+      "logdet_closure": 1.887379141862766e-15,
+      "jacobian_chain": 6.661338147750939e-16
+    },
+    {
+      "mixer": "AttentionSplineCoupling",
+      "tokens": 15,
+      "conjugate": false,
+      "forward_inverse": 2.220446049250313e-16,
+      "inverse_forward": 2.220446049250313e-16,
+      "logdet_error": 5.551115123125783e-16,
+      "logdet_closure": 1.2212453270876722e-15,
+      "jacobian_chain": 4.440892098500626e-16
+    },
+    {
+      "mixer": "AttentionSplineCoupling",
+      "tokens": 15,
+      "conjugate": true,
+      "forward_inverse": 1.3322676295501878e-15,
+      "inverse_forward": 2.220446049250313e-15,
+      "logdet_error": 9.43689570931383e-15,
+      "logdet_closure": 2.9976021664879227e-15,
+      "jacobian_chain": 7.771561172376096e-16
+    }
+  ]
+}
