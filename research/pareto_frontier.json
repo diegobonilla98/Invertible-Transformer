@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "proof_gate": "Only proven compositions or constructions may enter the numerical frontier. Passing numerical screens cannot repair a failed proof.",
   "scope": "Comparative leads by objective. Teacher-aligned synthetic comparisons, supervised map fitting, hardware audits and image development likelihood have distinct scopes.",
   "executable_screen": "experiments/results/discovery_v1/frontier.json",
@@ -256,6 +256,18 @@
       "candidate": "localized_phase_radial",
       "evidence": "experiments/results/localized_forward_kl_checks.json",
       "limit": "The target must have finite forward KL to the base, and the proof gives no useful generic depth estimate."
+    },
+    {
+      "objective": "Supervised transfer of radius-dependent phase displacement with the same quotient law",
+      "candidate": "adaptive_overlap_cycle",
+      "evidence": "experiments/results/stage_b_adaptive_cycle_transfer_v1/summary.json",
+      "limit": "Known cycle geometry and supervised teacher with different allocation weights. Same-chart one-step conditional Haar likelihood cannot detect allocation. A change of layout establishes a possible density effect."
+    },
+    {
+      "objective": "Parsimonious exact amplitude calibration after common temporal whitening",
+      "candidate": "energy_odds_tree",
+      "evidence": "experiments/results/energy_odds_tree_checks_v1.json",
+      "limit": "Seven strengths fit a large chronological coarse-energy effect on reused Jena development data. Adding learned joint attention leaves a residual likelihood gap to matched coupling."
     },
     {
       "objective": "Likelihood at fixed wall time with a common positional spline shell and optimized execution",

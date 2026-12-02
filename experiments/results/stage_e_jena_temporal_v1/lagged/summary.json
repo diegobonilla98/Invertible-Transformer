@@ -1,0 +1,510 @@
+{
+  "updates": {
+    "dense_affine": {
+      "nll_nats_per_coord": 0.7172322387204452,
+      "seed_sd": 0.0011968866905737714,
+      "average_updates": 900.0,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.0,
+          "ci_monthly_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": 0.00021023804845373618,
+          "ci_monthly_95": [
+            -0.0011784929886245062,
+            0.0019300013813758163
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": -0.03116064260598102,
+          "ci_monthly_95": [
+            -0.04082682641013445,
+            -0.02190653207069429
+          ]
+        }
+      }
+    },
+    "linear_affine": {
+      "nll_nats_per_coord": 0.7483928813264261,
+      "seed_sd": 0.00080452331839512,
+      "average_updates": 900.0,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.03116064260598102,
+          "ci_monthly_95": [
+            0.021814183234361767,
+            0.04057840641289528
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": 0.03137088065443475,
+          "ci_monthly_95": [
+            0.02180611884825378,
+            0.04035835383018738
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": 0.0,
+          "ci_monthly_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "dense_spline": {
+      "nll_nats_per_coord": 0.7170220006719914,
+      "seed_sd": 0.0008891925620618963,
+      "average_updates": 900.0,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": -0.00021023804845373618,
+          "ci_monthly_95": [
+            -0.0019977961798979178,
+            0.0012138451453939214
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": 0.0,
+          "ci_monthly_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": -0.03137088065443475,
+          "ci_monthly_95": [
+            -0.041126724171917685,
+            -0.021941205405327856
+          ]
+        }
+      }
+    },
+    "sample_radial": {
+      "nll_nats_per_coord": 0.7499344608460378,
+      "seed_sd": 0.00010781164837561396,
+      "average_updates": 900.0,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.032702222125592574,
+          "ci_monthly_95": [
+            0.02156658431314253,
+            0.04314211210314861
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": 0.03291246017404631,
+          "ci_monthly_95": [
+            0.021687284371513398,
+            0.043758742782905785
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": 0.001541579519611558,
+          "ci_monthly_95": [
+            -0.0009638569253270371,
+            0.0036633295764969456
+          ]
+        }
+      }
+    },
+    "tree_coarse": {
+      "nll_nats_per_coord": 0.7243121998275027,
+      "seed_sd": 0.00022513157089325552,
+      "average_updates": 900.0,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.007079961107057684,
+          "ci_monthly_95": [
+            0.004832894299329187,
+            0.009312490264686342
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": 0.007290199155511419,
+          "ci_monthly_95": [
+            0.0048376551096921344,
+            0.009501934914972848
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": -0.02408068149892333,
+          "ci_monthly_95": [
+            -0.03436518640657526,
+            -0.013962369805385856
+          ]
+        }
+      }
+    },
+    "tree_static": {
+      "nll_nats_per_coord": 0.7261795634342955,
+      "seed_sd": 0.00015325885417672987,
+      "average_updates": 900.0,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.008947324713850333,
+          "ci_monthly_95": [
+            0.006824175660199622,
+            0.0108293023294122
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": 0.009157562762304068,
+          "ci_monthly_95": [
+            0.007061696815095231,
+            0.01117425156702457
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": -0.022213317892130685,
+          "ci_monthly_95": [
+            -0.03101193635630132,
+            -0.013106461247922618
+          ]
+        }
+      }
+    },
+    "tree_interleaved": {
+      "nll_nats_per_coord": 0.7506374046206474,
+      "seed_sd": 0.0001193636723000169,
+      "average_updates": 900.0,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.03340516590020236,
+          "ci_monthly_95": [
+            0.027696615710012144,
+            0.03920443792780863
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": 0.03361540394865609,
+          "ci_monthly_95": [
+            0.027830095515506637,
+            0.03971120543120539
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": 0.002244523294221342,
+          "ci_monthly_95": [
+            -0.0017192864430937312,
+            0.0063592826334930835
+          ]
+        }
+      }
+    },
+    "tree_phase": {
+      "nll_nats_per_coord": 0.7354978311295604,
+      "seed_sd": 0.00017159821380390198,
+      "average_updates": 900.0,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.01826559240911521,
+          "ci_monthly_95": [
+            0.014670870846482397,
+            0.021866717408746246
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": 0.018475830457568947,
+          "ci_monthly_95": [
+            0.015097934179083953,
+            0.022189334662036823
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": -0.012895050196865807,
+          "ci_monthly_95": [
+            -0.01911318594976067,
+            -0.0068239893775604325
+          ]
+        }
+      }
+    },
+    "tree_fourier": {
+      "nll_nats_per_coord": 0.7365164834202504,
+      "seed_sd": 0.00027781993037608217,
+      "average_updates": 900.0,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.01928424469980539,
+          "ci_monthly_95": [
+            0.015240201659466981,
+            0.02360685487855827
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": 0.019494482748259125,
+          "ci_monthly_95": [
+            0.015303958393323346,
+            0.02379817075814677
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": -0.011876397906175624,
+          "ci_monthly_95": [
+            -0.017343373911883782,
+            -0.0061773938381001915
+          ]
+        }
+      }
+    }
+  },
+  "wall_time": {
+    "dense_affine": {
+      "nll_nats_per_coord": 0.712237159459809,
+      "seed_sd": 0.000840121143822536,
+      "average_updates": 1746.6666666666667,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.0,
+          "ci_monthly_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": -0.007923682189844792,
+          "ci_monthly_95": [
+            -0.010160244929114012,
+            -0.005393867623577334
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": -0.02110735575358073,
+          "ci_monthly_95": [
+            -0.02691653965394813,
+            -0.014775683143363062
+          ]
+        }
+      }
+    },
+    "linear_affine": {
+      "nll_nats_per_coord": 0.7333445152133898,
+      "seed_sd": 0.00045825119713314977,
+      "average_updates": 2472.0,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.02110735575358073,
+          "ci_monthly_95": [
+            0.014487073718769252,
+            0.027379871965752024
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": 0.013183673563735938,
+          "ci_monthly_95": [
+            0.007492518445713837,
+            0.01881991671711196
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": 0.0,
+          "ci_monthly_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "dense_spline": {
+      "nll_nats_per_coord": 0.7201608416496539,
+      "seed_sd": 0.001320642606286578,
+      "average_updates": 664.0,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.007923682189844792,
+          "ci_monthly_95": [
+            0.005335490880260589,
+            0.010051658936850245
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": 0.0,
+          "ci_monthly_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": -0.013183673563735938,
+          "ci_monthly_95": [
+            -0.018738569396649415,
+            -0.007193764961712644
+          ]
+        }
+      }
+    },
+    "sample_radial": {
+      "nll_nats_per_coord": 0.7497284882306273,
+      "seed_sd": 0.000197154280046061,
+      "average_updates": 2290.6666666666665,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.03749132877081827,
+          "ci_monthly_95": [
+            0.026180769900817105,
+            0.047969391591918646
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": 0.02956764658097348,
+          "ci_monthly_95": [
+            0.01895045744648013,
+            0.0401955852929357
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": 0.016383973017237548,
+          "ci_monthly_95": [
+            0.0110383945277252,
+            0.021890850036780495
+          ]
+        }
+      }
+    },
+    "tree_coarse": {
+      "nll_nats_per_coord": 0.7218916554953538,
+      "seed_sd": 0.0011649583295238685,
+      "average_updates": 1813.3333333333333,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.009654496035544701,
+          "ci_monthly_95": [
+            0.007435583423416153,
+            0.011711709276334891
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": 0.0017308138456999084,
+          "ci_monthly_95": [
+            -0.00042631092149495326,
+            0.0039028844627384783
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": -0.011452859718036027,
+          "ci_monthly_95": [
+            -0.017763193975264782,
+            -0.004765107288742975
+          ]
+        }
+      }
+    },
+    "tree_static": {
+      "nll_nats_per_coord": 0.7174281505198262,
+      "seed_sd": 0.0004188059244543698,
+      "average_updates": 2520.0,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.005190991060016981,
+          "ci_monthly_95": [
+            0.0033516105646155996,
+            0.006914513713974369
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": -0.002732691129827811,
+          "ci_monthly_95": [
+            -0.00422731049027088,
+            -0.0010487830670616067
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": -0.01591636469356375,
+          "ci_monthly_95": [
+            -0.021469948163246183,
+            -0.010445635725416014
+          ]
+        }
+      }
+    },
+    "tree_interleaved": {
+      "nll_nats_per_coord": 0.7424052153147903,
+      "seed_sd": 0.0005632815463550979,
+      "average_updates": 1397.3333333333333,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.030168055854981245,
+          "ci_monthly_95": [
+            0.025478554239841123,
+            0.03494387664212639
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": 0.02224437366513645,
+          "ci_monthly_95": [
+            0.018116667817157164,
+            0.026878105128629672
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": 0.009060700101400513,
+          "ci_monthly_95": [
+            0.006899360560812535,
+            0.011219633302424968
+          ]
+        }
+      }
+    },
+    "tree_phase": {
+      "nll_nats_per_coord": 0.7311556362638286,
+      "seed_sd": 0.0012057892937648712,
+      "average_updates": 1698.6666666666667,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.01891847680401958,
+          "ci_monthly_95": [
+            0.01574506020651973,
+            0.022116179933506393
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": 0.010994794614174786,
+          "ci_monthly_95": [
+            0.008062544975373264,
+            0.01408933612670821
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": -0.00218887894956115,
+          "ci_monthly_95": [
+            -0.005804517260634053,
+            0.001746644278832602
+          ]
+        }
+      }
+    },
+    "tree_fourier": {
+      "nll_nats_per_coord": 0.7339361912382194,
+      "seed_sd": 0.0013473710497813255,
+      "average_updates": 1674.6666666666667,
+      "pairs": {
+        "dense_affine": {
+          "mean_difference": 0.021699031778410368,
+          "ci_monthly_95": [
+            0.017206521473875677,
+            0.02617530773603897
+          ]
+        },
+        "dense_spline": {
+          "mean_difference": 0.013775349588565576,
+          "ci_monthly_95": [
+            0.009834631860050512,
+            0.017812457607513897
+          ]
+        },
+        "linear_affine": {
+          "mean_difference": 0.0005916760248296404,
+          "ci_monthly_95": [
+            -0.0019213305505075067,
+            0.0031283933526768484
+          ]
+        }
+      }
+    }
+  }
+}

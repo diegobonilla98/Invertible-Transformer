@@ -1,0 +1,268 @@
+{
+  "seed": 33750,
+  "torch": "2.11.0+cu130",
+  "oracle": {
+    "mapped_max_abs": 1.1102230246251565e-16,
+    "logdet_max_abs": 3.1086244689504383e-15,
+    "parameter_derivative_max_abs": 5.551115123125783e-17,
+    "input_derivative_relative_max": 5.295763827461997e-14
+  },
+  "scalar": {
+    "group_law": [
+      {
+        "first_time": 2,
+        "second_time": 3,
+        "state_error": 3.3306690738754696e-16,
+        "logdet_error": 2.6645352591003757e-15
+      },
+      {
+        "first_time": -2,
+        "second_time": 4,
+        "state_error": 4.440892098500626e-16,
+        "logdet_error": 2.7755575615628914e-15
+      },
+      {
+        "first_time": 7,
+        "second_time": -8,
+        "state_error": 5.9396931817445875e-15,
+        "logdet_error": 3.186340080674199e-14
+      },
+      {
+        "first_time": -8,
+        "second_time": -8,
+        "state_error": 1.7763568394002505e-15,
+        "logdet_error": 1.4210854715202004e-14
+      },
+      {
+        "first_time": 0,
+        "second_time": 0,
+        "state_error": 0.0,
+        "logdet_error": 0.0
+      }
+    ],
+    "slope_ranges": [
+      {
+        "time": -16,
+        "min_slope": 1.1253517471925912e-07,
+        "max_slope": 145.62325806378158
+      },
+      {
+        "time": -8,
+        "min_slope": 0.00033546262790251185,
+        "max_slope": 38.98931020580438
+      },
+      {
+        "time": -4,
+        "min_slope": 0.01831563888873418,
+        "max_slope": 11.453020510211447
+      },
+      {
+        "time": 0,
+        "min_slope": 1.0,
+        "max_slope": 1.0
+      },
+      {
+        "time": 4,
+        "min_slope": 0.08730939484153877,
+        "max_slope": 54.598150033144236
+      },
+      {
+        "time": 8,
+        "min_slope": 0.02564282267002733,
+        "max_slope": 2980.9579870417283
+      },
+      {
+        "time": 16,
+        "min_slope": 0.006843938713679513,
+        "max_slope": 8886110.520507872
+      }
+    ],
+    "endpoint_second_order_coefficient": [
+      [
+        -3.9840627559240005,
+        3.9840627559240005
+      ],
+      [
+        -3.99201571932295,
+        3.99201571932295
+      ],
+      [
+        -3.996003933082193,
+        3.996003933082193
+      ]
+    ]
+  },
+  "tree": {
+    "adjacent": {
+      "forward_then_inverse": 4.440892098500626e-16,
+      "inverse_then_forward": 2.220446049250313e-16,
+      "logdet_closure": 1.7763568394002505e-15,
+      "full_logdet": 1.5543122344752192e-15,
+      "inverse_jacobian_product": 6.661338147750939e-16,
+      "sigma_min": 0.5229157549534698,
+      "sigma_max": 1.7573827449345996,
+      "forward_gradients": {
+        "input_relative_discrepancy": 7.52015332844186e-11,
+        "parameter_relative_discrepancy": 7.535464040603925e-11
+      },
+      "inverse_gradients": {
+        "input_relative_discrepancy": 3.4332907608627614e-11,
+        "parameter_relative_discrepancy": 1.3898737344591743e-10
+      }
+    },
+    "adjacent_extreme": {
+      "forward_then_inverse": 2.220446049250313e-16,
+      "inverse_then_forward": 2.220446049250313e-16,
+      "logdet_closure": 1.3877787807814457e-15,
+      "full_logdet": 8.326672684688674e-16,
+      "inverse_jacobian_product": 6.661338147750939e-16,
+      "sigma_min": 0.5615189490427756,
+      "sigma_max": 1.5820833449168485
+    },
+    "interleaved": {
+      "forward_then_inverse": 4.440892098500626e-16,
+      "inverse_then_forward": 2.220446049250313e-16,
+      "logdet_closure": 2.4424906541753444e-15,
+      "full_logdet": 1.9984014443252818e-15,
+      "inverse_jacobian_product": 3.3306690738754696e-16,
+      "sigma_min": 0.7004220372541601,
+      "sigma_max": 1.4754264470825926,
+      "forward_gradients": {
+        "input_relative_discrepancy": 2.0156578410096128e-11,
+        "parameter_relative_discrepancy": 1.204410334527189e-10
+      },
+      "inverse_gradients": {
+        "input_relative_discrepancy": 1.5530406327918263e-10,
+        "parameter_relative_discrepancy": 2.3824396911027458e-11
+      }
+    },
+    "interleaved_extreme": {
+      "forward_then_inverse": 2.220446049250313e-16,
+      "inverse_then_forward": 1.1102230246251565e-16,
+      "logdet_closure": 4.440892098500626e-16,
+      "full_logdet": 4.440892098500626e-16,
+      "inverse_jacobian_product": 4.440892098500626e-16,
+      "sigma_min": 0.7939035424493692,
+      "sigma_max": 1.4737888001166608
+    },
+    "whole_window": {
+      "forward_then_inverse": 4.440892098500626e-16,
+      "inverse_then_forward": 4.440892098500626e-16,
+      "logdet_closure": 1.9984014443252818e-15,
+      "full_logdet": 1.2434497875801753e-14,
+      "inverse_jacobian_product": 1.887379141862766e-15,
+      "sigma_min": 0.48684475718926123,
+      "sigma_max": 1.4644870906100402
+    },
+    "identity_readout_derivative": 3.7082717201244026
+  },
+  "precision": {
+    "standalone_float32": [
+      {
+        "time_limit": 4,
+        "fp32_roundtrip": 3.5762786865234375e-07,
+        "fp32_logdet_closure": 1.7881393432617188e-06
+      },
+      {
+        "time_limit": 8,
+        "fp32_roundtrip": 1.125037670135498e-06,
+        "fp32_logdet_closure": 1.4066696166992188e-05
+      },
+      {
+        "time_limit": 16,
+        "fp32_roundtrip": 3.904104232788086e-06,
+        "fp32_logdet_closure": 1.3828277587890625e-05
+      }
+    ],
+    "cartesian_energy_tree": [
+      {
+        "time_limit": 2,
+        "observed_scalar_time": 1.3821389396658612,
+        "results": {
+          "torch.float64": {
+            "roundtrip_abs_max": 1.3322676295501878e-15,
+            "logdet_closure_abs_max": 1.2434497875801753e-14
+          },
+          "torch.float32": {
+            "roundtrip_abs_max": 7.152557373046875e-07,
+            "logdet_closure_abs_max": 7.62939453125e-06
+          },
+          "torch.float16": {
+            "roundtrip_abs_max": 0.001953125,
+            "logdet_closure_abs_max": 0.007837295532226562
+          },
+          "torch.bfloat16": {
+            "roundtrip_abs_max": 0.015625,
+            "logdet_closure_abs_max": 0.023723602294921875
+          }
+        }
+      },
+      {
+        "time_limit": 4,
+        "observed_scalar_time": 2.7642778793317224,
+        "results": {
+          "torch.float64": {
+            "roundtrip_abs_max": 6.661338147750939e-15,
+            "logdet_closure_abs_max": 6.750155989720952e-14
+          },
+          "torch.float32": {
+            "roundtrip_abs_max": 4.5299530029296875e-06,
+            "logdet_closure_abs_max": 2.288818359375e-05
+          },
+          "torch.float16": {
+            "roundtrip_abs_max": 0.005859375,
+            "logdet_closure_abs_max": 0.016986846923828125
+          },
+          "torch.bfloat16": {
+            "roundtrip_abs_max": 0.046875,
+            "logdet_closure_abs_max": 0.25325775146484375
+          }
+        }
+      },
+      {
+        "time_limit": 8,
+        "observed_scalar_time": 5.528555758663445,
+        "results": {
+          "torch.float64": {
+            "roundtrip_abs_max": 1.27675647831893e-13,
+            "logdet_closure_abs_max": 8.526512829121202e-13
+          },
+          "torch.float32": {
+            "roundtrip_abs_max": 7.319450378417969e-05,
+            "logdet_closure_abs_max": 0.0007171630859375
+          },
+          "torch.float16": {
+            "roundtrip_abs_max": 0.0595703125,
+            "logdet_closure_abs_max": 0.341094970703125
+          },
+          "torch.bfloat16": {
+            "roundtrip_abs_max": 0.3984375,
+            "logdet_closure_abs_max": 3.02288818359375
+          }
+        }
+      },
+      {
+        "time_limit": 16,
+        "observed_scalar_time": 11.05711151732689,
+        "results": {
+          "torch.float64": {
+            "roundtrip_abs_max": 5.5348614580452704e-11,
+            "logdet_closure_abs_max": 2.618776306917425e-10
+          },
+          "torch.float32": {
+            "roundtrip_abs_max": 0.0025606155395507812,
+            "logdet_closure_abs_max": 0.016829938337650674
+          },
+          "torch.float16": {
+            "roundtrip_abs_max": 2.09765625,
+            "logdet_closure_abs_max": 72.89758408110043
+          },
+          "torch.bfloat16": {
+            "roundtrip_abs_max": 2.21875,
+            "logdet_closure_abs_max": 105.59126487902503
+          }
+        }
+      }
+    ]
+  }
+}

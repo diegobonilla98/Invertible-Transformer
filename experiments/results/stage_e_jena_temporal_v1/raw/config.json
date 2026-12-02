@@ -1,0 +1,64 @@
+{
+  "settings": {
+    "seeds": [
+      2333,
+      2339,
+      2341
+    ],
+    "steps": 900,
+    "seconds": 10.0,
+    "batch": 96,
+    "lr": 0.0025,
+    "pointwise_seed": 2331,
+    "pointwise_steps": 1200,
+    "pointwise_batch": 3072,
+    "pointwise_lr": 0.003,
+    "pointwise_depth": 5,
+    "pointwise_bins": 12,
+    "train_noise_views": 4,
+    "chosen_lag": 16,
+    "lag_ablation": [
+      0,
+      4,
+      16
+    ],
+    "covariance_floor": 0.005,
+    "bootstrap_draws": 2000
+  },
+  "models": [
+    "dense_affine",
+    "linear_affine",
+    "dense_spline",
+    "sample_radial",
+    "tree_coarse",
+    "tree_static",
+    "tree_interleaved",
+    "tree_phase"
+  ],
+  "budgets": [
+    "updates",
+    "wall_time"
+  ],
+  "sha256": "63d757501e92284a7de7cdbef0337f03b24e13ead7ac2b5b8c86a18d8e38ba5b",
+  "chart": "raw",
+  "dataset": {
+    "train": {
+      "windows": 8206,
+      "stride": 32,
+      "dropped_windows": 12,
+      "first_start": "2009-01-01 00:10:00",
+      "last_end": "2013-12-31 21:50:00"
+    },
+    "validation": {
+      "windows": 408,
+      "stride": 128,
+      "dropped_windows": 3,
+      "first_start": "2014-01-01 00:00:00",
+      "last_end": "2014-12-31 17:20:00"
+    }
+  },
+  "torch": "2.11.0+cu130",
+  "numpy": "1.26.4",
+  "cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+}

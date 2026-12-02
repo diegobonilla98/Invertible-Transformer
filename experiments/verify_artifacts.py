@@ -1,5 +1,6 @@
 import json
 import math
+from hashlib import sha256
 from pathlib import Path
 
 
@@ -493,6 +494,337 @@ def verify_phase_capture():
     return len(capture["records"]), len(updates["records"])
 
 
+def verify_adaptive_transfer():
+    folder = RESULTS / "stage_b_adaptive_cycle_transfer_v1"
+    protocol = load_json(folder / "protocol_snapshot.json")
+    summary = load_json(folder / "summary.json")
+    assert_finite(summary)
+    assert all(summary[key] == value for key, value in protocol.items())
+    source_paths = (ROOT / "experiments" / "stage_b_adaptive_cycle_transfer.py",
+                    ROOT / "research" / "adaptive_cycle_stage_b_protocol.md",
+                    ROOT / "src" / "candidates" / "adaptive_overlap_cycle_phase.py")
+    for path in source_paths:
+        content = path.read_bytes()
+        assert protocol["protocol_source_sha256"][path.name] in {
+            sha256(content).hexdigest(), sha256(content.replace(b"\r\n", b"\n")).hexdigest()
+        }, path.name
+    config = protocol["config"]
+    modes = {"adaptive_one", "fixed_one", "fixed_two_same", "fixed_two_shifted"}
+    expected = {(seed, mode) for seed in config["seeds"] for mode in modes}
+    rows = summary["seeds"]
+    assert len(rows) == len(expected) == 12 and {(row["seed"], row["mode"]) for row in rows} == expected
+    lengths = set(map(str, config["test_lengths"]))
+    assert lengths == {"64", "256", "512"} and config["train_length"] == 64
+    assert set(summary["oracles"]) == set(map(str, config["seeds"]))
+    assert set(summary["forward_relative_rmse"]) == lengths
+    for row in rows:
+        assert load_json(folder / f'{row["mode"]}_{row["seed"]}.json') == row
+        assert row["trace"][-1]["step"] == config["steps"] and set(row["metrics"]) == lengths
+        for metrics in row["metrics"].values():
+            assert {"forward", "paired_inverse", "independent_inverse"} <= metrics.keys()
+            assert metrics["self_relative_roundtrip_error"] < 1e-5 and metrics["self_logdet_closure_max"] < 1e-4
+    for length, groups in summary["forward_relative_rmse"].items():
+        assert set(groups) == modes
+        for mode, scores in groups.items():
+            values = [row["metrics"][length]["forward"]["relative_cartesian_rmse"] for row in rows if row["mode"] == mode]
+            assert abs(math.fsum(values) / len(values) - scores["mean"]) < 1e-12
+    assert [row["heads"] for row in protocol["teacher_checks"]] == [2, 3, 5, 16, 32, 128]
+    for row in protocol["teacher_checks"]:
+        assert max(row["solver_comparison"], *row["both_roundtrips"], *row["both_determinant_closures"]) < 1e-10
+    return len(rows)
+
+
+def verify_jena_calibrated_studies():
+    studies = (("stage_e_jena_temporal_v1/raw", 48), ("stage_e_jena_temporal_v1/lagged", 54),
+               ("stage_e_jena_odds_transformer_v1", 36))
+    archive = load_json(RESULTS / "stage_e_jena_wind_v1" / "config.json")["dataset_sha256"]
+    for study, count in studies:
+        folder = RESULTS / study
+        config = load_json(folder / "config.json")
+        settings = config["settings"]
+        models, budgets = set(config["models"]), set(config["budgets"])
+        assert budgets == {"updates", "wall_time"} and config["sha256"] == archive
+        odds = "odds_transformer" in study
+        if odds:
+            assert (config["train_windows"], config["validation_windows"]) == (8206, 408)
+            model_key, mean_key, closure_key, summary_mean = "name", "mean_nll_nats_per_coord", "state_closure_max", "validation_nll"
+            capture_keys = ("loss_max", "state_max", "logdet_max")
+        else:
+            dataset = config["dataset"]
+            assert set(dataset) == {"train", "validation"} and config["chart"] == folder.name
+            assert (dataset["train"]["windows"], dataset["validation"]["windows"]) == (8206, 408)
+            assert dataset["train"]["last_end"] < dataset["validation"]["first_start"]
+            assert dataset["validation"]["last_end"] < "2015"
+            model_key, mean_key, closure_key, summary_mean = "model", "nll_nats_per_coord", "two_sided_max", "nll_nats_per_coord"
+            capture_keys = ("loss_max", "held_state_max", "held_logdet_max")
+        rows = [json.loads(line) for line in (folder / "runs.jsonl").read_text(encoding="utf-8").splitlines()]
+        expected = {(seed, model, budget) for seed in settings["seeds"] for model in models for budget in budgets}
+        found = {(row["seed"], row[model_key], row["budget"]) for row in rows}
+        assert len(rows) == len(found) == count and found == expected, study
+        assert_finite(rows)
+        means = {}
+        for row in rows:
+            assert "test" not in row and row["training_seconds"] > 0 and row["setup_seconds"] > 0
+            if row["budget"] == "updates":
+                assert row["updates"] == settings["steps"]
+            else:
+                assert row["training_seconds"] >= settings["seconds"] and row["updates"] > 0
+            if odds:
+                assert row["post_odds"] == row[model_key].startswith(("shared_", "odds_"))
+            held = row["validation"]
+            assert len(held["window_losses"]) == 408
+            assert held[closure_key] < 1e-4 and held["logdet_closure_max"] < 1e-3
+            assert abs(math.fsum(held["window_losses"]) / 408 - held[mean_key]) < 1e-12
+            means.setdefault((row["budget"], row[model_key]), []).append(held[mean_key])
+        summary = load_json(folder / "summary.json")
+        assert_finite(summary)
+        assert set(summary) == budgets
+        static = load_json(folder / "calibration.json") if odds else None
+        for budget, groups in summary.items():
+            assert set(groups) == models
+            for model, result in groups.items():
+                values = means[(budget, model)]
+                assert abs(math.fsum(values) / len(values) - result[summary_mean]) < 1e-12
+                for control, paired in result["paired" if odds else "pairs"].items():
+                    reference = static["mixture_with_odds_mean"] if control == "static_odds" else groups[control][summary_mean]
+                    mean = paired["difference_mean" if odds else "mean_difference"]
+                    lower, upper = paired["monthly_95" if odds else "ci_monthly_95"]
+                    assert lower <= upper and abs(mean - (result[summary_mean] - reference)) < 1e-12
+        audit = load_json(folder / "capture_audit.json")
+        assert_finite(audit)
+        parity = audit if odds else audit["capture_parity"]
+        assert set(parity) == models
+        for row in parity.values():
+            assert all(row[key] < threshold for key, threshold in zip(capture_keys, (1e-4, 1e-3, 0.03)))
+        if odds:
+            assert_finite(static)
+            assert len(static["strengths"]) == 7 and len(static["weights"]) == len(static["variance"]) == 16
+            assert abs(math.fsum(static["weights"]) - 1) < 1e-10 and min(static["variance"]) > 0
+            assert static["state_closure_max"] < 1e-10 and static["logdet_closure_max"] < 1e-9
+            for setting in ("mixture_with_odds", "mixture_without_odds"):
+                losses = static[f"{setting}_losses"]
+                assert len(losses) == 408 and abs(math.fsum(losses) / 408 - static[f"{setting}_mean"]) < 1e-12
+        elif folder.name == "lagged":
+            assert audit["calibration"]["preprocessing_roundtrip_max"] < 1e-4
+    return sum(count for _, count in studies)
+
+
+def verify_new_closures():
+    adaptive = load_json(RESULTS / "adaptive_overlap_cycle_checks.json")
+    assert_finite(adaptive)
+    assert len(adaptive["solve"]["dense"]) == 11 and len(adaptive["extreme_direct_solve"]) == 15
+    assert max(row["dense_solution_max_error"] for row in adaptive["solve"]["dense"]) < 1e-10
+    assert max(adaptive["solve"]["derivative_errors"]) < 1e-10
+    assert max(row["absolute_error"] for row in adaptive["extreme_direct_solve"]) < 1e-10
+    ambient = adaptive["ambient"]
+    assert len(ambient["trials"]) == 7
+    cases = [row["checks"] for row in ambient["trials"]] + [ambient[key] for key in ("multiple_zero_planes", "all_zero_planes")]
+    for row in cases:
+        assert max(row[key] for key in ("forward_inverse_max", "independent_inverse_forward_max", "forward_logdet_error",
+                   "inverse_logdet_error", "independent_inverse_logdet_error", "logdet_closure_max",
+                   "inverse_jacobian_product_max")) < 1e-10
+    assert adaptive["distant_angular"]["distance_five_response_norm"] > 1e-5
+    separation = adaptive["fixed_lift_separation"]
+    assert max(separation["matched_head_quotient_error"], separation["matched_one_layer_logdet_error"]) < 1e-10
+    assert separation["quotient_exact_fixed_control_error_mean"] > separation["supervised_floor_mean"] > 0
+
+    tree = load_json(RESULTS / "energy_tree_checks.json")
+    dilation = load_json(RESULTS / "energy_tree_dilation_checks.json")
+    assert_finite(tree)
+    assert_finite(dilation)
+    assert tree["whole_window_coarse_splits"]["fitted_share_coordinates"] == 7
+    assert tree["whole_window_coarse_splits"]["skipped_share_error"] < 1e-10
+    assert max(dilation["oracle"].values()) < 1e-10
+    tree_cases = list(tree["jacobians"].values()) + [tree["whole_window_coarse_splits"]]
+    dilation_cases = [value for value in dilation["tree"].values() if isinstance(value, dict)]
+    assert len(tree_cases) == 7 and len(dilation_cases) == 5
+    for row in tree_cases + dilation_cases:
+        assert max(row[key] for key in ("forward_then_inverse", "inverse_then_forward", "logdet_closure",
+                                        "full_logdet", "inverse_jacobian_product")) < 1e-10
+
+    odds = load_json(RESULTS / "energy_odds_tree_checks_v1.json")
+    assert_finite(odds)
+    assert len(odds["autodiff"]) == 6 and set(odds["numpy"]) == {"forward", "inverse"}
+    for row in odds["autodiff"].values():
+        assert max(row[key] for key in ("x_roundtrip_relative_max", "y_roundtrip_relative_max", "logdet_closure_max",
+                                        "autodiff_logdet_max", "inverse_jacobian_product_max")) < 1e-10
+    assert all(max(row.values()) < 1e-10 for row in odds["numpy"].values())
+    reproduction = odds["development_reproduction"]
+    assert reproduction["development_windows"] == 408
+    assert max(reproduction[key] for key in ("numpy_per_window_nll_max_error", "state_roundtrip_max_abs_error",
+                                             "logdet_closure_max_abs_error")) < 1e-10
+
+    fourier = load_json(RESULTS / "fourier_coordinate_checks.json")
+    circulant = load_json(RESULTS / "circulant_whitening_checks.json")
+    assert_finite(fourier)
+    assert_finite(circulant)
+    assert len(fourier["orthogonal_chart"]) == 8 and len(fourier["full_jacobians"]) == 18
+    assert len(circulant["dense_audit"]) == 5
+    for row in fourier["full_jacobians"]:
+        assert max(row[key] for key in ("forward_inverse", "inverse_forward", "logdet_error", "logdet_closure",
+                                        "jacobian_chain")) < 1e-10
+    for row in circulant["dense_audit"]:
+        assert max(row[key] for key in ("forward_inverse", "inverse_forward", "reference_error", "logdet_error",
+                                        "jacobian_error", "autograd_logdet", "logdet_closure")) < 1e-10
+
+    for stem in ("jena_wind_energy_tree_v1", "jena_wind_energy_odds_dilation_v1"):
+        audit = load_json(RESULTS / f"{stem}.json")
+        assert_finite(audit)
+        assert audit["settings"]["train_windows"] == 8206 and audit["settings"]["validation_windows"] == 408
+        assert max(audit["audit"].values()) < 1e-7
+    diagnostics = load_json(RESULTS / "jena_wind_dependency_decomposition_v1.json")
+    assert_finite(diagnostics)
+    assert len(diagnostics["dataset"]["validation_window_starts"]) == 408
+    assert all(len(values) == 408 for values in diagnostics["validation_window_scores"].values())
+    composition = load_json(RESULTS / "jena_energy_composition_diagnostic.json")
+    assert_finite(composition)
+    assert (composition["train_windows"], composition["development_windows"]) == (8206, 408)
+    settings = {(row["group_size"], row["layout"], row["root_conditioned"], row["confined"]) for row in composition["variants"]}
+    assert len(composition["variants"]) == len(settings) == 24
+    after_odds = load_json(RESULTS / "jena_phase_after_odds_diagnostic.json")
+    assert_finite(after_odds)
+    assert set(after_odds["rows"]) == {"temporal", "packed_fourier"}
+    assert all(len(row["per_window_gain"]) == 408 for rows in after_odds["rows"].values() for row in rows.values())
+
+
+def verify_projected_recovery():
+    report = load_json(RESULTS / "projected_cycle_moment_checks.json")
+    assert_finite(report)
+    config = report["config"]
+    rows = report["fresh_arrangements"]
+    expected = {(tokens, cohort, seed + 31 * tokens + 1597 * offset) for tokens in config["tokens"]
+                for seed in config["seeds"] for offset, cohort in enumerate(("fixed", "proportional"))}
+    assert len(rows) == len(expected) == 24
+    assert {(row["tokens"], row["cohort"], row["seed"]) for row in rows} == expected
+    assert max(row["fft_vs_direct_score_error"] for row in report["cycle_alignment"]) < 1e-12
+    for row in rows:
+        tokens = row["tokens"]
+        proportional = row["cohort"] == "proportional"
+        count = config["proportional_examples_per_plane"] * tokens if proportional else config["fixed_examples"]
+        assert row["calibration_examples"] == count and 0 <= row["edge_recall"] <= 1
+        if proportional:
+            assert row["single_cycle_found"]
+        if row["single_cycle_found"]:
+            assert row["edge_recall"] == row["oriented_row_recall"] == row["active_permutation_recall"] == 1
+            assert row["recovered_character_support_count"] == tokens // 2
+            assert abs(row["teacher_gain_nats_per_plane"] - row["fit_gain_nats_per_plane"]
+                       - row["oracle_excess_nats_per_plane"]) < 1e-12
+        else:
+            assert "oracle_excess_nats_per_plane" not in row
+    assert any(not row["single_cycle_found"] for row in rows)
+
+
+def verify_projected_timing():
+    report = load_json(RESULTS / "projected_cycle_timing_checks.json")
+    assert_finite(report)
+    rows = report["records"]
+    assert len(rows) == 7
+    assert {row["tokens"] for row in rows if row["projected_quality"]["exact_permutation_and_chirality"]} == {32, 64, 96, 128}
+    for row in rows:
+        assert row["shared_scoring_rows"] + row["shared_pilot_rows"] == row["total_rows"]
+        assert sum(row["score_populations"]) == row["shared_scoring_rows"]
+        assert row["exhaustive_quality"]["exact_permutation_and_chirality"]
+        timing_keys = ("projected_phase_scores", "exhaustive_phase_scores", "projected_successful_alignment_only",
+                       "projected_successful_graph_and_alignment", "exhaustive_successful_unwrap")
+        for key in timing_keys:
+            if row[key] is not None:
+                values = sorted(row[key]["samples_ms"])
+                assert len(values) == report["timing_repeats"] == 3 and values[0] > 0
+                assert row[key]["median_ms"] == values[1]
+        if row["purpose"] == "screen_at_archived_size":
+            assert row["projected_successful_alignment_only"] is None
+            assert row["projected_quality"]["edge_recall"] < 1
+        else:
+            assert row["projected_successful_graph_and_alignment"]["median_ms"] > 0
+    return len(rows)
+
+
+def cycle_row_support(permutations, chirality):
+    left, right = permutations
+    width = len(left)
+    rows = set()
+    for i, sign in enumerate(chirality):
+        first = ((left[i], 1), (left[i - 1], -1))
+        second = ((right[i] + width, sign), (right[i - 1] + width, -sign))
+        ordered = tuple(sorted(first + second))
+        rows.add(tuple((plane, value * ordered[0][1]) for plane, value in ordered))
+    return rows
+
+
+def verify_unanchored_recovery():
+    report = load_json(RESULTS / "unanchored_cycle_moment_checks.json")
+    assert_finite(report)
+    config = report["config"]
+    expected = {(tokens, seed, coefficient) for tokens in config["tokens"] for seed in config["seeds"]
+                for coefficient in config["examples_per_bank_squared"]}
+    rows = report["cases"]
+    assert len(rows) == len(expected) == 27
+    assert {(row["tokens"], row["seed"], row["examples_per_bank_squared"]) for row in rows} == expected
+    audit = report["deterministic"]
+    assert audit["gram_is_four_identity"] and audit["unique_per_contrast_direction"]
+    assert audit["supported_cross_candidates"] == 2 * audit["bank_size"]
+    assert audit["all_contrast_factorization_max_abs"] < 1e-12
+    for row in rows:
+        width = row["bank_size"]
+        assert row["tokens"] == 2 * width and row["examples"] == row["examples_per_bank_squared"] * width**2
+        assert sum(row["populations"]) + row["cut_pilot_examples"] == row["examples"]
+        if all(row["cycles_found"]):
+            reference = cycle_row_support(row["hidden_permutations"], [(-1)**i for i in range(width)])
+            inferred = cycle_row_support(row["inferred_permutations"], row["inferred_chirality"])
+            assert row["exact_signed_support"] == (inferred == reference)
+            assert row["signed_character_recall"] == len(inferred & reference) / width
+        else:
+            assert not row["exact_signed_support"] and row["signed_character_recall"] is None
+    return len(rows)
+
+
+def verify_optional_adaptive_gpu():
+    path = RESULTS / "benchmark_adaptive_overlap_cycle_cuda_v1.json"
+    if not path.is_file():
+        return 0
+    report = load_json(path)
+    assert_finite(report)
+    records = report["records"]
+    shapes = {(16, 64, 2), (8, 256, 2), (8, 259, 2), (8, 512, 2), (4, 2048, 2), (4, 4096, 2),
+              (1, 8192, 2), (4, 1024, 16)}
+    assert len(records) == 8 and {(row["batch"], row["tokens"], row["features"]) for row in records} == shapes
+    assert [row["tokens"] for row in report["cpu_fp32_guard_checks"]] == [254, 256, 259]
+    modes = {"adaptive", "matched_fixed"}
+    paths = {"forward", "inverse", "forward_backward", "inverse_backward"}
+    for row in records:
+        assert row["cycle_heads"] == row["tokens"] * row["features"] // 4
+        assert set(row["matched_invariants"]) == {"forward", "inverse"}
+        for invariant in row["matched_invariants"].values():
+            assert invariant["same_logdet_max_error"] < 1e-6
+            if row["features"] == 2:
+                assert invariant["same_quotient_max_chord_error"] < 1e-5
+        assert len(row["implementations"]) == 2 and {case["implementation"] for case in row["implementations"]} == modes
+        measurements = {case["implementation"]: case["measurements"] for case in row["implementations"]}
+        for case in row["implementations"]:
+            assert set(case["measurements"]) == paths
+            assert all(item["status"] in {"ok", "out_of_memory"} for item in case["measurements"].values())
+            if case["measurements"]["forward"]["status"] == case["measurements"]["inverse"]["status"] == "ok":
+                for values in case["numerical"].values():
+                    assert max(values["inverse_forward_relative"], values["forward_inverse_relative"]) < 1e-4
+                    assert values["max_absolute_logdet_closure"] < 1e-3
+        assert set(row["comparisons"]) == {path for path in paths if all(trial[path]["status"] == "ok" for trial in measurements.values())}
+        for operation, pair in row["comparisons"].items():
+            adaptive = measurements["adaptive"][operation]
+            fixed = measurements["matched_fixed"][operation]
+            for key in ("wall", "cuda_event"):
+                metric = f"{key}_ms_median"
+                assert 0 < adaptive[metric] and 0 < fixed[metric]
+                assert math.isclose(pair[f"{key}_adaptive_over_fixed"], adaptive[metric] / fixed[metric])
+    for row in report["cpu_fp32_guard_checks"]:
+        assert {case["direction"] for case in row["directions"]} == {"forward", "inverse"}
+        for case in row["directions"]:
+            assert case["same_logdet_max_error"] < 1e-6 and case["same_quotient_max_chord_error"] < 1e-5
+            for name in modes:
+                assert case[name]["max_scaled_roundtrip_error"] < 2e-5
+                assert case[name]["max_logdet_closure_error"] < 2e-5
+    return len(records)
+
+
 def main():
     count = 0
     for folder, expected_count in COMPLETE_STUDIES.items():
@@ -637,10 +969,21 @@ def main():
     count += verify_phase_depth_and_hyperedges()
     count += verify_extensive_phase()
     capture, updates = verify_phase_capture()
+    count += verify_adaptive_transfer()
+    count += verify_jena_calibrated_studies()
+    verify_new_closures()
+    verify_projected_recovery()
+    projected_timing = verify_projected_timing()
+    unanchored = verify_unanchored_recovery()
+    adaptive = verify_optional_adaptive_gpu()
     print(f"{count} complete study rows, {len(candidates)} candidate entries and {len(ids)} requirement rows")
     print(f"{sum(row[1] for row in timings)} GPU model-shape cases, {sum(row[2] for row in timings)} timed paths, "
           f"{len(audit)} additional shape-matched numerical audits")
     print(f"{capture} paired eager and CUDA graph model-shape cases, {updates} paired full optimizer-update cases")
+    print(f"{projected_timing} matched projected and exhaustive CPU timing cases")
+    print(f"{unanchored} exploratory two-cycle recovery cases")
+    if adaptive:
+        print(f"{adaptive} matched adaptive and fixed GPU shape cases")
 
 
 def verify_wall_time(row, config):

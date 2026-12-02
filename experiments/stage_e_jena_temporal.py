@@ -33,6 +33,7 @@ RAW_MODELS = ("dense_affine", "linear_affine", "dense_spline", "sample_radial", 
 MODELS = (*RAW_MODELS, "tree_fourier")
 BUDGETS = ("updates", "wall_time")
 CHARTS = ("raw", "lagged")
+ACTIVE_SEEDS = None
 
 
 class ScoreDirection(nn.Module):
@@ -83,15 +84,18 @@ def fixed_noise(windows, preprocess, seed):
     return preprocess.forward(jitter(windows, random))
 
 
+def pointwise_flow():
+    def features(width):
+        return SplineFeatureTransport(width, bins=CONFIG["pointwise_bins"], bound=5.0)
+
+    flow = SequenceFlow(2, IdentityMixer, CONFIG["pointwise_depth"], feature_factory=features)
+    return use_fused_feature_evaluator(flow).to(DEVICE)
+
+
 def fit_pointwise(training):
     settings = CONFIG
     torch.manual_seed(settings["pointwise_seed"])
-
-    def features(width):
-        return SplineFeatureTransport(width, bins=settings["pointwise_bins"], bound=5.0)
-
-    flow = use_fused_feature_evaluator(SequenceFlow(2, IdentityMixer, settings["pointwise_depth"], feature_factory=features))
-    flow.to(DEVICE)
+    flow = pointwise_flow()
     flattened = training.reshape(-1, 1, 2)
     random = torch.Generator(device=training.device).manual_seed(settings["pointwise_seed"] + 17)
     template = flattened[:settings["pointwise_batch"]]
@@ -129,11 +133,22 @@ def prepare_data(training_raw, validation_raw, preprocessor, output, chart):
                                           for i in range(1, CONFIG["train_noise_views"])]
         diagnostics = {"calibration_nll_nats_per_coord": {"original": raw_nll}}
         return torch.cat(training).contiguous(), original_validation, preprocessor.logdet.expand(len(validation_raw)), diagnostics
-    with torch.enable_grad():
-        pointwise, timing = fit_pointwise(original_training)
+    checkpoint = output / "calibration.pt"
+    saved = torch.load(checkpoint, map_location=DEVICE, weights_only=True) if checkpoint.is_file() else None
+    if saved is not None:
+        pointwise = pointwise_flow().eval().requires_grad_(False)
+        pointwise.load_state_dict(saved["pointwise"])
+        torch.testing.assert_close(saved["initial_center"], preprocessor.center, atol=0, rtol=0)
+        torch.testing.assert_close(saved["initial_scale"], preprocessor.scale, atol=0, rtol=0)
+        timing = {"reused_frozen_calibration": True}
+    else:
+        with torch.enable_grad():
+            pointwise, timing = fit_pointwise(original_training)
     fitted, ld = apply_pointwise(pointwise, original_training)
     validated, val_ld = apply_pointwise(pointwise, original_validation)
     position = PositionWhitening(fitted, floor=CONFIG["covariance_floor"])
+    if saved is not None:
+        position.load_state_dict(saved["position"])
     normalized, position_ld = position(fitted)
     normalized_val, position_val_ld = position(validated)
     val_chart_ld = preprocessor.logdet + val_ld
@@ -142,6 +157,8 @@ def prepare_data(training_raw, validation_raw, preprocessor, output, chart):
               "position": float(density_score(normalized_val, val_chart_ld + position_val_ld).mean())}
     for lag in CONFIG["lag_ablation"]:
         step = CirculantWhitening(normalized, lag=lag, floor=CONFIG["covariance_floor"], periodic=True)
+        if lag == CONFIG["chosen_lag"] and saved is not None:
+            step.load_state_dict(saved["circulant"])
         transformed, additional_val_ld = step(normalized_val)
         scores[f"lag_{lag}"] = float(density_score(transformed, val_chart_ld + position_val_ld + additional_val_ld).mean())
         if lag == CONFIG["chosen_lag"]:
@@ -163,8 +180,9 @@ def prepare_data(training_raw, validation_raw, preprocessor, output, chart):
                    "preprocessing_roundtrip_max": closure, "original_and_lag_logdet": [float(preprocessor.logdet),
                    float(whitening.whitening_logdet)], "mean_pointwise_ld": float(ld.mean()),
                    "position_ld": float(position_ld.mean())}
-    torch.save({"pointwise": pointwise.state_dict(), "position": position.state_dict(), "circulant": whitening.state_dict(),
-                "initial_center": preprocessor.center, "initial_scale": preprocessor.scale}, output / "calibration.pt")
+    if saved is None:
+        torch.save({"pointwise": pointwise.state_dict(), "position": position.state_dict(), "circulant": whitening.state_dict(),
+                    "initial_center": preprocessor.center, "initial_scale": preprocessor.scale}, checkpoint)
     return torch.cat(training).contiguous(), validation, validation_ld, diagnostics
 
 
@@ -292,17 +310,21 @@ def run(chart, raw_training, raw_validation, initial, metadata, months):
     rows = [json.loads(row) for row in runs_path.read_text(encoding="utf-8").splitlines()] if runs_path.is_file() else []
     complete = {(row["seed"], row["model"], row["budget"]) for row in rows}
     with runs_path.open("a", encoding="utf-8", buffering=1) as stream:
-        for seed in CONFIG["seeds"]:
+        for seed in CONFIG["seeds"] if ACTIVE_SEEDS is None else ACTIVE_SEEDS:
             offset = seed % len(names)
             for budget in BUDGETS:
                 for name in names[offset:] + names[:offset]:
                     if (seed, name, budget) in complete:
                         continue
                     row = fit(name, budget, seed, training, validation, pre_ld, output)
+                    if ACTIVE_SEEDS is not None:
+                        row["worker_scope"] = "isolated_seed"
                     rows.append(row)
                     stream.write(json.dumps(row, allow_nan=False) + "\n")
                     print(chart, seed, budget, name, row["updates"], row["validation"]["nll_nats_per_coord"], flush=True)
-    (output / "summary.json").write_text(json.dumps(summarize(rows, months, names), indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    expected_count = len(CONFIG["seeds"]) * len(names) * len(BUDGETS)
+    if len(rows) == expected_count:
+        (output / "summary.json").write_text(json.dumps(summarize(rows, months, names), indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
 def main():

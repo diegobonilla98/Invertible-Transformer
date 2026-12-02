@@ -1,0 +1,106 @@
+{
+  "config": {
+    "seeds": [
+      6539,
+      6571,
+      6599
+    ],
+    "train_length": 64,
+    "test_lengths": [
+      64,
+      256,
+      512
+    ],
+    "train_examples": 4096,
+    "held_examples": 384,
+    "batch_size": 32,
+    "width": 8,
+    "steps": 200,
+    "learning_rate": 0.012,
+    "cpu_threads": 2,
+    "floor": 0.15,
+    "tail": 0.1
+  },
+  "device": "cpu",
+  "torch": "2.11.0+cu130",
+  "numpy": "1.26.4",
+  "protocol_source_sha256": {
+    "stage_b_adaptive_cycle_transfer.py": "765a2b9562695bcdbd346a0eab8cab6ab98c69aa177373b21875893f120aedb7",
+    "adaptive_cycle_stage_b_protocol.md": "f6945f63a52ec8fba8441d58b7a0a834be51f49d3568b9ec97cd9ddbbb6206aa",
+    "adaptive_overlap_cycle_phase.py": "b3cb12804e4f21b52cdbf7e6b5a11452c33ddc8fcd0bfee27297995406327c9b"
+  },
+  "teacher_checks": [
+    {
+      "heads": 2,
+      "solver_comparison": 1.176836406102666e-14,
+      "both_roundtrips": [
+        8.881784197001252e-16,
+        8.881784197001252e-16
+      ],
+      "both_determinant_closures": [
+        1.2212453270876722e-15,
+        1.3322676295501878e-15
+      ]
+    },
+    {
+      "heads": 3,
+      "solver_comparison": 1.6653345369377348e-16,
+      "both_roundtrips": [
+        4.965068306494546e-16,
+        4.742874840267547e-16
+      ],
+      "both_determinant_closures": [
+        1.2212453270876722e-15,
+        8.326672684688674e-16
+      ]
+    },
+    {
+      "heads": 5,
+      "solver_comparison": 4.440892098500626e-16,
+      "both_roundtrips": [
+        4.965068306494546e-16,
+        4.965068306494546e-16
+      ],
+      "both_determinant_closures": [
+        2.4424906541753444e-15,
+        2.0539125955565396e-15
+      ]
+    },
+    {
+      "heads": 16,
+      "solver_comparison": 1.5543122344752192e-15,
+      "both_roundtrips": [
+        8.881784197001252e-16,
+        8.899114524108741e-16
+      ],
+      "both_determinant_closures": [
+        3.1086244689504383e-15,
+        2.6645352591003757e-15
+      ]
+    },
+    {
+      "heads": 32,
+      "solver_comparison": 2.4424906541753444e-15,
+      "both_roundtrips": [
+        1.779082670543618e-15,
+        9.420554752102651e-16
+      ],
+      "both_determinant_closures": [
+        5.551115123125783e-15,
+        4.440892098500626e-15
+      ]
+    },
+    {
+      "heads": 128,
+      "solver_comparison": 2.220446049250313e-15,
+      "both_roundtrips": [
+        1.2560739669470201e-15,
+        1.831026719408895e-15
+      ],
+      "both_determinant_closures": [
+        1.0658141036401503e-14,
+        7.105427357601002e-15
+      ]
+    }
+  ]
+}

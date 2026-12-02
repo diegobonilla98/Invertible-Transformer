@@ -1,0 +1,439 @@
+{
+  "device": "cpu",
+  "torch": "2.11.0+cu130",
+  "numpy": "1.26.4",
+  "threads": 2,
+  "scores": "Shared precomputed FP32 complex phasors and stratum labels. No pooled scores, preprocessing, pilot fitting, or graph handling in either score timing.",
+  "orientation": "Separate, checked for exact layout in every timed call. None indicates unavailable exact geometry.",
+  "timing_repeats": 3,
+  "exhaustive_score_chunk": 256,
+  "records": [
+    {
+      "tokens": 32,
+      "bank_width": 16,
+      "purpose": "screen_at_archived_size",
+      "sample_seed": 8149,
+      "total_rows": 2048,
+      "shared_pilot_rows": 409,
+      "shared_scoring_rows": 1639,
+      "score_populations": [
+        401,
+        349,
+        462,
+        427
+      ],
+      "projected_quality": {
+        "formed_cycle": false,
+        "exact_permutation_and_chirality": false,
+        "edge_recall": 0.75
+      },
+      "exhaustive_quality": {
+        "formed_cycle": true,
+        "exact_permutation_and_chirality": true,
+        "edge_recall": 1.0
+      },
+      "exhaustive_score_vs_old_unpooled_max_error": 5.960464477539063e-08,
+      "projected_phase_scores": {
+        "median_ms": 0.5911999978707172,
+        "samples_ms": [
+          0.6790999977965839,
+          0.5911999978707172,
+          0.5770999996457249
+        ]
+      },
+      "exhaustive_phase_scores": {
+        "median_ms": 1.858799994806759,
+        "samples_ms": [
+          1.858799994806759,
+          1.93569999828469,
+          1.3268999973661266
+        ]
+      },
+      "exhaustive_over_projected_scoring_ratio": 3.1441136696574192,
+      "projected_successful_alignment_only": null,
+      "projected_successful_graph_and_alignment": null,
+      "exhaustive_successful_unwrap": {
+        "median_ms": 0.17350000416627154,
+        "samples_ms": [
+          0.22950000129640102,
+          0.17350000416627154,
+          0.1658000037423335
+        ]
+      }
+    },
+    {
+      "tokens": 64,
+      "bank_width": 32,
+      "purpose": "screen_at_archived_size",
+      "sample_seed": 8181,
+      "total_rows": 2048,
+      "shared_pilot_rows": 409,
+      "shared_scoring_rows": 1639,
+      "score_populations": [
+        425,
+        384,
+        438,
+        392
+      ],
+      "projected_quality": {
+        "formed_cycle": false,
+        "exact_permutation_and_chirality": false,
+        "edge_recall": 0.53125
+      },
+      "exhaustive_quality": {
+        "formed_cycle": true,
+        "exact_permutation_and_chirality": true,
+        "edge_recall": 1.0
+      },
+      "exhaustive_score_vs_old_unpooled_max_error": null,
+      "projected_phase_scores": {
+        "median_ms": 0.8481000040774234,
+        "samples_ms": [
+          0.6659000064246356,
+          0.9891000008792616,
+          0.8481000040774234
+        ]
+      },
+      "exhaustive_phase_scores": {
+        "median_ms": 6.0175999969942495,
+        "samples_ms": [
+          4.483899996557739,
+          6.777099995815661,
+          6.0175999969942495
+        ]
+      },
+      "exhaustive_over_projected_scoring_ratio": 7.095389656954771,
+      "projected_successful_alignment_only": null,
+      "projected_successful_graph_and_alignment": null,
+      "exhaustive_successful_unwrap": {
+        "median_ms": 0.39090000063879415,
+        "samples_ms": [
+          0.407600004109554,
+          0.39090000063879415,
+          0.31550000130664557
+        ]
+      }
+    },
+    {
+      "tokens": 96,
+      "bank_width": 48,
+      "purpose": "screen_at_archived_size",
+      "sample_seed": 8213,
+      "total_rows": 2048,
+      "shared_pilot_rows": 409,
+      "shared_scoring_rows": 1639,
+      "score_populations": [
+        444,
+        388,
+        425,
+        382
+      ],
+      "projected_quality": {
+        "formed_cycle": false,
+        "exact_permutation_and_chirality": false,
+        "edge_recall": 0.2916666666666667
+      },
+      "exhaustive_quality": {
+        "formed_cycle": true,
+        "exact_permutation_and_chirality": true,
+        "edge_recall": 1.0
+      },
+      "exhaustive_score_vs_old_unpooled_max_error": null,
+      "projected_phase_scores": {
+        "median_ms": 1.1996999965049326,
+        "samples_ms": [
+          0.9258999998564832,
+          1.1996999965049326,
+          1.2060000008204952
+        ]
+      },
+      "exhaustive_phase_scores": {
+        "median_ms": 10.776900002383627,
+        "samples_ms": [
+          10.367099996074103,
+          10.889399993175175,
+          10.776900002383627
+        ]
+      },
+      "exhaustive_over_projected_scoring_ratio": 8.982995777094109,
+      "projected_successful_alignment_only": null,
+      "projected_successful_graph_and_alignment": null,
+      "exhaustive_successful_unwrap": {
+        "median_ms": 0.45429999590851367,
+        "samples_ms": [
+          0.4504000025917776,
+          0.5919000032008626,
+          0.45429999590851367
+        ]
+      }
+    },
+    {
+      "tokens": 32,
+      "bank_width": 16,
+      "purpose": "exact_recovery",
+      "sample_seed": 8071,
+      "total_rows": 16000,
+      "shared_pilot_rows": 1024,
+      "shared_scoring_rows": 14976,
+      "score_populations": [
+        3758,
+        3764,
+        3766,
+        3688
+      ],
+      "projected_quality": {
+        "formed_cycle": true,
+        "exact_permutation_and_chirality": true,
+        "edge_recall": 1.0
+      },
+      "exhaustive_quality": {
+        "formed_cycle": true,
+        "exact_permutation_and_chirality": true,
+        "edge_recall": 1.0
+      },
+      "exhaustive_score_vs_old_unpooled_max_error": 2.9802322387695312e-08,
+      "projected_phase_scores": {
+        "median_ms": 2.751300002273638,
+        "samples_ms": [
+          2.416299998003524,
+          2.8902999983984046,
+          2.751300002273638
+        ]
+      },
+      "exhaustive_phase_scores": {
+        "median_ms": 10.354300000471994,
+        "samples_ms": [
+          8.120800004689954,
+          11.639700001978781,
+          10.354300000471994
+        ]
+      },
+      "exhaustive_over_projected_scoring_ratio": 3.7634209253499575,
+      "projected_successful_alignment_only": {
+        "median_ms": 13.932300003943965,
+        "samples_ms": [
+          13.932300003943965,
+          12.3440000024857,
+          14.446200002566911
+        ]
+      },
+      "projected_successful_graph_and_alignment": {
+        "median_ms": 13.852700001734775,
+        "samples_ms": [
+          16.35589999932563,
+          13.706999998248648,
+          13.852700001734775
+        ]
+      },
+      "exhaustive_successful_unwrap": {
+        "median_ms": 0.21040000137872994,
+        "samples_ms": [
+          0.21040000137872994,
+          0.1723000023048371,
+          0.25289999757660553
+        ]
+      }
+    },
+    {
+      "tokens": 64,
+      "bank_width": 32,
+      "purpose": "exact_recovery",
+      "sample_seed": 9063,
+      "total_rows": 32000,
+      "shared_pilot_rows": 1024,
+      "shared_scoring_rows": 30976,
+      "score_populations": [
+        7842,
+        7799,
+        7680,
+        7655
+      ],
+      "projected_quality": {
+        "formed_cycle": true,
+        "exact_permutation_and_chirality": true,
+        "edge_recall": 1.0
+      },
+      "exhaustive_quality": {
+        "formed_cycle": true,
+        "exact_permutation_and_chirality": true,
+        "edge_recall": 1.0
+      },
+      "exhaustive_score_vs_old_unpooled_max_error": null,
+      "projected_phase_scores": {
+        "median_ms": 6.7817000017385,
+        "samples_ms": [
+          7.2546000010333955,
+          6.7817000017385,
+          6.75309999496676
+        ]
+      },
+      "exhaustive_phase_scores": {
+        "median_ms": 66.47009999869624,
+        "samples_ms": [
+          63.80189999617869,
+          66.47009999869624,
+          67.79509999614675
+        ]
+      },
+      "exhaustive_over_projected_scoring_ratio": 9.801391978656756,
+      "projected_successful_alignment_only": {
+        "median_ms": 32.148799997230526,
+        "samples_ms": [
+          32.38280000368832,
+          32.148799997230526,
+          31.598900000972208
+        ]
+      },
+      "projected_successful_graph_and_alignment": {
+        "median_ms": 31.763899998622946,
+        "samples_ms": [
+          33.886099998198915,
+          31.108199997106567,
+          31.763899998622946
+        ]
+      },
+      "exhaustive_successful_unwrap": {
+        "median_ms": 0.3037999995285645,
+        "samples_ms": [
+          0.3037999995285645,
+          0.3023999961442314,
+          0.31600000511389226
+        ]
+      }
+    },
+    {
+      "tokens": 96,
+      "bank_width": 48,
+      "purpose": "exact_recovery",
+      "sample_seed": 10055,
+      "total_rows": 48000,
+      "shared_pilot_rows": 1024,
+      "shared_scoring_rows": 46976,
+      "score_populations": [
+        11439,
+        11262,
+        12298,
+        11977
+      ],
+      "projected_quality": {
+        "formed_cycle": true,
+        "exact_permutation_and_chirality": true,
+        "edge_recall": 1.0
+      },
+      "exhaustive_quality": {
+        "formed_cycle": true,
+        "exact_permutation_and_chirality": true,
+        "edge_recall": 1.0
+      },
+      "exhaustive_score_vs_old_unpooled_max_error": null,
+      "projected_phase_scores": {
+        "median_ms": 13.883300001907628,
+        "samples_ms": [
+          14.183900006173644,
+          13.627000000269618,
+          13.883300001907628
+        ]
+      },
+      "exhaustive_phase_scores": {
+        "median_ms": 298.538400005782,
+        "samples_ms": [
+          298.538400005782,
+          300.7127000018954,
+          285.0523999950383
+        ]
+      },
+      "exhaustive_over_projected_scoring_ratio": 21.503417772774593,
+      "projected_successful_alignment_only": {
+        "median_ms": 74.71100000111619,
+        "samples_ms": [
+          76.8370000005234,
+          74.71100000111619,
+          66.29769999562996
+        ]
+      },
+      "projected_successful_graph_and_alignment": {
+        "median_ms": 83.85719999932917,
+        "samples_ms": [
+          86.61520000168821,
+          83.85719999932917,
+          68.1516000040574
+        ]
+      },
+      "exhaustive_successful_unwrap": {
+        "median_ms": 0.4861000052187592,
+        "samples_ms": [
+          0.4861000052187592,
+          0.4608000017469749,
+          0.5230000024312176
+        ]
+      }
+    },
+    {
+      "tokens": 128,
+      "bank_width": 64,
+      "purpose": "exact_recovery",
+      "sample_seed": 11047,
+      "total_rows": 64000,
+      "shared_pilot_rows": 1024,
+      "shared_scoring_rows": 62976,
+      "score_populations": [
+        15080,
+        15264,
+        16179,
+        16453
+      ],
+      "projected_quality": {
+        "formed_cycle": true,
+        "exact_permutation_and_chirality": true,
+        "edge_recall": 1.0
+      },
+      "exhaustive_quality": {
+        "formed_cycle": true,
+        "exact_permutation_and_chirality": true,
+        "edge_recall": 1.0
+      },
+      "exhaustive_score_vs_old_unpooled_max_error": null,
+      "projected_phase_scores": {
+        "median_ms": 24.326500002644025,
+        "samples_ms": [
+          23.90420000301674,
+          27.207400002225768,
+          24.326500002644025
+        ]
+      },
+      "exhaustive_phase_scores": {
+        "median_ms": 852.8803000008338,
+        "samples_ms": [
+          848.3202999996138,
+          852.8803000008338,
+          870.0428000011016
+        ]
+      },
+      "exhaustive_over_projected_scoring_ratio": 35.05972087674491,
+      "projected_successful_alignment_only": {
+        "median_ms": 108.48580000310903,
+        "samples_ms": [
+          105.69810000015423,
+          113.37629999616183,
+          108.48580000310903
+        ]
+      },
+      "projected_successful_graph_and_alignment": {
+        "median_ms": 112.02439999760827,
+        "samples_ms": [
+          171.47570000088308,
+          112.02439999760827,
+          107.84110000531655
+        ]
+      },
+      "exhaustive_successful_unwrap": {
+        "median_ms": 0.7052000000840053,
+        "samples_ms": [
+          0.6830999991507269,
+          0.7135999985621311,
+          0.7052000000840053
+        ]
+      }
+    }
+  ]
+}

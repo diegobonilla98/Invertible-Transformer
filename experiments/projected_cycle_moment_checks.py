@@ -28,7 +28,7 @@ def brute_alignment(first, second, strata, path):
                 reordered = second[:, perm]
                 contrast = reordered * reordered.roll(1, dims=-1).conj()
                 contrast = first * torch.where(signs < 0, contrast.conj(), contrast)
-                value = sum((strata == i).sum() / len(strata) * (contrast[strata == i][:, ::2].mean().abs().square()
+                value = sum(int((strata == i).sum()) / len(strata) * (contrast[strata == i][:, ::2].mean().abs().square()
                             + contrast[strata == i][:, 1::2].mean().abs().square()) for i in range(4))
                 output.append((float(value.sqrt()), perm, signs))
     return max(output, key=lambda row: row[0])

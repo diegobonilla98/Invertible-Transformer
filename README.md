@@ -133,6 +133,11 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.overlapping_phase_diagnostics
 & $python -m experiments.overlap_cycle_phase_checks
 & $python -m experiments.overlap_cycle_exchange_checks
+& $python -m experiments.adaptive_overlap_cycle_checks
+& $python -m experiments.stage_b_adaptive_cycle_transfer
+& $python -m experiments.projected_cycle_moment_checks
+& $python -m experiments.projected_cycle_timing_checks
+& $python -m experiments.unanchored_cycle_moment_checks
 & $python -m experiments.extensive_character_conditioning_checks
 & $python -m experiments.extensive_phase_cycle_teacher_checks
 & $python -m experiments.extensive_phase_moment_checks
@@ -145,6 +150,16 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.stage_e_jena_wind
 & $python -m experiments.jena_wind_radius_diagnostic
 & $python -m experiments.stage_e_jena_radial
+& $python -m experiments.energy_tree_checks
+& $python -m experiments.energy_tree_dilation_checks
+& $python -m experiments.energy_odds_tree_checks
+& $python -m experiments.jena_wind_dependency_decomposition
+& $python -m experiments.jena_wind_energy_tree
+& $python -m experiments.jena_wind_energy_odds_dilation
+& $python -m experiments.jena_energy_composition_diagnostic
+& $python -m experiments.stage_e_jena_temporal
+& $python -m experiments.stage_e_jena_odds_transformer
+& $python -m experiments.jena_phase_after_odds_diagnostic
 & $python -m experiments.stage_d_mnist
 & $python -m experiments.stage_d_mnist_extension
 & $python -m experiments.stage_d_mnist_spectral
@@ -176,6 +191,7 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.plot_anisotropic_likelihood
 & $python -m experiments.plot_phase_depth_and_hyperedges
 & $python -m experiments.plot_extensive_phase_and_jena
+& $python -m experiments.plot_adaptive_cycle_and_jena
 & $python -m experiments.trained_pair_polar_precision
 & $python -m experiments.plot_pair_polar_comparison
 & $python -m experiments.trained_extension_jacobians
@@ -199,11 +215,14 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.benchmark_overlap_cycle_cuda
 & $python -m experiments.benchmark_overlap_cycle_capture
 & $python -m experiments.benchmark_overlap_cycle_updates
+& $python -m experiments.benchmark_adaptive_overlap_cycle_cuda
 & $python -m experiments.verify_artifacts
 ```
 
 Stage A and pilot training used PyTorch 2.11.0+cu130, NumPy 1.26.4, SciPy 1.14.1 and SymPy 1.14.0 on Windows. The accelerator was a 6 GB RTX 4050 Laptop GPU. The fused RQS pilot used Triton 3.4.0, and the shared spline implementation defaults to native PyTorch. The image studies verify archive checksums for MNIST, Fashion-MNIST and Kuzushiji-MNIST. Training writes local model checkpoints, and official-test studies save fixed-seed sample grids. [Lean checks and scope](proofs/formal/README.md) · [Runtime study](research/runtime_graphs.md)
 
 The extensive cycle and dyadic studies isolate linear-work joint phase updates and controlled length transfer. The independent wind test and development follow-up retain a held likelihood gap to coupling. The localized exact controls supply a forward-KL existence result with a finite base-entropy criterion. [Cycle results](research/extensive_phase_cycle_protocol.md) · [Dyadic results](research/dyadic_phase_learning_protocol.md) · [Real wind](research/jena_wind_protocol.md) · [Localized proof](proofs/derivations/localized_forward_kl.md) · [CUDA replay](proofs/derivations/overlap_cycle_cuda_capture.md)
+
+The radius-adaptive cycle reduces held supervised state error with a length-uniform conditioning proof and costs more in eager GPU execution. On reused Jena development, a train-only temporal chart and seven-parameter energy-odds map greatly improve the reference likelihood. The matched joint residual offers no detectable advantage over its local control and trails coupling with the same prefix. The protocols document the untouched fresh-cohort gate and per-seed resumption after a CUDA upload failure. [Adaptive transfer and timing](research/adaptive_cycle_stage_b_results.md) · [Temporal comparison](research/jena_temporal_protocol.md) · [Odds comparison](research/jena_odds_transformer_protocol.md)
 
 To render the manuscript from the repository root, use `pandoc manuscript/recoverable_attention.md --from markdown+tex_math_single_backslash --pdf-engine=pdflatex --output manuscript/recoverable_attention.pdf`.

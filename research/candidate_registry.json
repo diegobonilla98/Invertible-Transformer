@@ -505,6 +505,53 @@
       "decision": "Retain as a complementary contextual magnitude layer with independently verified Cartesian Jacobians. Standalone direction marginals remain fixed."
     },
     {
+      "id": "adaptive_overlap_cycle",
+      "parent": "overlap_cycle_phase",
+      "source": "src/candidates/adaptive_overlap_cycle_phase.py",
+      "definition": "Lift simultaneous wrapped phase changes with a radius-weighted right inverse of signed cycle incidence. Use a harmonic margin guard for the ambient derivative.",
+      "inverse": "Recover the weight matrix and characters from the output, invert wrapped shifts, and apply the same direct cyclic solve",
+      "invariants": ["all plane radii", "chosen incidence geometry"],
+      "proof": "proofs/derivations/adaptive_overlap_cycle.md",
+      "evidence": "experiments/results/adaptive_overlap_cycle_checks.json",
+      "related_evidence": ["experiments/results/stage_b_adaptive_cycle_transfer_v1/summary.json"],
+      "decision": "Retain for length-uniform Cartesian derivative bounds and a controlled state recovery advantage. A single layer induces the same conditional Haar density as the matched fixed lift. Changed layouts can expose the adaptive allocation in later determinants."
+    },
+    {
+      "id": "energy_tree",
+      "parent": "global_rms_radial",
+      "source": "src/candidates/energy_tree.py",
+      "definition": "Jointly warp guarded dyadic energy shares while retaining directions and exposing exact Cartesian volume factors",
+      "inverse": "Recompute invariant directional descriptors and guarded supports, recover every active split in parallel, and synthesize the Cartesian radii",
+      "invariants": ["leaf directions", "inactive split shares", "root energy when root warp is omitted"],
+      "proof": "proofs/derivations/energy_tree.md",
+      "evidence": "experiments/results/energy_tree_checks.json",
+      "related_evidence": ["experiments/results/stage_e_jena_temporal_v1/lagged/summary.json"],
+      "decision": "Retain for multiscale amplitude modelling. Chronological coarse splits improve against single radial controls on Jena development, and contextual variants still trail the strongest dense arm after lagged calibration."
+    },
+    {
+      "id": "energy_tree_dilation",
+      "parent": "energy_tree",
+      "source": "src/candidates/energy_tree_dilation.py",
+      "definition": "Dilate a compactly supported scalar coordinate in an unbounded chart with explicit C1 identity continuation",
+      "inverse": "Negate the dilatation time and evaluate the inverse chart algebraically after an inverse hyperbolic sine",
+      "invariants": ["outside the active scalar interval", "split guard descriptors", "leaf directions"],
+      "proof": "proofs/derivations/energy_tree_dilation.md",
+      "evidence": "experiments/results/energy_tree_dilation_checks.json",
+      "decision": "Retain as a stronger bounded-slope chart. High strengths and reduced-precision output storage produce material inversion error."
+    },
+    {
+      "id": "energy_odds_tree",
+      "parent": "energy_tree",
+      "source": "src/candidates/energy_odds_tree.py",
+      "definition": "Change centered-odds split coordinates with a strength damped by source parent energy and optionally conditioned on recoverable root statistics",
+      "inverse": "Recover source parent energies in finite top-down levels and invert the scalar odds maps directly",
+      "invariants": ["root-group energies", "leaf directions", "inactive split shares"],
+      "proof": "proofs/derivations/energy_odds_dilation.md",
+      "evidence": "experiments/results/energy_odds_tree_checks_v1.json",
+      "related_evidence": ["experiments/results/stage_e_jena_odds_transformer_v1/summary.json"],
+      "decision": "Retain as an exact seven-parameter coarse calibrator on the reused real-wind development year. A matched comparison found a better residual fit using coupling on the same odds prefix."
+    },
+    {
       "id": "arithmetic_head_average",
       "parent": "exponential_seed",
       "source": "experiments/discovery.py",

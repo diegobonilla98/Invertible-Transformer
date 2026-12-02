@@ -3,18 +3,21 @@ import math
 import torch
 
 
-def moment_coordinates(observations, softening=0.15):
+def bank_coordinates(observations, softening):
     state = observations.float() if observations.dtype in (torch.float16, torch.bfloat16) else observations
     scale = state.abs().amax(dim=-1, keepdim=True).clamp_min(softening)
     scaled = state / scale
     energy = scaled.square().sum(dim=-1)
     softened = scaled * ((softening / scale[..., 0]).square() + energy).rsqrt()[..., None]
     phase = torch.complex(softened[..., 0], softened[..., 1])
-    first, right = phase.chunk(2, dim=-1)
-    first = first * first.roll(1, dims=-1).conj()
     radius = energy / (scale[..., 0].reciprocal().square() + energy)
     stabilized = radius.unflatten(-1, (2, -1)).mean(dim=-1)
-    return first, right, stabilized
+    return (*phase.chunk(2, dim=-1), stabilized)
+
+
+def moment_coordinates(observations, softening=0.15):
+    left, right, stabilized = bank_coordinates(observations, softening)
+    return left * left.roll(1, dims=-1).conj(), right, stabilized
 
 
 def radial_codes(stabilized, cuts):
@@ -23,7 +26,7 @@ def radial_codes(stabilized, cuts):
 
 
 def aggregate_edge_scores(first, second, strata, regions=4):
-    squared = first.real.new_zeros(first.shape[-1], first.shape[-1])
+    squared = second.real.new_zeros(second.shape[-1], second.shape[-1])
     sum_first = first.sum(dim=-1)
     populated = []
     for region in range(regions):

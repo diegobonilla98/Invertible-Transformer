@@ -1,0 +1,7474 @@
+{
+  "config": {
+    "seeds": [
+      1631,
+      1663,
+      1697
+    ],
+    "tokens": [
+      16,
+      32,
+      64
+    ],
+    "examples_per_bank_squared": [
+      16,
+      160,
+      400
+    ],
+    "sample_chunk": 4096,
+    "axis_local_scale": 0.37,
+    "softening": 0.15,
+    "cpu_threads": 2
+  },
+  "exact_success": "Equality of the sets of signed character rows modulo row sign and order",
+  "scope": "Independent both-bank permutations of a known two-cycle teacher. Exploratory structure recovery only.",
+  "torch": "2.11.0+cu130",
+  "numpy": "1.26.4",
+  "deterministic": {
+    "bank_size": 8,
+    "gram_is_four_identity": true,
+    "ordered_cross_candidates": 3136,
+    "supported_cross_candidates": 16,
+    "unique_per_contrast_direction": true,
+    "single_bank_pair_products_with_nonzero_expectation": 56,
+    "all_contrast_factorization_max_abs": 8.926082647349967e-15
+  },
+  "cases": [
+    {
+      "tokens": 16,
+      "bank_size": 8,
+      "seed": 1631,
+      "data_seed": 16040,
+      "axes": [
+        -0.29974949510066606,
+        1.4279613900780541
+      ],
+      "examples_per_bank_squared": 16,
+      "examples": 1024,
+      "cut_pilot_examples": 204,
+      "populations": [
+        237,
+        228,
+        210,
+        145
+      ],
+      "inference_seconds": 0.0027109000002383254,
+      "banks": [
+        {
+          "undirected_edge_recall": 0.5,
+          "weakest_true_score": 0.5588555335998535,
+          "strongest_false_score": 0.9987536668777466,
+          "selected_edges": [
+            [
+              6,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 0.25,
+          "weakest_true_score": 0.368222713470459,
+          "strongest_false_score": 0.7309399247169495,
+          "selected_edges": [
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          3,
+          5,
+          4,
+          6,
+          0,
+          7,
+          2,
+          1
+        ],
+        [
+          6,
+          4,
+          0,
+          3,
+          5,
+          2,
+          7,
+          1
+        ]
+      ],
+      "projector_second_moments": [
+        41.50236129760742,
+        49.88412857055664
+      ],
+      "conditional_projector_second_moments": [
+        48.801265716552734,
+        48.770023345947266
+      ],
+      "cycles_found": [
+        false,
+        false
+      ],
+      "exact_signed_support": false,
+      "signed_character_recall": null
+    },
+    {
+      "tokens": 16,
+      "bank_size": 8,
+      "seed": 1663,
+      "data_seed": 16072,
+      "axes": [
+        -2.4688562751332315,
+        2.899474358280167
+      ],
+      "examples_per_bank_squared": 16,
+      "examples": 1024,
+      "cut_pilot_examples": 204,
+      "populations": [
+        183,
+        170,
+        240,
+        227
+      ],
+      "inference_seconds": 0.0024238999976660125,
+      "banks": [
+        {
+          "undirected_edge_recall": 0.5,
+          "weakest_true_score": 0.630479633808136,
+          "strongest_false_score": 0.9807417988777161,
+          "selected_edges": [
+            [
+              4,
+              7
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 0.625,
+          "weakest_true_score": 0.4321635365486145,
+          "strongest_false_score": 0.963406503200531,
+          "selected_edges": [
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          4,
+          2,
+          0,
+          3,
+          7,
+          5,
+          1,
+          6
+        ],
+        [
+          2,
+          5,
+          7,
+          1,
+          3,
+          4,
+          0,
+          6
+        ]
+      ],
+      "projector_second_moments": [
+        50.036903381347656,
+        51.39617156982422
+      ],
+      "conditional_projector_second_moments": [
+        49.60126876831055,
+        49.00600814819336
+      ],
+      "cycles_found": [
+        false,
+        false
+      ],
+      "exact_signed_support": false,
+      "signed_character_recall": null
+    },
+    {
+      "tokens": 16,
+      "bank_size": 8,
+      "seed": 1697,
+      "data_seed": 16106,
+      "axes": [
+        -1.9418698777395487,
+        0.863112749546052
+      ],
+      "examples_per_bank_squared": 16,
+      "examples": 1024,
+      "cut_pilot_examples": 204,
+      "populations": [
+        189,
+        176,
+        218,
+        237
+      ],
+      "inference_seconds": 0.0023359999977401458,
+      "banks": [
+        {
+          "undirected_edge_recall": 0.375,
+          "weakest_true_score": 0.3795364797115326,
+          "strongest_false_score": 1.0904595851898193,
+          "selected_edges": [
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              5,
+              6
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 0.25,
+          "weakest_true_score": 0.6064646244049072,
+          "strongest_false_score": 0.8565989136695862,
+          "selected_edges": [
+            [
+              3,
+              7
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              7
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          5,
+          4,
+          1,
+          0,
+          6,
+          2,
+          3,
+          7
+        ],
+        [
+          2,
+          0,
+          6,
+          7,
+          3,
+          5,
+          1,
+          4
+        ]
+      ],
+      "projector_second_moments": [
+        47.648338317871094,
+        45.40523147583008
+      ],
+      "conditional_projector_second_moments": [
+        48.9708366394043,
+        49.05210494995117
+      ],
+      "cycles_found": [
+        false,
+        false
+      ],
+      "exact_signed_support": false,
+      "signed_character_recall": null
+    },
+    {
+      "tokens": 16,
+      "bank_size": 8,
+      "seed": 1631,
+      "data_seed": 35768,
+      "axes": [
+        -0.29974949510066606,
+        1.4279613900780541
+      ],
+      "examples_per_bank_squared": 160,
+      "examples": 10240,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        2347,
+        2132,
+        2554,
+        2183
+      ],
+      "inference_seconds": 0.017252599995117635,
+      "banks": [
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.29383203387260437,
+          "strongest_false_score": 0.2704632580280304,
+          "selected_edges": [
+            [
+              4,
+              6
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              6
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.30294644832611084,
+          "strongest_false_score": 0.26145076751708984,
+          "selected_edges": [
+            [
+              1,
+              7
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          3,
+          5,
+          4,
+          6,
+          0,
+          7,
+          2,
+          1
+        ],
+        [
+          6,
+          4,
+          0,
+          3,
+          5,
+          2,
+          7,
+          1
+        ]
+      ],
+      "projector_second_moments": [
+        49.152427673339844,
+        49.191680908203125
+      ],
+      "conditional_projector_second_moments": [
+        49.03324890136719,
+        49.00347137451172
+      ],
+      "cycles_found": [
+        true,
+        true
+      ],
+      "exact_signed_support": true,
+      "signed_character_recall": 1.0,
+      "alignment_score": 0.3974517285823822,
+      "alignment_gap": 0.25549519062042236,
+      "inferred_permutations": [
+        [
+          0,
+          6,
+          4,
+          5,
+          3,
+          1,
+          2,
+          7
+        ],
+        [
+          5,
+          3,
+          0,
+          4,
+          6,
+          1,
+          7,
+          2
+        ]
+      ],
+      "inferred_chirality": [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ]
+    },
+    {
+      "tokens": 16,
+      "bank_size": 8,
+      "seed": 1663,
+      "data_seed": 35800,
+      "axes": [
+        -2.4688562751332315,
+        2.899474358280167
+      ],
+      "examples_per_bank_squared": 160,
+      "examples": 10240,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        2323,
+        2182,
+        2482,
+        2229
+      ],
+      "inference_seconds": 0.01797439999791095,
+      "banks": [
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.3314981460571289,
+          "strongest_false_score": 0.2661896347999573,
+          "selected_edges": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.3627183735370636,
+          "strongest_false_score": 0.2748557925224304,
+          "selected_edges": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              7
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          4,
+          2,
+          0,
+          3,
+          7,
+          5,
+          1,
+          6
+        ],
+        [
+          2,
+          5,
+          7,
+          1,
+          3,
+          4,
+          0,
+          6
+        ]
+      ],
+      "projector_second_moments": [
+        50.980995178222656,
+        47.04737854003906
+      ],
+      "conditional_projector_second_moments": [
+        49.06571960449219,
+        49.0654182434082
+      ],
+      "cycles_found": [
+        true,
+        true
+      ],
+      "exact_signed_support": true,
+      "signed_character_recall": 1.0,
+      "alignment_score": 0.39461347460746765,
+      "alignment_gap": 0.24749355018138885,
+      "inferred_permutations": [
+        [
+          0,
+          2,
+          4,
+          6,
+          1,
+          5,
+          7,
+          3
+        ],
+        [
+          7,
+          5,
+          2,
+          6,
+          0,
+          4,
+          3,
+          1
+        ]
+      ],
+      "inferred_chirality": [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ]
+    },
+    {
+      "tokens": 16,
+      "bank_size": 8,
+      "seed": 1697,
+      "data_seed": 35834,
+      "axes": [
+        -1.9418698777395487,
+        0.863112749546052
+      ],
+      "examples_per_bank_squared": 160,
+      "examples": 10240,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        2341,
+        2365,
+        2247,
+        2263
+      ],
+      "inference_seconds": 0.010051400000520516,
+      "banks": [
+        {
+          "undirected_edge_recall": 0.875,
+          "weakest_true_score": 0.32691577076911926,
+          "strongest_false_score": 0.36606043577194214,
+          "selected_edges": [
+            [
+              4,
+              5
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.3438988924026489,
+          "strongest_false_score": 0.2743498682975769,
+          "selected_edges": [
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          5,
+          4,
+          1,
+          0,
+          6,
+          2,
+          3,
+          7
+        ],
+        [
+          2,
+          0,
+          6,
+          7,
+          3,
+          5,
+          1,
+          4
+        ]
+      ],
+      "projector_second_moments": [
+        48.79524230957031,
+        47.407222747802734
+      ],
+      "conditional_projector_second_moments": [
+        49.11481475830078,
+        49.176937103271484
+      ],
+      "cycles_found": [
+        false,
+        true
+      ],
+      "exact_signed_support": false,
+      "signed_character_recall": null
+    },
+    {
+      "tokens": 16,
+      "bank_size": 8,
+      "seed": 1631,
+      "data_seed": 68648,
+      "axes": [
+        -0.29974949510066606,
+        1.4279613900780541
+      ],
+      "examples_per_bank_squared": 400,
+      "examples": 25600,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        6618,
+        5868,
+        6394,
+        5696
+      ],
+      "inference_seconds": 0.040463199999067,
+      "banks": [
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.37837404012680054,
+          "strongest_false_score": 0.1896795779466629,
+          "selected_edges": [
+            [
+              4,
+              6
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.35082361102104187,
+          "strongest_false_score": 0.17522284388542175,
+          "selected_edges": [
+            [
+              3,
+              5
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              1,
+              7
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          3,
+          5,
+          4,
+          6,
+          0,
+          7,
+          2,
+          1
+        ],
+        [
+          6,
+          4,
+          0,
+          3,
+          5,
+          2,
+          7,
+          1
+        ]
+      ],
+      "projector_second_moments": [
+        49.9384880065918,
+        49.407073974609375
+      ],
+      "conditional_projector_second_moments": [
+        49.1123046875,
+        49.03611373901367
+      ],
+      "cycles_found": [
+        true,
+        true
+      ],
+      "exact_signed_support": true,
+      "signed_character_recall": 1.0,
+      "alignment_score": 0.3918263912200928,
+      "alignment_gap": 0.24722570180892944,
+      "inferred_permutations": [
+        [
+          0,
+          6,
+          4,
+          5,
+          3,
+          1,
+          2,
+          7
+        ],
+        [
+          5,
+          3,
+          0,
+          4,
+          6,
+          1,
+          7,
+          2
+        ]
+      ],
+      "inferred_chirality": [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ]
+    },
+    {
+      "tokens": 16,
+      "bank_size": 8,
+      "seed": 1663,
+      "data_seed": 68680,
+      "axes": [
+        -2.4688562751332315,
+        2.899474358280167
+      ],
+      "examples_per_bank_squared": 400,
+      "examples": 25600,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        6178,
+        5849,
+        6533,
+        6016
+      ],
+      "inference_seconds": 0.041937900001357775,
+      "banks": [
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.3415335714817047,
+          "strongest_false_score": 0.169869527220726,
+          "selected_edges": [
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.38682031631469727,
+          "strongest_false_score": 0.19942714273929596,
+          "selected_edges": [
+            [
+              5,
+              7
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          4,
+          2,
+          0,
+          3,
+          7,
+          5,
+          1,
+          6
+        ],
+        [
+          2,
+          5,
+          7,
+          1,
+          3,
+          4,
+          0,
+          6
+        ]
+      ],
+      "projector_second_moments": [
+        51.00811767578125,
+        48.496212005615234
+      ],
+      "conditional_projector_second_moments": [
+        49.08274459838867,
+        49.06434631347656
+      ],
+      "cycles_found": [
+        true,
+        true
+      ],
+      "exact_signed_support": true,
+      "signed_character_recall": 1.0,
+      "alignment_score": 0.39774975180625916,
+      "alignment_gap": 0.25659531354904175,
+      "inferred_permutations": [
+        [
+          0,
+          2,
+          4,
+          6,
+          1,
+          5,
+          7,
+          3
+        ],
+        [
+          7,
+          5,
+          2,
+          6,
+          0,
+          4,
+          3,
+          1
+        ]
+      ],
+      "inferred_chirality": [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ]
+    },
+    {
+      "tokens": 16,
+      "bank_size": 8,
+      "seed": 1697,
+      "data_seed": 68714,
+      "axes": [
+        -1.9418698777395487,
+        0.863112749546052
+      ],
+      "examples_per_bank_squared": 400,
+      "examples": 25600,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        6042,
+        6796,
+        5602,
+        6136
+      ],
+      "inference_seconds": 0.04624619999958668,
+      "banks": [
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.33278676867485046,
+          "strongest_false_score": 0.17058716714382172,
+          "selected_edges": [
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              2,
+              6
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.3437320590019226,
+          "strongest_false_score": 0.17295588552951813,
+          "selected_edges": [
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          5,
+          4,
+          1,
+          0,
+          6,
+          2,
+          3,
+          7
+        ],
+        [
+          2,
+          0,
+          6,
+          7,
+          3,
+          5,
+          1,
+          4
+        ]
+      ],
+      "projector_second_moments": [
+        47.441715240478516,
+        49.07255554199219
+      ],
+      "conditional_projector_second_moments": [
+        49.082279205322266,
+        49.12794494628906
+      ],
+      "cycles_found": [
+        true,
+        true
+      ],
+      "exact_signed_support": true,
+      "signed_character_recall": 1.0,
+      "alignment_score": 0.3933033049106598,
+      "alignment_gap": 0.2503838539123535,
+      "inferred_permutations": [
+        [
+          0,
+          1,
+          4,
+          5,
+          7,
+          3,
+          2,
+          6
+        ],
+        [
+          7,
+          6,
+          0,
+          2,
+          4,
+          1,
+          5,
+          3
+        ]
+      ],
+      "inferred_chirality": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "tokens": 32,
+      "bank_size": 16,
+      "seed": 1631,
+      "data_seed": 17656,
+      "axes": [
+        -2.7362397802090994,
+        1.5474914642838442
+      ],
+      "examples_per_bank_squared": 16,
+      "examples": 4096,
+      "cut_pilot_examples": 819,
+      "populations": [
+        700,
+        941,
+        732,
+        904
+      ],
+      "inference_seconds": 0.007258999998157378,
+      "banks": [
+        {
+          "undirected_edge_recall": 0.3125,
+          "weakest_true_score": 0.5615198016166687,
+          "strongest_false_score": 1.1277867555618286,
+          "selected_edges": [
+            [
+              9,
+              14
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 0.3125,
+          "weakest_true_score": 0.3447153866291046,
+          "strongest_false_score": 1.2268683910369873,
+          "selected_edges": [
+            [
+              5,
+              14
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              7,
+              14
+            ],
+            [
+              4,
+              13
+            ],
+            [
+              10,
+              15
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              8,
+              13
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              4,
+              14
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              13
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              7
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          7,
+          9,
+          8,
+          6,
+          13,
+          11,
+          5,
+          2,
+          14,
+          3,
+          1,
+          10,
+          15,
+          12,
+          0,
+          4
+        ],
+        [
+          11,
+          2,
+          0,
+          9,
+          3,
+          10,
+          15,
+          6,
+          8,
+          1,
+          5,
+          13,
+          12,
+          4,
+          14,
+          7
+        ]
+      ],
+      "projector_second_moments": [
+        214.27542114257812,
+        223.9704132080078
+      ],
+      "conditional_projector_second_moments": [
+        210.86827087402344,
+        210.88909912109375
+      ],
+      "cycles_found": [
+        false,
+        false
+      ],
+      "exact_signed_support": false,
+      "signed_character_recall": null
+    },
+    {
+      "tokens": 32,
+      "bank_size": 16,
+      "seed": 1663,
+      "data_seed": 17688,
+      "axes": [
+        2.1776457985376734,
+        -2.343800498823149
+      ],
+      "examples_per_bank_squared": 16,
+      "examples": 4096,
+      "cut_pilot_examples": 819,
+      "populations": [
+        813,
+        853,
+        768,
+        843
+      ],
+      "inference_seconds": 0.007303500002308283,
+      "banks": [
+        {
+          "undirected_edge_recall": 0.5,
+          "weakest_true_score": 0.4785950183868408,
+          "strongest_false_score": 1.0252947807312012,
+          "selected_edges": [
+            [
+              10,
+              11
+            ],
+            [
+              10,
+              15
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              6,
+              12
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              4,
+              8
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 0.25,
+          "weakest_true_score": 0.42488542199134827,
+          "strongest_false_score": 1.3449019193649292,
+          "selected_edges": [
+            [
+              7,
+              15
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              0,
+              15
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              2,
+              15
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              2,
+              14
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          3,
+          9,
+          13,
+          12,
+          0,
+          1,
+          10,
+          11,
+          4,
+          8,
+          14,
+          15,
+          6,
+          5,
+          7,
+          2
+        ],
+        [
+          11,
+          9,
+          8,
+          5,
+          3,
+          12,
+          4,
+          13,
+          14,
+          0,
+          1,
+          7,
+          6,
+          15,
+          2,
+          10
+        ]
+      ],
+      "projector_second_moments": [
+        217.39939880371094,
+        202.41513061523438
+      ],
+      "conditional_projector_second_moments": [
+        210.56893920898438,
+        210.73915100097656
+      ],
+      "cycles_found": [
+        false,
+        false
+      ],
+      "exact_signed_support": false,
+      "signed_character_recall": null
+    },
+    {
+      "tokens": 32,
+      "bank_size": 16,
+      "seed": 1697,
+      "data_seed": 17722,
+      "axes": [
+        -1.5968015520654621,
+        -2.633454574331592
+      ],
+      "examples_per_bank_squared": 16,
+      "examples": 4096,
+      "cut_pilot_examples": 819,
+      "populations": [
+        860,
+        781,
+        865,
+        771
+      ],
+      "inference_seconds": 0.006976399999985006,
+      "banks": [
+        {
+          "undirected_edge_recall": 0.375,
+          "weakest_true_score": 0.5205205082893372,
+          "strongest_false_score": 1.0937057733535767,
+          "selected_edges": [
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              15
+            ],
+            [
+              7,
+              12
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              12,
+              14
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 0.25,
+          "weakest_true_score": 0.42947322130203247,
+          "strongest_false_score": 1.2764183282852173,
+          "selected_edges": [
+            [
+              4,
+              14
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              13,
+              15
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              6,
+              13
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              7,
+              15
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              7,
+              13
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          10,
+          5,
+          0,
+          8,
+          3,
+          7,
+          9,
+          4,
+          1,
+          14,
+          13,
+          2,
+          12,
+          6,
+          15,
+          11
+        ],
+        [
+          7,
+          1,
+          15,
+          8,
+          11,
+          10,
+          6,
+          0,
+          13,
+          14,
+          5,
+          3,
+          9,
+          4,
+          12,
+          2
+        ]
+      ],
+      "projector_second_moments": [
+        205.604248046875,
+        200.39578247070312
+      ],
+      "conditional_projector_second_moments": [
+        210.67474365234375,
+        209.99327087402344
+      ],
+      "cycles_found": [
+        false,
+        false
+      ],
+      "exact_signed_support": false,
+      "signed_character_recall": null
+    },
+    {
+      "tokens": 32,
+      "bank_size": 16,
+      "seed": 1631,
+      "data_seed": 37384,
+      "axes": [
+        -2.7362397802090994,
+        1.5474914642838442
+      ],
+      "examples_per_bank_squared": 160,
+      "examples": 40960,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        9962,
+        10183,
+        9722,
+        10069
+      ],
+      "inference_seconds": 0.11139879999973346,
+      "banks": [
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.34858840703964233,
+          "strongest_false_score": 0.32730090618133545,
+          "selected_edges": [
+            [
+              11,
+              13
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              6,
+              13
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              3,
+              14
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              10,
+              15
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.3572556674480438,
+          "strongest_false_score": 0.3230060338973999,
+          "selected_edges": [
+            [
+              4,
+              12
+            ],
+            [
+              6,
+              15
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              10,
+              15
+            ],
+            [
+              4,
+              14
+            ],
+            [
+              5,
+              13
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              7,
+              14
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          7,
+          9,
+          8,
+          6,
+          13,
+          11,
+          5,
+          2,
+          14,
+          3,
+          1,
+          10,
+          15,
+          12,
+          0,
+          4
+        ],
+        [
+          11,
+          2,
+          0,
+          9,
+          3,
+          10,
+          15,
+          6,
+          8,
+          1,
+          5,
+          13,
+          12,
+          4,
+          14,
+          7
+        ]
+      ],
+      "projector_second_moments": [
+        208.41587829589844,
+        214.28433227539062
+      ],
+      "conditional_projector_second_moments": [
+        210.2091827392578,
+        210.32980346679688
+      ],
+      "cycles_found": [
+        true,
+        true
+      ],
+      "exact_signed_support": true,
+      "signed_character_recall": 1.0,
+      "alignment_score": 0.41029420495033264,
+      "alignment_gap": 0.33695513010025024,
+      "inferred_permutations": [
+        [
+          0,
+          4,
+          7,
+          9,
+          8,
+          6,
+          13,
+          11,
+          5,
+          2,
+          14,
+          3,
+          1,
+          10,
+          15,
+          12
+        ],
+        [
+          14,
+          7,
+          11,
+          2,
+          0,
+          9,
+          3,
+          10,
+          15,
+          6,
+          8,
+          1,
+          5,
+          13,
+          12,
+          4
+        ]
+      ],
+      "inferred_chirality": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "tokens": 32,
+      "bank_size": 16,
+      "seed": 1663,
+      "data_seed": 37416,
+      "axes": [
+        2.1776457985376734,
+        -2.343800498823149
+      ],
+      "examples_per_bank_squared": 160,
+      "examples": 40960,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        10422,
+        10747,
+        9255,
+        9512
+      ],
+      "inference_seconds": 0.09428720000141766,
+      "banks": [
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.3397989571094513,
+          "strongest_false_score": 0.2989935576915741,
+          "selected_edges": [
+            [
+              14,
+              15
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              8,
+              14
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              15
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.3951590359210968,
+          "strongest_false_score": 0.3074598014354706,
+          "selected_edges": [
+            [
+              4,
+              13
+            ],
+            [
+              0,
+              14
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              6,
+              15
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              2,
+              15
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          3,
+          9,
+          13,
+          12,
+          0,
+          1,
+          10,
+          11,
+          4,
+          8,
+          14,
+          15,
+          6,
+          5,
+          7,
+          2
+        ],
+        [
+          11,
+          9,
+          8,
+          5,
+          3,
+          12,
+          4,
+          13,
+          14,
+          0,
+          1,
+          7,
+          6,
+          15,
+          2,
+          10
+        ]
+      ],
+      "projector_second_moments": [
+        210.8606719970703,
+        209.26747131347656
+      ],
+      "conditional_projector_second_moments": [
+        210.41371154785156,
+        210.15414428710938
+      ],
+      "cycles_found": [
+        true,
+        true
+      ],
+      "exact_signed_support": true,
+      "signed_character_recall": 1.0,
+      "alignment_score": 0.40186795592308044,
+      "alignment_gap": 0.3262987732887268,
+      "inferred_permutations": [
+        [
+          0,
+          1,
+          10,
+          11,
+          4,
+          8,
+          14,
+          15,
+          6,
+          5,
+          7,
+          2,
+          3,
+          9,
+          13,
+          12
+        ],
+        [
+          3,
+          12,
+          4,
+          13,
+          14,
+          0,
+          1,
+          7,
+          6,
+          15,
+          2,
+          10,
+          11,
+          9,
+          8,
+          5
+        ]
+      ],
+      "inferred_chirality": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "tokens": 32,
+      "bank_size": 16,
+      "seed": 1697,
+      "data_seed": 37450,
+      "axes": [
+        -1.5968015520654621,
+        -2.633454574331592
+      ],
+      "examples_per_bank_squared": 160,
+      "examples": 40960,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        9965,
+        10395,
+        9480,
+        10096
+      ],
+      "inference_seconds": 0.06452710000303341,
+      "banks": [
+        {
+          "undirected_edge_recall": 0.9375,
+          "weakest_true_score": 0.301334947347641,
+          "strongest_false_score": 0.32324889302253723,
+          "selected_edges": [
+            [
+              11,
+              15
+            ],
+            [
+              6,
+              12
+            ],
+            [
+              6,
+              15
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              14
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              8,
+              14
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.37129855155944824,
+          "strongest_false_score": 0.30743125081062317,
+          "selected_edges": [
+            [
+              8,
+              15
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              1,
+              15
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              0,
+              13
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          10,
+          5,
+          0,
+          8,
+          3,
+          7,
+          9,
+          4,
+          1,
+          14,
+          13,
+          2,
+          12,
+          6,
+          15,
+          11
+        ],
+        [
+          7,
+          1,
+          15,
+          8,
+          11,
+          10,
+          6,
+          0,
+          13,
+          14,
+          5,
+          3,
+          9,
+          4,
+          12,
+          2
+        ]
+      ],
+      "projector_second_moments": [
+        211.2117462158203,
+        211.35296630859375
+      ],
+      "conditional_projector_second_moments": [
+        210.19253540039062,
+        210.42031860351562
+      ],
+      "cycles_found": [
+        false,
+        true
+      ],
+      "exact_signed_support": false,
+      "signed_character_recall": null
+    },
+    {
+      "tokens": 32,
+      "bank_size": 16,
+      "seed": 1631,
+      "data_seed": 70264,
+      "axes": [
+        -2.7362397802090994,
+        1.5474914642838442
+      ],
+      "examples_per_bank_squared": 400,
+      "examples": 102400,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        24558,
+        25574,
+        24989,
+        26255
+      ],
+      "inference_seconds": 0.26123489999736194,
+      "banks": [
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.36109697818756104,
+          "strongest_false_score": 0.20371033251285553,
+          "selected_edges": [
+            [
+              3,
+              14
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              10,
+              15
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              6,
+              13
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.4097547233104706,
+          "strongest_false_score": 0.2077002376317978,
+          "selected_edges": [
+            [
+              0,
+              2
+            ],
+            [
+              10,
+              15
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              6,
+              15
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              5,
+              13
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              7,
+              14
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              4,
+              14
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          7,
+          9,
+          8,
+          6,
+          13,
+          11,
+          5,
+          2,
+          14,
+          3,
+          1,
+          10,
+          15,
+          12,
+          0,
+          4
+        ],
+        [
+          11,
+          2,
+          0,
+          9,
+          3,
+          10,
+          15,
+          6,
+          8,
+          1,
+          5,
+          13,
+          12,
+          4,
+          14,
+          7
+        ]
+      ],
+      "projector_second_moments": [
+        214.21917724609375,
+        212.93418884277344
+      ],
+      "conditional_projector_second_moments": [
+        210.35450744628906,
+        210.3714141845703
+      ],
+      "cycles_found": [
+        true,
+        true
+      ],
+      "exact_signed_support": true,
+      "signed_character_recall": 1.0,
+      "alignment_score": 0.4100375175476074,
+      "alignment_gap": 0.33579781651496887,
+      "inferred_permutations": [
+        [
+          0,
+          4,
+          7,
+          9,
+          8,
+          6,
+          13,
+          11,
+          5,
+          2,
+          14,
+          3,
+          1,
+          10,
+          15,
+          12
+        ],
+        [
+          14,
+          7,
+          11,
+          2,
+          0,
+          9,
+          3,
+          10,
+          15,
+          6,
+          8,
+          1,
+          5,
+          13,
+          12,
+          4
+        ]
+      ],
+      "inferred_chirality": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "tokens": 32,
+      "bank_size": 16,
+      "seed": 1663,
+      "data_seed": 70296,
+      "axes": [
+        2.1776457985376734,
+        -2.343800498823149
+      ],
+      "examples_per_bank_squared": 400,
+      "examples": 102400,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        24744,
+        26006,
+        24496,
+        26130
+      ],
+      "inference_seconds": 0.2547599999961676,
+      "banks": [
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.2515621483325958,
+          "strongest_false_score": 0.19736333191394806,
+          "selected_edges": [
+            [
+              10,
+              11
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              6,
+              15
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              8,
+              14
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              5,
+              6
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.3575179874897003,
+          "strongest_false_score": 0.20170827209949493,
+          "selected_edges": [
+            [
+              0,
+              1
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              4,
+              13
+            ],
+            [
+              2,
+              15
+            ],
+            [
+              6,
+              15
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              0,
+              14
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              8,
+              9
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          3,
+          9,
+          13,
+          12,
+          0,
+          1,
+          10,
+          11,
+          4,
+          8,
+          14,
+          15,
+          6,
+          5,
+          7,
+          2
+        ],
+        [
+          11,
+          9,
+          8,
+          5,
+          3,
+          12,
+          4,
+          13,
+          14,
+          0,
+          1,
+          7,
+          6,
+          15,
+          2,
+          10
+        ]
+      ],
+      "projector_second_moments": [
+        210.4781036376953,
+        209.51412963867188
+      ],
+      "conditional_projector_second_moments": [
+        210.3426513671875,
+        210.35218811035156
+      ],
+      "cycles_found": [
+        true,
+        true
+      ],
+      "exact_signed_support": true,
+      "signed_character_recall": 1.0,
+      "alignment_score": 0.4104570150375366,
+      "alignment_gap": 0.3364717662334442,
+      "inferred_permutations": [
+        [
+          0,
+          1,
+          10,
+          11,
+          4,
+          8,
+          14,
+          15,
+          6,
+          5,
+          7,
+          2,
+          3,
+          9,
+          13,
+          12
+        ],
+        [
+          3,
+          12,
+          4,
+          13,
+          14,
+          0,
+          1,
+          7,
+          6,
+          15,
+          2,
+          10,
+          11,
+          9,
+          8,
+          5
+        ]
+      ],
+      "inferred_chirality": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "tokens": 32,
+      "bank_size": 16,
+      "seed": 1697,
+      "data_seed": 70330,
+      "axes": [
+        -1.5968015520654621,
+        -2.633454574331592
+      ],
+      "examples_per_bank_squared": 400,
+      "examples": 102400,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        25025,
+        25831,
+        25000,
+        25520
+      ],
+      "inference_seconds": 0.25525740000011865,
+      "banks": [
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.33430442214012146,
+          "strongest_false_score": 0.19742093980312347,
+          "selected_edges": [
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              11,
+              15
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              6,
+              15
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              1,
+              14
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              6,
+              12
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              2,
+              13
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.3769810199737549,
+          "strongest_false_score": 0.17535996437072754,
+          "selected_edges": [
+            [
+              8,
+              11
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              0,
+              13
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              1,
+              15
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              9
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          10,
+          5,
+          0,
+          8,
+          3,
+          7,
+          9,
+          4,
+          1,
+          14,
+          13,
+          2,
+          12,
+          6,
+          15,
+          11
+        ],
+        [
+          7,
+          1,
+          15,
+          8,
+          11,
+          10,
+          6,
+          0,
+          13,
+          14,
+          5,
+          3,
+          9,
+          4,
+          12,
+          2
+        ]
+      ],
+      "projector_second_moments": [
+        210.4907684326172,
+        207.16259765625
+      ],
+      "conditional_projector_second_moments": [
+        210.34356689453125,
+        210.063720703125
+      ],
+      "cycles_found": [
+        true,
+        true
+      ],
+      "exact_signed_support": true,
+      "signed_character_recall": 1.0,
+      "alignment_score": 0.41139498353004456,
+      "alignment_gap": 0.336988627910614,
+      "inferred_permutations": [
+        [
+          0,
+          5,
+          10,
+          11,
+          15,
+          6,
+          12,
+          2,
+          13,
+          14,
+          1,
+          4,
+          9,
+          7,
+          3,
+          8
+        ],
+        [
+          15,
+          1,
+          7,
+          2,
+          12,
+          4,
+          9,
+          3,
+          5,
+          14,
+          13,
+          0,
+          6,
+          10,
+          11,
+          8
+        ]
+      ],
+      "inferred_chirality": [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ]
+    },
+    {
+      "tokens": 64,
+      "bank_size": 32,
+      "seed": 1631,
+      "data_seed": 20888,
+      "axes": [
+        0.9938509843907166,
+        -0.6426125280762447
+      ],
+      "examples_per_bank_squared": 16,
+      "examples": 16384,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        3940,
+        3638,
+        3968,
+        3814
+      ],
+      "inference_seconds": 0.04786450000392506,
+      "banks": [
+        {
+          "undirected_edge_recall": 0.21875,
+          "weakest_true_score": 0.4539645314216614,
+          "strongest_false_score": 1.1327673196792603,
+          "selected_edges": [
+            [
+              19,
+              24
+            ],
+            [
+              20,
+              29
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              0,
+              30
+            ],
+            [
+              27,
+              30
+            ],
+            [
+              17,
+              23
+            ],
+            [
+              22,
+              25
+            ],
+            [
+              13,
+              29
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              2,
+              31
+            ],
+            [
+              2,
+              22
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              4,
+              13
+            ],
+            [
+              9,
+              26
+            ],
+            [
+              15,
+              22
+            ],
+            [
+              8,
+              13
+            ],
+            [
+              10,
+              16
+            ],
+            [
+              11,
+              31
+            ],
+            [
+              20,
+              23
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              6,
+              19
+            ],
+            [
+              18,
+              20
+            ],
+            [
+              7,
+              13
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              17,
+              26
+            ],
+            [
+              7,
+              24
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              23,
+              31
+            ],
+            [
+              0,
+              29
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              0,
+              15
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 0.21875,
+          "weakest_true_score": 0.3623211681842804,
+          "strongest_false_score": 1.055721402168274,
+          "selected_edges": [
+            [
+              2,
+              20
+            ],
+            [
+              3,
+              26
+            ],
+            [
+              10,
+              19
+            ],
+            [
+              1,
+              23
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              6,
+              18
+            ],
+            [
+              14,
+              18
+            ],
+            [
+              5,
+              31
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              27,
+              29
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              28,
+              30
+            ],
+            [
+              7,
+              21
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              7,
+              22
+            ],
+            [
+              10,
+              17
+            ],
+            [
+              2,
+              28
+            ],
+            [
+              14,
+              23
+            ],
+            [
+              19,
+              21
+            ],
+            [
+              4,
+              17
+            ],
+            [
+              25,
+              27
+            ],
+            [
+              11,
+              31
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              13,
+              28
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              3,
+              15
+            ],
+            [
+              11,
+              29
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          4,
+          14,
+          3,
+          30,
+          27,
+          26,
+          5,
+          1,
+          2,
+          31,
+          15,
+          13,
+          9,
+          12,
+          17,
+          8,
+          11,
+          18,
+          22,
+          21,
+          24,
+          6,
+          0,
+          10,
+          28,
+          7,
+          29,
+          20,
+          23,
+          16,
+          19,
+          25
+        ],
+        [
+          20,
+          18,
+          16,
+          9,
+          27,
+          13,
+          24,
+          6,
+          5,
+          31,
+          0,
+          14,
+          30,
+          17,
+          23,
+          1,
+          19,
+          12,
+          4,
+          15,
+          8,
+          10,
+          11,
+          3,
+          26,
+          25,
+          28,
+          29,
+          7,
+          21,
+          22,
+          2
+        ]
+      ],
+      "projector_second_moments": [
+        878.1300659179688,
+        888.1736450195312
+      ],
+      "conditional_projector_second_moments": [
+        869.4599609375,
+        869.2160034179688
+      ],
+      "cycles_found": [
+        false,
+        false
+      ],
+      "exact_signed_support": false,
+      "signed_character_recall": null
+    },
+    {
+      "tokens": 64,
+      "bank_size": 32,
+      "seed": 1663,
+      "data_seed": 20920,
+      "axes": [
+        -0.9899359341438956,
+        1.3537670433051883
+      ],
+      "examples_per_bank_squared": 16,
+      "examples": 16384,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        3815,
+        3806,
+        3756,
+        3983
+      ],
+      "inference_seconds": 0.057209500002500135,
+      "banks": [
+        {
+          "undirected_edge_recall": 0.25,
+          "weakest_true_score": 0.36215469241142273,
+          "strongest_false_score": 1.0232406854629517,
+          "selected_edges": [
+            [
+              9,
+              30
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              12,
+              27
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              8,
+              28
+            ],
+            [
+              1,
+              15
+            ],
+            [
+              13,
+              15
+            ],
+            [
+              17,
+              28
+            ],
+            [
+              10,
+              15
+            ],
+            [
+              23,
+              31
+            ],
+            [
+              17,
+              24
+            ],
+            [
+              5,
+              26
+            ],
+            [
+              3,
+              28
+            ],
+            [
+              2,
+              23
+            ],
+            [
+              6,
+              31
+            ],
+            [
+              3,
+              27
+            ],
+            [
+              14,
+              23
+            ],
+            [
+              9,
+              19
+            ],
+            [
+              22,
+              26
+            ],
+            [
+              9,
+              25
+            ],
+            [
+              11,
+              28
+            ],
+            [
+              1,
+              13
+            ],
+            [
+              4,
+              28
+            ],
+            [
+              11,
+              19
+            ],
+            [
+              18,
+              24
+            ],
+            [
+              0,
+              29
+            ],
+            [
+              13,
+              31
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              6,
+              11
+            ],
+            [
+              14,
+              31
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 0.25,
+          "weakest_true_score": 0.38848206400871277,
+          "strongest_false_score": 1.1015775203704834,
+          "selected_edges": [
+            [
+              16,
+              24
+            ],
+            [
+              12,
+              22
+            ],
+            [
+              3,
+              20
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              19,
+              21
+            ],
+            [
+              11,
+              30
+            ],
+            [
+              1,
+              14
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              9,
+              27
+            ],
+            [
+              10,
+              21
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              9,
+              22
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              5,
+              24
+            ],
+            [
+              0,
+              23
+            ],
+            [
+              5,
+              17
+            ],
+            [
+              17,
+              25
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              0,
+              21
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              6,
+              28
+            ],
+            [
+              12,
+              31
+            ],
+            [
+              24,
+              27
+            ],
+            [
+              26,
+              30
+            ],
+            [
+              24,
+              25
+            ],
+            [
+              13,
+              22
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              6,
+              12
+            ],
+            [
+              23,
+              31
+            ],
+            [
+              24,
+              29
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          25,
+          23,
+          31,
+          13,
+          27,
+          11,
+          6,
+          12,
+          15,
+          10,
+          4,
+          3,
+          2,
+          21,
+          19,
+          30,
+          9,
+          14,
+          18,
+          24,
+          8,
+          29,
+          22,
+          7,
+          20,
+          28,
+          16,
+          1,
+          0,
+          5,
+          26,
+          17
+        ],
+        [
+          19,
+          25,
+          1,
+          21,
+          10,
+          30,
+          17,
+          24,
+          7,
+          15,
+          6,
+          2,
+          12,
+          3,
+          20,
+          26,
+          5,
+          9,
+          22,
+          28,
+          4,
+          8,
+          11,
+          23,
+          0,
+          29,
+          27,
+          13,
+          14,
+          31,
+          16,
+          18
+        ]
+      ],
+      "projector_second_moments": [
+        874.5269775390625,
+        859.6257934570312
+      ],
+      "conditional_projector_second_moments": [
+        869.9008178710938,
+        870.0980834960938
+      ],
+      "cycles_found": [
+        false,
+        false
+      ],
+      "exact_signed_support": false,
+      "signed_character_recall": null
+    },
+    {
+      "tokens": 64,
+      "bank_size": 32,
+      "seed": 1697,
+      "data_seed": 20954,
+      "axes": [
+        0.8216937932490742,
+        2.7352654546416098
+      ],
+      "examples_per_bank_squared": 16,
+      "examples": 16384,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        3906,
+        3799,
+        3890,
+        3765
+      ],
+      "inference_seconds": 0.052665700000943616,
+      "banks": [
+        {
+          "undirected_edge_recall": 0.28125,
+          "weakest_true_score": 0.3938010632991791,
+          "strongest_false_score": 1.1056199073791504,
+          "selected_edges": [
+            [
+              3,
+              14
+            ],
+            [
+              20,
+              23
+            ],
+            [
+              11,
+              24
+            ],
+            [
+              16,
+              22
+            ],
+            [
+              17,
+              19
+            ],
+            [
+              13,
+              22
+            ],
+            [
+              15,
+              21
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              24,
+              30
+            ],
+            [
+              18,
+              20
+            ],
+            [
+              3,
+              19
+            ],
+            [
+              11,
+              15
+            ],
+            [
+              13,
+              27
+            ],
+            [
+              15,
+              28
+            ],
+            [
+              10,
+              29
+            ],
+            [
+              9,
+              22
+            ],
+            [
+              1,
+              27
+            ],
+            [
+              5,
+              25
+            ],
+            [
+              19,
+              27
+            ],
+            [
+              17,
+              26
+            ],
+            [
+              7,
+              12
+            ],
+            [
+              19,
+              21
+            ],
+            [
+              6,
+              16
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              6,
+              29
+            ],
+            [
+              3,
+              16
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              18,
+              25
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              5,
+              12
+            ],
+            [
+              25,
+              29
+            ],
+            [
+              3,
+              12
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 0.28125,
+          "weakest_true_score": 0.4947306215763092,
+          "strongest_false_score": 1.1527634859085083,
+          "selected_edges": [
+            [
+              3,
+              7
+            ],
+            [
+              1,
+              19
+            ],
+            [
+              3,
+              17
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              13,
+              24
+            ],
+            [
+              13,
+              21
+            ],
+            [
+              6,
+              11
+            ],
+            [
+              21,
+              24
+            ],
+            [
+              10,
+              31
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              10,
+              15
+            ],
+            [
+              6,
+              22
+            ],
+            [
+              15,
+              25
+            ],
+            [
+              19,
+              27
+            ],
+            [
+              4,
+              18
+            ],
+            [
+              20,
+              25
+            ],
+            [
+              2,
+              19
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              22,
+              24
+            ],
+            [
+              13,
+              30
+            ],
+            [
+              5,
+              25
+            ],
+            [
+              6,
+              13
+            ],
+            [
+              11,
+              18
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              23,
+              29
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              2,
+              31
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              12,
+              17
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          25,
+          29,
+          6,
+          2,
+          28,
+          27,
+          30,
+          0,
+          15,
+          14,
+          16,
+          31,
+          10,
+          7,
+          8,
+          17,
+          26,
+          3,
+          9,
+          22,
+          13,
+          11,
+          1,
+          4,
+          19,
+          24,
+          21,
+          12,
+          5,
+          20,
+          23,
+          18
+        ],
+        [
+          2,
+          7,
+          6,
+          25,
+          16,
+          15,
+          10,
+          24,
+          26,
+          8,
+          12,
+          17,
+          3,
+          29,
+          31,
+          23,
+          13,
+          9,
+          30,
+          28,
+          14,
+          5,
+          1,
+          20,
+          21,
+          19,
+          27,
+          11,
+          18,
+          4,
+          0,
+          22
+        ]
+      ],
+      "projector_second_moments": [
+        901.8717041015625,
+        832.9481811523438
+      ],
+      "conditional_projector_second_moments": [
+        869.1121215820312,
+        869.7782592773438
+      ],
+      "cycles_found": [
+        false,
+        false
+      ],
+      "exact_signed_support": false,
+      "signed_character_recall": null
+    },
+    {
+      "tokens": 64,
+      "bank_size": 32,
+      "seed": 1631,
+      "data_seed": 40616,
+      "axes": [
+        0.9938509843907166,
+        -0.6426125280762447
+      ],
+      "examples_per_bank_squared": 160,
+      "examples": 163840,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        39785,
+        40388,
+        40961,
+        41682
+      ],
+      "inference_seconds": 0.7287263000034727,
+      "banks": [
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.3487336039543152,
+          "strongest_false_score": 0.31977614760398865,
+          "selected_edges": [
+            [
+              8,
+              11
+            ],
+            [
+              10,
+              28
+            ],
+            [
+              6,
+              24
+            ],
+            [
+              12,
+              17
+            ],
+            [
+              5,
+              26
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              3,
+              30
+            ],
+            [
+              21,
+              24
+            ],
+            [
+              8,
+              17
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              20,
+              23
+            ],
+            [
+              7,
+              28
+            ],
+            [
+              20,
+              29
+            ],
+            [
+              7,
+              29
+            ],
+            [
+              4,
+              14
+            ],
+            [
+              27,
+              30
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              11,
+              18
+            ],
+            [
+              16,
+              23
+            ],
+            [
+              15,
+              31
+            ],
+            [
+              18,
+              22
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              3,
+              14
+            ],
+            [
+              2,
+              31
+            ],
+            [
+              16,
+              19
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              13,
+              15
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.3618636429309845,
+          "strongest_false_score": 0.3438686430454254,
+          "selected_edges": [
+            [
+              2,
+              20
+            ],
+            [
+              17,
+              30
+            ],
+            [
+              9,
+              27
+            ],
+            [
+              18,
+              20
+            ],
+            [
+              9,
+              16
+            ],
+            [
+              12,
+              19
+            ],
+            [
+              13,
+              27
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              25,
+              28
+            ],
+            [
+              14,
+              30
+            ],
+            [
+              7,
+              29
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              5,
+              31
+            ],
+            [
+              7,
+              21
+            ],
+            [
+              16,
+              18
+            ],
+            [
+              0,
+              31
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              4,
+              15
+            ],
+            [
+              2,
+              22
+            ],
+            [
+              13,
+              24
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              0,
+              14
+            ],
+            [
+              1,
+              23
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              1,
+              19
+            ],
+            [
+              6,
+              24
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              3,
+              26
+            ],
+            [
+              17,
+              23
+            ],
+            [
+              28,
+              29
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          4,
+          14,
+          3,
+          30,
+          27,
+          26,
+          5,
+          1,
+          2,
+          31,
+          15,
+          13,
+          9,
+          12,
+          17,
+          8,
+          11,
+          18,
+          22,
+          21,
+          24,
+          6,
+          0,
+          10,
+          28,
+          7,
+          29,
+          20,
+          23,
+          16,
+          19,
+          25
+        ],
+        [
+          20,
+          18,
+          16,
+          9,
+          27,
+          13,
+          24,
+          6,
+          5,
+          31,
+          0,
+          14,
+          30,
+          17,
+          23,
+          1,
+          19,
+          12,
+          4,
+          15,
+          8,
+          10,
+          11,
+          3,
+          26,
+          25,
+          28,
+          29,
+          7,
+          21,
+          22,
+          2
+        ]
+      ],
+      "projector_second_moments": [
+        864.8693237304688,
+        867.1544799804688
+      ],
+      "conditional_projector_second_moments": [
+        869.0814819335938,
+        869.1953735351562
+      ],
+      "cycles_found": [
+        true,
+        true
+      ],
+      "exact_signed_support": true,
+      "signed_character_recall": 1.0,
+      "alignment_score": 0.41634100675582886,
+      "alignment_gap": 0.37837305665016174,
+      "inferred_permutations": [
+        [
+          0,
+          6,
+          24,
+          21,
+          22,
+          18,
+          11,
+          8,
+          17,
+          12,
+          9,
+          13,
+          15,
+          31,
+          2,
+          1,
+          5,
+          26,
+          27,
+          30,
+          3,
+          14,
+          4,
+          25,
+          19,
+          16,
+          23,
+          20,
+          29,
+          7,
+          28,
+          10
+        ],
+        [
+          11,
+          10,
+          8,
+          15,
+          4,
+          12,
+          19,
+          1,
+          23,
+          17,
+          30,
+          14,
+          0,
+          31,
+          5,
+          6,
+          24,
+          13,
+          27,
+          9,
+          16,
+          18,
+          20,
+          2,
+          22,
+          21,
+          7,
+          29,
+          28,
+          25,
+          26,
+          3
+        ]
+      ],
+      "inferred_chirality": [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ]
+    },
+    {
+      "tokens": 64,
+      "bank_size": 32,
+      "seed": 1663,
+      "data_seed": 40648,
+      "axes": [
+        -0.9899359341438956,
+        1.3537670433051883
+      ],
+      "examples_per_bank_squared": 160,
+      "examples": 163840,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        39113,
+        39934,
+        41754,
+        42015
+      ],
+      "inference_seconds": 0.5318667999963509,
+      "banks": [
+        {
+          "undirected_edge_recall": 0.96875,
+          "weakest_true_score": 0.31704244017601013,
+          "strongest_false_score": 0.3192145526409149,
+          "selected_edges": [
+            [
+              19,
+              30
+            ],
+            [
+              10,
+              15
+            ],
+            [
+              5,
+              26
+            ],
+            [
+              20,
+              28
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              17,
+              25
+            ],
+            [
+              19,
+              21
+            ],
+            [
+              23,
+              25
+            ],
+            [
+              22,
+              29
+            ],
+            [
+              7,
+              20
+            ],
+            [
+              9,
+              30
+            ],
+            [
+              1,
+              16
+            ],
+            [
+              17,
+              26
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              2,
+              21
+            ],
+            [
+              11,
+              27
+            ],
+            [
+              8,
+              29
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              23,
+              31
+            ],
+            [
+              6,
+              11
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              14,
+              18
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              13,
+              31
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              8,
+              24
+            ],
+            [
+              13,
+              27
+            ],
+            [
+              6,
+              12
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              7,
+              22
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              6,
+              20
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 0.96875,
+          "weakest_true_score": 0.304695188999176,
+          "strongest_false_score": 0.3452122211456299,
+          "selected_edges": [
+            [
+              17,
+              30
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              14,
+              31
+            ],
+            [
+              11,
+              23
+            ],
+            [
+              3,
+              20
+            ],
+            [
+              6,
+              15
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              1,
+              21
+            ],
+            [
+              0,
+              23
+            ],
+            [
+              4,
+              28
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              10,
+              21
+            ],
+            [
+              7,
+              24
+            ],
+            [
+              0,
+              29
+            ],
+            [
+              27,
+              29
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              16,
+              18
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              22,
+              28
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              13,
+              27
+            ],
+            [
+              5,
+              26
+            ],
+            [
+              9,
+              22
+            ],
+            [
+              17,
+              24
+            ],
+            [
+              7,
+              15
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              16,
+              31
+            ],
+            [
+              17,
+              27
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          25,
+          23,
+          31,
+          13,
+          27,
+          11,
+          6,
+          12,
+          15,
+          10,
+          4,
+          3,
+          2,
+          21,
+          19,
+          30,
+          9,
+          14,
+          18,
+          24,
+          8,
+          29,
+          22,
+          7,
+          20,
+          28,
+          16,
+          1,
+          0,
+          5,
+          26,
+          17
+        ],
+        [
+          19,
+          25,
+          1,
+          21,
+          10,
+          30,
+          17,
+          24,
+          7,
+          15,
+          6,
+          2,
+          12,
+          3,
+          20,
+          26,
+          5,
+          9,
+          22,
+          28,
+          4,
+          8,
+          11,
+          23,
+          0,
+          29,
+          27,
+          13,
+          14,
+          31,
+          16,
+          18
+        ]
+      ],
+      "projector_second_moments": [
+        864.8504028320312,
+        875.0294799804688
+      ],
+      "conditional_projector_second_moments": [
+        869.7451782226562,
+        869.5164794921875
+      ],
+      "cycles_found": [
+        false,
+        false
+      ],
+      "exact_signed_support": false,
+      "signed_character_recall": null
+    },
+    {
+      "tokens": 64,
+      "bank_size": 32,
+      "seed": 1697,
+      "data_seed": 40682,
+      "axes": [
+        0.8216937932490742,
+        2.7352654546416098
+      ],
+      "examples_per_bank_squared": 160,
+      "examples": 163840,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        40153,
+        42583,
+        38886,
+        41194
+      ],
+      "inference_seconds": 0.5212293000004138,
+      "banks": [
+        {
+          "undirected_edge_recall": 0.96875,
+          "weakest_true_score": 0.33244091272354126,
+          "strongest_false_score": 0.34812211990356445,
+          "selected_edges": [
+            [
+              0,
+              30
+            ],
+            [
+              2,
+              28
+            ],
+            [
+              6,
+              29
+            ],
+            [
+              10,
+              31
+            ],
+            [
+              4,
+              19
+            ],
+            [
+              21,
+              24
+            ],
+            [
+              18,
+              23
+            ],
+            [
+              0,
+              15
+            ],
+            [
+              8,
+              17
+            ],
+            [
+              14,
+              16
+            ],
+            [
+              19,
+              24
+            ],
+            [
+              12,
+              21
+            ],
+            [
+              3,
+              26
+            ],
+            [
+              16,
+              31
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              27,
+              30
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              9,
+              22
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              25,
+              29
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              20,
+              23
+            ],
+            [
+              13,
+              22
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              5,
+              20
+            ],
+            [
+              18,
+              25
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              8,
+              28
+            ],
+            [
+              17,
+              26
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 0.96875,
+          "weakest_true_score": 0.22517992556095123,
+          "strongest_false_score": 0.322382390499115,
+          "selected_edges": [
+            [
+              6,
+              25
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              28,
+              30
+            ],
+            [
+              1,
+              20
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              10,
+              24
+            ],
+            [
+              23,
+              31
+            ],
+            [
+              19,
+              21
+            ],
+            [
+              16,
+              25
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              3,
+              29
+            ],
+            [
+              8,
+              26
+            ],
+            [
+              9,
+              30
+            ],
+            [
+              2,
+              22
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              29,
+              31
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              24,
+              26
+            ],
+            [
+              10,
+              15
+            ],
+            [
+              11,
+              18
+            ],
+            [
+              14,
+              28
+            ],
+            [
+              3,
+              17
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              4,
+              18
+            ],
+            [
+              11,
+              27
+            ],
+            [
+              12,
+              17
+            ],
+            [
+              3,
+              15
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          25,
+          29,
+          6,
+          2,
+          28,
+          27,
+          30,
+          0,
+          15,
+          14,
+          16,
+          31,
+          10,
+          7,
+          8,
+          17,
+          26,
+          3,
+          9,
+          22,
+          13,
+          11,
+          1,
+          4,
+          19,
+          24,
+          21,
+          12,
+          5,
+          20,
+          23,
+          18
+        ],
+        [
+          2,
+          7,
+          6,
+          25,
+          16,
+          15,
+          10,
+          24,
+          26,
+          8,
+          12,
+          17,
+          3,
+          29,
+          31,
+          23,
+          13,
+          9,
+          30,
+          28,
+          14,
+          5,
+          1,
+          20,
+          21,
+          19,
+          27,
+          11,
+          18,
+          4,
+          0,
+          22
+        ]
+      ],
+      "projector_second_moments": [
+        866.3680419921875,
+        872.2120971679688
+      ],
+      "conditional_projector_second_moments": [
+        869.6704711914062,
+        869.2529296875
+      ],
+      "cycles_found": [
+        false,
+        false
+      ],
+      "exact_signed_support": false,
+      "signed_character_recall": null
+    },
+    {
+      "tokens": 64,
+      "bank_size": 32,
+      "seed": 1631,
+      "data_seed": 73496,
+      "axes": [
+        0.9938509843907166,
+        -0.6426125280762447
+      ],
+      "examples_per_bank_squared": 400,
+      "examples": 409600,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        103195,
+        103186,
+        100781,
+        101414
+      ],
+      "inference_seconds": 1.9721696999986307,
+      "banks": [
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.35803529620170593,
+          "strongest_false_score": 0.2339075654745102,
+          "selected_edges": [
+            [
+              7,
+              29
+            ],
+            [
+              4,
+              14
+            ],
+            [
+              3,
+              14
+            ],
+            [
+              20,
+              29
+            ],
+            [
+              13,
+              15
+            ],
+            [
+              5,
+              26
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              8,
+              17
+            ],
+            [
+              11,
+              18
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              27,
+              30
+            ],
+            [
+              2,
+              31
+            ],
+            [
+              21,
+              22
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              10,
+              28
+            ],
+            [
+              18,
+              22
+            ],
+            [
+              20,
+              23
+            ],
+            [
+              7,
+              28
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              12,
+              17
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              30
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              21,
+              24
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              24
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              16,
+              19
+            ],
+            [
+              15,
+              31
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              16,
+              23
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.36887022852897644,
+          "strongest_false_score": 0.2131122201681137,
+          "selected_edges": [
+            [
+              21,
+              22
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              16,
+              18
+            ],
+            [
+              0,
+              14
+            ],
+            [
+              17,
+              23
+            ],
+            [
+              13,
+              27
+            ],
+            [
+              25,
+              28
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              5,
+              31
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              0,
+              31
+            ],
+            [
+              14,
+              30
+            ],
+            [
+              18,
+              20
+            ],
+            [
+              6,
+              24
+            ],
+            [
+              17,
+              30
+            ],
+            [
+              3,
+              26
+            ],
+            [
+              2,
+              20
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              9,
+              27
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              1,
+              23
+            ],
+            [
+              9,
+              16
+            ],
+            [
+              1,
+              19
+            ],
+            [
+              13,
+              24
+            ],
+            [
+              7,
+              21
+            ],
+            [
+              7,
+              29
+            ],
+            [
+              2,
+              22
+            ],
+            [
+              4,
+              15
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              12,
+              19
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          4,
+          14,
+          3,
+          30,
+          27,
+          26,
+          5,
+          1,
+          2,
+          31,
+          15,
+          13,
+          9,
+          12,
+          17,
+          8,
+          11,
+          18,
+          22,
+          21,
+          24,
+          6,
+          0,
+          10,
+          28,
+          7,
+          29,
+          20,
+          23,
+          16,
+          19,
+          25
+        ],
+        [
+          20,
+          18,
+          16,
+          9,
+          27,
+          13,
+          24,
+          6,
+          5,
+          31,
+          0,
+          14,
+          30,
+          17,
+          23,
+          1,
+          19,
+          12,
+          4,
+          15,
+          8,
+          10,
+          11,
+          3,
+          26,
+          25,
+          28,
+          29,
+          7,
+          21,
+          22,
+          2
+        ]
+      ],
+      "projector_second_moments": [
+        871.556396484375,
+        870.0396118164062
+      ],
+      "conditional_projector_second_moments": [
+        869.3969116210938,
+        869.39111328125
+      ],
+      "cycles_found": [
+        true,
+        true
+      ],
+      "exact_signed_support": true,
+      "signed_character_recall": 1.0,
+      "alignment_score": 0.4177320897579193,
+      "alignment_gap": 0.3800862431526184,
+      "inferred_permutations": [
+        [
+          0,
+          6,
+          24,
+          21,
+          22,
+          18,
+          11,
+          8,
+          17,
+          12,
+          9,
+          13,
+          15,
+          31,
+          2,
+          1,
+          5,
+          26,
+          27,
+          30,
+          3,
+          14,
+          4,
+          25,
+          19,
+          16,
+          23,
+          20,
+          29,
+          7,
+          28,
+          10
+        ],
+        [
+          11,
+          10,
+          8,
+          15,
+          4,
+          12,
+          19,
+          1,
+          23,
+          17,
+          30,
+          14,
+          0,
+          31,
+          5,
+          6,
+          24,
+          13,
+          27,
+          9,
+          16,
+          18,
+          20,
+          2,
+          22,
+          21,
+          7,
+          29,
+          28,
+          25,
+          26,
+          3
+        ]
+      ],
+      "inferred_chirality": [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ]
+    },
+    {
+      "tokens": 64,
+      "bank_size": 32,
+      "seed": 1663,
+      "data_seed": 73528,
+      "axes": [
+        -0.9899359341438956,
+        1.3537670433051883
+      ],
+      "examples_per_bank_squared": 400,
+      "examples": 409600,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        108488,
+        103341,
+        101037,
+        95710
+      ],
+      "inference_seconds": 1.8818687000020873,
+      "banks": [
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.34555745124816895,
+          "strongest_false_score": 0.24598734080791473,
+          "selected_edges": [
+            [
+              3,
+              4
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              1,
+              16
+            ],
+            [
+              6,
+              12
+            ],
+            [
+              19,
+              30
+            ],
+            [
+              20,
+              28
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              21
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              5,
+              26
+            ],
+            [
+              14,
+              18
+            ],
+            [
+              23,
+              31
+            ],
+            [
+              22,
+              29
+            ],
+            [
+              17,
+              25
+            ],
+            [
+              8,
+              29
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              9,
+              30
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              10,
+              15
+            ],
+            [
+              23,
+              25
+            ],
+            [
+              7,
+              20
+            ],
+            [
+              7,
+              22
+            ],
+            [
+              11,
+              27
+            ],
+            [
+              13,
+              27
+            ],
+            [
+              19,
+              21
+            ],
+            [
+              13,
+              31
+            ],
+            [
+              16,
+              28
+            ],
+            [
+              17,
+              26
+            ],
+            [
+              18,
+              24
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              8,
+              24
+            ],
+            [
+              6,
+              11
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.3320408761501312,
+          "strongest_false_score": 0.20943139493465424,
+          "selected_edges": [
+            [
+              4,
+              28
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              6,
+              15
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              3,
+              20
+            ],
+            [
+              7,
+              15
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              9,
+              22
+            ],
+            [
+              13,
+              27
+            ],
+            [
+              0,
+              23
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              27,
+              29
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              16,
+              18
+            ],
+            [
+              1,
+              25
+            ],
+            [
+              14,
+              31
+            ],
+            [
+              22,
+              28
+            ],
+            [
+              5,
+              26
+            ],
+            [
+              1,
+              21
+            ],
+            [
+              17,
+              30
+            ],
+            [
+              7,
+              24
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              0,
+              29
+            ],
+            [
+              10,
+              21
+            ],
+            [
+              11,
+              23
+            ],
+            [
+              17,
+              24
+            ],
+            [
+              16,
+              31
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          25,
+          23,
+          31,
+          13,
+          27,
+          11,
+          6,
+          12,
+          15,
+          10,
+          4,
+          3,
+          2,
+          21,
+          19,
+          30,
+          9,
+          14,
+          18,
+          24,
+          8,
+          29,
+          22,
+          7,
+          20,
+          28,
+          16,
+          1,
+          0,
+          5,
+          26,
+          17
+        ],
+        [
+          19,
+          25,
+          1,
+          21,
+          10,
+          30,
+          17,
+          24,
+          7,
+          15,
+          6,
+          2,
+          12,
+          3,
+          20,
+          26,
+          5,
+          9,
+          22,
+          28,
+          4,
+          8,
+          11,
+          23,
+          0,
+          29,
+          27,
+          13,
+          14,
+          31,
+          16,
+          18
+        ]
+      ],
+      "projector_second_moments": [
+        869.614990234375,
+        874.037109375
+      ],
+      "conditional_projector_second_moments": [
+        869.2597045898438,
+        869.549560546875
+      ],
+      "cycles_found": [
+        true,
+        true
+      ],
+      "exact_signed_support": true,
+      "signed_character_recall": 1.0,
+      "alignment_score": 0.4100915789604187,
+      "alignment_gap": 0.37308722734451294,
+      "inferred_permutations": [
+        [
+          0,
+          1,
+          16,
+          28,
+          20,
+          7,
+          22,
+          29,
+          8,
+          24,
+          18,
+          14,
+          9,
+          30,
+          19,
+          21,
+          2,
+          3,
+          4,
+          10,
+          15,
+          12,
+          6,
+          11,
+          27,
+          13,
+          31,
+          23,
+          25,
+          17,
+          26,
+          5
+        ],
+        [
+          14,
+          13,
+          27,
+          29,
+          0,
+          23,
+          11,
+          8,
+          4,
+          28,
+          22,
+          9,
+          5,
+          26,
+          20,
+          3,
+          12,
+          2,
+          6,
+          15,
+          7,
+          24,
+          17,
+          30,
+          10,
+          21,
+          1,
+          25,
+          19,
+          18,
+          16,
+          31
+        ]
+      ],
+      "inferred_chirality": [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ]
+    },
+    {
+      "tokens": 64,
+      "bank_size": 32,
+      "seed": 1697,
+      "data_seed": 73562,
+      "axes": [
+        0.8216937932490742,
+        2.7352654546416098
+      ],
+      "examples_per_bank_squared": 400,
+      "examples": 409600,
+      "cut_pilot_examples": 1024,
+      "populations": [
+        100196,
+        100672,
+        103635,
+        104073
+      ],
+      "inference_seconds": 1.7005465000038384,
+      "banks": [
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.31851133704185486,
+          "strongest_false_score": 0.21493452787399292,
+          "selected_edges": [
+            [
+              3,
+              26
+            ],
+            [
+              16,
+              31
+            ],
+            [
+              6,
+              29
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              2,
+              28
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              25,
+              29
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              8,
+              17
+            ],
+            [
+              0,
+              15
+            ],
+            [
+              0,
+              30
+            ],
+            [
+              5,
+              12
+            ],
+            [
+              20,
+              23
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              13,
+              22
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              4,
+              19
+            ],
+            [
+              10,
+              31
+            ],
+            [
+              14,
+              16
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              9,
+              22
+            ],
+            [
+              19,
+              24
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              12,
+              21
+            ],
+            [
+              18,
+              25
+            ],
+            [
+              21,
+              24
+            ],
+            [
+              17,
+              26
+            ],
+            [
+              27,
+              30
+            ],
+            [
+              5,
+              20
+            ],
+            [
+              18,
+              23
+            ]
+          ]
+        },
+        {
+          "undirected_edge_recall": 1.0,
+          "weakest_true_score": 0.35786348581314087,
+          "strongest_false_score": 0.2400534600019455,
+          "selected_edges": [
+            [
+              3,
+              17
+            ],
+            [
+              4,
+              18
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              9,
+              30
+            ],
+            [
+              12,
+              17
+            ],
+            [
+              11,
+              27
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              3,
+              29
+            ],
+            [
+              28,
+              30
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              19,
+              21
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              23,
+              31
+            ],
+            [
+              10,
+              24
+            ],
+            [
+              15,
+              16
+            ],
+            [
+              2,
+              22
+            ],
+            [
+              0,
+              22
+            ],
+            [
+              10,
+              15
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              16,
+              25
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              1,
+              20
+            ],
+            [
+              29,
+              31
+            ],
+            [
+              11,
+              18
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              14,
+              28
+            ],
+            [
+              6,
+              25
+            ],
+            [
+              8,
+              26
+            ],
+            [
+              24,
+              26
+            ],
+            [
+              19,
+              27
+            ]
+          ]
+        }
+      ],
+      "hidden_permutations": [
+        [
+          25,
+          29,
+          6,
+          2,
+          28,
+          27,
+          30,
+          0,
+          15,
+          14,
+          16,
+          31,
+          10,
+          7,
+          8,
+          17,
+          26,
+          3,
+          9,
+          22,
+          13,
+          11,
+          1,
+          4,
+          19,
+          24,
+          21,
+          12,
+          5,
+          20,
+          23,
+          18
+        ],
+        [
+          2,
+          7,
+          6,
+          25,
+          16,
+          15,
+          10,
+          24,
+          26,
+          8,
+          12,
+          17,
+          3,
+          29,
+          31,
+          23,
+          13,
+          9,
+          30,
+          28,
+          14,
+          5,
+          1,
+          20,
+          21,
+          19,
+          27,
+          11,
+          18,
+          4,
+          0,
+          22
+        ]
+      ],
+      "projector_second_moments": [
+        873.084716796875,
+        865.4866333007812
+      ],
+      "conditional_projector_second_moments": [
+        869.5618896484375,
+        869.4014892578125
+      ],
+      "cycles_found": [
+        true,
+        true
+      ],
+      "exact_signed_support": true,
+      "signed_character_recall": 1.0,
+      "alignment_score": 0.4182078242301941,
+      "alignment_gap": 0.38062945008277893,
+      "inferred_permutations": [
+        [
+          0,
+          15,
+          14,
+          16,
+          31,
+          10,
+          7,
+          8,
+          17,
+          26,
+          3,
+          9,
+          22,
+          13,
+          11,
+          1,
+          4,
+          19,
+          24,
+          21,
+          12,
+          5,
+          20,
+          23,
+          18,
+          25,
+          29,
+          6,
+          2,
+          28,
+          27,
+          30
+        ],
+        [
+          24,
+          26,
+          8,
+          12,
+          17,
+          3,
+          29,
+          31,
+          23,
+          13,
+          9,
+          30,
+          28,
+          14,
+          5,
+          1,
+          20,
+          21,
+          19,
+          27,
+          11,
+          18,
+          4,
+          0,
+          22,
+          2,
+          7,
+          6,
+          25,
+          16,
+          15,
+          10
+        ]
+      ],
+      "inferred_chirality": [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ]
+    }
+  ]
+}

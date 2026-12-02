@@ -1,0 +1,101 @@
+{
+  "mode": "fixed_two_same",
+  "seed": 6539,
+  "learnable_parameters": 196,
+  "training_seconds": 3.878901699994458,
+  "trace": [
+    {
+      "step": 50,
+      "recent_mean_loss": 0.0064236203860491515
+    },
+    {
+      "step": 100,
+      "recent_mean_loss": 0.005068854037672281
+    },
+    {
+      "step": 150,
+      "recent_mean_loss": 0.004809252312406897
+    },
+    {
+      "step": 200,
+      "recent_mean_loss": 0.0047591646388173104
+    }
+  ],
+  "metrics": {
+    "64": {
+      "forward": {
+        "relative_cartesian_rmse": 0.0680971044208361,
+        "logdet_rmse_nats_per_token": 0.03710139183209634,
+        "logdet_bias_nats_per_token": 0.033011511280915694,
+        "quotient_rmse": 0.18772623002971844,
+        "gauge_rmse": 0.25098849308111754
+      },
+      "paired_inverse": {
+        "relative_cartesian_rmse": 0.06919420620180626,
+        "logdet_rmse_nats_per_token": 0.018716962298632386,
+        "logdet_bias_nats_per_token": -0.00829820936010832,
+        "quotient_rmse": 0.1978446755434527,
+        "gauge_rmse": 0.2509884929638143
+      },
+      "independent_inverse": {
+        "relative_cartesian_rmse": 0.06839953891088182,
+        "logdet_rmse_nats_per_token": 0.03775695002095131,
+        "logdet_bias_nats_per_token": 0.03334444590448552,
+        "quotient_rmse": 0.18800236399029094,
+        "gauge_rmse": 0.2517658859290428
+      },
+      "self_relative_roundtrip_error": 3.3562329804226465e-08,
+      "self_logdet_closure_max": 9.5367431640625e-07
+    },
+    "256": {
+      "forward": {
+        "relative_cartesian_rmse": 0.06764104999435468,
+        "logdet_rmse_nats_per_token": 0.035212580640108876,
+        "logdet_bias_nats_per_token": 0.034099589181228976,
+        "quotient_rmse": 0.18689947784839941,
+        "gauge_rmse": 0.2490701893638536
+      },
+      "paired_inverse": {
+        "relative_cartesian_rmse": 0.06858004011795461,
+        "logdet_rmse_nats_per_token": 0.01299373445531555,
+        "logdet_bias_nats_per_token": -0.00979083635970342,
+        "quotient_rmse": 0.19701611699133637,
+        "gauge_rmse": 0.24907018941446854
+      },
+      "independent_inverse": {
+        "relative_cartesian_rmse": 0.06768485614573705,
+        "logdet_rmse_nats_per_token": 0.034800672108174856,
+        "logdet_bias_nats_per_token": 0.03361027463040554,
+        "quotient_rmse": 0.18612509963898255,
+        "gauge_rmse": 0.24988174443663108
+      },
+      "self_relative_roundtrip_error": 3.378786672669776e-08,
+      "self_logdet_closure_max": 1.9073486328125e-06
+    },
+    "512": {
+      "forward": {
+        "relative_cartesian_rmse": 0.06775524672673379,
+        "logdet_rmse_nats_per_token": 0.034472230166363096,
+        "logdet_bias_nats_per_token": 0.03388499410652455,
+        "quotient_rmse": 0.18632464827442202,
+        "gauge_rmse": 0.2500045940705771
+      },
+      "paired_inverse": {
+        "relative_cartesian_rmse": 0.0687482509439012,
+        "logdet_rmse_nats_per_token": 0.011456752814752277,
+        "logdet_bias_nats_per_token": -0.009791121092268108,
+        "quotient_rmse": 0.19640873041400417,
+        "gauge_rmse": 0.2500045937798443
+      },
+      "independent_inverse": {
+        "relative_cartesian_rmse": 0.06811962938135141,
+        "logdet_rmse_nats_per_token": 0.034096783106931434,
+        "logdet_bias_nats_per_token": 0.033494173483797074,
+        "quotient_rmse": 0.18673583078583336,
+        "gauge_rmse": 0.24850832990233168
+      },
+      "self_relative_roundtrip_error": 3.399536652182178e-08,
+      "self_logdet_closure_max": 3.814697265625e-06
+    }
+  }
+}

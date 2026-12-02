@@ -1,0 +1,81 @@
+{
+  "capture_parity": {
+    "dense_affine": {
+      "loss_max": 0.0,
+      "held_state_max": 0.0,
+      "held_logdet_max": 0.0,
+      "capture_setup_seconds": 0.09704230000352254
+    },
+    "linear_affine": {
+      "loss_max": 0.0,
+      "held_state_max": 0.0,
+      "held_logdet_max": 0.0,
+      "capture_setup_seconds": 0.1094980999987456
+    },
+    "dense_spline": {
+      "loss_max": 0.0,
+      "held_state_max": 0.0,
+      "held_logdet_max": 0.0,
+      "capture_setup_seconds": 0.18171370000345632
+    },
+    "sample_radial": {
+      "loss_max": 0.0,
+      "held_state_max": 0.0,
+      "held_logdet_max": 0.0,
+      "capture_setup_seconds": 0.22351519999938319
+    },
+    "tree_coarse": {
+      "loss_max": 0.0,
+      "held_state_max": 0.0,
+      "held_logdet_max": 0.0,
+      "capture_setup_seconds": 0.31156689999625087
+    },
+    "tree_static": {
+      "loss_max": 0.0,
+      "held_state_max": 0.0,
+      "held_logdet_max": 0.0,
+      "capture_setup_seconds": 0.22575200000574114
+    },
+    "tree_interleaved": {
+      "loss_max": 0.0,
+      "held_state_max": 0.0,
+      "held_logdet_max": 0.0,
+      "capture_setup_seconds": 0.2767980999997235
+    },
+    "tree_phase": {
+      "loss_max": 0.0,
+      "held_state_max": 0.0,
+      "held_logdet_max": 0.0,
+      "capture_setup_seconds": 0.2761245000001509
+    },
+    "tree_fourier": {
+      "loss_max": 0.0,
+      "held_state_max": 0.0,
+      "held_logdet_max": 0.0,
+      "capture_setup_seconds": 0.3012788000050932
+    }
+  },
+  "calibration": {
+    "calibration_nll_nats_per_coord": {
+      "original": 0.9986799359321594,
+      "pointwise": 0.8162032961845398,
+      "position": 0.8105274438858032,
+      "lag_0": 0.8105273246765137,
+      "lag_4": 0.7731410264968872,
+      "lag_16": 0.7713653445243835
+    },
+    "pointwise_fit": {
+      "setup_seconds": 1.0178759999980684,
+      "training_seconds": 1.2638454000043566,
+      "parameters": 390,
+      "last_objective": 1.0212600231170654
+    },
+    "preprocessing_roundtrip_max": 7.62939453125e-06,
+    "original_and_lag_logdet": [
+      48.766204833984375,
+      9.087428092956543
+    ],
+    "mean_pointwise_ld": 103.38903045654297,
+    "position_ld": 2.6540350914001465
+  }
+}
