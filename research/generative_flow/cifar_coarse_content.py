@@ -56,13 +56,13 @@ def main():
     if model.config.pyramid or model.config.spatial_tokens:
         raise ValueError(f"{CHECKPOINT} does not use a single global DCT.")
     held=noise_like(original,torch.Generator().manual_seed(HELD_SEED),DEVICE)
-    real=model.unpack_patches(model.preprocess(held)[0])
+    real=model.unpack_patches(model.reblock_frequency_tokens(model.preprocess(held)[0]))
     marker=torch.zeros_like(real[:1])
     marker[...,:LOW_SIDE,:LOW_SIDE]=1
-    counts=model.pack_patches(marker).sum(-1).squeeze(0).int().tolist()
+    counts=model.reblock_frequency_tokens(model.pack_patches(marker)).sum(-1).squeeze(0).int().tolist()
     latent=random_latents(COUNT,model,LATENT_SEED)
     prior=torch.cat([model.transform(chunk,inverse=True)[0] for chunk in latent.split(16)])
-    drawn=model.unpack_patches(prior)
+    drawn=model.unpack_patches(model.reblock_frequency_tokens(prior))
     low=real[...,:LOW_SIDE,:LOW_SIDE]
     with_held_low=drawn.clone()
     with_held_low[...,:LOW_SIDE,:LOW_SIDE]=low
@@ -82,7 +82,7 @@ def main():
     cases=(("gaussian",drawn),("held_low",with_held_low),("held_high",with_held_high),
            ("held_dc",with_held_dc),("held_dc_shuffled_low",shuffled))
     for label,coefficients in cases:
-        state=model.pack_patches(coefficients)
+        state=model.reblock_frequency_tokens(model.pack_patches(coefficients))
         pixels=model.unpreprocess(state)[0].floor().clamp(0,255).cpu().to(torch.uint8)
         grid(pixels[:64],OUTPUT/f"{label}.png")
         scores[label],margins[label]=compare(reference,extract(net,pixels))

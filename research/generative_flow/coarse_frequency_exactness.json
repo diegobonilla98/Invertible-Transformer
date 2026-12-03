@@ -1,0 +1,31 @@
+{
+  "data_prelogit_cycle_max": 6.838973831690964e-14,
+  "data_flow_logdet_cycle_max": 1.5916157281026244e-12,
+  "prior_prelogit_cycle_max": 2.886579864025407e-14,
+  "prior_flow_logdet_cycle_max": 1.1937117960769683e-12,
+  "parameters": 206148,
+  "matched_initial_parameters": true,
+  "coarse_values_per_token": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "coordinates_reassigned": 360,
+  "pixel_cycle_max": 2.0755218486101512e-05,
+  "pixel_logdet_cycle_max": 0.0003901737968590169,
+  "initial_query_key_gradient_rms": 0.0006600504404089128,
+  "source_sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883"
+}

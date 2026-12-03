@@ -14,6 +14,7 @@ DEVICE="cuda"
 STAGES=(1000,2500,5000,7500,10000)
 VALIDATION_COUNT=1024
 MODELS=("gram_d12","directional_d12","coupling_d12","gram_d3","static_d12")
+MODEL_DIRECTORIES={}
 
 
 def describe(x):
@@ -32,7 +33,8 @@ def main():
         scores={}
         mismatches={}
         for name in MODELS:
-            path=RUNS/f"cifar_{name}_s612_logit_dct"/f"{step:06d}.pt"
+            directory=MODEL_DIRECTORIES.get(name,f"cifar_{name}_s612_logit_dct")
+            path=RUNS/directory/f"{step:06d}.pt"
             if not path.exists():
                 continue
             model,saved=restore_model(path,DEVICE)

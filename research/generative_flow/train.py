@@ -40,6 +40,8 @@ class Run:
         architecture="_energy" if self.model.energy_scale else ""
         if self.model.spatial_tokens:
             architecture+="_spatial"
+        if self.model.coarse_frequency_reblock:
+            architecture+="_coarse_frequency_reblock"
         if self.model.pyramid:
             architecture+="_pyramid"
         if self.model.coarse_reblock:

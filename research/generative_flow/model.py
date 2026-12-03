@@ -37,6 +37,7 @@ class ModelConfig:
     coarse_band_attention: str = ""
     coarse_band_attention_depth: int = 12
     coarse_band_orientation: str = ""
+    coarse_frequency_reblock: bool = False
 
 
 def geometry(dataset):
@@ -55,6 +56,15 @@ def positions():
     axis=math.pi*torch.arange(4,dtype=torch.float64)/2
     pair=torch.cartesian_prod(axis,axis)
     return torch.cat((pair.sin(),pair.cos()),-1)
+
+
+def coarse_frequency_exchange(channels):
+    indices=torch.arange(16*channels*64).reshape(16,channels,4,2,4,2)
+    groups=indices.permute(0,2,4,1,3,5).reshape(16,16,channels,2,2)
+    first=torch.arange(16)==0
+    cross=(first[:,None]|first[None,:])[...,None,None,None]
+    exchanged=torch.where(cross,groups.transpose(0,1),groups)
+    return exchanged.unflatten(1,(4,4)).permute(0,3,1,4,2,5).flatten()
 
 
 class ContextRead(nn.Module):
@@ -267,6 +277,9 @@ class ImageGenerator(nn.Module):
     def __init__(self,config):
         super().__init__()
         self.config=config
+        if config.coarse_frequency_reblock and (config.dataset!="cifar" or config.preprocessing!="logit_dct" or
+                                                 config.pyramid or config.spatial_tokens):
+            raise ValueError("Coarse frequency reblocking requires the global logit-DCT CIFAR model.")
         if config.coarse_read_width and (not config.pyramid or config.arm=="coupling"):
             raise ValueError("A coarse read requires a wavelet attention model.")
         if config.coarse_reblock and not config.pyramid:
@@ -293,6 +306,8 @@ class ImageGenerator(nn.Module):
             raise ValueError("Coarse band orientation requires a content Gram stack and content or position orientation routing.")
         self.side,self.channels,self.tile,address=geometry(config.dataset)
         self.width=self.tile**2*self.channels
+        exchange=coarse_frequency_exchange(self.channels) if config.coarse_frequency_reblock else None
+        self.register_buffer("frequency_exchange",exchange,persistent=False)
         self.register_buffer("mean",torch.zeros(()) if config.pyramid else torch.zeros(16,self.width))
         if config.preprocessing=="copula":
             dimensions=self.side**2*self.channels
@@ -409,13 +424,18 @@ class ImageGenerator(nn.Module):
         shape=(-1,4,4,self.channels,self.tile,self.tile)
         return patches.reshape(shape).permute(0,3,1,4,2,5).reshape(-1,self.channels,self.side,self.side)
 
+    def reblock_frequency_tokens(self,tokens):
+        if self.frequency_exchange is None:
+            return tokens
+        return tokens.flatten(1)[:,self.frequency_exchange].reshape_as(tokens)
+
     def pixels_to_coefficients(self,pixels):
         if self.pyramid is not None:
             return self.pack_patches(pixels)
         if self.config.spatial_tokens:
             patches=self.pack_patches(pixels).unflatten(-1,(self.channels,self.tile,self.tile))
             return (self.dct@patches@self.dct.mT).flatten(2)
-        return self.pack_patches(self.dct@pixels@self.dct.mT)
+        return self.reblock_frequency_tokens(self.pack_patches(self.dct@pixels@self.dct.mT))
 
     def coefficients_to_pixels(self,coefficients):
         if self.pyramid is not None:
@@ -423,7 +443,7 @@ class ImageGenerator(nn.Module):
         if self.config.spatial_tokens:
             patches=coefficients.unflatten(-1,(self.channels,self.tile,self.tile))
             return self.unpack_patches(self.dct_inverse@patches@self.dct_inverse.mT)
-        x=self.unpack_patches(coefficients)
+        x=self.unpack_patches(self.reblock_frequency_tokens(coefficients))
         return self.dct_inverse@x@self.dct_inverse.mT
 
     def encode(self,pixels,mismatch=False):
