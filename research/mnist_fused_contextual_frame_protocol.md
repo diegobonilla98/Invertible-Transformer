@@ -1,0 +1,5 @@
+# Same-map fused frame geometry on MNIST
+
+Fit the original contextual frame, its fused implementation and the matched-center branch under the ten-second optimizer budget. Use the same first-order character, first-layer placement, data split, paired seeds, optimizer and feature shell as the from-scratch MNIST cohort. The models start from the same functions as their preceding arms. The official archive stays sealed.
+
+The fused change concerns row-local quaternion normalization, composition, projection, and torus support with the same analytic angular determinant and existing angular kernel. The scalar and attention code, weights, feature shell and architecture stay fixed. Report paired forward, inverse and VJP agreement before fitting, then the update-count ratio and exact held bits per dimension under matched time. Use the previous cohort for the paired fixed-update architecture comparison. Floating-point changes and elapsed-time cutoffs can leave fit trajectories different even when fixed-weight evaluation is the same map.
