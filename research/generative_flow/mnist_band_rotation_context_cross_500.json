@@ -1,0 +1,111 @@
+{
+  "count": 512,
+  "donors": 8,
+  "gaussian_count": 256,
+  "gaussian_seed": 942303,
+  "held_seed": 486191,
+  "source_sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+  "step": 500,
+  "mode": "cross",
+  "sha256": "b4acb8d5f9cc06e16467acd8caf08f996c97d639c8888a088f9212fd48f3d55d",
+  "results": {
+    "native_bpd": {
+      "mean": 1.893591608710314,
+      "standard_error": 0.014290960345319924
+    },
+    "interventions": {
+      "zero_angles": {
+        "delta_bpd": {
+          "mean": 0.01482598390430212,
+          "standard_error": 0.0003512606354579851
+        },
+        "unit_pixel_rmse": 0.01881381841117512
+      },
+      "position_routing": {
+        "delta_bpd": {
+          "mean": 0.16702465945854783,
+          "standard_error": 0.0018784770524985822
+        },
+        "unit_pixel_rmse": 0.10990131245438577
+      },
+      "zero_angles_and_position_routing": {
+        "delta_bpd": {
+          "mean": 0.18524535791948438,
+          "standard_error": 0.0018981365310122725
+        },
+        "unit_pixel_rmse": 0.11129720111316982
+      }
+    },
+    "routing_change_due_to_angles_bpd": {
+      "mean": -0.003394714556634426,
+      "standard_error": 0.0001865083643131885
+    },
+    "band_energy_correlations": [
+      [
+        1.0,
+        0.5002366123348055,
+        0.3782910755171477
+      ],
+      [
+        0.5002366123348055,
+        1.0,
+        0.33948346037986626
+      ],
+      [
+        0.3782910755171477,
+        0.33948346037986626,
+        1.0
+      ]
+    ],
+    "angle_rms": [
+      0.024747077375650406,
+      0.029272841289639473
+    ],
+    "inverse_stage_transport": {
+      "fine": {
+        "native": {
+          "lowpass_recipient_median_largest": 0.0042191542408765775,
+          "detail_recipient_median_largest": 0.02645737197954864
+        },
+        "zero_angles": {
+          "lowpass_recipient_median_largest": 0.004837828425210884,
+          "detail_recipient_median_largest": 0.027115213489097106
+        },
+        "angle_difference": {
+          "lowpass_recipient_median_largest": 0.001170361781574012,
+          "detail_recipient_median_largest": 0.002329564617054772
+        },
+        "position_routing": {
+          "lowpass_recipient_median_largest": 0.001017008356720645,
+          "detail_recipient_median_largest": 0.007789113524667252
+        },
+        "content_difference": {
+          "lowpass_recipient_median_largest": 0.0034093369827964573,
+          "detail_recipient_median_largest": 0.019607269834628974
+        }
+      },
+      "middle": {
+        "native": {
+          "lowpass_recipient_median_largest": 0.0009021930491815334,
+          "detail_recipient_median_largest": 0.012870700106458235
+        },
+        "zero_angles": {
+          "lowpass_recipient_median_largest": 0.0005937537175867555,
+          "detail_recipient_median_largest": 0.01324192150770531
+        },
+        "angle_difference": {
+          "lowpass_recipient_median_largest": 0.0002158573143720725,
+          "detail_recipient_median_largest": 0.0018210206657002484
+        },
+        "position_routing": {
+          "lowpass_recipient_median_largest": 0.0004415701702190094,
+          "detail_recipient_median_largest": 0.020119403184448523
+        },
+        "content_difference": {
+          "lowpass_recipient_median_largest": 0.0013437632194005429,
+          "detail_recipient_median_largest": 0.02569764677821212
+        }
+      }
+    }
+  }
+}
