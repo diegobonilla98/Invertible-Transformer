@@ -56,6 +56,33 @@ def position_grid(rows,columns):
     return torch.cat((position.sin(),position.cos()),dim=-1).float()
 
 
+class CoarseBandAttention(nn.Module):
+    def __init__(self,side,depth,heads,block_factory):
+        super().__init__()
+        self.side=side
+        self.register_buffer("position",position_grid(side,1))
+        generator=torch.Generator().manual_seed(48312)
+        order=torch.stack([torch.randperm(4*side,generator=generator) for _ in range(depth)])
+        self.register_buffer("order",order)
+        self.register_buffer("restore",order.argsort(-1))
+        self.blocks=nn.ModuleList(block_factory(4*side,side,heads,side) for _ in range(depth))
+
+    def forward(self,x,inverse=False,mismatch=False,static=False):
+        position=self.position.expand(len(x),-1,-1)
+        total=x.new_zeros(len(x))
+        indices=reversed(range(len(self.blocks))) if inverse else range(len(self.blocks))
+        for index in indices:
+            if index%2:
+                x=x.transpose(1,2)
+            packed=x.flatten(2)[...,self.order[index]]
+            packed,ld=self.blocks[index](packed,position,inverse,mismatch,static)
+            x=packed[...,self.restore[index]].unflatten(-1,(self.side,4))
+            if index%2:
+                x=x.transpose(1,2)
+            total=total+ld
+        return x,total
+
+
 def boundary_exchange(side,patch):
     order=torch.arange(side)
     if patch>=2:

@@ -6,7 +6,7 @@ import torch
 from torch import nn
 from torch.nn.functional import scaled_dot_product_attention
 
-from research.generative_flow.pyramid import CoarseAffine,TokenStage,WaveletAttention
+from research.generative_flow.pyramid import CoarseAffine,CoarseBandAttention,TokenStage,WaveletAttention
 from src.architectures.spline_transport import SplineTransport
 from src.candidates.directional_tiles import DirectionalTiles
 from src.candidates.headwise_tiles import HeadwiseTiles
@@ -34,6 +34,8 @@ class ModelConfig:
     coarse_affine_bands: int = 1
     band_fusion: str = ""
     band_rotation: str = ""
+    coarse_band_attention: str = ""
+    coarse_band_attention_depth: int = 12
 
 
 def geometry(dataset):
@@ -106,17 +108,18 @@ class JointChannelAttention(nn.Module):
 
 class AttentionBlock(nn.Module):
     def __init__(self,width,address,heads,kind,energy_scale=False,radix=16,read_width=0,read_local=False,directional="",joint="",
-                 joint_only=False):
+                 joint_only=False,signed_strength=False):
         super().__init__()
         self.address=address
         self.chart=nn.Linear(width-address,address)
         self.location=nn.Linear(address+4,width-address)
         self.motion=nn.Parameter(torch.zeros(address))
         operator=DirectionalTiles if kind=="directional" else HeadwiseTiles
-        self.transport=None if joint_only else operator(address+4,width-address,heads=heads,radix=radix)
+        options={"signed_strength":True} if signed_strength else {}
+        self.transport=None if joint_only else operator(address+4,width-address,heads=heads,radix=radix,**options)
         nn.init.normal_(self.location.weight,std=.006)
         nn.init.zeros_(self.location.bias)
-        if self.transport is not None:
+        if self.transport is not None and not signed_strength:
             self.transport.strength.data.fill_(-2.2)
         self.energy_scale=nn.Parameter(torch.zeros(heads,4)) if energy_scale else None
         self.context_read=ContextRead(address+4,width-address,heads,read_width,read_local) if read_width else None
@@ -258,6 +261,10 @@ class ImageGenerator(nn.Module):
             raise ValueError("Band fusion requires the two-band calibrated MNIST Gram hierarchy and content or position routing.")
         if config.band_rotation and not config.pyramid:
             raise ValueError("Band rotation requires a wavelet hierarchy.")
+        if config.coarse_band_attention and (config.dataset!="mnist" or config.arm!="gram" or not config.pyramid or
+                                             config.coarse_affine_bands!=2 or config.band_fusion or
+                                             config.coarse_band_attention not in ("content","position") or config.coarse_band_attention_depth<1):
+            raise ValueError("Coarse band attention requires the calibrated MNIST Gram hierarchy and content or position routing.")
         self.side,self.channels,self.tile,address=geometry(config.dataset)
         self.width=self.tile**2*self.channels
         self.register_buffer("mean",torch.zeros(()) if config.pyramid else torch.zeros(16,self.width))
@@ -272,6 +279,7 @@ class ImageGenerator(nn.Module):
         self.pyramid=None
         self.coarse_affine=None
         self.band_fusion=None
+        self.coarse_band_attention=None
         if config.pyramid:
             if config.depth<3 or config.spatial_tokens or config.arm=="hybrid":
                 raise ValueError("The wavelet hierarchy needs at least three stages and one common attention family.")
@@ -286,6 +294,9 @@ class ImageGenerator(nn.Module):
                                           band_rotation=config.band_rotation)
             if config.coarse_affine:
                 self.coarse_affine=CoarseAffine(sum(self.pyramid.latent_sizes[-config.coarse_affine_bands:]))
+            if config.coarse_band_attention:
+                self.coarse_band_attention=CoarseBandAttention(self.side//4,config.coarse_band_attention_depth,config.heads,
+                                                                self.coarse_band_block)
             if config.band_fusion:
                 side=self.side//4
                 self.band_fusion=TokenStage(side,(side,side),4,1,6,1,self.fusion_block,
@@ -339,6 +350,18 @@ class ImageGenerator(nn.Module):
 
     def fusion_block(self,width,address,heads,tokens):
         return AttentionBlock(width,address,heads,"gram",radix=tokens,joint=self.config.band_fusion,joint_only=True)
+
+    def coarse_band_block(self,width,address,heads,tokens):
+        block=AttentionBlock(width,address,heads,"gram",radix=tokens,signed_strength=True)
+        nn.init.zeros_(block.location.weight)
+        return block
+
+    def attend_coarse_bands(self,x,inverse,mismatch):
+        fine,middle,top=x.flatten(1).split(self.pyramid.latent_sizes,dim=-1)
+        side=self.coarse_band_attention.side
+        values=torch.cat((middle.unflatten(-1,(side,side,3)),top.unflatten(-1,(side,side,1))),-1)
+        output,ld=self.coarse_band_attention(values,inverse,mismatch,self.config.coarse_band_attention=="position")
+        return torch.cat((fine,output[...,:3].flatten(1),output[...,3].flatten(1)),-1).reshape_as(x),ld
 
     def fuse_bands(self,x,inverse,mismatch):
         fine_size,mid_size,top_size=self.pyramid.latent_sizes
@@ -458,9 +481,15 @@ class ImageGenerator(nn.Module):
                 affine_ld=0.
                 if self.coarse_affine is not None:
                     x,affine_ld=self.coarse_affine(x,inverse=True)
+                coarse_band_ld=0.
+                if self.coarse_band_attention is not None:
+                    x,coarse_band_ld=self.attend_coarse_bands(x,True,mismatch)
                 image,ld=self.pyramid.decode(x.flatten(1),mismatch,static)
-                return self.pack_patches(image),ld+affine_ld+fusion_ld
+                return self.pack_patches(image),ld+affine_ld+fusion_ld+coarse_band_ld
             z,ld=self.pyramid.encode(self.unpack_patches(x),mismatch,static)
+            if self.coarse_band_attention is not None:
+                z,coarse_band_ld=self.attend_coarse_bands(z,False,mismatch)
+                ld=ld+coarse_band_ld
             if self.coarse_affine is not None:
                 z,affine_ld=self.coarse_affine(z)
                 ld=ld+affine_ld

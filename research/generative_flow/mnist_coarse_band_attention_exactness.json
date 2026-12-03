@@ -1,0 +1,42 @@
+{
+  "jacobian": {
+    "content": {
+      "data_cycle": 1.5543122344752192e-15,
+      "prior_cycle": 1.7763568394002505e-15,
+      "data_logdet_cycle": 6.938893903907228e-17,
+      "prior_logdet_cycle": 0.0,
+      "ambient_logdet": 4.593547764386585e-15
+    },
+    "position": {
+      "data_cycle": 2.4424906541753444e-15,
+      "prior_cycle": 2.220446049250313e-15,
+      "data_logdet_cycle": 5.551115123125783e-17,
+      "prior_logdet_cycle": 2.7755575615628914e-17,
+      "ambient_logdet": 4.801714581503802e-15
+    }
+  },
+  "parent": {
+    "content": {
+      "parameters": 14098,
+      "stack_parameters": 8700,
+      "strength_gradient_rms": 0.0009897163836285472,
+      "query_key_gradient_rms_at_0035": 2.61893255810719e-05,
+      "parent_z_max": 2.0265579223632812e-06,
+      "parent_logdet_max": 0.0,
+      "prelogit_cycle_max": 1.3039569424222464e-13,
+      "prelogit_logdet_cycle_max": 3.126388037344441e-13
+    },
+    "position": {
+      "parameters": 14098,
+      "stack_parameters": 8700,
+      "strength_gradient_rms": 0.00018570790416561067,
+      "query_key_gradient_rms_at_0035": 5.810720722365659e-06,
+      "parent_z_max": 2.0265579223632812e-06,
+      "parent_logdet_max": 0.0,
+      "prelogit_cycle_max": 7.438494264988549e-14,
+      "prelogit_logdet_cycle_max": 4.547473508864641e-13
+    }
+  },
+  "parent_checkpoint": "mnist_gram_d18_s612_logit_pyramid_coarse_affine_bands2_jitter_calibration/005000.pt",
+  "parent_sha256": "b8d99d28a2c04c1450ef13f5a9c8a66bf82c7a1f06096bb6fa74d5bf5fc7ac25"
+}

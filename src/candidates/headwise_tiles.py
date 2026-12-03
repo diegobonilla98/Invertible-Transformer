@@ -8,7 +8,8 @@ from src.candidates.tiled_resolvent import tile_schedule
 
 
 class HeadwiseTiles(nn.Module):
-    def __init__(self,address_width,value_width,heads=3,radix=4,static=False,analytic=False,spectral_budget=None):
+    def __init__(self,address_width,value_width,heads=3,radix=4,static=False,analytic=False,spectral_budget=None,
+                 signed_strength=False):
         super().__init__()
         if min(address_width,value_width,heads)<1 or value_width%heads or radix<2:
             raise ValueError("Use positive widths, equal head channels, and radix at least two.")
@@ -18,9 +19,12 @@ class HeadwiseTiles(nn.Module):
         self.analytic = analytic
         if spectral_budget is not None and (not math.isfinite(spectral_budget) or not 0 < spectral_budget <= 10):
             raise ValueError("The per-block spectral budget must be positive and at most ten.")
+        if signed_strength and spectral_budget is not None:
+            raise ValueError("Signed strength uses trace normalization in place of a spectral budget.")
         self.spectral_budget = spectral_budget
+        self.signed_strength = signed_strength
         self.query_key = nn.Linear(address_width,heads*8)
-        self.strength = nn.Parameter(torch.full((heads,),0.2))
+        self.strength = nn.Parameter(torch.full((heads,),0. if signed_strength else .2))
         self.base = nn.Parameter(torch.zeros(value_width))
 
     def attention_tiles(self,address):
@@ -38,12 +42,16 @@ class HeadwiseTiles(nn.Module):
         length = address.size(1)
         schedule = tile_schedule(length,self.radix,address.device)
         amplitude = 1 if self.spectral_budget is None else math.expm1(self.spectral_budget/(4*max(1,len(schedule))))/self.radix
-        strength = amplitude*self.strength.sigmoid()[None,None,:,None,None]
+        strength = .75*self.strength.tanh() if self.signed_strength else amplitude*self.strength.sigmoid()
+        strength = strength[None,None,:,None,None]
         plans = []
         for indices,valid,restore,weight in self.attention_tiles(address):
             uniform = valid.to(address.dtype)/valid.sum(-1,keepdim=True)
             centered = weight-(uniform[:,None,:]*valid[:,:,None])[None,:,None]
             gram = centered.mT@centered
+            if self.signed_strength:
+                trace=gram.diagonal(dim1=-2,dim2=-1).sum(-1)
+                gram=gram/(1+trace[...,None,None])
             eye = torch.eye(gram.size(-1),device=address.device,dtype=address.dtype)
             weighted = strength*gram
             system = eye+weighted

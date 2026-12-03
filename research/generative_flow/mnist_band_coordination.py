@@ -60,6 +60,8 @@ def hierarchy_latents(model,z):
         z,_=model.fuse_bands(z,True,False)
     if model.coarse_affine is not None:
         z,_=model.coarse_affine(z,inverse=True)
+    if model.coarse_band_attention is not None:
+        z,_=model.attend_coarse_bands(z,True,False)
     return z
 
 

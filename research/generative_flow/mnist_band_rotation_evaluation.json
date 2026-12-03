@@ -1,0 +1,168 @@
+{
+  "spec": {
+    "validation_count": 1024,
+    "gaussian_samples": 512,
+    "gaussian_seed": 942303,
+    "source_sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+    "spatial_stride": 4,
+    "paired_morphology": true
+  },
+  "stages": {
+    "100": {
+      "cross": {
+        "bpd": {
+          "mean": 1.893634867246921,
+          "standard_error": 0.010052669070106976
+        },
+        "spatial": {
+          "edge_rmse": 0.2212454229593277,
+          "seam_rmse": 0.3074278235435486,
+          "other_edge_rmse": 0.18955665826797485,
+          "coarse_image_std": 0.21568404138088226,
+          "sample_min": 5.340264309276125e-20,
+          "sample_max": 255.99999999999977,
+          "outside_open_domain": 0
+        },
+        "sha256": "1e69e6c02eb472498335a40d092da1926f48e93f7e0f4005a6c7ceaa53549fac",
+        "checkpoint": "mnist_gram_d18_s612_logit_pyramid_coarse_affine_bands2_band_rotation_cross_jitter_calibration_fork/000100.pt",
+        "foreground": {
+          "components": 4.4375,
+          "largest_foreground_fraction": 0.6588689481504658,
+          "tiny_components": 1.4609375,
+          "foreground_pixels": 87.623046875
+        },
+        "coarse_foreground": {
+          "components": 1.634765625,
+          "largest_foreground_fraction": 0.7708956895968623,
+          "tiny_components": 0.939453125,
+          "foreground_pixels": 4.814453125
+        }
+      },
+      "detail": {
+        "bpd": {
+          "mean": 1.8938068712341662,
+          "standard_error": 0.010048970214166938
+        },
+        "spatial": {
+          "edge_rmse": 0.2213534265756607,
+          "seam_rmse": 0.30718672275543213,
+          "other_edge_rmse": 0.1898302584886551,
+          "coarse_image_std": 0.21568042039871216,
+          "sample_min": 6.636135470080396e-20,
+          "sample_max": 255.99999999999983,
+          "outside_open_domain": 0
+        },
+        "sha256": "833f9fc9b8eb7396d85695c678d5a618af0aaf01105850f671f288d3202d76de",
+        "checkpoint": "mnist_gram_d18_s612_logit_pyramid_coarse_affine_bands2_band_rotation_detail_jitter_calibration_fork/000100.pt",
+        "foreground": {
+          "components": 4.46875,
+          "largest_foreground_fraction": 0.6585807184320739,
+          "tiny_components": 1.486328125,
+          "foreground_pixels": 87.62890625
+        },
+        "coarse_foreground": {
+          "components": 1.6328125,
+          "largest_foreground_fraction": 0.7688015055690844,
+          "tiny_components": 0.9375,
+          "foreground_pixels": 4.818359375
+        }
+      },
+      "cross_minus_detail_bpd": {
+        "mean": -0.00017200398724526167,
+        "standard_error": 3.288440672676227e-05
+      },
+      "cross_minus_detail_foreground_fraction": {
+        "mean": 0.00028822971839169605,
+        "standard_error": 0.0015741210396494794
+      },
+      "cross_minus_detail_coarse_fraction": {
+        "mean": 0.0020941840277777777,
+        "standard_error": 0.0024066617862970167
+      }
+    },
+    "500": {
+      "cross": {
+        "bpd": {
+          "mean": 1.8887413446537282,
+          "standard_error": 0.01005378031409274
+        },
+        "spatial": {
+          "edge_rmse": 0.21901710331439972,
+          "seam_rmse": 0.30368471145629883,
+          "other_edge_rmse": 0.1879466474056244,
+          "coarse_image_std": 0.2139672487974167,
+          "sample_min": 1.701478243942045e-16,
+          "sample_max": 255.99999999999176,
+          "outside_open_domain": 0
+        },
+        "sha256": "b4acb8d5f9cc06e16467acd8caf08f996c97d639c8888a088f9212fd48f3d55d",
+        "checkpoint": "mnist_gram_d18_s612_logit_pyramid_coarse_affine_bands2_band_rotation_cross_jitter_calibration_fork/000500.pt",
+        "foreground": {
+          "components": 4.349609375,
+          "largest_foreground_fraction": 0.661413997279259,
+          "tiny_components": 1.44140625,
+          "foreground_pixels": 85.763671875
+        },
+        "coarse_foreground": {
+          "components": 1.611328125,
+          "largest_foreground_fraction": 0.7724049930104625,
+          "tiny_components": 0.919921875,
+          "foreground_pixels": 4.69140625
+        }
+      },
+      "detail": {
+        "bpd": {
+          "mean": 1.8893280132652324,
+          "standard_error": 0.010050470518820298
+        },
+        "spatial": {
+          "edge_rmse": 0.2187342345714569,
+          "seam_rmse": 0.30352410674095154,
+          "other_edge_rmse": 0.18759691715240479,
+          "coarse_image_std": 0.21427197754383087,
+          "sample_min": 9.954973625069037e-16,
+          "sample_max": 255.9999999999862,
+          "outside_open_domain": 0
+        },
+        "sha256": "23b822c56614db9a3c1fe8cdeb92d720477bd3a907a43050a2a4ffd36a05edec",
+        "checkpoint": "mnist_gram_d18_s612_logit_pyramid_coarse_affine_bands2_band_rotation_detail_jitter_calibration_fork/000500.pt",
+        "foreground": {
+          "components": 4.34375,
+          "largest_foreground_fraction": 0.6645632469115796,
+          "tiny_components": 1.46484375,
+          "foreground_pixels": 85.734375
+        },
+        "coarse_foreground": {
+          "components": 1.60546875,
+          "largest_foreground_fraction": 0.7755466213474035,
+          "tiny_components": 0.90625,
+          "foreground_pixels": 4.720703125
+        }
+      },
+      "cross_minus_detail_bpd": {
+        "mean": -0.0005866686115041375,
+        "standard_error": 7.711634176128516e-05
+      },
+      "cross_minus_detail_foreground_fraction": {
+        "mean": -0.0031492496323211458,
+        "standard_error": 0.001926920126105076
+      },
+      "cross_minus_detail_coarse_fraction": {
+        "mean": -0.003141628336940837,
+        "standard_error": 0.0029731104181483824
+      }
+    }
+  },
+  "held": {
+    "components": 1.052734375,
+    "largest_foreground_fraction": 0.9964380138039225,
+    "tiny_components": 0.02734375,
+    "foreground_pixels": 103.01171875
+  },
+  "held_coarse": {
+    "components": 1.36328125,
+    "largest_foreground_fraction": 0.8665628100198417,
+    "tiny_components": 0.529296875,
+    "foreground_pixels": 5.57421875
+  }
+}
