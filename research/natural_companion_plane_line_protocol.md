@@ -1,0 +1,7 @@
+# Exact line search for frozen natural companion readouts
+
+The fixed-plane Adam readouts in the terminal probe can finish below their exact zero-amplitude training scores. Measure whether this is amplitude selection or absent usable direction. Keep the recovered frames from the registered terminal probe, including the final adapted frame in the learned control. Re-extract the original training and development features under the same frozen backbones and dequantization seeds.
+
+Use the first 4,096 of the original optimization rows to estimate an identity log-score gradient with frame and terminal metric held fixed. Normalize its largest absolute component to one. Use the remaining 4,096 only to select a step along this ray. An independent comparison selects a multiplier along the original fitted Adam weights using the second half of training rows. The order and actual grid, including a zero step in both cases, are fixed in the runner. Frame and, for the Adam ray, direction were estimated on training data and can see these rows. That comparison diagnoses amplitude overshoot. Development images enter neither direction nor step selection.
+
+Retain chosen steps, exact angular-plus-energy likelihoods, development gains at the selected step and independent per-image uncertainties. An improvement over the original fitter can show sensitivity to branch amplitude. A terminal gain remains a frozen-backbone effect at one depth on the reused development split.
