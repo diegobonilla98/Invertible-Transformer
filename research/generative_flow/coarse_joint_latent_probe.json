@@ -1,0 +1,124 @@
+{
+  "count": 1024,
+  "held_seed": 486191,
+  "gaussian_seed": 942303,
+  "step": 4000,
+  "source_sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883",
+  "calibrated_parent": {
+    "bands": {
+      "fine": {
+        "cross_token_corr_rms": 0.03817573601185912,
+        "within_token_feature_corr_rms": 0.05072389557177784,
+        "token_energy_corr_rms": 0.544999968324227,
+        "coordinate_means_rms": 0.09204231109680663
+      },
+      "middle": {
+        "cross_token_corr_rms": 0.041635011085352676,
+        "within_token_feature_corr_rms": 0.0582199682562893,
+        "token_energy_corr_rms": 0.44038245830186473,
+        "coordinate_means_rms": 0.09013224691601139
+      },
+      "coarse": {
+        "cross_token_corr_rms": 0.03786364478973518,
+        "within_token_feature_corr_rms": 0.038978028556554654,
+        "token_energy_corr_rms": 0.3781311886666889,
+        "coordinate_means_rms": 0.03526537990626319
+      }
+    },
+    "band_energy_correlation": [
+      [
+        1.0,
+        0.8776286768229256,
+        0.8714154137216135
+      ],
+      [
+        0.8776286768229254,
+        1.0,
+        0.8865787484223666
+      ],
+      [
+        0.8714154137216135,
+        0.8865787484223666,
+        1.0
+      ]
+    ]
+  },
+  "joint_content": {
+    "bands": {
+      "fine": {
+        "cross_token_corr_rms": 0.03759861225324856,
+        "within_token_feature_corr_rms": 0.047918225031423484,
+        "token_energy_corr_rms": 0.5459495523425741,
+        "coordinate_means_rms": 0.07628455082939369
+      },
+      "middle": {
+        "cross_token_corr_rms": 0.041027178408298066,
+        "within_token_feature_corr_rms": 0.058194188691752635,
+        "token_energy_corr_rms": 0.4408073026342922,
+        "coordinate_means_rms": 0.07703782199688985
+      },
+      "coarse": {
+        "cross_token_corr_rms": 0.041259628291512994,
+        "within_token_feature_corr_rms": 0.05110333188203786,
+        "token_energy_corr_rms": 0.3761370221900899,
+        "coordinate_means_rms": 0.06749912439043294
+      }
+    },
+    "band_energy_correlation": [
+      [
+        1.0,
+        0.8786531792142357,
+        0.8555134090712728
+      ],
+      [
+        0.8786531792142358,
+        0.9999999999999999,
+        0.8809354403861016
+      ],
+      [
+        0.8555134090712729,
+        0.8809354403861016,
+        1.0
+      ]
+    ]
+  },
+  "gaussian": {
+    "bands": {
+      "fine": {
+        "cross_token_corr_rms": 0.031274997329420656,
+        "within_token_feature_corr_rms": 0.03130143228729943,
+        "token_energy_corr_rms": 0.03224269434563728,
+        "coordinate_means_rms": 0.030904064920901867
+      },
+      "middle": {
+        "cross_token_corr_rms": 0.03129577586716247,
+        "within_token_feature_corr_rms": 0.03129158752991942,
+        "token_energy_corr_rms": 0.029422085623137112,
+        "coordinate_means_rms": 0.03149836031138933
+      },
+      "coarse": {
+        "cross_token_corr_rms": 0.031278477406445696,
+        "within_token_feature_corr_rms": 0.03163899141555783,
+        "token_energy_corr_rms": 0.030615207849605024,
+        "coordinate_means_rms": 0.032549016894855454
+      }
+    },
+    "band_energy_correlation": [
+      [
+        1.0,
+        0.023959976508449256,
+        -0.05588716711959604
+      ],
+      [
+        0.023959976508449256,
+        1.0,
+        -0.017698888667581108
+      ],
+      [
+        -0.055887167119596036,
+        -0.017698888667581104,
+        1.0
+      ]
+    ]
+  }
+}
