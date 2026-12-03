@@ -1,0 +1,10 @@
+{
+  "data_cycle": 2.220446049250313e-15,
+  "prior_cycle": 9.992007221626409e-16,
+  "data_logdet_cycle": 1.9984014443252818e-15,
+  "prior_logdet_cycle": 1.3322676295501878e-15,
+  "ambient_logdet": 9.547918011776346e-15,
+  "nontrivial_map_difference": 2.8704135753686657,
+  "parameters": 82362,
+  "matched_initial_parameters": true
+}

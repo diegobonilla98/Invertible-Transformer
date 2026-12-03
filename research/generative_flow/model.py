@@ -27,6 +27,7 @@ class ModelConfig:
     pyramid: bool = False
     coarse_read_width: int = 0
     coarse_read_local: bool = False
+    coarse_reblock: bool = False
 
 
 def geometry(dataset):
@@ -159,6 +160,8 @@ class ImageGenerator(nn.Module):
         self.config=config
         if config.coarse_read_width and (not config.pyramid or config.arm=="coupling"):
             raise ValueError("A coarse read requires a wavelet attention model.")
+        if config.coarse_reblock and not config.pyramid:
+            raise ValueError("Coarse reblocking requires a wavelet hierarchy.")
         self.side,self.channels,self.tile,address=geometry(config.dataset)
         self.width=self.tile**2*self.channels
         self.register_buffer("mean",torch.zeros(()) if config.pyramid else torch.zeros(16,self.width))
@@ -181,7 +184,7 @@ class ImageGenerator(nn.Module):
             coarse_grid=(7,1) if mnist else grid
             self.pyramid=WaveletAttention(self.side,self.channels,grid,coarse_grid,depths,config.heads,
                                           self.pyramid_block,transpose=mnist,
-                                          coarse_factory=partial(self.pyramid_block,coarse=True))
+                                          coarse_factory=partial(self.pyramid_block,coarse=True),reblock=config.coarse_reblock)
             return
         basis_size=self.tile if config.spatial_tokens else self.side
         basis=dct_basis(basis_size).float()

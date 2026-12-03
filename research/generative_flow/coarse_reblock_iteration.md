@@ -1,0 +1,11 @@
+# Reblocking the coarse CIFAR-10 grid
+
+At 5,000 updates the CIFAR-10 wavelet model's eight-pixel boundary jumps were 2.66 times its interior jumps. Replacing the 192 terminal latent coordinates caused 78.0% of the boundary-jump change between independent draws, versus 16.3% for the middle group and 11.5% for the finest group. That makes the terminal token partition the first place to intervene. [Boundary intervention](cifar_pyramid_probe_5000.json) · [Uncurated boundary statistics](cifar_pyramid_early_seams.json)
+
+The coarsest image is an 8-by-8 grid. Each token normally groups a 2-by-2 patch. In alternate terminal blocks, swap neighboring cells across internal patch boundaries along each axis before forming those tokens. Undo the same swaps after the block. The alternating organization lets opposite sides of the original patch edge appear together in a token, with the original learned signed transport and nonlinear chart. Each swap is a permutation with unit absolute determinant. The reverse applies the same two permutations around the explicit block inverse. There is no wrap across external image boundaries.
+
+The reblocked model adds no trainable parameters. Its fresh initialization is identical to the existing 82,362-parameter wavelet model's initialization. The paired comparison uses batch 24, the same jitter calibration, RNG, learning-rate schedule and 5,000 updates. The numeric fixture verifies the 48-dimensional ambient log determinant within 9.55e-15, with nonzero changes to the transported output. [Numeric checks](coarse_reblock_exactness.json) · [Trial configuration](coarse_reblock_trial.py)
+
+The technical advance criterion is to cut at least half the excess eight-pixel jump above the interior level while holding validation density within 0.05 bpd of the existing wavelet model. The same 512 independently generated images and fixed-seed grids are used for that comparison. Cleaner boundaries are a diagnostic advance. Recognizable images and full-sample perceptual scores remain separate requirements.
+
+The reference CIFAR wavelet model completed its matched comparison at 4.88740 validation bpd versus 5.07885 for the flat Gram stack. The reblocked run then started its 5,000-update training on the same CPU protocol as the original hierarchy. [Reference comparison](pyramid_cifar_evaluation.json)

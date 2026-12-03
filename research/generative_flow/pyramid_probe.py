@@ -24,7 +24,12 @@ def images(model,latent):
 
 def jitter_energy(x,y):
     delta=((x-y)/256).float()
-    return dict(pixels=float(delta.square().mean()),coarse=float(avg_pool2d(delta,4,4).square().mean()))
+    result=dict(pixels=float(delta.square().mean()),coarse=float(avg_pool2d(delta,4,4).square().mean()))
+    if x.size(-1)==32:
+        edge=(delta[...,1:]-delta[...,:-1]).square()
+        border=torch.arange(1,x.size(-1))%8==0
+        result.update(boundary_jumps=float(edge[...,border].mean()),interior_jumps=float(edge[...,~border].mean()))
+    return result
 
 
 @torch.no_grad()
@@ -54,19 +59,24 @@ def main():
     calc=accurate(model)
     gaussian=a[:16].double()
     generated,ild=calc.decode(gaussian)
-    returned,ld=calc.encode(generated)
+    valid=((generated>0)&(generated<256)).flatten(1).all(-1)
+    returned,ld=calc.encode(generated[valid]) if valid.any() else (None,None)
     logits,stage_ild=calc.transform(gaussian,inverse=True)
     stage_z,stage_ld=calc.transform(logits)
-    sample_morphology=components(first)
     digest=hashlib.sha256(path.read_bytes()).hexdigest()
     report=dict(step=saved["step"],sha256=digest,count=COUNT,seeds=SEEDS,independent=baseline,interventions=outputs,
-                largest_foreground_fraction=sample_morphology["largest_foreground_fraction"],
-                fp64_gaussian_cycle=float((gaussian-returned).abs().max()),fp64_logdet_cycle=float((ild+ld).abs().max()),
+                fp64_gaussian_cycle=float((gaussian[valid]-returned).abs().max()) if valid.any() else None,
+                fp64_logdet_cycle=float((ild[valid]+ld).abs().max()) if valid.any() else None,
+                fp64_images_inside_open_chart=int(valid.sum()),
                 fp64_prelogit_stage_cycle=float((gaussian-stage_z).abs().max()),
                 fp64_prelogit_stage_logdet_cycle=float((stage_ild+stage_ld).abs().max()),
                 max_absolute_pixel_logit=float(logits.abs().max()),
                 smallest_pixel_distance_to_endpoint=float(torch.minimum(generated,256-generated).min()))
+    if model.config.dataset=="mnist":
+        report["largest_foreground_fraction"]=components(first)["largest_foreground_fraction"]
     record="pyramid_probe.json" if STEP==3000 else f"pyramid_probe_{STEP}.json"
+    if model.config.dataset=="cifar":
+        record=f"cifar_pyramid_probe_{STEP}.json"
     (ROOT/record).write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
     print(report,flush=True)
 

@@ -42,6 +42,8 @@ class Run:
             architecture+="_spatial"
         if self.model.pyramid:
             architecture+="_pyramid"
+        if self.model.coarse_reblock:
+            architecture+="_coarse_reblock"
         if self.model.coarse_read_width:
             mode="local" if self.model.coarse_read_local else "attention"
             architecture+=f"_coarse_{mode}_{self.model.coarse_read_width}"

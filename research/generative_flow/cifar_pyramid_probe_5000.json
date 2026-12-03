@@ -1,0 +1,66 @@
+{
+  "step": 5000,
+  "sha256": "7c18d154b86f73bbfaab9f7312a48433d79aa349a729902e7c4c58e4ad0162d8",
+  "count": 128,
+  "seeds": [
+    65339,
+    87520
+  ],
+  "independent": {
+    "pixels": 0.12022620439529419,
+    "coarse": 0.0835646316409111,
+    "boundary_jumps": 0.20618639886379242,
+    "interior_jumps": 0.03308252990245819
+  },
+  "interventions": {
+    "fine_detail": {
+      "energy": {
+        "pixels": 0.010443168692290783,
+        "coarse": 0.0004867293464485556,
+        "boundary_jumps": 0.023666001856327057,
+        "interior_jumps": 0.01566683128476143
+      },
+      "fraction_of_independent": {
+        "pixels": 0.08686266646125229,
+        "coarse": 0.005824585556005316,
+        "boundary_jumps": 0.11477964592592217,
+        "interior_jumps": 0.4735681137734665
+      }
+    },
+    "middle_detail": {
+      "energy": {
+        "pixels": 0.013883383013308048,
+        "coarse": 0.0032620776910334826,
+        "boundary_jumps": 0.03360592573881149,
+        "interior_jumps": 0.008927537128329277
+      },
+      "fraction_of_independent": {
+        "pixels": 0.11547717973080636,
+        "coarse": 0.039036583145021043,
+        "boundary_jumps": 0.16298808225954664,
+        "interior_jumps": 0.2698565422490835
+      }
+    },
+    "top": {
+      "energy": {
+        "pixels": 0.10054901987314224,
+        "coarse": 0.08065056055784225,
+        "boundary_jumps": 0.16079626977443695,
+        "interior_jumps": 0.013611004687845707
+      },
+      "fraction_of_independent": {
+        "pixels": 0.8363319825230868,
+        "coarse": 0.9651279371924834,
+        "boundary_jumps": 0.7798587620741154,
+        "interior_jumps": 0.4114257503273456
+      }
+    }
+  },
+  "fp64_gaussian_cycle": 1.7636379625596277e-06,
+  "fp64_logdet_cycle": 4.2022293200716376e-07,
+  "fp64_images_inside_open_chart": 15,
+  "fp64_prelogit_stage_cycle": 1.0835776720341528e-13,
+  "fp64_prelogit_stage_logdet_cycle": 4.547473508864641e-12,
+  "max_absolute_pixel_logit": 40.556516237289735,
+  "smallest_pixel_distance_to_endpoint": 0.0
+}

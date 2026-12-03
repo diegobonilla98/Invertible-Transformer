@@ -57,7 +57,7 @@ def compare_runs(runs,output):
         report["held"]=components(validation)
         report["held_coarse"]=components(avg_pool2d(validation,4,4))
     else:
-        report["held"]=dict(spatial=neighborhoods(validation,stride),bands=scale_record(validation))
+        report["held"]=dict(spatial=neighborhoods(continuous[:SAMPLE_COUNT],stride),bands=scale_record(validation))
     old=json.loads(output.read_text(encoding="utf-8")) if output.exists() else {}
     stages=report["stages"]
     if old.get("spec")==spec:
@@ -91,7 +91,7 @@ def compare_runs(runs,output):
             records[f"{primary}_minus_{comparator}_foreground_fraction"]=describe(morphology[primary][0]-morphology[comparator][0])
             records[f"{primary}_minus_{comparator}_coarse_fraction"]=describe(morphology[primary][1]-morphology[comparator][1])
         stages[str(step)]=records
-        print(step,records,flush=True)
+        print(step,primary,records[primary]["bpd"]["mean"],comparator,records[comparator]["bpd"]["mean"],flush=True)
     partial=output.with_suffix(".pending")
     partial.write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
     partial.replace(output)
