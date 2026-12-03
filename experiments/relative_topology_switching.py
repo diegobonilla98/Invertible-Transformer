@@ -78,8 +78,8 @@ class ExactAngleStack(nn.Module):
         self.weights = nn.Parameter(torch.zeros(DEPTH, 4, 2, dtype=torch.float64))
         for index, layout in enumerate(LAYOUTS[mode]):
             left, right = matching(layout)
-            self.register_buffer(f"left_{index}", torch.tensor(left))
-            self.register_buffer(f"right_{index}", torch.tensor(right))
+            self.register_buffer(f"left_{index}", torch.tensor(left, dtype=torch.long))
+            self.register_buffer(f"right_{index}", torch.tensor(right, dtype=torch.long))
 
     def transform(self, state, features, direction, per_layer=False):
         codes = torch.einsum("bf,lfk->blk", features, self.weights)
