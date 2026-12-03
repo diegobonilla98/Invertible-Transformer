@@ -212,6 +212,21 @@ def evaluate_routing(classifier,raw,labels,validation):
 
 
 @torch.no_grad()
+def band_substitution_images(model,encoded,prior,modes,decode=None):
+    decode=model.decode if decode is None else decode
+    sizes=model.pyramid.latent_sizes
+    held_groups=encoded.flatten(1).split(sizes,dim=-1)
+    gaussian_groups=prior.flatten(1).split(sizes,dim=-1)
+    for mode,selection in modes.items():
+        groups=[held_groups[i] if i in selection else gaussian_groups[i] for i in range(len(sizes))]
+        if mode=="shuffled_middle_with_top":
+            groups[1]=groups[1].roll(1,dims=0)
+        z=torch.cat(groups,-1).reshape_as(prior)
+        images=torch.cat([decode(chunk)[0].floor().clamp(0,255).to(torch.uint8) for chunk in z.split(16)])
+        yield mode,images
+
+
+@torch.no_grad()
 def evaluate_bands(classifier,raw,labels,validation):
     indices=validation[:ANCHOR_COUNT]
     held=raw[indices]
@@ -224,21 +239,13 @@ def evaluate_bands(classifier,raw,labels,validation):
     continuous=noise_like(held,torch.Generator().manual_seed(ANCHOR_NOISE_SEED),"cpu")
     encoded=torch.cat([model.encode(batch)[0] for batch in continuous.split(16)])
     prior=random_latents(len(held),model,SAMPLE_SEEDS[0])
-    sizes=model.pyramid.latent_sizes
-    held_groups=encoded.flatten(1).split(sizes,dim=-1)
-    gaussian_groups=prior.flatten(1).split(sizes,dim=-1)
     modes={"native":(),"top":(2,),"middle_only":(1,),"middle_and_top":(1,2),
            "shuffled_middle_with_top":(1,2),"detail_only":(0,1),"all_held":(0,1,2)}
     folder=path.parent/"samples"/"held_band_recognition"
     folder.mkdir(parents=True,exist_ok=True)
     results={}
     correct={}
-    for mode,selection in modes.items():
-        groups=[held_groups[i] if i in selection else gaussian_groups[i] for i in range(len(sizes))]
-        if mode=="shuffled_middle_with_top":
-            groups[1]=groups[1].roll(1,dims=0)
-        z=torch.cat(groups,-1).reshape_as(prior)
-        images=torch.cat([model.decode(chunk)[0].floor().clamp(0,255).to(torch.uint8) for chunk in z.split(16)])
+    for mode,images in band_substitution_images(model,encoded,prior,modes):
         features,probabilities=features_and_probabilities(classifier,images)
         correct[mode]=(probabilities.argmax(1)==targets).double()
         results[mode]=record(reference,features,probabilities)|dict(held_label_accuracy=describe(correct[mode]))
