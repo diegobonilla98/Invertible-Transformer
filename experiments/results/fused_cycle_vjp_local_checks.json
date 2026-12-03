@@ -1,0 +1,44 @@
+{
+  "device": "cpu",
+  "torch": "2.11.0+cu130",
+  "local_schur_reverse": [
+    {
+      "dtype": "torch.float32",
+      "log_span": 1,
+      "maximum_normalized_gradient_difference": 1.900905601814884e-07
+    },
+    {
+      "dtype": "torch.float32",
+      "log_span": 150,
+      "maximum_normalized_gradient_difference": 2.526032767491415e-05
+    },
+    {
+      "dtype": "torch.float32",
+      "log_span": 1500,
+      "maximum_normalized_gradient_difference": 5.1295348384883255e-05
+    },
+    {
+      "dtype": "torch.float64",
+      "log_span": 1,
+      "maximum_normalized_gradient_difference": 3.7312415186207173e-16
+    },
+    {
+      "dtype": "torch.float64",
+      "log_span": 150,
+      "maximum_normalized_gradient_difference": 2.0511617760860778e-14
+    },
+    {
+      "dtype": "torch.float64",
+      "log_span": 1500,
+      "maximum_normalized_gradient_difference": 1.1093074860616105e-13
+    }
+  ],
+  "implicit_cancellation_example": {
+    "seed": 0,
+    "dtype": "torch.float32",
+    "tokens": 259,
+    "extreme_radius_scale": 1e+35,
+    "maximum_normalized_input_vjp_error": 2098.08251953125,
+    "maximum_normalized_parameter_vjp_error": 3.6339631304116438e-09
+  }
+}

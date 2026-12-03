@@ -46,6 +46,8 @@ lean proofs/formal/WalshHeads.lean
 
 [IncidenceCharacters.lean](IncidenceCharacters.lean) checks cancellation between the signed columns on every edge and proves that the complete Gram has zero off-diagonal entries and twice the incident-edge count on the diagonal, for arbitrary finite loopless edge lists. Repeated edges count separately. Lean 4.3.0 compiled both aggregate statements and reported its standard classical and quotient axioms. The implementation and continuous transport bounds have separate proofs. [Incidence geometry](../derivations/extensive_character_conditioning.md)
 
+The same file checks every edge coefficient of the shared-pair weighted ordinary and complementary Grams. Off-diagonal coefficients vanish for both matrices, and the complementary diagonal has coefficients (+2) and (-2) on the first and second endpoint of each edge. Lean checks the signed integer coefficient lists. The weighted real sums, circle density separation and ambient transport bounds use conventional proofs. [Pair metric derivation](../derivations/pair_metric_cycle_phase.md)
+
 ~~~powershell
 lean proofs/formal/IncidenceCharacters.lean
 ~~~

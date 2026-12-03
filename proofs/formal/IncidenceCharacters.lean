@@ -77,7 +77,60 @@ theorem gramDiagonal (i : Nat) (edges : List (Nat × Nat)) :
   | nil => rfl
   | cons edge rest ih => simp only [gram, doubleDegree, diagonal edge i, ih]
 
+def crossAlignment (a b : Endpoint) : Int := plus a * minus b + minus a * plus b
+
+def endpointSign (a : Endpoint) : Int := if a = .second then -1 else 1
+
+theorem crossAlignment_factor (a b : Endpoint) :
+    crossAlignment a b = endpointSign a * alignment a b := by
+  cases a <;> cases b <;> decide
+
+theorem crossOffDiagonal (edge : Nat × Nat) (i j : Nat) (different : i ≠ j) :
+    crossAlignment (label edge i) (label edge j) = 0 := by
+  have ordinary : alignment (label edge i) (label edge j) = 0 := offDiagonal edge i j different
+  rw [crossAlignment_factor, ordinary]
+  cases (label edge i) <;> decide
+
+theorem crossDiagonal (edge : Nat × Nat) (i : Nat) :
+    crossAlignment (label edge i) (label edge i) =
+      (if i = edge.1 then 2 else if i = edge.2 then -2 else 0) := by
+  by_cases ia : i = edge.1
+  · simp only [label, if_pos ia]; decide
+  · by_cases ib : i = edge.2
+    · simp only [label, if_neg ia, if_pos ib]; decide
+    · simp only [label, if_neg ia, if_neg ib]; decide
+
+def gramCoefficients (cross : Bool) (i j : Nat) (edges : List (Nat × Nat)) : List Int :=
+  edges.map (fun edge => if cross then crossAlignment (label edge i) (label edge j) else contribution edge i j)
+
+theorem gramCoefficients_offDiagonal (cross : Bool) (i j : Nat) (different : i ≠ j)
+    (edges : List (Nat × Nat)) :
+    gramCoefficients cross i j edges = edges.map (fun _ => 0) := by
+  induction edges with
+  | nil => rfl
+  | cons edge rest ih =>
+      have tail := ih
+      cases cross with
+      | false =>
+          simp [gramCoefficients] at tail
+          simp [gramCoefficients, List.map, offDiagonal edge i j different, tail]
+      | true =>
+          simp [gramCoefficients] at tail
+          simp [gramCoefficients, List.map, crossOffDiagonal edge i j different, tail]
+
+theorem gramCoefficients_crossDiagonal (i : Nat) (edges : List (Nat × Nat)) :
+    gramCoefficients true i i edges =
+      edges.map (fun edge => if i = edge.1 then 2 else if i = edge.2 then -2 else 0) := by
+  induction edges with
+  | nil => rfl
+  | cons edge rest ih =>
+      have tail := ih
+      simp [gramCoefficients] at tail
+      simp [gramCoefficients, List.map, crossDiagonal edge i, tail]
+
 #print axioms gramOffDiagonal
 #print axioms gramDiagonal
+#print axioms gramCoefficients_offDiagonal
+#print axioms gramCoefficients_crossDiagonal
 
 end IncidenceCharacters

@@ -1,0 +1,23 @@
+{
+  "32": {
+    "population_factorized_lower": 0.005986199210597823,
+    "population_same_layout_lower": 0.07263129973840204,
+    "population_factorized_quadrature": 0.015196688371546849,
+    "held_matched_teacher_fixed": 0.017269453212064273,
+    "held_product_quadrature": 0.014305966038619963
+  },
+  "128": {
+    "population_factorized_lower": 0.006011837210642877,
+    "population_same_layout_lower": 0.07338223586263186,
+    "population_factorized_quadrature": 0.015279999722044768,
+    "held_matched_teacher_fixed": 0.018688327960302453,
+    "held_product_quadrature": 0.01536682661793228
+  },
+  "512": {
+    "population_factorized_lower": 0.00604083014471795,
+    "population_same_layout_lower": 0.07325514494406249,
+    "population_factorized_quadrature": 0.015355428660598639,
+    "held_matched_teacher_fixed": 0.018508969859001762,
+    "held_product_quadrature": 0.01528320998413297
+  }
+}

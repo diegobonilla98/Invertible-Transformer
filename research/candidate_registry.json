@@ -513,8 +513,8 @@
       "invariants": ["all plane radii", "chosen incidence geometry"],
       "proof": "proofs/derivations/adaptive_overlap_cycle.md",
       "evidence": "experiments/results/adaptive_overlap_cycle_checks.json",
-      "related_evidence": ["experiments/results/stage_b_adaptive_cycle_transfer_v1/summary.json"],
-      "decision": "Retain for length-uniform Cartesian derivative bounds and a controlled state recovery advantage. A single layer induces the same conditional Haar density as the matched fixed lift. Changed layouts can expose the adaptive allocation in later determinants."
+      "related_evidence": ["experiments/results/stage_b_adaptive_cycle_transfer_v1/summary.json", "experiments/results/benchmark_fused_adaptive_overlap_cycle_tape_v2.json"],
+      "decision": "Retain for length-uniform Cartesian derivative bounds and a controlled state recovery advantage. Preserve the general cyclic solver and its fused stable reverse tape. A separate pair-shared metric preserves diagonal structure and yields a trained changed-layout density advantage."
     },
     {
       "id": "energy_tree",
@@ -550,6 +550,30 @@
       "evidence": "experiments/results/energy_odds_tree_checks_v1.json",
       "related_evidence": ["experiments/results/stage_e_jena_odds_transformer_v1/summary.json"],
       "decision": "Retain as an exact seven-parameter coarse calibrator on the reused real-wind development year. A matched comparison found a better residual fit using coupling on the same odds prefix."
+    },
+    {
+      "id": "pair_metric_cycle",
+      "parent": "adaptive_overlap_cycle",
+      "source": "src/candidates/pair_metric_cycle_phase.py",
+      "definition": "Share a recovered radius metric within each physical pair to keep the weighted row Gram diagonal. Use complementary signed layouts to create dependence between quotient families.",
+      "inverse": "Recover the radii and centers, negate circle offsets, and allocate the inverted quotient shifts via elementwise weighted ratios",
+      "invariants": ["all plane radii", "chosen per-layer incidence and physical pair layout"],
+      "proof": "proofs/derivations/pair_metric_cycle_phase.md",
+      "evidence": "experiments/results/pair_metric_cycle_checks.json",
+      "related_evidence": ["experiments/results/stage_e_pair_metric_density_v1/summary.json", "experiments/results/stage_e_jena_haar_residual_v1/summary.json"],
+      "decision": "Retain for a diagonal adaptive solve, an exact likelihood separation from complementary fixed layouts, and matched density transfer through 512 planes. The tested complementary layouts give no resolved allocation benefit on reused Jena development data."
+    },
+    {
+      "id": "haar_energy_calibration",
+      "parent": "energy_odds_tree",
+      "source": "src/candidates/haar_energy_calibration.py",
+      "definition": "Conjugate exact coarse energy odds or guarded conditional split splines by the orthonormal packed Haar chart",
+      "inverse": "Apply the common Haar transform, invert guarded energy splits, and synthesize the Cartesian coordinates",
+      "invariants": ["sample scale for a single full-size group with unchanged root", "directions of transformed leaves in the Haar chart"],
+      "proof": "proofs/derivations/haar_energy_calibration.md",
+      "evidence": "experiments/results/jena_post_odds_exact_haar.json",
+      "related_evidence": ["experiments/results/stage_e_jena_haar_residual_v1/summary.json"],
+      "decision": "Retain as a parsimonious exact shared calibration. Power-of-two token length is required in the implementation. Coupling improves further when given the same calibration."
     },
     {
       "id": "arithmetic_head_average",

@@ -1,0 +1,86 @@
+{
+  "radial_refit": {
+    "training_count": 8206,
+    "development_count": 408,
+    "existing_frozen_scores_max_abs": 1.5225171123844916e-09,
+    "refits": {
+      "before": {
+        "train_relative_squared_norm_error": 0.0,
+        "mixture_weight_max_abs": 0.0,
+        "mixture_variance_max_abs": 0.0,
+        "development_posterior_max_abs": 0.0,
+        "development_nll": 0.7003931958693397,
+        "development_per_window_nll_max_abs": 0.0
+      },
+      "after_first_odds": {
+        "train_relative_squared_norm_error": 5.406566887885594e-16,
+        "mixture_weight_max_abs": 5.329070518200751e-15,
+        "mixture_variance_max_abs": 5.329070518200751e-15,
+        "development_posterior_max_abs": 4.091171845743702e-14,
+        "development_nll": 0.7003931958693398,
+        "development_per_window_nll_max_abs": 4.440892098500626e-16
+      },
+      "after_both_odds": {
+        "train_relative_squared_norm_error": 6.357888269996576e-16,
+        "mixture_weight_max_abs": 1.136590821460004e-14,
+        "mixture_variance_max_abs": 1.709743457922741e-14,
+        "development_posterior_max_abs": 8.837375276016246e-14,
+        "development_nll": 0.7003931958693397,
+        "development_per_window_nll_max_abs": 4.440892098500626e-16
+      }
+    }
+  },
+  "boundary_audit": {
+    "steps": [
+      0.001,
+      0.0001,
+      1e-05
+    ],
+    "one_sided_jacobian_differences": {
+      "zero_group": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outer_lower": [
+        1.5867471937086677e-32,
+        0.0,
+        0.0
+      ],
+      "inner_lower": [
+        1.5581472501136062e-09,
+        1.5559681321164476e-10,
+        1.555938711206295e-11
+      ],
+      "inner_upper": [
+        3.897221945714513e-07,
+        3.8972145760540755e-08,
+        3.89721421800715e-09
+      ],
+      "outer_upper": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "zero_subtree_collar": [
+        0.0009330988718516953,
+        9.330677605606796e-05,
+        9.330678067395737e-06
+      ],
+      "lower_split_boundary": [
+        0.002549011530783754,
+        0.0002605701328320248,
+        2.611563582421983e-05
+      ],
+      "upper_split_boundary": [
+        0.013772266182183523,
+        0.0013685708022834753,
+        0.00013676701551723625
+      ]
+    },
+    "zero_subtree_roundtrip": 2.220446049250313e-16,
+    "zero_subtree_logdet_closure": 0.0,
+    "representable_haar_sum_intermediate_overflow": true,
+    "safe_reassociated_coefficient": 1.4142135623730951e+308
+  }
+}
