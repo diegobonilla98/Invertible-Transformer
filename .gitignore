@@ -8,3 +8,7 @@ __pycache__/
 .venv/
 .cache/
 tmp/
+
+*.egg-info/
+build/
+dist/

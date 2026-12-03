@@ -1,6 +1,0 @@
-{
-  "candidate_sha256": "babf20d0883002b35181910c9e2b20fe34e42440b1e70a6c4d4173ab7446254f",
-  "primary_lock_sha256": "09a8a90993357616633821770d3cee60aca5f8b456d6360583dd1002c1b8dce3",
-  "capacity_lock_sha256": "86d9bd747bf8b3f1611e733955db0ffa91ad9632667131486c9810f4f025e30f",
-  "scope": "train and development only"
-}
