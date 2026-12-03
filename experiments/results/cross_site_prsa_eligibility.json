@@ -1,0 +1,734 @@
+{
+  "dataset": "https://doi.org/10.24432/C5RK5G",
+  "source_url": "https://archive.ics.uci.edu/static/public/501/beijing%2Bmulti%2Bsite%2Bair%2Bquality%2Bdata.zip",
+  "license": "CC BY 4.0",
+  "archive": {
+    "outer_bytes": 8192212,
+    "outer_sha256": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+    "nested_bytes": 7959991,
+    "nested_sha256": "d1b9261c54132f04c374f762f1e5e512af19f95c95fd6bfa1e8ac7e927e3b0b8"
+  },
+  "members": {
+    "Aotizhongxin": {
+      "member": "PRSA_Data_20130301-20170228/PRSA_Data_Aotizhongxin_20130301-20170228.csv",
+      "crc32": "db1ab141",
+      "bytes": 2835916,
+      "compressed_bytes": 667607
+    },
+    "Changping": {
+      "member": "PRSA_Data_20130301-20170228/PRSA_Data_Changping_20130301-20170228.csv",
+      "crc32": "66ae8094",
+      "bytes": 2722295,
+      "compressed_bytes": 664348
+    },
+    "Dingling": {
+      "member": "PRSA_Data_20130301-20170228/PRSA_Data_Dingling_20130301-20170228.csv",
+      "crc32": "f28b3500",
+      "bytes": 2675856,
+      "compressed_bytes": 645648
+    },
+    "Dongsi": {
+      "member": "PRSA_Data_20130301-20170228/PRSA_Data_Dongsi_20130301-20170228.csv",
+      "crc32": "262b3874",
+      "bytes": 2636684,
+      "compressed_bytes": 665800
+    },
+    "Guanyuan": {
+      "member": "PRSA_Data_20130301-20170228/PRSA_Data_Guanyuan_20130301-20170228.csv",
+      "crc32": "eb2cf87d",
+      "bytes": 2695860,
+      "compressed_bytes": 664651
+    },
+    "Gucheng": {
+      "member": "PRSA_Data_20130301-20170228/PRSA_Data_Gucheng_20130301-20170228.csv",
+      "crc32": "5c47126d",
+      "bytes": 2654625,
+      "compressed_bytes": 663049
+    },
+    "Huairou": {
+      "member": "PRSA_Data_20130301-20170228/PRSA_Data_Huairou_20130301-20170228.csv",
+      "crc32": "5e47b60e",
+      "bytes": 2641027,
+      "compressed_bytes": 650073
+    },
+    "Nongzhanguan": {
+      "member": "PRSA_Data_20130301-20170228/PRSA_Data_Nongzhanguan_20130301-20170228.csv",
+      "crc32": "c524a6f8",
+      "bytes": 2839705,
+      "compressed_bytes": 673973
+    },
+    "Shunyi": {
+      "member": "PRSA_Data_20130301-20170228/PRSA_Data_Shunyi_20130301-20170228.csv",
+      "crc32": "1bcf8faa",
+      "bytes": 2620654,
+      "compressed_bytes": 656007
+    },
+    "Tiantan": {
+      "member": "PRSA_Data_20130301-20170228/PRSA_Data_Tiantan_20130301-20170228.csv",
+      "crc32": "ca99fa73",
+      "bytes": 2655061,
+      "compressed_bytes": 662583
+    },
+    "Wanliu": {
+      "member": "PRSA_Data_20130301-20170228/PRSA_Data_Wanliu_20130301-20170228.csv",
+      "crc32": "c0a0e56d",
+      "bytes": 2659544,
+      "compressed_bytes": 670845
+    },
+    "Wanshouxigong": {
+      "member": "PRSA_Data_20130301-20170228/PRSA_Data_Wanshouxigong_20130301-20170228.csv",
+      "crc32": "e95d454b",
+      "bytes": 2871076,
+      "compressed_bytes": 672231
+    }
+  },
+  "routing": {
+    "Aotizhongxin": {
+      "parsed": 26304,
+      "predevelopment_excluded": 0,
+      "future_hashed_only": 8760,
+      "future_raw_line_sha256": "5a7f61d6a97c47871cd92395bf39d52256fb142a3302af039ed9e8f13505b476",
+      "payload_opened": true
+    },
+    "Changping": {
+      "parsed": 8784,
+      "predevelopment_excluded": 17520,
+      "future_hashed_only": 8760,
+      "future_raw_line_sha256": "5475ddf58300e60ae7603e7f558389c77089d53fa17afbd76e4ace220387b69f",
+      "payload_opened": true
+    },
+    "Dingling": {
+      "payload_opened": false,
+      "member_directory_inspected": true
+    },
+    "Dongsi": {
+      "parsed": 8784,
+      "predevelopment_excluded": 17520,
+      "future_hashed_only": 8760,
+      "future_raw_line_sha256": "e5ab3248ff58e44d962362e060723f39a78845911b82d64916b530f69b8abb73",
+      "payload_opened": true
+    },
+    "Guanyuan": {
+      "parsed": 26304,
+      "predevelopment_excluded": 0,
+      "future_hashed_only": 8760,
+      "future_raw_line_sha256": "b46904d533900cef3156559118be9a7eb7b5f9f050bc9b1552312de7e2460a15",
+      "payload_opened": true
+    },
+    "Gucheng": {
+      "parsed": 26304,
+      "predevelopment_excluded": 0,
+      "future_hashed_only": 8760,
+      "future_raw_line_sha256": "dcef40d9b4115dbe1e5af7967eb770e27e31f2501399d2186b33e6d2a6f746a6",
+      "payload_opened": true
+    },
+    "Huairou": {
+      "payload_opened": false,
+      "member_directory_inspected": true
+    },
+    "Nongzhanguan": {
+      "parsed": 26304,
+      "predevelopment_excluded": 0,
+      "future_hashed_only": 8760,
+      "future_raw_line_sha256": "bbed2b5007ab3d2643a6a03c81d76e331f7fdbce20ef79523c412228636b3efe",
+      "payload_opened": true
+    },
+    "Shunyi": {
+      "parsed": 26304,
+      "predevelopment_excluded": 0,
+      "future_hashed_only": 8760,
+      "future_raw_line_sha256": "bf77f56601e797877287731ab0c11efc2db5481810fdb7a7b3884f8af60c1565",
+      "payload_opened": true
+    },
+    "Tiantan": {
+      "parsed": 26304,
+      "predevelopment_excluded": 0,
+      "future_hashed_only": 8760,
+      "future_raw_line_sha256": "d7b9033d765457866c20c1ee846019eaa2efa6e9808a83202baeecc5c52a42b6",
+      "payload_opened": true
+    },
+    "Wanliu": {
+      "parsed": 26304,
+      "predevelopment_excluded": 0,
+      "future_hashed_only": 8760,
+      "future_raw_line_sha256": "641e7b88c885c06f6844451d5eeae382a70f0ae47095506dd3ed0db32a9d1d9a",
+      "payload_opened": true
+    },
+    "Wanshouxigong": {
+      "payload_opened": false,
+      "member_directory_inspected": true
+    }
+  },
+  "channels_in_tensor_order": [
+    "PM2.5",
+    "SO2",
+    "NO2",
+    "O3"
+  ],
+  "units": "ug/m^3",
+  "partitions_parsed": {
+    "train": [
+      "2013-03-01T00",
+      "2015-03-01T00",
+      [
+        "Aotizhongxin",
+        "Guanyuan",
+        "Gucheng",
+        "Nongzhanguan",
+        "Shunyi",
+        "Tiantan",
+        "Wanliu"
+      ]
+    ],
+    "development_seen": [
+      "2015-03-01T00",
+      "2016-03-01T00",
+      [
+        "Aotizhongxin",
+        "Guanyuan",
+        "Gucheng",
+        "Nongzhanguan",
+        "Shunyi",
+        "Tiantan",
+        "Wanliu"
+      ]
+    ],
+    "development_unseen": [
+      "2015-03-01T00",
+      "2016-03-01T00",
+      [
+        "Changping",
+        "Dongsi"
+      ]
+    ]
+  },
+  "prospective_partitions": {
+    "future_seen": [
+      "2016-03-01T00",
+      "2017-03-01T00",
+      [
+        "Aotizhongxin",
+        "Guanyuan",
+        "Gucheng",
+        "Nongzhanguan",
+        "Shunyi",
+        "Tiantan",
+        "Wanliu"
+      ]
+    ],
+    "future_unseen": [
+      "2016-03-01T00",
+      "2017-03-01T00",
+      [
+        "Dingling",
+        "Huairou",
+        "Wanshouxigong"
+      ]
+    ]
+  },
+  "fixed_grid_anchor": "2013-03-01T00",
+  "jitter_half_width_ug_m3": 0.5,
+  "training_jitter_seeds": [
+    49101,
+    49102,
+    49103,
+    49104
+  ],
+  "development_jitter_seed": 49111,
+  "future_jitter_seeds": {
+    "future_seen": 49121,
+    "future_unseen": 49122
+  },
+  "results": {
+    "64": {
+      "cells": {
+        "train": {
+          "eligible_windows": 716,
+          "distinct_time_blocks": 218,
+          "per_site": {
+            "Aotizhongxin": {
+              "candidate_windows": 273,
+              "eligible_windows": 106,
+              "hours": 17520,
+              "source_slots_present": 17520,
+              "joint_valid_hours": 16039,
+              "channel_invalid_hours": [
+                530,
+                682,
+                672,
+                1187
+              ]
+            },
+            "Guanyuan": {
+              "candidate_windows": 273,
+              "eligible_windows": 111,
+              "hours": 17520,
+              "source_slots_present": 17520,
+              "joint_valid_hours": 16124,
+              "channel_invalid_hours": [
+                322,
+                319,
+                482,
+                1005
+              ]
+            },
+            "Gucheng": {
+              "candidate_windows": 273,
+              "eligible_windows": 140,
+              "hours": 17520,
+              "source_slots_present": 17520,
+              "joint_valid_hours": 16572,
+              "channel_invalid_hours": [
+                320,
+                300,
+                329,
+                518
+              ]
+            },
+            "Nongzhanguan": {
+              "candidate_windows": 273,
+              "eligible_windows": 125,
+              "hours": 17520,
+              "source_slots_present": 17520,
+              "joint_valid_hours": 16942,
+              "channel_invalid_hours": [
+                239,
+                198,
+                375,
+                246
+              ]
+            },
+            "Shunyi": {
+              "candidate_windows": 273,
+              "eligible_windows": 95,
+              "hours": 17520,
+              "source_slots_present": 17520,
+              "joint_valid_hours": 15755,
+              "channel_invalid_hours": [
+                471,
+                662,
+                732,
+                354
+              ]
+            },
+            "Tiantan": {
+              "candidate_windows": 273,
+              "eligible_windows": 107,
+              "hours": 17520,
+              "source_slots_present": 17520,
+              "joint_valid_hours": 16306,
+              "channel_invalid_hours": [
+                386,
+                890,
+                504,
+                598
+              ]
+            },
+            "Wanliu": {
+              "candidate_windows": 273,
+              "eligible_windows": 32,
+              "hours": 17520,
+              "source_slots_present": 17520,
+              "joint_valid_hours": 15518,
+              "channel_invalid_hours": [
+                121,
+                318,
+                276,
+                1597
+              ]
+            }
+          },
+          "start_on_lattice": "2013-03-01T00"
+        },
+        "development_seen": {
+          "eligible_windows": 358,
+          "distinct_time_blocks": 121,
+          "per_site": {
+            "Aotizhongxin": {
+              "candidate_windows": 137,
+              "eligible_windows": 9,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 8306,
+              "channel_invalid_hours": [
+                216,
+                113,
+                141,
+                271
+              ]
+            },
+            "Guanyuan": {
+              "candidate_windows": 137,
+              "eligible_windows": 86,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 8624,
+              "channel_invalid_hours": [
+                104,
+                56,
+                77,
+                58
+              ]
+            },
+            "Gucheng": {
+              "candidate_windows": 137,
+              "eligible_windows": 72,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 8471,
+              "channel_invalid_hours": [
+                171,
+                114,
+                199,
+                115
+              ]
+            },
+            "Nongzhanguan": {
+              "candidate_windows": 137,
+              "eligible_windows": 81,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 8490,
+              "channel_invalid_hours": [
+                247,
+                140,
+                144,
+                143
+              ]
+            },
+            "Shunyi": {
+              "candidate_windows": 137,
+              "eligible_windows": 37,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 8327,
+              "channel_invalid_hours": [
+                116,
+                209,
+                197,
+                223
+              ]
+            },
+            "Tiantan": {
+              "candidate_windows": 137,
+              "eligible_windows": 72,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 8512,
+              "channel_invalid_hours": [
+                153,
+                126,
+                134,
+                128
+              ]
+            },
+            "Wanliu": {
+              "candidate_windows": 137,
+              "eligible_windows": 1,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 7839,
+              "channel_invalid_hours": [
+                150,
+                160,
+                660,
+                282
+              ]
+            }
+          },
+          "start_on_lattice": "2015-03-01T16"
+        },
+        "development_unseen": {
+          "eligible_windows": 164,
+          "distinct_time_blocks": 107,
+          "per_site": {
+            "Changping": {
+              "candidate_windows": 137,
+              "eligible_windows": 76,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 8382,
+              "channel_invalid_hours": [
+                322,
+                192,
+                183,
+                175
+              ]
+            },
+            "Dongsi": {
+              "candidate_windows": 137,
+              "eligible_windows": 88,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 8618,
+              "channel_invalid_hours": [
+                111,
+                72,
+                74,
+                69
+              ]
+            }
+          },
+          "start_on_lattice": "2015-03-01T16"
+        }
+      },
+      "train_only_asinh_scales_ug_m3": [
+        66.81459224792432,
+        10.443855319313698,
+        54.241741010045004,
+        38.61119848991379
+      ],
+      "exact_duplicate_window_contents_by_cross_cell_pair": {
+        "train_and_development_seen": 0,
+        "train_and_development_unseen": 0,
+        "development_seen_and_unseen": 0
+      },
+      "development_common_starts_at_least_one_site_per_cell": 104
+    },
+    "128": {
+      "cells": {
+        "train": {
+          "eligible_windows": 181,
+          "distinct_time_blocks": 81,
+          "per_site": {
+            "Aotizhongxin": {
+              "candidate_windows": 136,
+              "eligible_windows": 29,
+              "hours": 17520,
+              "source_slots_present": 17520,
+              "joint_valid_hours": 16039,
+              "channel_invalid_hours": [
+                530,
+                682,
+                672,
+                1187
+              ]
+            },
+            "Guanyuan": {
+              "candidate_windows": 136,
+              "eligible_windows": 31,
+              "hours": 17520,
+              "source_slots_present": 17520,
+              "joint_valid_hours": 16124,
+              "channel_invalid_hours": [
+                322,
+                319,
+                482,
+                1005
+              ]
+            },
+            "Gucheng": {
+              "candidate_windows": 136,
+              "eligible_windows": 40,
+              "hours": 17520,
+              "source_slots_present": 17520,
+              "joint_valid_hours": 16572,
+              "channel_invalid_hours": [
+                320,
+                300,
+                329,
+                518
+              ]
+            },
+            "Nongzhanguan": {
+              "candidate_windows": 136,
+              "eligible_windows": 35,
+              "hours": 17520,
+              "source_slots_present": 17520,
+              "joint_valid_hours": 16942,
+              "channel_invalid_hours": [
+                239,
+                198,
+                375,
+                246
+              ]
+            },
+            "Shunyi": {
+              "candidate_windows": 136,
+              "eligible_windows": 21,
+              "hours": 17520,
+              "source_slots_present": 17520,
+              "joint_valid_hours": 15755,
+              "channel_invalid_hours": [
+                471,
+                662,
+                732,
+                354
+              ]
+            },
+            "Tiantan": {
+              "candidate_windows": 136,
+              "eligible_windows": 20,
+              "hours": 17520,
+              "source_slots_present": 17520,
+              "joint_valid_hours": 16306,
+              "channel_invalid_hours": [
+                386,
+                890,
+                504,
+                598
+              ]
+            },
+            "Wanliu": {
+              "candidate_windows": 136,
+              "eligible_windows": 5,
+              "hours": 17520,
+              "source_slots_present": 17520,
+              "joint_valid_hours": 15518,
+              "channel_invalid_hours": [
+                121,
+                318,
+                276,
+                1597
+              ]
+            }
+          },
+          "start_on_lattice": "2013-03-01T00"
+        },
+        "development_seen": {
+          "eligible_windows": 103,
+          "distinct_time_blocks": 48,
+          "per_site": {
+            "Aotizhongxin": {
+              "candidate_windows": 68,
+              "eligible_windows": 3,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 8306,
+              "channel_invalid_hours": [
+                216,
+                113,
+                141,
+                271
+              ]
+            },
+            "Guanyuan": {
+              "candidate_windows": 68,
+              "eligible_windows": 28,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 8624,
+              "channel_invalid_hours": [
+                104,
+                56,
+                77,
+                58
+              ]
+            },
+            "Gucheng": {
+              "candidate_windows": 68,
+              "eligible_windows": 22,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 8471,
+              "channel_invalid_hours": [
+                171,
+                114,
+                199,
+                115
+              ]
+            },
+            "Nongzhanguan": {
+              "candidate_windows": 68,
+              "eligible_windows": 26,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 8490,
+              "channel_invalid_hours": [
+                247,
+                140,
+                144,
+                143
+              ]
+            },
+            "Shunyi": {
+              "candidate_windows": 68,
+              "eligible_windows": 4,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 8327,
+              "channel_invalid_hours": [
+                116,
+                209,
+                197,
+                223
+              ]
+            },
+            "Tiantan": {
+              "candidate_windows": 68,
+              "eligible_windows": 20,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 8512,
+              "channel_invalid_hours": [
+                153,
+                126,
+                134,
+                128
+              ]
+            },
+            "Wanliu": {
+              "candidate_windows": 68,
+              "eligible_windows": 0,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 7839,
+              "channel_invalid_hours": [
+                150,
+                160,
+                660,
+                282
+              ]
+            }
+          },
+          "start_on_lattice": "2015-03-01T16"
+        },
+        "development_unseen": {
+          "eligible_windows": 51,
+          "distinct_time_blocks": 38,
+          "per_site": {
+            "Changping": {
+              "candidate_windows": 68,
+              "eligible_windows": 23,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 8382,
+              "channel_invalid_hours": [
+                322,
+                192,
+                183,
+                175
+              ]
+            },
+            "Dongsi": {
+              "candidate_windows": 68,
+              "eligible_windows": 28,
+              "hours": 8784,
+              "source_slots_present": 8784,
+              "joint_valid_hours": 8618,
+              "channel_invalid_hours": [
+                111,
+                72,
+                74,
+                69
+              ]
+            }
+          },
+          "start_on_lattice": "2015-03-01T16"
+        }
+      },
+      "train_only_asinh_scales_ug_m3": [
+        66.00041571374555,
+        10.78086962917779,
+        56.20632215834268,
+        37.67587440690971
+      ],
+      "exact_duplicate_window_contents_by_cross_cell_pair": {
+        "train_and_development_seen": 0,
+        "train_and_development_unseen": 0,
+        "development_seen_and_unseen": 0
+      },
+      "development_common_starts_at_least_one_site_per_cell": 35
+    }
+  }
+}
