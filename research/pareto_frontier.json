@@ -423,7 +423,13 @@
       "objective": "Transport temporal detail while respecting the coherent wind manifold",
       "candidate": "coherent_mean_detail",
       "evidence": "experiments/results/noaa_coherent_development_v1/placement_by_geometry.json",
-      "limit": "The prechart mean–detail model leads its postchart match on reused development. The signed and nonlinear mean paths have no positive attribution in matched comparisons. Prospective evaluation remains open."
+      "limit": "The prechart mean–detail model leads its postchart match on reused development. That ranking does not transfer to the held regions. Fixed mean has an exact frozen-mean marginal obstruction."
+    },
+    {
+      "objective": "Coherent raw-space motion that can change mean and support nonlocal detail",
+      "candidate": "windowed_coherent_phase",
+      "evidence": "experiments/results/stage_e_noaa_coherent_prospective_v1/exploratory_phase_contrasts.json",
+      "limit": "The secondary pooled held comparisons favor the windowed phase model against residual monomial and matched affine. Calibration placement for this geometry and transfer beyond wind remain open."
     },
     {
       "objective": "Conditional anisotropic Cartesian tails with explicit inverse",

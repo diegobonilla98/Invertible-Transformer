@@ -1,0 +1,9 @@
+{
+  "source_sha256": "b67a530e1f955bbe15e4c229bd5414f2025428eb881cf6fd9a7bb8fee25213f8",
+  "scale_m_s": 7.0913175349198765,
+  "feedback_strength": 0.9,
+  "parent_lock_sha256": "a56bc9797bf26b05af122e1e9082c706f22013e0db4e374aa59e4ed359c80391",
+  "parameters_per_arm": 808,
+  "updates": 600,
+  "scope": "reused 2020\u20132021 only"
+}

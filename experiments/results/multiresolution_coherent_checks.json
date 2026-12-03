@@ -1,0 +1,69 @@
+{
+  "complete_fp64": {
+    "0.0": {
+      "closure": 6.661338147750939e-16,
+      "logdet_closure": 1.4432899320127035e-15,
+      "independent_reference_state": 4.440892098500626e-16,
+      "independent_reference_logdet": 6.661338147750939e-16,
+      "full_ad_error": 1.3322676295501878e-15,
+      "jacobian_product": 8.881784197001252e-16
+    },
+    "0.9": {
+      "closure": 8.881784197001252e-16,
+      "logdet_closure": 9.992007221626409e-16,
+      "independent_reference_state": 4.440892098500626e-16,
+      "independent_reference_logdet": 7.771561172376096e-16,
+      "full_ad_error": 9.992007221626409e-16,
+      "jacobian_product": 5.678259248201274e-16
+    }
+  },
+  "mechanism": {
+    "baseline_coarse_mean_change_under_remote_reversal": 6.938893903907228e-18,
+    "feedback_remote_coarse_mean_change": 0.015932878125743066,
+    "baseline_output_coarse_mean_difference_from_equal_inputs": 0.0,
+    "feedback_output_coarse_mean_difference_from_equal_inputs": 0.14954846668060237,
+    "baseline_upward_block": 0.0,
+    "feedback_remote_upward_block": 0.01750626999056272,
+    "constant_sequence_sum_change": 0.7392357817088523
+  },
+  "analytic_coarse_coherence": {
+    "radial_scale": 1.145655190290863,
+    "closed_form_phase_derivative": -0.06317876854172289,
+    "autodiff_phase_derivative": -0.06317876854172294
+  },
+  "ragged_and_tails": {
+    "unmatched_tail_exact": true,
+    "unmatched_coarse_mean_error": 1.1102230246251565e-16,
+    "identity_initialization_exact": true,
+    "stress": [
+      {
+        "magnitude": 1.0,
+        "minimum_singular": 0.35975315708345385,
+        "maximum_singular": 1.919391808071136,
+        "relative_closure": 2.878776702081697e-16,
+        "logdet_closure": 6.661338147750939e-16
+      },
+      {
+        "magnitude": 100.0,
+        "minimum_singular": 0.5341784820509369,
+        "maximum_singular": 1.3802519527096175,
+        "relative_closure": 1.7033913937738153e-15,
+        "logdet_closure": 1.1102230246251565e-16
+      },
+      {
+        "magnitude": 10000.0,
+        "minimum_singular": 0.5340165773243624,
+        "maximum_singular": 1.3859090523351205,
+        "relative_closure": 1.295523787820196e-13,
+        "logdet_closure": 6.838973831690964e-14
+      },
+      {
+        "magnitude": 1000000.0,
+        "minimum_singular": 0.5340150019156576,
+        "maximum_singular": 1.3859663853943363,
+        "relative_closure": 5.301815243829945e-12,
+        "logdet_closure": 5.076272735493603e-12
+      }
+    ]
+  }
+}

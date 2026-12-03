@@ -1,0 +1,95 @@
+{
+  "ambient": {
+    "angle=True,detail_scale=1.0": {
+      "closure": 4.440892098500626e-16,
+      "logdet_closure": 2.3314683517128287e-15,
+      "independent_reference_state": 4.996003610813204e-16,
+      "independent_reference_logdet": 1.1934897514720433e-15,
+      "full_ad_error": 1.0824674490095276e-15,
+      "jacobian_product": 2.8651758674325166e-15
+    },
+    "angle=True,detail_scale=0.37": {
+      "closure": 2.7755575615628914e-16,
+      "logdet_closure": 7.494005416219807e-16,
+      "independent_reference_state": 6.661338147750939e-16,
+      "independent_reference_logdet": 1.1657341758564144e-15,
+      "full_ad_error": 6.661338147750939e-16,
+      "jacobian_product": 2.332382746094778e-15
+    },
+    "angle=False,detail_scale=1.0": {
+      "closure": 2.7755575615628914e-16,
+      "logdet_closure": 2.9976021664879227e-15,
+      "independent_reference_state": 8.881784197001252e-16,
+      "independent_reference_logdet": 1.2490009027033011e-15,
+      "full_ad_error": 1.2212453270876722e-15,
+      "jacobian_product": 1.7763568394002505e-15
+    }
+  },
+  "parameters": {
+    "angle=True,direction=1": {
+      "maximum_error": 5.2740811717910674e-11,
+      "column_norm": [
+        0.571702985157291,
+        0.9451152476334523,
+        0.2967716857576843,
+        0.7848360797934307
+      ]
+    },
+    "angle=True,direction=-1": {
+      "maximum_error": 5.917777379238487e-11,
+      "column_norm": [
+        0.5612633355137484,
+        0.8685477393785943,
+        0.6556279120786076,
+        0.9171183491400144
+      ]
+    },
+    "angle=False,direction=1": {
+      "maximum_error": 5.1337933903994326e-11,
+      "column_norm": [
+        0.571702985157291,
+        0.9999014696524205,
+        0.0,
+        0.0
+      ]
+    },
+    "angle=False,direction=-1": {
+      "maximum_error": 4.252442842300752e-11,
+      "column_norm": [
+        0.5612633355137484,
+        0.8685477393785943,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "mechanisms": {
+    "coherent_mean_change": [
+      0.14637623204497505,
+      0.11882218710539406
+    ],
+    "signed_remote_delta": 0.010566527969377126,
+    "axis_remote_delta": 0.0,
+    "large_recipient_mean_remote_derivative": 0.0,
+    "odd_shift_ld_closure": 4.163336342344337e-16
+  },
+  "optimizer_smoke": {
+    "fp32_minibatch_objective": [
+      11.902837753295898,
+      11.890835762023926,
+      11.87891674041748
+    ],
+    "gradient_norms_after_three_backward_passes": {
+      "query_key.weight": 0.0009228287381120026,
+      "query_key.bias": 0.0005063586868345737,
+      "value.weight": 0.004213129635900259,
+      "value.bias": 0.0022337499540299177,
+      "local.weight": 0.7937314510345459,
+      "local.bias": 0.18524809181690216,
+      "remote.weight": 0.13509778678417206
+    },
+    "both_state_closures": 1.1920928955078125e-07,
+    "both_logdet_closures": 7.450580596923828e-09,
+    "trainable_scalars": 368
+  }
+}

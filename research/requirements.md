@@ -6,6 +6,8 @@ The guarded monomial fibre proves direct joint radial–angular transport, exact
 
 The same signed mechanism has an independently audited geographic transfer as an exact correction of a frozen residual flow on three new California sites. Before-whitening placement loses to the same chart after calibration, and the isolated sign effect remains small. The corrected model and matched physical affine control are close at equal time. This narrows practical evidence for requirements 18 and 33–36 to a regional calibrated density benefit. [Placement trial](noaa_monomial_placement_results.md)
 
+The windowed mean-phase production layer supplies exact coherent mean changes with a direct inverse, length-uniform proof assumptions and a prospective secondary likelihood gain at equal training time against physical affine and residual monomial. Mean energy, detail energy and global context give fixed-weight held penalties when removed. The detail-only primary claim failed. Another physical domain, a confirmatory comparison for the joint model, an isolated signed-context effect and a matched phase-placement result remain open. [Coherent release](noaa_coherent_prospective_results.md) · [Production proof and checks](../proofs/derivations/coherent_phase_window_production.md)
+
 | # | Requirement | Status and current evidence |
 |---:|---|---|
 | 1 | Global bijectivity for all admissible parameters | Proven for the seed, Cayley, fibre, angular and Lorentz actions, bounded spectral and moving Gram lifts, spline transports and their finite compositions. |

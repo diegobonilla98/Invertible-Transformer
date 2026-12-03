@@ -79,9 +79,9 @@ def main():
     torch.set_num_threads(3)
     torch.set_float32_matmul_precision("highest")
     ROOT.mkdir(exist_ok=True, parents=True)
-    file = ROOT / "summary.json"
-    if file.exists():
-        raise FileExistsError(file)
+    summary_path = ROOT / "summary.json"
+    if summary_path.exists():
+        raise FileExistsError(summary_path)
     cohorts, report = data.load_development()
     if json.loads(json.dumps(report)) != json.loads(data.AUDIT.read_text(encoding="utf-8")):
         raise ValueError("the train and development archive changed")
@@ -118,14 +118,14 @@ def main():
                 continue
             row = fit_once(name, seed, scale, training, validation)
             records.append(row)
-            with log.open("a", encoding="utf-8") as file:
-                file.write(json.dumps(row, allow_nan=False) + "\n")
+            with log.open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps(row, allow_nan=False) + "\n")
             print(seed, name, row["validation"]["mean_nll_nats_per_coord"], flush=True)
             gc.collect()
             torch.cuda.empty_cache()
     output = summaries(records, [row for row in prospective.rows() if row["budget"] == "updates"],
                        cohorts["development"]["months"])
-    wind.write(file, output)
+    wind.write(summary_path, output)
 
 
 if __name__ == "__main__":

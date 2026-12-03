@@ -929,13 +929,26 @@
     {
       "id": "windowed_coherent_phase",
       "parent": "coherent_mean_detail",
-      "source": "experiments/coherent_phase_window_checks.py",
+      "source": "src/candidates/coherent_phase_window.py",
       "definition": "Warp both pair energies using the signed phase of a mean after a recoverable energy-windowed detail shear",
       "inverse": "Recover the cutoff and mean phase, invert both radial maps and their detail Möbius angle, then restore the mean phase",
       "invariants": ["windowed mean phase", "pair equality", "recoverable mean-energy window"],
-      "proof": "proofs/derivations/coherent_phase_window.md",
-      "evidence": "experiments/results/coherent_phase_window_checks.json",
-      "decision": "Retain the independently tested prototype. It permits coherent mean scaling. Active mean phase support is needed for length-uniform cross-donor conditioning."
+      "proof": "proofs/derivations/coherent_phase_window_production.md",
+      "evidence": "experiments/results/stage_e_noaa_coherent_prospective_v1/unseen_confirmation.json",
+      "related_evidence": ["experiments/results/coherent_phase_window_production_checks.json", "experiments/results/stage_e_noaa_coherent_prospective_v1/phase_window_fixed_weight_bypasses.json", "experiments/results/stage_e_noaa_coherent_prospective_v1/exploratory_phase_contrasts.json"],
+      "decision": "Promote as a secondary held geometric result. This exact raw-space arm has the best pooled likelihood at both budgets. Mean energy, detail energy and remote context contribute at fitted weights. Confirm its placement and its transfer beyond wind separately."
+    },
+    {
+      "id": "multiresolution_coherent_feedback",
+      "parent": "windowed_coherent_phase",
+      "source": "src/candidates/multiresolution_coherent.py",
+      "definition": "Compose a fine fixed-mean map and a coarse phase-window update under Haar coordinates, with optional signed detail-conditioned volume-preserving radii-preserving rotation conjugacy",
+      "inverse": "Recover the currently unaltered Haar detail to undo the conditional coarse map, then invert fine updates with the recovered mean",
+      "invariants": ["processed fine-pair equality", "unpadded unmatched tokens in the declared layout"],
+      "proof": "proofs/derivations/multiresolution_coherent.md",
+      "evidence": "experiments/results/noaa_multiresolution_development_v1/summary.json",
+      "related_evidence": ["experiments/results/multiresolution_coherent_checks.json"],
+      "decision": "Retain the exact upward coupling witness and ability to move a coherent global mean. Equal-capacity development likelihood resolves no gain from this feedback."
     },
     {
       "id": "arithmetic_head_average",
