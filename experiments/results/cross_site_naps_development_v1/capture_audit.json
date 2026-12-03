@@ -1,0 +1,27 @@
+{
+  "signed_joint": {
+    "loss_max": 0.0,
+    "state_max": 0.0,
+    "logdet_max": 0.0
+  },
+  "sign_blind": {
+    "loss_max": 0.0,
+    "state_max": 0.0,
+    "logdet_max": 0.0
+  },
+  "signed_pool": {
+    "loss_max": 0.0,
+    "state_max": 0.0,
+    "logdet_max": 0.0
+  },
+  "linear_affine": {
+    "loss_max": 0.0,
+    "state_max": 0.0,
+    "logdet_max": 0.0
+  },
+  "dense_spline": {
+    "loss_max": 0.0,
+    "state_max": 0.0,
+    "logdet_max": 0.0
+  }
+}

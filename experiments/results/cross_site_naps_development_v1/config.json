@@ -1,0 +1,98 @@
+{
+  "eligibility_sha256": "98168a5a754b19c14ecb7dc6236cfde3785402f027af016e24f49922422a0f03",
+  "registered_code_sha256": {
+    "experiments/cross_site_naps_fit.py": "1070bc58e6e99c2b3bd48118b66098b24db17f917a8c1ec006d9adaa9d0b82c4",
+    "experiments/cross_site_naps_data.py": "4ce58c7fcc8ab393beeb67deaf69dbf43ac35d686454f9b7d51b5de141e13145",
+    "experiments/cross_site_naps_screen.py": "0d57926c4fce9082472de5ee593947d2e82ba762202433104d01954ab7e89159",
+    "experiments/cross_site_prsa_fit.py": "96c15a9626a707af074010f3f3dcffc8f38080e2f21e92ac3b6456e8cb288860",
+    "experiments/stage_e_jena_haar_residual.py": "2b1bbdc5bbbece9c04c1d8f437627331c5750fa3bfa74e3f359c17d38d0d1138",
+    "research/cross_site_naps_fit_protocol.md": "d08afc534c5050b26e349c3392c640c16b75e1aab7bee3a3ad968f54b2755c4d"
+  },
+  "models": [
+    "signed_joint",
+    "sign_blind",
+    "signed_pool",
+    "linear_affine",
+    "dense_spline"
+  ],
+  "seeds": [
+    50731,
+    50741,
+    50753
+  ],
+  "budgets": [
+    "updates",
+    "wall_time"
+  ],
+  "lengths": [
+    64,
+    128
+  ],
+  "update_protocol": {
+    "steps": 600,
+    "seconds": 8.0,
+    "batch": 96,
+    "lr": 0.0025
+  },
+  "features": 4,
+  "depth": 4,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 49181,
+  "native_units": [
+    "\u00b5g/m\u00b3",
+    "ppb",
+    "ppb",
+    "ppb"
+  ],
+  "jitter_half_width_by_channel": [
+    0.5,
+    0.1,
+    0.5,
+    0.5
+  ],
+  "train_jitter": [
+    50701,
+    50702,
+    50703,
+    50704
+  ],
+  "evaluation_jitter": {
+    "development_seen": 50711,
+    "development_unseen": 50712,
+    "future_seen": 50721,
+    "future_unseen": 50722
+  },
+  "noninferiority_margin": 0.005,
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "development_input_receipts": {
+    "train": {
+      "shape": [
+        4160,
+        64,
+        4
+      ],
+      "values_sha256_le_f64": "7705270a685c8a06f265394648da3ac8b674dd3b7044c17afbc0dfd1f76fe229",
+      "site_time_order_sha256": "902ea45f4fdc8b48693eb98706b7dd303ea660bdd24fce1e7d21d258cf6fbd8e"
+    },
+    "development_seen": {
+      "shape": [
+        1850,
+        64,
+        4
+      ],
+      "values_sha256_le_f64": "f40cc9f1ee7157c6fff56626ae466f192267c833426d21cc4fd749cc9d7718df",
+      "site_time_order_sha256": "641723c8218e14a6774e2a04ae97a63b581a1ff85f716d8c9f27b2b4c8129e3e"
+    },
+    "development_unseen": {
+      "shape": [
+        266,
+        64,
+        4
+      ],
+      "values_sha256_le_f64": "241c914d3083f49ebcee142ad9b3177481e35e1ef9bb2f0b125403fe00453d11",
+      "site_time_order_sha256": "66bc626d0857b75dc38c28f49044d500812693bef7a2d2021c3626ec08338585"
+    }
+  }
+}
