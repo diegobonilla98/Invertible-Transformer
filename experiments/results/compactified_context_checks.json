@@ -1,0 +1,216 @@
+{
+  "primitive_fp64": {
+    "axis_origin": {
+      "both_composition_relative_error": 5.551115123125783e-17,
+      "logdet_closure": 3.3306690738754696e-16,
+      "independent_reference_state": 2.220446049250313e-16,
+      "independent_reference_logdet": 2.136311960665438e-15,
+      "autodiff_logdet": 2.936019483090746e-16,
+      "inverse_jacobian_product": 1.1102230246251565e-16
+    },
+    "scalar_origin_nonzero_transverse": {
+      "both_composition_relative_error": 2.3105778399301546e-17,
+      "logdet_closure": 1.6653345369377348e-16,
+      "independent_reference_state": 1.1102230246251565e-16,
+      "independent_reference_logdet": 1.56472057533108e-15,
+      "autodiff_logdet": 1.3877787807814457e-16,
+      "inverse_jacobian_product": 1.3183898417423734e-16
+    },
+    "noncentral_interior": {
+      "both_composition_relative_error": 4.720406426480454e-17,
+      "logdet_closure": 5.551115123125783e-17,
+      "independent_reference_state": 1.1102230246251565e-16,
+      "independent_reference_logdet": 1.7780915628762273e-15,
+      "autodiff_logdet": 4.597017211338539e-16,
+      "inverse_jacobian_product": 1.1102230246251565e-16
+    },
+    "inverse_scaling": {
+      "both_composition_relative_error": 6.596650004122654e-18,
+      "logdet_closure": 1.6479873021779667e-17,
+      "independent_reference_state": 1.1102230246251565e-16,
+      "independent_reference_logdet": 3.8250652645288596e-16,
+      "autodiff_logdet": 4.119968255444917e-18,
+      "inverse_jacobian_product": 1.1102230246251565e-16
+    },
+    "ball_edge": {
+      "both_composition_relative_error": 0.0,
+      "logdet_closure": 3.122502256758253e-17,
+      "independent_reference_state": 5.551115123125783e-17,
+      "independent_reference_logdet": 1.3374717999781183e-15,
+      "autodiff_logdet": 2.203098814490545e-16,
+      "inverse_jacobian_product": 0.0
+    },
+    "approaching_boundary": {
+      "both_composition_relative_error": 0.0,
+      "logdet_closure": 3.0357660829594124e-18,
+      "independent_reference_state": 1.1102230246251565e-16,
+      "independent_reference_logdet": 3.2656169435263394e-16,
+      "autodiff_logdet": 3.131175874138137e-16,
+      "inverse_jacobian_product": 2.5618289794045776e-35
+    },
+    "inactive_outside_sphere": {
+      "both_composition_relative_error": 0.0,
+      "logdet_closure": 1.691355389077387e-17,
+      "independent_reference_state": 1.1102230246251565e-16,
+      "independent_reference_logdet": 2.2234818153332725e-15,
+      "autodiff_logdet": 5.204170427930421e-18,
+      "inverse_jacobian_product": 0.0
+    },
+    "huge_inactive": {
+      "both_composition_relative_error": 6.938893903907228e-18,
+      "logdet_closure": 8.673617379884035e-19,
+      "independent_reference_state": 1.1102230246251565e-16,
+      "independent_reference_logdet": 9.71445146547012e-17,
+      "autodiff_logdet": 6.548581121812447e-17,
+      "inverse_jacobian_product": 0.0
+    }
+  },
+  "seams_and_fp32": {
+    "axial": [
+      {
+        "distance": 0.01,
+        "absolute_residual": 0.00015222696761304442,
+        "absolute_residual_over_distance_squared": 1.5222696761304442,
+        "norm_of_residual_derivative": 0.03991247907536205
+      },
+      {
+        "distance": 0.0001,
+        "absolute_residual": 1.559612743440217e-08,
+        "absolute_residual_over_distance_squared": 1.559612743440217,
+        "norm_of_residual_derivative": 0.0004125966390859548
+      },
+      {
+        "distance": 1e-06,
+        "absolute_residual": 1.5599961263949135e-12,
+        "absolute_residual_over_distance_squared": 1.5599961263949136,
+        "norm_of_residual_derivative": 4.127357984219761e-06
+      },
+      {
+        "distance": 1e-08,
+        "absolute_residual": 1.5599999768230282e-16,
+        "absolute_residual_over_distance_squared": 1.559999976823028,
+        "norm_of_residual_derivative": 4.1273719113307143e-08
+      }
+    ],
+    "near_axis_cone": [
+      {
+        "distance": 0.01,
+        "absolute_residual": 0.00016191111151271179,
+        "absolute_residual_over_distance_squared": 1.6191111151271178,
+        "norm_of_residual_derivative": 0.039113368501856705
+      },
+      {
+        "distance": 0.0001,
+        "absolute_residual": 1.657570504151174e-08,
+        "absolute_residual_over_distance_squared": 1.657570504151174,
+        "norm_of_residual_derivative": 0.000404182611052533
+      },
+      {
+        "distance": 1e-06,
+        "absolute_residual": 1.657964572215802e-12,
+        "absolute_residual_over_distance_squared": 1.657964572215802,
+        "norm_of_residual_derivative": 4.043172423443852e-06
+      },
+      {
+        "distance": 1e-08,
+        "absolute_residual": 1.6579685337973988e-16,
+        "absolute_residual_over_distance_squared": 1.6579685337973986,
+        "norm_of_residual_derivative": 4.0431859296178926e-08
+      }
+    ],
+    "perpendicular": [
+      {
+        "distance": 0.01,
+        "absolute_residual": 3.054196640728193e-06,
+        "absolute_residual_over_distance_squared": 0.030541966407281927,
+        "norm_of_residual_derivative": 0.000946161636846042
+      },
+      {
+        "distance": 0.0001,
+        "absolute_residual": 3.0401519011811263e-12,
+        "absolute_residual_over_distance_squared": 0.00030401519011811264,
+        "norm_of_residual_derivative": 9.402713216288952e-08
+      },
+      {
+        "distance": 1e-06,
+        "absolute_residual": 3.040001520353247e-18,
+        "absolute_residual_over_distance_squared": 3.040001520353247e-06,
+        "norm_of_residual_derivative": 9.402074832572784e-12
+      },
+      {
+        "distance": 1e-08,
+        "absolute_residual": 3.0400000559996342e-24,
+        "absolute_residual_over_distance_squared": 3.040000055999634e-08,
+        "norm_of_residual_derivative": 9.402068527258287e-16
+      }
+    ],
+    "float32": {
+      "forward_and_inverse_reconstruction": 1.1920928955078125e-07,
+      "both_logdet_closures": 4.76837158203125e-07,
+      "closest_tested_boundary_distance": 1.0000000116860974e-07
+    }
+  },
+  "aligned": {
+    "0": {
+      "forward_relative_closure": 1.0348189133255274e-16,
+      "independent_inverse_relative_closure": 1.124133140285661e-16,
+      "logdet_closure": 4.440892098500626e-16,
+      "forward_logdet_error": 1.1102230246251565e-16,
+      "independent_inverse_logdet_error": 5.551115123125783e-16,
+      "inverse_jacobian_product_error": 6.661338147750939e-16,
+      "jacobian_condition": 1.8724104398999917,
+      "parameter_derivative_error": 5.150804227582739e-10
+    },
+    "1": {
+      "forward_relative_closure": 3.9783402036114024e-17,
+      "independent_inverse_relative_closure": 9.615964012603895e-17,
+      "logdet_closure": 3.3306690738754696e-16,
+      "forward_logdet_error": 1.1102230246251565e-16,
+      "independent_inverse_logdet_error": 8.881784197001252e-16,
+      "inverse_jacobian_product_error": 5.551115123125783e-16,
+      "jacobian_condition": 1.44126839213604,
+      "parameter_derivative_error": 1.393876125632687e-09
+    }
+  },
+  "conditional_witness": {
+    "radial_quadrature_nodes": 192,
+    "angular_quadrature_nodes": 256,
+    "base_radial_second_moment": 0.6666666666666838,
+    "target_radial_second_moment": 0.6797611036507497,
+    "mean_radial_gap": 0.013094436984065871,
+    "radius_preserving_kl_lower_bound": 0.0003429285598593442,
+    "best_same_radial_law_control_kl_quadrature": 0.016591966701576373,
+    "target_kl_against_uniform_ball": 0.1137715304019844,
+    "conditional_axis_medians_at_transverse_minus1_zero_plus1": [
+      0.4100000000000002,
+      0.8199999999999998,
+      0.4100000000000002
+    ]
+  },
+  "unguarded_boundary_adversary": {
+    "exterior_identity_radial_derivative": 1.0,
+    "exterior_identity_normal_to_tangent_derivative": 0.0,
+    "interior_probe": [
+      {
+        "boundary_distance": 0.01,
+        "dilation_inward_radial_derivative": 0.6084842946034281,
+        "translation_inward_normal_to_tangent_derivative": -0.8315116986552133
+      },
+      {
+        "boundary_distance": 0.0001,
+        "dilation_inward_radial_derivative": 0.6060844847558235,
+        "translation_inward_normal_to_tangent_derivative": -0.8399159911100327
+      },
+      {
+        "boundary_distance": 1e-06,
+        "dilation_inward_radial_derivative": 0.6060608446879361,
+        "translation_inward_normal_to_tangent_derivative": -0.839999159999111
+      },
+      {
+        "boundary_distance": 1e-08,
+        "dilation_inward_radial_derivative": 0.6060606081291141,
+        "translation_inward_normal_to_tangent_derivative": -0.8399999916
+      }
+    ]
+  }
+}

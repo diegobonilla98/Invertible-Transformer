@@ -1,0 +1,22 @@
+{
+  "anchor_full": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "radial": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "coordinate": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "compactified": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  }
+}

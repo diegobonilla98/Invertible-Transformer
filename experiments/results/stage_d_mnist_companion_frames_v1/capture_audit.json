@@ -1,0 +1,27 @@
+{
+  "anchor_full": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "adaptive_torus": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "center_matched": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "contextual_torus": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "dense_coupling": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  }
+}

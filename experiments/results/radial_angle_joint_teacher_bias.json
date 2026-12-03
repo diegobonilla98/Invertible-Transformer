@@ -1,0 +1,41 @@
+{
+  "device": "cpu",
+  "dtype": "float64",
+  "bias": 0.16,
+  "coarse_marginal_resolution": [
+    64,
+    48,
+    96,
+    256
+  ],
+  "refined_marginal_resolution": [
+    128,
+    72,
+    160,
+    384
+  ],
+  "floors": {
+    "any_angle_preserving_kl_nats": 0.006451888336840729,
+    "donor_copy_angle_preserving_kl_nats": 0.006655222933065034,
+    "elementary_angle_floor_nats": 0.0032,
+    "angular_relative_entropy_to_haar_nats": 0.24770266871055496,
+    "phase_blind_given_radii_kl_nats": 0.23801178566116715,
+    "energy_independent_angle_given_donor_kl_nats": 0.24104744577748993
+  },
+  "refinement_abs_change_nats": {
+    "any_angle_preserving_kl_nats": 3.469446951953614e-18,
+    "donor_copy_angle_preserving_kl_nats": 8.537518671192235e-09,
+    "elementary_angle_floor_nats": 0.0,
+    "angular_relative_entropy_to_haar_nats": 3.8426559614834765e-07,
+    "phase_blind_given_radii_kl_nats": 3.8426559606508093e-07
+  },
+  "audit": {
+    "state_roundtrip": 7.105427357601002e-15,
+    "logdet_roundtrip": 5.773159728050814e-15,
+    "full_jacobian_logdet_error": 2.6645352591003757e-15,
+    "independent_density_error": 4.6629367034256575e-15,
+    "conditional_angular_normalization_error": 6.661338147750939e-16,
+    "conditional_first_character_moment_error": 7.9884364397147e-17,
+    "sign_blind_conditional_poisson_error": 6.661338147750939e-16
+  }
+}

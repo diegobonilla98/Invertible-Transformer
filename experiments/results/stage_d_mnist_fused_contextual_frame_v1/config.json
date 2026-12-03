@@ -1,0 +1,31 @@
+{
+  "protocol_sha256": "254b5e9555c97a5201d3eaa978588f37341e1a16df67aa3a376d957221b6e89e",
+  "source_md5": "f68b3c2dcbeaaa9fbdd348bbdeb94873",
+  "split_sha256": "28a923cf814be3076e7348c850eb5bead4d4c168269d0f75f327cc2661bc59f4",
+  "split_seed": 88001,
+  "normalization_seed": 88007,
+  "dequantization_seed": 88019,
+  "models": [
+    "center_matched",
+    "contextual_torus",
+    "contextual_fused"
+  ],
+  "seeds": [
+    8753,
+    8779,
+    8831
+  ],
+  "budgets": [
+    "wall_time"
+  ],
+  "steps": 1200,
+  "seconds": 10.0,
+  "batch": 64,
+  "learning_rate": 0.0025,
+  "weight_decay": 0.0001,
+  "train_count": 54000,
+  "development_count": 6000,
+  "backend": "fused",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.11.0+cu130"
+}

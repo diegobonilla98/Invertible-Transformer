@@ -836,6 +836,41 @@
       "decision": "Retain the remote-frame-only mechanism and fixed-chart likelihood obstruction. Current dynamic frame cost and natural likelihood trail the smaller static comparator at equal time."
     },
     {
+      "id": "fused_contextual_frames",
+      "parent": "contextual_companion_frames",
+      "source": "src/candidates/fused_contextual_frame.py",
+      "definition": "Fuse the recipient quaternion, rotated coordinates and invariant torus guard, using analytic first-order derivatives and the existing character kernel.",
+      "inverse": "Recover the same frame and guard and use the analytic character inverse with the same weights.",
+      "invariants": ["same as contextual_companion_frames"],
+      "proof": "proofs/derivations/fused_contextual_frame.md",
+      "evidence": "experiments/results/stage_d_mnist_fused_contextual_frame_v1/fitted_checkpoint_parity.json",
+      "related_evidence": ["experiments/results/stage_d_mnist_fused_contextual_frame_v1/summary.json"],
+      "decision": "Retain the opt-in faster captured path. Same-time digit likelihood improves over the matched-center arm in this cohort."
+    },
+    {
+      "id": "compactified_axial_companion",
+      "parent": "compactified_joint_ball",
+      "source": "src/candidates/compactified_context.py",
+      "definition": "Contextual scalar coupling along a recovered axis in the reciprocal ball chart, with transverse attenuation and ambient radius and direction changes.",
+      "inverse": "Recover the transverse compactified coordinates, solve the guarded scalar quadratic along the same axis and undo compactification.",
+      "invariants": ["recoverable scalar signature", "transverse compactified coordinates", "unit ball membership"],
+      "proof": "proofs/derivations/compactified_context.md",
+      "evidence": "experiments/results/compactified_context_checks.json",
+      "related_evidence": ["experiments/results/stage_d_mnist_compactified_companion_v1/summary.json"],
+      "decision": "Retain as a joint radius-and-direction compact primitive. Digit results remain close to simpler matched volume-changing branches."
+    },
+    {
+      "id": "rounded_torus_frame",
+      "parent": "contextual_companion_frames",
+      "source": "src/candidates/rounded_torus_guard.py",
+      "definition": "Apply the contextual frame with a precision-aware smooth upper bound on the squared coordinate excursion.",
+      "inverse": "Recover the frame and plane radii, recompute the inward taper, and apply the signed angular inverse.",
+      "invariants": ["recoverable scalar signature", "two companion radii in the context-conditioned chart"],
+      "proof": "proofs/derivations/rounded_torus_guard.md",
+      "evidence": "experiments/results/rounded_torus_guard_checks.json",
+      "decision": "Retain as an optional inward numerical taper for thin requested collars. It has a different support profile from the fitted same-map fusion."
+    },
+    {
       "id": "arithmetic_head_average",
       "parent": "exponential_seed",
       "source": "experiments/discovery.py",

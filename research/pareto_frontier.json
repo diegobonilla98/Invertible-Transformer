@@ -402,6 +402,18 @@
       "limit": "Strong synthetic conditional advantage. Matched-image contextual frame leads the equal-count center control at fixed updates and trails both controls at equal time."
     },
     {
+      "objective": "Same-map captured runtime for recipient-dependent angular geometry",
+      "candidate": "fused_contextual_frames",
+      "evidence": "experiments/results/stage_d_mnist_fused_contextual_frame_v1/summary.json",
+      "limit": "Recoverable contextual-frame throughput reaches the matched center branch on this digit workload. The equal-time likelihood gain is scoped to that matched comparison."
+    },
+    {
+      "objective": "An exact contextual companion action moving both Cartesian radius and direction",
+      "candidate": "compactified_axial_companion",
+      "evidence": "experiments/results/compactified_context_checks.json",
+      "limit": "The preserved transverse coordinate still makes this a scalar coupling in the compactification. Current digit fits do not consistently lead simpler volume-changing controls."
+    },
+    {
       "objective": "Four-channel physical likelihood at independent unseen sites",
       "candidate": "compact_pair_radial",
       "evidence": "experiments/results/cross_site_naps_development_v1/confirmation_fp64.json",
