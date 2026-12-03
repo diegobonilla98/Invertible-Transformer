@@ -73,8 +73,8 @@ def prepare():
     return train, states, ld, mean, scale, digest
 
 
-def register(config_path, split, train_count, development_count, models, backend):
-    config = {"protocol_sha256": study.file_sha256(PROTOCOL), "source_md5": FILES[SOURCE], "split_sha256": split,
+def register(config_path, split, train_count, development_count, models, backend, protocol):
+    config = {"protocol_sha256": study.file_sha256(protocol), "source_md5": FILES[SOURCE], "split_sha256": split,
               "split_seed": SPLIT_SEED, "normalization_seed": NORMALIZATION_SEED, "dequantization_seed": DEQUANTIZATION_SEED,
               "models": list(models), "seeds": list(SEEDS), "budgets": list(study.BUDGETS), "steps": STEPS,
               "seconds": SECONDS, "batch": study.BATCH_SIZE, "learning_rate": 0.0025, "weight_decay": 0.0001,
@@ -87,7 +87,7 @@ def register(config_path, split, train_count, development_count, models, backend
         study.write(config_path, config)
 
 
-def execute(output, models, factory, readiness, comparisons):
+def execute(output, models, factory, readiness, comparisons, protocol=PROTOCOL):
     torch.set_num_threads(3)
     torch.set_float32_matmul_precision("highest")
     study.STEPS, study.SECONDS = STEPS, SECONDS
@@ -97,7 +97,7 @@ def execute(output, models, factory, readiness, comparisons):
         study.write(parity, readiness())
     backend = json.loads(parity.read_bytes())["selected_pair_backend"]
     train, states, changes, mean, scale, digest = prepare()
-    register(output / "config.json", digest, len(train), len(states), models, backend)
+    register(output / "config.json", digest, len(train), len(states), models, backend, protocol)
     audit = output / "capture_audit.json"
     if not audit.exists():
         study.write(audit, {name: study.capture_audit(name, backend, train, mean, scale, factory) for name in models})
