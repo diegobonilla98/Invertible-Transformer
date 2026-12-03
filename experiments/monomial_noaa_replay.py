@@ -6,7 +6,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).parent / "results" / "stage_e_monomial_noaa_v1"
-CHECK = ROOT / "independent_replay.json"
+CHECK = ROOT / "independent_corrected_replay.json"
 ARMS = ("monomial_radial", "monomial_angle", "monomial_axis", "signed_fused", "shared_dense_spline")
 BUDGETS = ("updates", "wall_time")
 
@@ -21,8 +21,8 @@ def percentile(month_sum, month_n, sampled):
 def main():
     if CHECK.exists():
         raise FileExistsError(CHECK)
-    summary = json.loads((ROOT / "confirmation_available.json").read_text(encoding="utf-8"))
-    archive_path = ROOT / "confirmation_available_scores.npz"
+    summary = json.loads((ROOT / "confirmation_corrected_fp64.json").read_text(encoding="utf-8"))
+    archive_path = ROOT / "confirmation_corrected_fp64_scores.npz"
     checksum = hashlib.sha256(archive_path.read_bytes()).hexdigest()
     assert checksum == summary["scores_sha256"]
     rng = np.random.default_rng(48119)

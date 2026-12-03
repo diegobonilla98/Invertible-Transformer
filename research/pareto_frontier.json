@@ -416,8 +416,8 @@
     {
       "objective": "Signed context with joint radial and angular motion of two endpoints",
       "candidate": "guarded_monomial_fibre",
-      "evidence": "experiments/results/monomial_production_audit.json",
-      "limit": "Reciprocal cubic fibres require recoverable bounded donor support for global conditioning. The held post-whitening joint likelihood trails a matched radius-only arm and fused signed radial."
+      "evidence": "experiments/results/stage_e_monomial_noaa_v1/confirmation_corrected_fp64.json",
+      "limit": "Reciprocal cubic fibres require recoverable bounded donor support for global conditioning. The joint signed map leads the matched single-motion controls. Equal-time advantage over fused signed radial and strong remote sign advantage remain open."
     },
     {
       "objective": "Conditional anisotropic Cartesian tails with explicit inverse",

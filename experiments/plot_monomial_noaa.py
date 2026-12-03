@@ -13,7 +13,7 @@ LABELS = ("Radius only", "Angle only", "Unsigned remote", "Fused signed radial",
 
 
 def main():
-    results = json.loads((RESULTS / "stage_e_monomial_noaa_v1" / "confirmation_available.json").read_text())
+    results = json.loads((RESULTS / "stage_e_monomial_noaa_v1" / "confirmation_corrected_fp64.json").read_text())
     timings = json.loads((RESULTS / "monomial_noaa_scaling.json").read_text())["arms"]
     figure, (likelihood, latency) = plt.subplots(1, 2, figsize=(8.6, 3.8), gridspec_kw={"width_ratios": [1.28, 1]})
     for mode, label, offset, color, marker in (("updates", "600 updates", -0.12, "#1a6c85", "o"),

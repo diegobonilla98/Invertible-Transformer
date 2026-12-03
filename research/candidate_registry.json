@@ -878,9 +878,9 @@
       "inverse": "Recover the signed cubic and window, recompute the attention summaries, invert the angular lift and then invert the local energy spline",
       "invariants": ["weighted complex cubic of each ordered pair", "energy-window gate", "fixed paired subspace per layer"],
       "proof": "proofs/derivations/monomial_fibre.md",
-      "evidence": "experiments/results/stage_e_monomial_noaa_v1/confirmation_available.json",
+      "evidence": "experiments/results/stage_e_monomial_noaa_v1/confirmation_corrected_fp64.json",
       "related_evidence": ["experiments/results/monomial_production_audit.json", "experiments/results/monomial_noaa_scaling.json", "experiments/results/noaa_signed_phase_probe.json"],
-      "decision": "Retain the all-moving exact layer and tail obstruction. The registered post-whitening joint advantage failed on fresh covered NOAA stations. The next placement comparison must freeze all shared processing."
+      "decision": "Promote the all-moving exact layer after paired improvements over the matched radial and angular controls on fresh two-station NOAA data. Remote sign contributes little post-whitening and the equal-time fused signed radial contrast remains uncertain."
     },
     {
       "id": "signed_polar_context",
