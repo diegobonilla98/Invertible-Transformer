@@ -1,0 +1,711 @@
+{
+  "access": "HTTP HEAD on gz observation URLs and GET on NetCDF DDS structure descriptors only",
+  "recorded_utc": "2026-12-03T05:06:02+00:00",
+  "candidate_shortlist": [
+    "46011",
+    "46012",
+    "46014",
+    "46022",
+    "46023",
+    "46025",
+    "46028"
+  ],
+  "primary_station_ids": [
+    "46014",
+    "46028",
+    "46011"
+  ],
+  "primary_years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "old_station_ids": [
+    "46013",
+    "46026",
+    "46042"
+  ],
+  "station_metadata_url": "https://www.ndbc.noaa.gov/faq/stndesc.shtml",
+  "station_coordinates_from_description": {
+    "46011": [
+      34.937222,
+      -120.999444
+    ],
+    "46012": [
+      37.355556,
+      -122.880833
+    ],
+    "46013": [
+      38.234722,
+      -123.316944
+    ],
+    "46014": [
+      39.224722,
+      -123.979722
+    ],
+    "46022": [
+      40.716111,
+      -124.54
+    ],
+    "46025": [
+      33.765,
+      -119.076667
+    ],
+    "46026": [
+      37.75,
+      -122.838333
+    ],
+    "46028": [
+      35.763056,
+      -121.9
+    ],
+    "46042": [
+      36.786667,
+      -122.408333
+    ]
+  },
+  "noaa_summaries_note": "Time dimension and variable names are schema metadata, not usable wind-hour or window counts.",
+  "requests": [
+    {
+      "station": "46011",
+      "year": 2022,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46011h2022.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46011/46011h2022.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 581983,
+      "archive_last_modified": "Thu, 09 Feb 2023 15:26:37 GMT",
+      "archive_etag": "\"8e15f-5f44601b3c540\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52465
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46011",
+      "year": 2023,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46011h2023.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46011/46011h2023.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 595558,
+      "archive_last_modified": "Tue, 06 Feb 2024 16:38:46 GMT",
+      "archive_etag": "\"91666-610b93648d180\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52525
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46011",
+      "year": 2024,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46011h2024.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46011/46011h2024.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 578437,
+      "archive_last_modified": "Tue, 11 Feb 2025 15:38:39 GMT",
+      "archive_etag": "\"8d385-62ddf9e798eac\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52701
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46011",
+      "year": 2025,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46011h2025.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46011/46011h2025.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 655861,
+      "archive_last_modified": "Wed, 11 Feb 2026 14:29:08 GMT",
+      "archive_etag": "\"a01f5-64a8d31ebd28f\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52502
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46012",
+      "year": 2022,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46012h2022.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46012/46012h2022.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 620195,
+      "archive_last_modified": "Thu, 09 Feb 2023 15:26:37 GMT",
+      "archive_etag": "\"976a3-5f44601b3c540\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52524
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46012",
+      "year": 2023,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46012h2023.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46012/46012h2023.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 77033,
+      "archive_last_modified": "Tue, 06 Feb 2024 16:34:23 GMT",
+      "archive_etag": "\"12ce9-610b9269bc1c0\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        6345
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46012",
+      "year": 2024,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46012h2024.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46012/46012h2024.nc.dds",
+      "archive_status": 404,
+      "netcdf_structure_status": 404
+    },
+    {
+      "station": "46012",
+      "year": 2025,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46012h2025.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46012/46012h2025.nc.dds",
+      "archive_status": 404,
+      "netcdf_structure_status": 404
+    },
+    {
+      "station": "46013",
+      "year": 2022,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46013h2022.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46013/46013h2022.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 427758,
+      "archive_last_modified": "Thu, 09 Feb 2023 15:26:37 GMT",
+      "archive_etag": "\"686ee-5f44601b3c540\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        35420
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46013",
+      "year": 2023,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46013h2023.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46013/46013h2023.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 707171,
+      "archive_last_modified": "Tue, 06 Feb 2024 16:38:46 GMT",
+      "archive_etag": "\"aca63-610b93648d180\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52480
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46013",
+      "year": 2024,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46013h2024.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46013/46013h2024.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 722793,
+      "archive_last_modified": "Tue, 11 Feb 2025 15:38:40 GMT",
+      "archive_etag": "\"b0769-62ddf9e79e0b4\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52700
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46013",
+      "year": 2025,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46013h2025.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46013/46013h2025.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 425712,
+      "archive_last_modified": "Wed, 11 Feb 2026 14:29:08 GMT",
+      "archive_etag": "\"67ef0-64a8d31ecfb70\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        31459
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46014",
+      "year": 2022,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46014h2022.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46014/46014h2022.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 669827,
+      "archive_last_modified": "Thu, 09 Feb 2023 15:26:37 GMT",
+      "archive_etag": "\"a3883-5f44601b3c540\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52476
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46014",
+      "year": 2023,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46014h2023.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46014/46014h2023.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 722938,
+      "archive_last_modified": "Tue, 06 Feb 2024 16:38:46 GMT",
+      "archive_etag": "\"b07fa-610b93648d180\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52471
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46014",
+      "year": 2024,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46014h2024.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46014/46014h2024.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 750771,
+      "archive_last_modified": "Tue, 11 Feb 2025 15:38:40 GMT",
+      "archive_etag": "\"b74b3-62ddf9e7a425c\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52703
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46014",
+      "year": 2025,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46014h2025.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46014/46014h2025.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 742101,
+      "archive_last_modified": "Wed, 11 Feb 2026 14:29:08 GMT",
+      "archive_etag": "\"b52d5-64a8d31ee7a41\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52544
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46022",
+      "year": 2022,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46022h2022.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46022/46022h2022.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 660279,
+      "archive_last_modified": "Thu, 09 Feb 2023 15:26:37 GMT",
+      "archive_etag": "\"a1337-5f44601b3c540\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52529
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46022",
+      "year": 2023,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46022h2023.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46022/46022h2023.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 190252,
+      "archive_last_modified": "Tue, 06 Feb 2024 16:38:46 GMT",
+      "archive_etag": "\"2e72c-610b93648d180\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        13214
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46022",
+      "year": 2024,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46022h2024.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46022/46022h2024.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 721295,
+      "archive_last_modified": "Tue, 11 Feb 2025 15:38:40 GMT",
+      "archive_etag": "\"b018f-62ddf9e7afddc\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52702
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46022",
+      "year": 2025,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46022h2025.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46022/46022h2025.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 705406,
+      "archive_last_modified": "Wed, 11 Feb 2026 14:29:08 GMT",
+      "archive_etag": "\"ac37e-64a8d31efe972\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52548
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46023",
+      "year": 2022,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46023h2022.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46023/46023h2022.nc.dds",
+      "archive_status": 404,
+      "netcdf_structure_status": 404
+    },
+    {
+      "station": "46023",
+      "year": 2023,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46023h2023.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46023/46023h2023.nc.dds",
+      "archive_status": 404,
+      "netcdf_structure_status": 404
+    },
+    {
+      "station": "46023",
+      "year": 2024,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46023h2024.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46023/46023h2024.nc.dds",
+      "archive_status": 404,
+      "netcdf_structure_status": 404
+    },
+    {
+      "station": "46023",
+      "year": 2025,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46023h2025.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46023/46023h2025.nc.dds",
+      "archive_status": 404,
+      "netcdf_structure_status": 404
+    },
+    {
+      "station": "46025",
+      "year": 2022,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46025h2022.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46025/46025h2022.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 734020,
+      "archive_last_modified": "Thu, 09 Feb 2023 15:26:37 GMT",
+      "archive_etag": "\"b3344-5f44601b3c540\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52476
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46025",
+      "year": 2023,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46025h2023.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46025/46025h2023.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 767775,
+      "archive_last_modified": "Tue, 06 Feb 2024 16:38:46 GMT",
+      "archive_etag": "\"bb71f-610b93648d180\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52519
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46025",
+      "year": 2024,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46025h2024.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46025/46025h2024.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 614876,
+      "archive_last_modified": "Tue, 11 Feb 2025 15:38:40 GMT",
+      "archive_etag": "\"961dc-62ddf9e7b57b4\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        45992
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46025",
+      "year": 2025,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46025h2025.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46025/46025h2025.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 766270,
+      "archive_last_modified": "Wed, 11 Feb 2026 14:29:08 GMT",
+      "archive_etag": "\"bb13e-64a8d31f0bc63\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52547
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46026",
+      "year": 2022,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46026h2022.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46026/46026h2022.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 591342,
+      "archive_last_modified": "Thu, 09 Feb 2023 15:26:37 GMT",
+      "archive_etag": "\"905ee-5f44601b3c540\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52532
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46026",
+      "year": 2023,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46026h2023.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46026/46026h2023.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 646259,
+      "archive_last_modified": "Tue, 06 Feb 2024 16:38:46 GMT",
+      "archive_etag": "\"9dc73-610b93648d180\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52523
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46026",
+      "year": 2024,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46026h2024.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46026/46026h2024.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 349937,
+      "archive_last_modified": "Tue, 11 Feb 2025 15:38:40 GMT",
+      "archive_etag": "\"556f1-62ddf9e7bb95c\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        49309
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46026",
+      "year": 2025,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46026h2025.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46026/46026h2025.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 467470,
+      "archive_last_modified": "Wed, 11 Feb 2026 14:29:09 GMT",
+      "archive_etag": "\"7220e-64a8d31f23b34\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        37504
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46028",
+      "year": 2022,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46028h2022.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46028/46028h2022.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 610793,
+      "archive_last_modified": "Thu, 09 Feb 2023 15:26:37 GMT",
+      "archive_etag": "\"951e9-5f44601b3c540\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52529
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46028",
+      "year": 2023,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46028h2023.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46028/46028h2023.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 706675,
+      "archive_last_modified": "Tue, 06 Feb 2024 16:38:46 GMT",
+      "archive_etag": "\"ac873-610b93648d180\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52467
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46028",
+      "year": 2024,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46028h2024.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46028/46028h2024.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 680136,
+      "archive_last_modified": "Tue, 11 Feb 2025 15:38:40 GMT",
+      "archive_etag": "\"a60c8-62ddf9e7c51b3\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        51546
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46028",
+      "year": 2025,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46028h2025.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46028/46028h2025.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 609095,
+      "archive_last_modified": "Wed, 11 Feb 2026 14:29:09 GMT",
+      "archive_etag": "\"94b47-64a8d31f3508d\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52513
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46042",
+      "year": 2022,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2022.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46042/46042h2022.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 613602,
+      "archive_last_modified": "Thu, 09 Feb 2023 15:26:37 GMT",
+      "archive_etag": "\"95ce2-5f44601b3c540\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        52529
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46042",
+      "year": 2023,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2023.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46042/46042h2023.nc.dds",
+      "archive_status": 200,
+      "compressed_bytes": 611494,
+      "archive_last_modified": "Tue, 06 Feb 2024 16:38:30 GMT",
+      "archive_etag": "\"954a6-610b93554ad80\"",
+      "netcdf_structure_status": 200,
+      "metadata_time_dimensions": [
+        47137
+      ],
+      "metadata_wind_variables": [
+        "wind_dir",
+        "wind_spd"
+      ]
+    },
+    {
+      "station": "46042",
+      "year": 2024,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2024.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46042/46042h2024.nc.dds",
+      "archive_status": 404,
+      "netcdf_structure_status": 404
+    },
+    {
+      "station": "46042",
+      "year": 2025,
+      "archive_head_url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2025.txt.gz",
+      "netcdf_structure_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/data/stdmet/46042/46042h2025.nc.dds",
+      "archive_status": 404,
+      "netcdf_structure_status": 404
+    }
+  ]
+}
