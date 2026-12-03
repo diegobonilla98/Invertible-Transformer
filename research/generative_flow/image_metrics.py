@@ -11,6 +11,7 @@ from torch_fidelity.feature_extractor_inceptionv3 import FeatureExtractorIncepti
 from torch_fidelity.metric_fid import fid_statistics_to_metric
 from torch_fidelity.metric_kid import kid_features_to_metric
 
+from research.generative_flow.coarse_covariance_probe import FIT_COUNT,FIT_NOISE_SEED,REGULARIZATION,color_top,fit_for_model
 from research.generative_flow.data import source
 from research.generative_flow.pyramid_trial import CIFAR_CONFIG,matched_control
 from research.generative_flow.train import RUNS,Run,restore_model
@@ -31,6 +32,7 @@ FEATURES=2048
 KID_SUBSETS=100
 KID_SUBSET_SIZE=1000
 INCEPTION_SHA256="6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2"
+COARSE_COVARIANCE=False
 
 
 def sha256(path):
@@ -103,13 +105,23 @@ def specs(name,count):
                 torch=str(torch.__version__),device=DEVICE)
 
 
-def score(checkpoint,extractor,reference,reference_stats,source_sha):
+def score(checkpoint,extractor,reference,reference_stats,source_sha,coarse=None):
     model,saved=restore_model(checkpoint,DEVICE)
     if model.config.dataset!="cifar":
         raise ValueError("The Inception protocol expects CIFAR-10 and RGB output.")
     model_sha=sha256(checkpoint)
     rng=torch.Generator().manual_seed(SEED)
     next_low=0
+    name=f"{checkpoint.parent.name}/{checkpoint.stem}"
+    calibration={}
+    if coarse is not None:
+        factor_hash=hashlib.sha256()
+        for value in coarse:
+            factor_hash.update(value.cpu().contiguous().numpy().tobytes())
+        coarse=tuple(value.to(DEVICE) for value in coarse)
+        name+="/joint_coarse_covariance"
+        calibration=dict(coarse_covariance_sha256=factor_hash.hexdigest(),coarse_fit_count=FIT_COUNT,
+                         coarse_fit_dequantization_seed=FIT_NOISE_SEED,coarse_covariance_regularization=REGULARIZATION)
 
     def pixels(low,high):
         nonlocal next_low
@@ -118,11 +130,12 @@ def score(checkpoint,extractor,reference,reference_stats,source_sha):
             torch.randn(skipped,16,model.width,generator=rng)
             next_low+=skipped
         z=torch.randn(high-low,16,model.width,generator=rng).to(model.mean)
+        if coarse is not None:
+            z=color_top(z,*coarse)
         next_low=high
         return model.decode(z)[0].floor().clamp(0,255).to(torch.uint8)
 
-    name=f"{checkpoint.parent.name}/{checkpoint.stem}"
-    feature_spec=specs(name,SAMPLES)|dict(model_sha256=model_sha,gaussian_seed=SEED,pixel_bin="floor")
+    feature_spec=specs(name,SAMPLES)|dict(model_sha256=model_sha,gaussian_seed=SEED,pixel_bin="floor")|calibration
     generated=extract(extractor,feature_spec,pixels)
     metrics=fid_statistics_to_metric(fid_statistics(generated),reference_stats,False)
     metrics.update(kid_features_to_metric(torch.from_numpy(generated),torch.from_numpy(reference),
@@ -132,7 +145,7 @@ def score(checkpoint,extractor,reference,reference_stats,source_sha):
                 generated_count=SAMPLES,gaussian_seed=SEED,feature_batch=BATCH,feature_chunk=CHUNK,
                 feature_extractor="torch-fidelity Inception v3 2048",
                 feature_extractor_sha256=INCEPTION_SHA256,kid_subsets=KID_SUBSETS,kid_subset_size=KID_SUBSET_SIZE,
-                metrics={key:float(value) for key,value in metrics.items()})
+                metrics={key:float(value) for key,value in metrics.items()})|calibration
 
 
 @torch.no_grad()
@@ -143,6 +156,19 @@ def main():
     raw,source_sha=source("cifar")
     reference_spec=specs("CIFAR-10 train",len(raw))|dict(source_sha256=source_sha)
     reference=extract(extractor,reference_spec,lambda low,high:raw[low:high])
+    if COARSE_COVARIANCE:
+        parent=PYRAMIDS[0]
+        model,saved=restore_model(parent,"cpu")
+        if saved["source_sha256"]!=source_sha:
+            raise ValueError(f"Source mismatch for {parent}.")
+        mean,_,lower=fit_for_model(model,raw)
+        del raw,model
+        data=json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
+        measured=score(parent,extractor,reference,fid_statistics(reference),source_sha,(mean,lower))
+        data[f"{parent.parent.name}/{parent.stem}/joint_coarse_covariance"]=measured
+        write_json(OUTPUT,data)
+        print(measured,flush=True)
+        return
     del raw
     reference_stats=fid_statistics(reference)
     data=json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}

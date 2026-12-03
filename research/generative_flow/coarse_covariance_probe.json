@@ -1,0 +1,199 @@
+{
+  "spec": {
+    "fit_count": 4096,
+    "validation_count": 1024,
+    "gaussian_count": 512,
+    "gaussian_seed": 942303,
+    "fit_dequantization_seed": 963330,
+    "held_dequantization_seed": 486191,
+    "regularization": 0.0001,
+    "covariance_diagnostic_count": 512,
+    "fit_partition": "training only",
+    "evaluation_partition": "validation only",
+    "torch_version": "2.11.0+cu130"
+  },
+  "models": {
+    "mnist": {
+      "checkpoint": "mnist_gram_d18_s612_logit_pyramid_jitter_calibration/005000.pt",
+      "sha256": "94715f80e7bf9eb516ae30c3dbc84d932c27fb02f206630a138cf175022dd252",
+      "source_sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+      "results": {
+        "native": {
+          "delta_bpd": {
+            "mean": 0.0,
+            "standard_error": 0.0
+          },
+          "held_residual": {
+            "angle_coordinate_cross_token_correlation_rms": 0.07937822447154973,
+            "token_energy_cross_token_correlation_rms": 0.11490689529182815,
+            "mean_norm": 6.79783536375084
+          },
+          "prior_residual": {
+            "angle_coordinate_cross_token_correlation_rms": 0.042041271418152955,
+            "token_energy_cross_token_correlation_rms": 0.04612211253670145,
+            "mean_norm": 6.978050383159976
+          },
+          "spatial": {
+            "edge_rmse": 0.23998066782951355,
+            "seam_rmse": 0.3598383963108063,
+            "other_edge_rmse": 0.19248345494270325,
+            "coarse_image_std": 0.21402202546596527,
+            "sample_min": 9.810521044746656e-14,
+            "sample_max": 256.0,
+            "outside_open_domain": 6
+          },
+          "foreground": {
+            "components": 5.208984375,
+            "largest_foreground_fraction": 0.6412062347972826,
+            "tiny_components": 1.60546875,
+            "foreground_pixels": 88.3203125
+          }
+        },
+        "token_marginals": {
+          "delta_bpd": {
+            "mean": -0.000569363741231082,
+            "standard_error": 4.991046419287647e-05
+          },
+          "held_residual": {
+            "angle_coordinate_cross_token_correlation_rms": 0.07760466061068005,
+            "token_energy_cross_token_correlation_rms": 0.10394210795426044,
+            "mean_norm": 6.942556574505244
+          },
+          "prior_residual": {
+            "angle_coordinate_cross_token_correlation_rms": 0.042041271418152955,
+            "token_energy_cross_token_correlation_rms": 0.04612211253670145,
+            "mean_norm": 6.978050383159976
+          },
+          "spatial": {
+            "edge_rmse": 0.24047981202602386,
+            "seam_rmse": 0.3594616651535034,
+            "other_edge_rmse": 0.1934829205274582,
+            "coarse_image_std": 0.21376971900463104,
+            "sample_min": 2.4369693326070556e-14,
+            "sample_max": 256.0,
+            "outside_open_domain": 5
+          },
+          "foreground": {
+            "components": 5.232421875,
+            "largest_foreground_fraction": 0.6434512822330027,
+            "tiny_components": 1.634765625,
+            "foreground_pixels": 88.71484375
+          }
+        },
+        "joint_covariance": {
+          "delta_bpd": {
+            "mean": -0.003749920615235866,
+            "standard_error": 0.0001299418787652901
+          },
+          "held_residual": {
+            "angle_coordinate_cross_token_correlation_rms": 0.049500426318227805,
+            "token_energy_cross_token_correlation_rms": 0.09235121381780922,
+            "mean_norm": 6.9619820537797
+          },
+          "prior_residual": {
+            "angle_coordinate_cross_token_correlation_rms": 0.042041271418152955,
+            "token_energy_cross_token_correlation_rms": 0.04612211253670145,
+            "mean_norm": 6.978050383159976
+          },
+          "spatial": {
+            "edge_rmse": 0.24035347998142242,
+            "seam_rmse": 0.3595545291900635,
+            "other_edge_rmse": 0.19323164224624634,
+            "coarse_image_std": 0.21483244001865387,
+            "sample_min": 1.0533858175610936e-15,
+            "sample_max": 256.0,
+            "outside_open_domain": 7
+          },
+          "foreground": {
+            "components": 5.1875,
+            "largest_foreground_fraction": 0.64522939349187,
+            "tiny_components": 1.71875,
+            "foreground_pixels": 88.939453125
+          }
+        }
+      }
+    },
+    "cifar": {
+      "checkpoint": "cifar_gram_d18_s612_logit_pyramid_jitter_calibration/005000.pt",
+      "sha256": "7c18d154b86f73bbfaab9f7312a48433d79aa349a729902e7c4c58e4ad0162d8",
+      "source_sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883",
+      "results": {
+        "native": {
+          "delta_bpd": {
+            "mean": 0.0,
+            "standard_error": 0.0
+          },
+          "held_residual": {
+            "angle_coordinate_cross_token_correlation_rms": 0.0895454914337433,
+            "token_energy_cross_token_correlation_rms": 0.44775886291411066,
+            "mean_norm": 13.558596349501583
+          },
+          "prior_residual": {
+            "angle_coordinate_cross_token_correlation_rms": 0.04460704172376158,
+            "token_energy_cross_token_correlation_rms": 0.04405881596662045,
+            "mean_norm": 13.8462655807276
+          },
+          "spatial": {
+            "edge_rmse": 0.16265982389450073,
+            "seam_rmse": 0.33437007665634155,
+            "other_edge_rmse": 0.1315830498933792,
+            "coarse_image_std": 0.2083880603313446,
+            "sample_min": 2.6559746384052504e-155,
+            "sample_max": 256.0,
+            "outside_open_domain": 177
+          }
+        },
+        "token_marginals": {
+          "delta_bpd": {
+            "mean": -0.0014127423842614842,
+            "standard_error": 5.409871444597797e-05
+          },
+          "held_residual": {
+            "angle_coordinate_cross_token_correlation_rms": 0.08688019778142964,
+            "token_energy_cross_token_correlation_rms": 0.43727718049345554,
+            "mean_norm": 13.607992671427626
+          },
+          "prior_residual": {
+            "angle_coordinate_cross_token_correlation_rms": 0.04460704172376158,
+            "token_energy_cross_token_correlation_rms": 0.04405881596662045,
+            "mean_norm": 13.8462655807276
+          },
+          "spatial": {
+            "edge_rmse": 0.1621129959821701,
+            "seam_rmse": 0.33426180481910706,
+            "other_edge_rmse": 0.13086339831352234,
+            "coarse_image_std": 0.20784693956375122,
+            "sample_min": 2.1687027957674262e-95,
+            "sample_max": 256.0,
+            "outside_open_domain": 126
+          }
+        },
+        "joint_covariance": {
+          "delta_bpd": {
+            "mean": -0.012383087210355621,
+            "standard_error": 0.00022318521631606506
+          },
+          "held_residual": {
+            "angle_coordinate_cross_token_correlation_rms": 0.048935544329154916,
+            "token_energy_cross_token_correlation_rms": 0.4007906975707506,
+            "mean_norm": 13.981351381623416
+          },
+          "prior_residual": {
+            "angle_coordinate_cross_token_correlation_rms": 0.04460704172376158,
+            "token_energy_cross_token_correlation_rms": 0.04405881596662045,
+            "mean_norm": 13.8462655807276
+          },
+          "spatial": {
+            "edge_rmse": 0.13590067625045776,
+            "seam_rmse": 0.23760364949703217,
+            "other_edge_rmse": 0.11999588459730148,
+            "coarse_image_std": 0.22878146171569824,
+            "sample_min": 7.210806700254517e-25,
+            "sample_max": 256.0,
+            "outside_open_domain": 15
+          }
+        }
+      }
+    }
+  }
+}
