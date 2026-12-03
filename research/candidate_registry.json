@@ -696,6 +696,52 @@
       "decision": "Retain as a stronger high-dimensional density control at small sequence lengths. Unit logit scale improves the equal-time direct comparison and leaves a gap to dense coupling."
     },
     {
+      "id": "orthogonal_anchor_transport",
+      "parent": "dense_context_triangular",
+      "source": "src/candidates/orthogonal_anchor_transport.py",
+      "definition": "A complex, quaternion or octonion anchor rotates the companion into an output-recoverable local frame. Scalar maps act on one log radius and all signed companion coordinates.",
+      "inverse": "Recover the anchor direction and invariant tapers, rebuild attention and invert the active compact splines directly.",
+      "invariants": ["anchor direction", "support membership", "inactive companion tails"],
+      "proof": "proofs/derivations/orthogonal_anchor_transport.md",
+      "evidence": "experiments/results/orthogonal_anchor_checks.json",
+      "related_evidence": ["experiments/results/stage_d_anchor_capacity_fit_v1/summary.json"],
+      "decision": "Retain the five-axis quaternion pair as the stronger direct image arm. It improves both narrower controls at both budgets. The image likelihood gap to coupling persists."
+    },
+    {
+      "id": "multi_companion_anchor",
+      "parent": "orthogonal_anchor_transport",
+      "source": "src/candidates/multi_companion_anchor.py",
+      "definition": "An orthogonal four-row token basis separates one alignment direction and three companions. A full quaternion band has thirteen independent scalar coordinates.",
+      "inverse": "Recover the one common direction, shared outer envelope and each local support, then invert all coordinate tables independently.",
+      "invariants": ["anchor direction", "companion support membership", "local and group guard values"],
+      "proof": "proofs/derivations/orthogonal_anchor_transport.md",
+      "evidence": "experiments/results/orthogonal_anchor_checks.json",
+      "related_evidence": ["experiments/results/stage_d_multi_companion_fit_v1/summary.json"],
+      "decision": "Retain as a high nominal chart-capacity control. It improves its masked variant and trains materially slower than the two-row chart."
+    },
+    {
+      "id": "multirow_frame_chart",
+      "parent": "triangular_banded_pair",
+      "source": "src/candidates/multirow_chart.py",
+      "definition": "Three- and four-row QR charts move the complete Gram coordinates while preserving an orthonormal frame. An additive radius update and damped shape update control the tail.",
+      "inverse": "Recover the frame and guards. Invert one scalar radius quadratic, then independently invert the shape coordinates with that radius.",
+      "invariants": ["orthonormal row frame", "recoverable radius and shape collars", "row span within a group"],
+      "proof": "proofs/derivations/multirow_chart.md",
+      "evidence": "experiments/results/multirow_chart_checks.json",
+      "decision": "Retain as the full Gram-capacity and tail-visible frame control. Joint shape activity falls sharply on highly collinear groups."
+    },
+    {
+      "id": "large_motion_scalar",
+      "parent": "orthogonal_anchor_transport",
+      "source": "src/candidates/large_motion.py",
+      "definition": "A single signed gain on a compact five-piece bend approaches the largest permitted displacement at fixed support and uniform slope envelope.",
+      "inverse": "Reflect about the output of the central knot, locate one of three residual pieces and use a stable quadratic inverse.",
+      "invariants": ["scalar support interval", "external identity", "recoverable chart signatures"],
+      "proof": "proofs/derivations/large_motion.md",
+      "evidence": "experiments/results/large_motion_checks.json",
+      "decision": "Retain as a scalar amplitude control for exact chart transports."
+    },
+    {
       "id": "arithmetic_head_average",
       "parent": "exponential_seed",
       "source": "experiments/discovery.py",

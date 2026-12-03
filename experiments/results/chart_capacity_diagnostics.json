@@ -1,0 +1,782 @@
+{
+  "device": "cpu",
+  "scope": "official training data only, archived matched-wall-time checkpoints",
+  "dataset_archive_md5": "8d4fb7e6c68d591d4c3dfef9ec88bf0d",
+  "split_sha256": "a4196de09cc90a674455896808933e4fd859a7c9b75b0991f79f578cc91f35eb",
+  "dequantization_seed": 88101,
+  "calibration": [
+    15000,
+    15768
+  ],
+  "held": [
+    20000,
+    20768
+  ],
+  "trials": [
+    {
+      "seed": 8123,
+      "checkpoints": {
+        "dense_chart_t1": "8763acf701cad1e500bc90294847d9ca8982929720b8ff6f7ceefb5ff3ea647c",
+        "dense_coupling": "d14f3452c4076e4f8f580b2706b2144fe1a0a2b301650e76566f387f1ca420ea"
+      },
+      "diagnostic_bpd": {
+        "dense_chart_t1": 3.6995213969547733,
+        "dense_coupling": 3.600082943214691
+      },
+      "fit_layers": {
+        "dense_chart_t1": [
+          {
+            "relative_rms_movement": 0.020472593904949654,
+            "available_suffix_state_gradient_fraction": 0.023839177185969153,
+            "local_base_score_delta_bpd": -0.0027832354559442843,
+            "local_logdet_delta_bpd": 0.018801042995987362,
+            "local_single_step_gaussian_score_delta_bpd": 0.016017807540043078,
+            "live_guard_fraction": 0.9488389756944444,
+            "active_ambient_fraction": 0.04820365646258504,
+            "active_per_coord": [
+              0.5428059895833334,
+              0.5483940972222222,
+              0.4834526909722222
+            ],
+            "correlation_suffix_energy_fraction": 0.005833790214062475
+          },
+          {
+            "relative_rms_movement": 0.016272804559547164,
+            "available_suffix_state_gradient_fraction": 0.15029253019988373,
+            "local_base_score_delta_bpd": -0.00325686618885713,
+            "local_logdet_delta_bpd": 0.018916262085587273,
+            "local_single_step_gaussian_score_delta_bpd": 0.015659395896730145,
+            "live_guard_fraction": 0.8154296875,
+            "active_ambient_fraction": 0.13832310267857142,
+            "active_per_coord": [
+              0.4194742838541667,
+              0.4252387152777778,
+              0.2849256727430556
+            ],
+            "correlation_suffix_energy_fraction": 0.02847533146076108
+          },
+          {
+            "relative_rms_movement": 0.04665459083096829,
+            "available_suffix_state_gradient_fraction": 0.2508004419784618,
+            "local_base_score_delta_bpd": -0.011842794072975848,
+            "local_logdet_delta_bpd": 0.05490669207535784,
+            "local_single_step_gaussian_score_delta_bpd": 0.04306389800238199,
+            "live_guard_fraction": 0.987060546875,
+            "active_ambient_fraction": 0.13022660235969388,
+            "active_per_coord": [
+              0.7457953559027778,
+              0.7439236111111112,
+              0.6373155381944444
+            ],
+            "correlation_suffix_energy_fraction": 0.041477293173737176
+          },
+          {
+            "relative_rms_movement": 0.09693083945725312,
+            "available_suffix_state_gradient_fraction": 0.6968876263880126,
+            "local_base_score_delta_bpd": -0.04479073836129526,
+            "local_logdet_delta_bpd": 0.0789825193856673,
+            "local_single_step_gaussian_score_delta_bpd": 0.03419178102437204,
+            "live_guard_fraction": 1.0,
+            "active_ambient_fraction": 0.08158116762329932,
+            "active_per_coord": [
+              0.8402235243055556,
+              0.8438042534722222,
+              0.98095703125
+            ],
+            "correlation_suffix_energy_fraction": 3.226222554706398e-16
+          }
+        ],
+        "dense_coupling": [
+          {
+            "relative_rms_movement": 0.2560934107999013,
+            "available_suffix_state_gradient_fraction": 0.4667139269336648,
+            "local_base_score_delta_bpd": -0.08471107546385652,
+            "local_logdet_delta_bpd": 0.11383159382517437,
+            "local_single_step_gaussian_score_delta_bpd": 0.02912051836131785
+          },
+          {
+            "relative_rms_movement": 0.3419194507853767,
+            "available_suffix_state_gradient_fraction": 0.33829698053662677,
+            "local_base_score_delta_bpd": 0.23779146591026065,
+            "local_logdet_delta_bpd": -0.04094411384718488,
+            "local_single_step_gaussian_score_delta_bpd": 0.19684735206307577
+          },
+          {
+            "relative_rms_movement": 0.50601230913141,
+            "available_suffix_state_gradient_fraction": 0.4769857078683784,
+            "local_base_score_delta_bpd": 0.2694416273602443,
+            "local_logdet_delta_bpd": -0.015341475309096906,
+            "local_single_step_gaussian_score_delta_bpd": 0.2541001520511474
+          },
+          {
+            "relative_rms_movement": 0.3558383339312343,
+            "available_suffix_state_gradient_fraction": 0.5051919269739358,
+            "local_base_score_delta_bpd": -0.03369203863428991,
+            "local_logdet_delta_bpd": 0.1560414783386344,
+            "local_single_step_gaussian_score_delta_bpd": 0.1223494397043445
+          }
+        ]
+      },
+      "frozen_dense_step_geometry_oracle": {
+        "dense_layer_on_dense_premixer_path": [
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.8370309466986732,
+            "fixed_triangular_frame": 0.8679770195835259,
+            "fixed_frame_and_activity_intervals": 0.9651989635532199,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9775271647838888
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.21988272475668377,
+            "fixed_triangular_frame": 0.2864222063916121,
+            "fixed_frame_and_activity_intervals": 0.8458475646805365,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9640999658798133
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.26263627764368547,
+            "fixed_triangular_frame": 0.3088608611582413,
+            "fixed_frame_and_activity_intervals": 0.6731727247808648,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9394751995252739
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.7658400196104943,
+            "fixed_triangular_frame": 0.7940141434885988,
+            "fixed_frame_and_activity_intervals": 0.8952025693347209,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9364727976960017
+          }
+        ],
+        "same_dense_layer_on_triangular_premixer_path": [
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.8576409328337669,
+            "fixed_triangular_frame": 0.8873228982967208,
+            "fixed_frame_and_activity_intervals": 0.956319015586261,
+            "fixed_frame_intervals_and_free_spline_cap": 0.971521420966227
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.23292802084014996,
+            "fixed_triangular_frame": 0.3057742358941801,
+            "fixed_frame_and_activity_intervals": 0.7589864943469187,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9659213881814633
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.5798231567797607,
+            "fixed_triangular_frame": 0.6351815941422393,
+            "fixed_frame_and_activity_intervals": 0.7807985899724565,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9433970245436911
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.7442468269942791,
+            "fixed_triangular_frame": 0.7707516399058395,
+            "fixed_frame_and_activity_intervals": 0.8418626373677088,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9218844669204657
+          }
+        ]
+      },
+      "final_mixer_invariant_witness": {
+        "dense_chart_t1": {
+          "fitted_before_mixer": {
+            "row1_sign": {
+              "bpd": 0.006306668459335611,
+              "conditional_image_sampling_se_bpd": 0.0003046488658603389
+            },
+            "tails_log_norms": {
+              "bpd": 0.0012089882520011648,
+              "conditional_image_sampling_se_bpd": 0.00011760281276548526
+            },
+            "tails_fisher_correlation": {
+              "bpd": 0.004146475075610679,
+              "conditional_image_sampling_se_bpd": 0.00036768229410846955
+            },
+            "joint_test": {
+              "bpd": 0.011662131786947456,
+              "conditional_image_sampling_se_bpd": 0.0005400812678471866
+            }
+          },
+          "fitted_after_mixer": {
+            "row1_sign": {
+              "bpd": 0.006306668459335611,
+              "conditional_image_sampling_se_bpd": 0.0003046488658603389
+            },
+            "tails_log_norms": {
+              "bpd": 0.0012089882520011648,
+              "conditional_image_sampling_se_bpd": 0.00011760281276548526
+            },
+            "tails_fisher_correlation": {
+              "bpd": 0.004146475075610679,
+              "conditional_image_sampling_se_bpd": 0.00036768229410846955
+            },
+            "joint_test": {
+              "bpd": 0.011662131786947456,
+              "conditional_image_sampling_se_bpd": 0.0005400812678471866
+            }
+          },
+          "mismatches_pre_post": {
+            "row1_sign": 0,
+            "tails_log_norms": 0,
+            "tails_fisher_correlation": 0
+          }
+        },
+        "dense_coupling": {
+          "fitted_before_mixer": {
+            "row1_sign": {
+              "bpd": 0.010548932718224189,
+              "conditional_image_sampling_se_bpd": 0.00035992346607915943
+            },
+            "tails_log_norms": {
+              "bpd": 0.003026997560819904,
+              "conditional_image_sampling_se_bpd": 0.000220550560811824
+            },
+            "tails_fisher_correlation": {
+              "bpd": 0.005936510165880115,
+              "conditional_image_sampling_se_bpd": 0.0004400974153680384
+            },
+            "joint_test": {
+              "bpd": 0.01951244044492421,
+              "conditional_image_sampling_se_bpd": 0.0006240656538766688
+            }
+          },
+          "fitted_after_mixer": {
+            "row1_sign": {
+              "bpd": 0.005144010403651447,
+              "conditional_image_sampling_se_bpd": 0.00029221412750563317
+            },
+            "tails_log_norms": {
+              "bpd": 0.0015583214710219622,
+              "conditional_image_sampling_se_bpd": 0.000143556434529076
+            },
+            "tails_fisher_correlation": {
+              "bpd": 0.0036318755000126737,
+              "conditional_image_sampling_se_bpd": 0.0003143851432817336
+            },
+            "joint_test": {
+              "bpd": 0.010334207374686082,
+              "conditional_image_sampling_se_bpd": 0.0004813381623677325
+            }
+          },
+          "mismatches_pre_post": {
+            "row1_sign": 17542,
+            "tails_log_norms": 3941,
+            "tails_fisher_correlation": 234
+          }
+        }
+      }
+    },
+    {
+      "seed": 8147,
+      "checkpoints": {
+        "dense_chart_t1": "1980ce06746e22ffceb1b58a13aea05dec8adfda158049c9bcf057c3cbe7d969",
+        "dense_coupling": "cb268efc065e5a475c11928c0b630d58495bd9a06091725999acd0503fb6f983"
+      },
+      "diagnostic_bpd": {
+        "dense_chart_t1": 3.7111429792205386,
+        "dense_coupling": 3.6092057646846336
+      },
+      "fit_layers": {
+        "dense_chart_t1": [
+          {
+            "relative_rms_movement": 0.02178577550341777,
+            "available_suffix_state_gradient_fraction": 0.020106498988540798,
+            "local_base_score_delta_bpd": -0.003020177807677516,
+            "local_logdet_delta_bpd": 0.019856877467599936,
+            "local_single_step_gaussian_score_delta_bpd": 0.01683669965992242,
+            "live_guard_fraction": 0.9490017361111112,
+            "active_ambient_fraction": 0.04587684683248299,
+            "active_per_coord": [
+              0.5072699652777778,
+              0.5125868055555556,
+              0.4787868923611111
+            ],
+            "correlation_suffix_energy_fraction": 0.005575245865601418
+          },
+          {
+            "relative_rms_movement": 0.017307517023641566,
+            "available_suffix_state_gradient_fraction": 0.14350909853723318,
+            "local_base_score_delta_bpd": -0.003862059774220631,
+            "local_logdet_delta_bpd": 0.019411221281314152,
+            "local_single_step_gaussian_score_delta_bpd": 0.01554916150709352,
+            "live_guard_fraction": 0.8577067057291666,
+            "active_ambient_fraction": 0.14321754092261904,
+            "active_per_coord": [
+              0.4286295572916667,
+              0.4321967230902778,
+              0.3087836371527778
+            ],
+            "correlation_suffix_energy_fraction": 0.02851469036190974
+          },
+          {
+            "relative_rms_movement": 0.04921003981780385,
+            "available_suffix_state_gradient_fraction": 0.20736016765502158,
+            "local_base_score_delta_bpd": -0.02282983421015227,
+            "local_logdet_delta_bpd": 0.0718874067129723,
+            "local_single_step_gaussian_score_delta_bpd": 0.049057572502820015,
+            "live_guard_fraction": 0.9918348524305556,
+            "active_ambient_fraction": 0.1172406462585034,
+            "active_per_coord": [
+              0.6240505642361112,
+              0.6255425347222222,
+              0.6653374565972222
+            ],
+            "correlation_suffix_energy_fraction": 0.03562477857191519
+          },
+          {
+            "relative_rms_movement": 0.09568294848517392,
+            "available_suffix_state_gradient_fraction": 0.6948762568551103,
+            "local_base_score_delta_bpd": -0.04395339987731947,
+            "local_logdet_delta_bpd": 0.0764542533281584,
+            "local_single_step_gaussian_score_delta_bpd": 0.03250085345083893,
+            "live_guard_fraction": 1.0,
+            "active_ambient_fraction": 0.08128221991921769,
+            "active_per_coord": [
+              0.8382703993055556,
+              0.8384874131944444,
+              0.9784613715277778
+            ],
+            "correlation_suffix_energy_fraction": 3.1313993715803216e-16
+          }
+        ],
+        "dense_coupling": [
+          {
+            "relative_rms_movement": 0.22808815731054294,
+            "available_suffix_state_gradient_fraction": 0.4913511002082427,
+            "local_base_score_delta_bpd": -0.07582390181424603,
+            "local_logdet_delta_bpd": 0.14068246123788075,
+            "local_single_step_gaussian_score_delta_bpd": 0.06485855942363472
+          },
+          {
+            "relative_rms_movement": 0.30684006713254885,
+            "available_suffix_state_gradient_fraction": 0.37774518526977907,
+            "local_base_score_delta_bpd": 0.22016764671869485,
+            "local_logdet_delta_bpd": -0.057202207108749056,
+            "local_single_step_gaussian_score_delta_bpd": 0.16296543960994578
+          },
+          {
+            "relative_rms_movement": 0.45563495935664367,
+            "available_suffix_state_gradient_fraction": 0.4952146476790053,
+            "local_base_score_delta_bpd": 0.1978800441192316,
+            "local_logdet_delta_bpd": -0.018271551336521617,
+            "local_single_step_gaussian_score_delta_bpd": 0.17960849278271
+          },
+          {
+            "relative_rms_movement": 0.31543138562755363,
+            "available_suffix_state_gradient_fraction": 0.4977630813256994,
+            "local_base_score_delta_bpd": -0.04963492104039773,
+            "local_logdet_delta_bpd": 0.15794511920253468,
+            "local_single_step_gaussian_score_delta_bpd": 0.10831019816213694
+          }
+        ]
+      },
+      "frozen_dense_step_geometry_oracle": {
+        "dense_layer_on_dense_premixer_path": [
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.6791828685600352,
+            "fixed_triangular_frame": 0.7180990187317642,
+            "fixed_frame_and_activity_intervals": 0.953268454086492,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9738226823345825
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.13047334122980228,
+            "fixed_triangular_frame": 0.16998389789234464,
+            "fixed_frame_and_activity_intervals": 0.8099141906203806,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9701988546650975
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.2481272152354584,
+            "fixed_triangular_frame": 0.29346247850042567,
+            "fixed_frame_and_activity_intervals": 0.5723308247522256,
+            "fixed_frame_intervals_and_free_spline_cap": 0.8864899280757075
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.761403626867583,
+            "fixed_triangular_frame": 0.7877027776836226,
+            "fixed_frame_and_activity_intervals": 0.8808669686142093,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9237160141765092
+          }
+        ],
+        "same_dense_layer_on_triangular_premixer_path": [
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.6643885497762303,
+            "fixed_triangular_frame": 0.696528082178717,
+            "fixed_frame_and_activity_intervals": 0.935394549839183,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9723223158492559
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.18702043786395436,
+            "fixed_triangular_frame": 0.23548224951367797,
+            "fixed_frame_and_activity_intervals": 0.8474052331329442,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9695276672261377
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.39775894674507645,
+            "fixed_triangular_frame": 0.4691474942688831,
+            "fixed_frame_and_activity_intervals": 0.7239032041316742,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9479715618768098
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.7192260507659732,
+            "fixed_triangular_frame": 0.7449116248037428,
+            "fixed_frame_and_activity_intervals": 0.8222053662144234,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9134768123405088
+          }
+        ]
+      },
+      "final_mixer_invariant_witness": {
+        "dense_chart_t1": {
+          "fitted_before_mixer": {
+            "row1_sign": {
+              "bpd": 0.006166100988408158,
+              "conditional_image_sampling_se_bpd": 0.00028920421616241803
+            },
+            "tails_log_norms": {
+              "bpd": 0.0012414308074337084,
+              "conditional_image_sampling_se_bpd": 0.0001163860781731579
+            },
+            "tails_fisher_correlation": {
+              "bpd": 0.004739537409465481,
+              "conditional_image_sampling_se_bpd": 0.00040597254680535316
+            },
+            "joint_test": {
+              "bpd": 0.012147069205307347,
+              "conditional_image_sampling_se_bpd": 0.0005725314135635465
+            }
+          },
+          "fitted_after_mixer": {
+            "row1_sign": {
+              "bpd": 0.006166100988408158,
+              "conditional_image_sampling_se_bpd": 0.00028920421616241803
+            },
+            "tails_log_norms": {
+              "bpd": 0.0012414308074337084,
+              "conditional_image_sampling_se_bpd": 0.0001163860781731579
+            },
+            "tails_fisher_correlation": {
+              "bpd": 0.004739537409465481,
+              "conditional_image_sampling_se_bpd": 0.00040597254680535316
+            },
+            "joint_test": {
+              "bpd": 0.012147069205307347,
+              "conditional_image_sampling_se_bpd": 0.0005725314135635465
+            }
+          },
+          "mismatches_pre_post": {
+            "row1_sign": 0,
+            "tails_log_norms": 0,
+            "tails_fisher_correlation": 0
+          }
+        },
+        "dense_coupling": {
+          "fitted_before_mixer": {
+            "row1_sign": {
+              "bpd": 0.010254981855583748,
+              "conditional_image_sampling_se_bpd": 0.0004722713733260111
+            },
+            "tails_log_norms": {
+              "bpd": 0.002298760851135133,
+              "conditional_image_sampling_se_bpd": 0.00016812670688197174
+            },
+            "tails_fisher_correlation": {
+              "bpd": 0.007186286421591623,
+              "conditional_image_sampling_se_bpd": 0.0005358852367605253
+            },
+            "joint_test": {
+              "bpd": 0.019740029128310504,
+              "conditional_image_sampling_se_bpd": 0.000830790856167039
+            }
+          },
+          "fitted_after_mixer": {
+            "row1_sign": {
+              "bpd": 0.007184997177692446,
+              "conditional_image_sampling_se_bpd": 0.00036627606254104343
+            },
+            "tails_log_norms": {
+              "bpd": 0.0012747067487344041,
+              "conditional_image_sampling_se_bpd": 0.00012056740118015924
+            },
+            "tails_fisher_correlation": {
+              "bpd": 0.005283578298751114,
+              "conditional_image_sampling_se_bpd": 0.00042607463312707255
+            },
+            "joint_test": {
+              "bpd": 0.013743282225177966,
+              "conditional_image_sampling_se_bpd": 0.0006758168184638869
+            }
+          },
+          "mismatches_pre_post": {
+            "row1_sign": 14741,
+            "tails_log_norms": 3340,
+            "tails_fisher_correlation": 178
+          }
+        }
+      }
+    },
+    {
+      "seed": 8161,
+      "checkpoints": {
+        "dense_chart_t1": "9ee8d92583a75a02a07bd5dd006e43902e577297e7b100ad5b217bda051f6f7d",
+        "dense_coupling": "0fea5d8a45a7dfd4c73c80a439e2dd6e18f93747aeb4afa766291be5da7e29b9"
+      },
+      "diagnostic_bpd": {
+        "dense_chart_t1": 3.7020806704166525,
+        "dense_coupling": 3.563119614973664
+      },
+      "fit_layers": {
+        "dense_chart_t1": [
+          {
+            "relative_rms_movement": 0.018119353340596348,
+            "available_suffix_state_gradient_fraction": 0.01996957136805445,
+            "local_base_score_delta_bpd": -0.004418091292557806,
+            "local_logdet_delta_bpd": 0.019079813930464037,
+            "local_single_step_gaussian_score_delta_bpd": 0.01466172263790623,
+            "live_guard_fraction": 0.9435763888888888,
+            "active_ambient_fraction": 0.03983145992772109,
+            "active_per_coord": [
+              0.40869140625,
+              0.4114583333333333,
+              0.4810112847222222
+            ],
+            "correlation_suffix_energy_fraction": 0.005938799481867811
+          },
+          {
+            "relative_rms_movement": 0.015906043843999167,
+            "available_suffix_state_gradient_fraction": 0.1234760194959692,
+            "local_base_score_delta_bpd": -0.0042727956034991936,
+            "local_logdet_delta_bpd": 0.01916466689453973,
+            "local_single_step_gaussian_score_delta_bpd": 0.014891871291040536,
+            "live_guard_fraction": 0.8044569227430556,
+            "active_ambient_fraction": 0.12470105229591837,
+            "active_per_coord": [
+              0.3620334201388889,
+              0.3646104600694444,
+              0.291748046875
+            ],
+            "correlation_suffix_energy_fraction": 0.02578558862324828
+          },
+          {
+            "relative_rms_movement": 0.04151903595105573,
+            "available_suffix_state_gradient_fraction": 0.21738004486678406,
+            "local_base_score_delta_bpd": -0.01090681169298643,
+            "local_logdet_delta_bpd": 0.0496581375283142,
+            "local_single_step_gaussian_score_delta_bpd": 0.038751325835327775,
+            "live_guard_fraction": 0.9849175347222222,
+            "active_ambient_fraction": 0.12052907100340136,
+            "active_per_coord": [
+              0.6851671006944444,
+              0.6776529947916666,
+              0.6058213975694444
+            ],
+            "correlation_suffix_energy_fraction": 0.03889124576368769
+          },
+          {
+            "relative_rms_movement": 0.0943361123861801,
+            "available_suffix_state_gradient_fraction": 0.6897242326397249,
+            "local_base_score_delta_bpd": -0.044779324329038,
+            "local_logdet_delta_bpd": 0.07851058202742467,
+            "local_single_step_gaussian_score_delta_bpd": 0.03373125769838667,
+            "live_guard_fraction": 0.9999457465277778,
+            "active_ambient_fraction": 0.08127889827806123,
+            "active_per_coord": [
+              0.837890625,
+              0.8378363715277778,
+              0.9793836805555556
+            ],
+            "correlation_suffix_energy_fraction": 3.293904657686501e-16
+          }
+        ],
+        "dense_coupling": [
+          {
+            "relative_rms_movement": 0.13441826936100154,
+            "available_suffix_state_gradient_fraction": 0.5374868241571816,
+            "local_base_score_delta_bpd": 0.0032832056298084116,
+            "local_logdet_delta_bpd": 0.06515996837887184,
+            "local_single_step_gaussian_score_delta_bpd": 0.06844317400868025
+          },
+          {
+            "relative_rms_movement": 0.3830569876563387,
+            "available_suffix_state_gradient_fraction": 0.48710920602642505,
+            "local_base_score_delta_bpd": 0.25165883887173096,
+            "local_logdet_delta_bpd": 0.03136924767894935,
+            "local_single_step_gaussian_score_delta_bpd": 0.28302808655068035
+          },
+          {
+            "relative_rms_movement": 0.4847669926256072,
+            "available_suffix_state_gradient_fraction": 0.5253553241225675,
+            "local_base_score_delta_bpd": 0.29199008084306616,
+            "local_logdet_delta_bpd": -0.061714594598574465,
+            "local_single_step_gaussian_score_delta_bpd": 0.2302754862444917
+          },
+          {
+            "relative_rms_movement": 0.3930650871481111,
+            "available_suffix_state_gradient_fraction": 0.5027735316723877,
+            "local_base_score_delta_bpd": 0.03782100133356674,
+            "local_logdet_delta_bpd": 0.11112032418774738,
+            "local_single_step_gaussian_score_delta_bpd": 0.14894132552131412
+          }
+        ]
+      },
+      "frozen_dense_step_geometry_oracle": {
+        "dense_layer_on_dense_premixer_path": [
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.7399457805467505,
+            "fixed_triangular_frame": 0.7741027103561979,
+            "fixed_frame_and_activity_intervals": 0.9560967930479946,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9712630585250593
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.11909022867001043,
+            "fixed_triangular_frame": 0.16394213338276042,
+            "fixed_frame_and_activity_intervals": 0.7148061193203015,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9654147460324491
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.21195043788506837,
+            "fixed_triangular_frame": 0.24581637039296975,
+            "fixed_frame_and_activity_intervals": 0.6597928489633479,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9510634351464887
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.7475418750017154,
+            "fixed_triangular_frame": 0.7792871077260756,
+            "fixed_frame_and_activity_intervals": 0.9023689331658821,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9444799177265761
+          }
+        ],
+        "same_dense_layer_on_triangular_premixer_path": [
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.7394737647362083,
+            "fixed_triangular_frame": 0.7754508644041702,
+            "fixed_frame_and_activity_intervals": 0.9452498892458693,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9656498471302546
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.13906197892947794,
+            "fixed_triangular_frame": 0.18448153644301443,
+            "fixed_frame_and_activity_intervals": 0.8753007969478883,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9753911802157773
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.6646810029935187,
+            "fixed_triangular_frame": 0.7341062792922824,
+            "fixed_frame_and_activity_intervals": 0.8297485632725619,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9310610991334805
+          },
+          {
+            "target_displacement_energy": 1.0,
+            "outside_pair_span": 0.8263799984012166,
+            "fixed_triangular_frame": 0.8551969201396048,
+            "fixed_frame_and_activity_intervals": 0.8971262548102608,
+            "fixed_frame_intervals_and_free_spline_cap": 0.9432362173121652
+          }
+        ]
+      },
+      "final_mixer_invariant_witness": {
+        "dense_chart_t1": {
+          "fitted_before_mixer": {
+            "row1_sign": {
+              "bpd": 0.007109805394007161,
+              "conditional_image_sampling_se_bpd": 0.0003385450898111172
+            },
+            "tails_log_norms": {
+              "bpd": 0.0013542974191724016,
+              "conditional_image_sampling_se_bpd": 0.0001253296982610686
+            },
+            "tails_fisher_correlation": {
+              "bpd": 0.004533173766075766,
+              "conditional_image_sampling_se_bpd": 0.0004071023246848956
+            },
+            "joint_test": {
+              "bpd": 0.012997276579255328,
+              "conditional_image_sampling_se_bpd": 0.0006056663634736734
+            }
+          },
+          "fitted_after_mixer": {
+            "row1_sign": {
+              "bpd": 0.007109805394007161,
+              "conditional_image_sampling_se_bpd": 0.0003385450898111172
+            },
+            "tails_log_norms": {
+              "bpd": 0.0013542974191724016,
+              "conditional_image_sampling_se_bpd": 0.0001253296982610686
+            },
+            "tails_fisher_correlation": {
+              "bpd": 0.004533173766075766,
+              "conditional_image_sampling_se_bpd": 0.0004071023246848956
+            },
+            "joint_test": {
+              "bpd": 0.012997276579255328,
+              "conditional_image_sampling_se_bpd": 0.0006056663634736734
+            }
+          },
+          "mismatches_pre_post": {
+            "row1_sign": 0,
+            "tails_log_norms": 0,
+            "tails_fisher_correlation": 0
+          }
+        },
+        "dense_coupling": {
+          "fitted_before_mixer": {
+            "row1_sign": {
+              "bpd": 0.01747723110392628,
+              "conditional_image_sampling_se_bpd": 0.00047363228063359447
+            },
+            "tails_log_norms": {
+              "bpd": 0.0040844994357340705,
+              "conditional_image_sampling_se_bpd": 0.0003094601989617626
+            },
+            "tails_fisher_correlation": {
+              "bpd": 0.006512877597133883,
+              "conditional_image_sampling_se_bpd": 0.0005084277325323332
+            },
+            "joint_test": {
+              "bpd": 0.028074608136794233,
+              "conditional_image_sampling_se_bpd": 0.0007550064231662156
+            }
+          },
+          "fitted_after_mixer": {
+            "row1_sign": {
+              "bpd": 0.007603219649984846,
+              "conditional_image_sampling_se_bpd": 0.00037561244782732226
+            },
+            "tails_log_norms": {
+              "bpd": 0.0012899427048559933,
+              "conditional_image_sampling_se_bpd": 0.0001361450415893329
+            },
+            "tails_fisher_correlation": {
+              "bpd": 0.0036974310993704,
+              "conditional_image_sampling_se_bpd": 0.0003257467261201976
+            },
+            "joint_test": {
+              "bpd": 0.01259059345421124,
+              "conditional_image_sampling_se_bpd": 0.0005777091052228593
+            }
+          },
+          "mismatches_pre_post": {
+            "row1_sign": 20560,
+            "tails_log_norms": 4442,
+            "tails_fisher_correlation": 236
+          }
+        }
+      }
+    }
+  ]
+}

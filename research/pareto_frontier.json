@@ -358,6 +358,18 @@
       "candidate": "dense_context_triangular",
       "evidence": "experiments/results/stage_d_rotating_carrier_fit_v1/summary.json",
       "limit": "The unit-scale dense chart improves all three fresh matched-time comparisons and loses at equal updates. It has quadratic token arithmetic and trails dense coupling."
+    },
+    {
+      "objective": "Higher active chart capacity with the same attention mechanism",
+      "candidate": "orthogonal_anchor_transport",
+      "evidence": "experiments/results/stage_d_anchor_capacity_fit_v1/summary.json",
+      "limit": "The full pair improves both narrower controls. The inverse remains explicit and empirical round trips are stable at four blocks. Dense coupling retains a substantial likelihood and throughput lead."
+    },
+    {
+      "objective": "Move all Gram coordinates in three- and four-row groups with controlled tail derivatives",
+      "candidate": "multirow_frame_chart",
+      "evidence": "experiments/results/multirow_chart_checks.json",
+      "limit": "The compact shape guard lowers activation under collinearity. Dense image likelihood has not been tested for this multirow QR variant."
     }
   ]
 }

@@ -1,0 +1,64 @@
+{
+  "device": "cpu",
+  "seed": 88369,
+  "parameters": [
+    0.55,
+    1.5,
+    0.7
+  ],
+  "sample_count": 32768,
+  "gram_preserving_angular_teacher": {
+    "predicted_alignment": 0.6794230593319399,
+    "alignment_quadrature_disagreement": 3.624878175401136e-13,
+    "exact_invariant_descent_formula_nats": 0.06584360598223243,
+    "observed_alignment": 0.678466796875,
+    "observed_receiver_sign_positive": 0.50262451171875,
+    "ambient_gram_error_max": 7.105427357601002e-15,
+    "state_round_trip_max": 2.220446049250313e-15,
+    "logdet_closure_max": 8.881784197001252e-16
+  },
+  "ambient_ad": [
+    {
+      "zero_plane": false,
+      "forward_logdet_error": 2.7755575615628914e-17,
+      "inverse_logdet_error": 2.3592239273284576e-16,
+      "inverse_jacobian_product_error": 2.220446049250313e-16
+    },
+    {
+      "zero_plane": true,
+      "forward_logdet_error": 0.0,
+      "inverse_logdet_error": 0.0,
+      "inverse_jacobian_product_error": 0.0
+    }
+  ],
+  "reachability_oracle_self_target": [
+    {
+      "target_displacement_energy": 0.663935802770254,
+      "outside_pair_span": 5.266898028821743e-13,
+      "fixed_triangular_frame": 5.266898028821743e-13,
+      "fixed_frame_and_activity_intervals": 5.666578317686799e-13,
+      "fixed_frame_intervals_and_free_spline_cap": 5.666578317686799e-13
+    },
+    {
+      "target_displacement_energy": 9.232637595636016,
+      "outside_pair_span": 2.845210178570312e-12,
+      "fixed_triangular_frame": 2.845210178570312e-12,
+      "fixed_frame_and_activity_intervals": 3.142153204294118e-12,
+      "fixed_frame_intervals_and_free_spline_cap": 3.142153204294118e-12
+    },
+    {
+      "target_displacement_energy": 4.8775153360666685,
+      "outside_pair_span": 1.2714274078007293e-12,
+      "fixed_triangular_frame": 1.2714274078007293e-12,
+      "fixed_frame_and_activity_intervals": 1.3908874052503961e-12,
+      "fixed_frame_intervals_and_free_spline_cap": 1.3908874052503961e-12
+    },
+    {
+      "target_displacement_energy": 15.038994611797325,
+      "outside_pair_span": 1.2363443602225743e-12,
+      "fixed_triangular_frame": 1.2363443602225743e-12,
+      "fixed_frame_and_activity_intervals": 1.4352963262354024e-12,
+      "fixed_frame_intervals_and_free_spline_cap": 1.4352963262354024e-12
+    }
+  ]
+}

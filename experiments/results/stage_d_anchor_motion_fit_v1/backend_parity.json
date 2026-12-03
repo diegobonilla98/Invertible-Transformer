@@ -1,0 +1,71 @@
+{
+  "selected_pair_backend": "fused",
+  "checks": [
+    {
+      "arm": "single_gain_quadratic",
+      "inverse": false,
+      "state": 1.2091399371505181e-07,
+      "logdet": 7.346582044925334e-06,
+      "input_vjp": 1.686650420439205e-09,
+      "parameter_vjp": 6.052958202943534e-08
+    },
+    {
+      "arm": "single_gain_quadratic",
+      "inverse": true,
+      "state": 1.0856163755242577e-07,
+      "logdet": 2.28572839192379e-07,
+      "input_vjp": 2.318225386930815e-09,
+      "parameter_vjp": 8.219717318167626e-08
+    },
+    {
+      "arm": "single_gain_wide",
+      "inverse": false,
+      "state": 0.0,
+      "logdet": 0.0,
+      "input_vjp": 0.0,
+      "parameter_vjp": 0.0
+    },
+    {
+      "arm": "single_gain_wide",
+      "inverse": true,
+      "state": 0.0,
+      "logdet": 0.0,
+      "input_vjp": 0.0,
+      "parameter_vjp": 0.0
+    }
+  ],
+  "cpu_ambient": {
+    "quadratic": {
+      "inverse_forward_relative": 7.507697713646561e-17,
+      "forward_inverse_independent_relative": 3.3816088618710183e-17,
+      "forward_logdet_error": 4.440892098500626e-16,
+      "inverse_logdet_error": 1.5543122344752192e-15,
+      "logdet_closure": 2.220446049250313e-16,
+      "inverse_jacobian_product_error": 2.662431089842558e-16,
+      "forward_vjp": {
+        "input_relative_discrepancy": 5.846003232164197e-11,
+        "parameter_relative_discrepancy": 1.5620369669739848e-10
+      },
+      "inverse_vjp": {
+        "input_relative_discrepancy": 6.041210115424008e-12,
+        "parameter_relative_discrepancy": 4.9876195267628646e-11
+      }
+    },
+    "wide": {
+      "inverse_forward_relative": 5.635211334431324e-17,
+      "forward_inverse_independent_relative": 8.626381511944463e-17,
+      "forward_logdet_error": 8.881784197001252e-16,
+      "inverse_logdet_error": 2.220446049250313e-16,
+      "logdet_closure": 2.220446049250313e-15,
+      "inverse_jacobian_product_error": 8.683696204655777e-16,
+      "forward_vjp": {
+        "input_relative_discrepancy": 1.95914408018835e-10,
+        "parameter_relative_discrepancy": 5.708528825342593e-11
+      },
+      "inverse_vjp": {
+        "input_relative_discrepancy": 1.1726950713409944e-11,
+        "parameter_relative_discrepancy": 2.907264611576421e-11
+      }
+    }
+  }
+}

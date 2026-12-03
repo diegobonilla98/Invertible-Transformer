@@ -1,0 +1,37 @@
+{
+  "selected_pair_backend": "fused",
+  "checks": [
+    {
+      "arm": "group_ten_masked",
+      "inverse": false,
+      "state": 1.1618946877245361e-07,
+      "logdet": 2.340965896574722e-06,
+      "input_vjp": 1.6251302236872166e-09,
+      "parameter_vjp": 5.384862881197809e-08
+    },
+    {
+      "arm": "group_ten_masked",
+      "inverse": true,
+      "state": 1.1371661784717498e-07,
+      "logdet": 3.757010904573322e-06,
+      "input_vjp": 3.9471029728786455e-09,
+      "parameter_vjp": 6.434875308203716e-08
+    },
+    {
+      "arm": "group_full",
+      "inverse": false,
+      "state": 1.0478535871905348e-07,
+      "logdet": 8.613017139904108e-07,
+      "input_vjp": 1.3924436673523706e-09,
+      "parameter_vjp": 6.805923483779088e-08
+    },
+    {
+      "arm": "group_full",
+      "inverse": true,
+      "state": 1.1132434919117517e-07,
+      "logdet": 8.578146485576276e-07,
+      "input_vjp": 2.090823022453924e-09,
+      "parameter_vjp": 5.256104202896555e-08
+    }
+  ]
+}
