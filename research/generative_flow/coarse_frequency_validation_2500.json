@@ -1,0 +1,33 @@
+{
+  "validation_count": 1024,
+  "stages": {
+    "2500": {
+      "scores": {
+        "gram_d12": {
+          "mean": 4.945180927261437,
+          "standard_error": 0.0200891683288799
+        },
+        "reblocked_gram": {
+          "mean": 4.9568514775929104,
+          "standard_error": 0.02001360511179157
+        }
+      },
+      "mismatched_routing_bpd": {
+        "gram_d12": {
+          "mean": 0.17122041434049606,
+          "standard_error": 0.01560664676979579
+        },
+        "reblocked_gram": {
+          "mean": 0.16348673775792122,
+          "standard_error": 0.01531316122756103
+        }
+      },
+      "paired_minus_gram": {
+        "reblocked_gram": {
+          "mean": 0.011670550331473349,
+          "standard_error": 0.0008491388518216852
+        }
+      }
+    }
+  }
+}
