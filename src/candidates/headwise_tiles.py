@@ -23,20 +23,26 @@ class HeadwiseTiles(nn.Module):
         self.strength = nn.Parameter(torch.full((heads,),0.2))
         self.base = nn.Parameter(torch.zeros(value_width))
 
-    def plans(self,address):
+    def attention_tiles(self,address):
         batch,length,_ = address.shape
         context = torch.zeros_like(address) if self.static else address
         q,k = self.query_key(context).reshape(batch,length,2,self.heads,4).unbind(2)
         schedule = tile_schedule(length,self.radix,address.device)
-        amplitude = 1 if self.spectral_budget is None else math.expm1(self.spectral_budget/(4*max(1,len(schedule))))/self.radix
-        strength = amplitude*self.strength.sigmoid()[None,None,:,None,None]
-        plans = []
         for indices,valid,restore in schedule:
             query,key = q[:,indices].transpose(2,3).tanh(),k[:,indices].transpose(2,3).tanh()
             score = 2 * (query@key.mT)
             weight = score.masked_fill(~valid[None,:,None,None,:],-torch.inf).softmax(-1)
+            yield indices,valid,restore,weight*valid[None,:,None,:,None]
+
+    def plans(self,address):
+        length = address.size(1)
+        schedule = tile_schedule(length,self.radix,address.device)
+        amplitude = 1 if self.spectral_budget is None else math.expm1(self.spectral_budget/(4*max(1,len(schedule))))/self.radix
+        strength = amplitude*self.strength.sigmoid()[None,None,:,None,None]
+        plans = []
+        for indices,valid,restore,weight in self.attention_tiles(address):
             uniform = valid.to(address.dtype)/valid.sum(-1,keepdim=True)
-            centered = (weight-uniform[None,:,None,None,:])*valid[None,:,None,:,None]
+            centered = weight-(uniform[:,None,:]*valid[:,:,None])[None,:,None]
             gram = centered.mT@centered
             eye = torch.eye(gram.size(-1),device=address.device,dtype=address.dtype)
             weighted = strength*gram
