@@ -1,0 +1,26 @@
+{
+  "dataset": "cifar",
+  "depth": 12,
+  "seed": 612,
+  "arms": [
+    "gram",
+    "directional",
+    "coupling"
+  ],
+  "milestones": [
+    12500,
+    15000,
+    20000,
+    25000
+  ],
+  "target": 25000,
+  "resume_at": 10000,
+  "boundaries": [
+    12500,
+    15000,
+    20000,
+    25000
+  ],
+  "train_source_sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883",
+  "torch": "2.11.0+cu130"
+}
