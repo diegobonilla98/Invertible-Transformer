@@ -309,7 +309,13 @@
       "objective": "Prospective held-period real-data likelihood at matched optimizer budgets",
       "candidate": "compact_pair_radial",
       "evidence": "experiments/results/stage_e_noaa_wind_v1/confirmation.json",
-      "limit": "Four noninferiority comparisons pass on 368 complete windows at three already observed sites. Geographic, domain and deeper-model transfer remain open."
+      "limit": "Four noninferiority comparisons pass on 368 complete windows at three already observed sites. Fresh sites and deeper-model transfer remain open."
+    },
+    {
+      "objective": "Replication on a different physical sequence domain",
+      "candidate": "compact_pair_radial",
+      "evidence": "experiments/results/stage_e_uci_electricity_v1/confirmation.json",
+      "limit": "Four noninferiority comparisons pass on 4,160 windows from 64 existing meter pairs. The model is refitted in the new domain. Seven FP32 length-128 physical inverse checks fail their relative tolerance and pass on the same fixtures in FP64."
     },
     {
       "objective": "Parallel exact receiver control under a declared communication cut",

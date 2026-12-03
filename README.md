@@ -11,6 +11,7 @@ This repository investigates exact contextual sequence diffeomorphisms on real-v
 - [Open mathematical and experimental work](research/next_experiments.md)
 - [Scientific report](manuscript/recoverable_attention.pdf) and [editable source](manuscript/recoverable_attention.md)
 - [Held-period NOAA wind study](research/noaa_ndbc_wind_results.md)
+- [Held-period electricity study](research/uci_electricity_results.md)
 
 ## Reproduce
 
@@ -188,6 +189,9 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.uci_electricity_release_checks
 & $python -m experiments.uci_electricity_data
 & $python -m experiments.stage_e_uci_electricity
+& $python -m experiments.uci_electricity_replay_audit_v2
+& $python -m experiments.plot_electricity_confirmation
+& $python -m experiments.stage_d_sparse_banded_pair_polar
 & $python -m experiments.noaa_ndbc_data
 & $python -m experiments.stage_d_mnist
 & $python -m experiments.stage_d_mnist_extension

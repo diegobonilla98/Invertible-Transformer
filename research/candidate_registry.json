@@ -371,8 +371,8 @@
       "invariants": ["Cartesian pair-plane directions", "support interval membership", "tapered direction signatures"],
       "proof": "proofs/derivations/compact_pair_radial.md",
       "evidence": "experiments/results/compact_pair_radial_checks.json",
-      "related_evidence": ["experiments/results/stage_d_compact_radial_time_v1/summary.json", "experiments/results/stage_e_jena_fused_radial_v1/summary.json", "experiments/results/stage_e_noaa_wind_v1/confirmation.json"],
-      "decision": "Retain as a cheaper full-rank local contextual chart with explicit width-normalized bounds. High radial occupancy and more changing coordinates did not beat the matched pair-polar reference in image likelihood. The fused signed version passes predefined density noninferiority bounds against two matched coupling controls on the independent NOAA held period."
+      "related_evidence": ["experiments/results/stage_d_compact_radial_time_v1/summary.json", "experiments/results/stage_e_jena_fused_radial_v1/summary.json", "experiments/results/stage_e_noaa_wind_v1/confirmation.json", "experiments/results/stage_e_uci_electricity_v1/confirmation.json"],
+      "decision": "Retain as an efficient full-rank local contextual chart with explicit width-normalized bounds. High radial occupancy lags the matched pair-polar image reference. Fused signed radial passes predefined density noninferiority bounds on held NOAA wind and UCI electricity against shared affine and spline coupling."
     },
     {
       "id": "radial_phase_transport",
