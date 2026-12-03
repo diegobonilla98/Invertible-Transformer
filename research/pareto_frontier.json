@@ -334,6 +334,12 @@
       "candidate": "receiver_probability_transport",
       "evidence": "experiments/results/recoverable_receiver_likelihood_fit.json",
       "limit": "The controlled fits receive the correct local observables and tags. Average KL bounds require conditional-law restrictions and affine rank or bounded decoder regularity."
+    },
+    {
+      "objective": "Direct banded image transport at matched model size and optimizer time",
+      "candidate": "triangular_banded_pair",
+      "evidence": "experiments/results/stage_d_triangular_banded_fit_v1/summary.json",
+      "limit": "The frame choice improves all seed-paired fits relative to the symmetric schedule. Dense coupling still leads on the 6000-image development partition."
     }
   ]
 }

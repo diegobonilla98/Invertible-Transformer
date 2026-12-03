@@ -192,6 +192,16 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.uci_electricity_replay_audit_v2
 & $python -m experiments.plot_electricity_confirmation
 & $python -m experiments.stage_d_sparse_banded_pair_polar
+& $python -m experiments.stage_d_sparse_banded_fit
+& $python -m experiments.stage_d_triangular_banded_fit
+& $python -m experiments.sparse_banded_rank_diagnostics
+& $python -m experiments.normalized_attention_cut_rank
+& $python -m experiments.triangular_banded_pair_checks
+& $python -m experiments.quadratic_inverse_knot_checks
+& $python -m experiments.recoverable_receiver_latent_tags
+& $python -m experiments.sparse_banded_guard_matching
+& $python -m experiments.uci_electricity_rounding_attribution
+& $python -m experiments.uci_electricity_mixed_cuda_audit
 & $python -m experiments.noaa_ndbc_data
 & $python -m experiments.stage_d_mnist
 & $python -m experiments.stage_d_mnist_extension

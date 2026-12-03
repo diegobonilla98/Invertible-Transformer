@@ -645,8 +645,20 @@
       "invariants": ["physical radii", "receiver L angles across both layers"],
       "proof": "proofs/derivations/recoverable_receiver_likelihood.md",
       "evidence": "experiments/results/recoverable_receiver_likelihood_checks.json",
-      "related_evidence": ["experiments/results/recoverable_receiver_likelihood_fit.json"],
+      "related_evidence": ["experiments/results/recoverable_receiver_likelihood_fit.json", "experiments/results/recoverable_receiver_latent_tags.json"],
       "decision": "Retain for a normalized density and a positive population KL separation under an explicit receiver-law factorization and transcript restriction. The fits estimate effective mixing with known radius tags and phase laws. Rank by itself supplies no average KL floor."
+    },
+    {
+      "id": "triangular_banded_pair",
+      "parent": "banded_pair_polar_transport",
+      "source": "src/candidates/triangular_banded_pair.py",
+      "definition": "Use a recoverable triangular Gram frame with independently invertible scalar Gram updates and a shared guarded attention reader",
+      "inverse": "Recover the triangular frames and invariant guards, invert all active scalars, and synthesize the original pairs",
+      "invariants": ["triangular row-orthonormal frames", "bandwise guard values"],
+      "proof": "proofs/derivations/triangular_banded_pair.md",
+      "evidence": "experiments/results/triangular_banded_pair_checks.json",
+      "related_evidence": ["experiments/results/stage_d_triangular_banded_fit_v1/summary.json", "experiments/results/quadratic_inverse_knot_checks.json"],
+      "decision": "Retain for higher direct-chart throughput and matched image likelihood gains over the symmetric schedule. Dense coupling remains ahead. Removing the unweighted mean increases relative secondary response while reducing the dominant amplitude in the four-band layer."
     },
     {
       "id": "arithmetic_head_average",

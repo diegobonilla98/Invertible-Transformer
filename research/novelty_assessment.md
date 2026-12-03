@@ -71,6 +71,8 @@ The signed curved fibre layer uses the classical sinh–arcsinh map and an ordin
 
 The normalized receiver example combines a wrapped Poisson-kernel law, a recoverable nonlinear shear, and conditional information bounds. The kernel law, Pinsker inequality and latent-width limits have substantial prior art. The narrower contribution gives a computable density teacher and a regularity-scoped link between communication width and normalized joint likelihood. A radius–phase collider defeats phase-only arguments for arbitrary radius-changing flows. Priority of the specific teacher and bound combination requires further review. [Receiver density and precedents](../proofs/derivations/recoverable_receiver_likelihood.md)
 
+The exact fixed-query moment rank uses a homogeneous denominator nullspace. Common-denominator linear reconstruction is established in projective and rational interpolation problems, and the two factored attention moments are established. The scoped claim combines an exact rank and fibre characterization at arbitrary receiver query subspaces with the Cartesian band transport cut. The triangular frame implementation likewise builds on classical QR and Gram volume formulas. Priority of the combined learning construction remains open. [Moment rank and related work](../proofs/derivations/normalized_attention_cut_rank.md) · [Frame gauge](../proofs/derivations/triangular_banded_pair.md)
+
 ## Searches to resume before submission
 
 - Search geometric integration, conservative mixing and invariant-conditioned matrix maps for explicit Cayley twists of quadratic momentum maps and their differentials.

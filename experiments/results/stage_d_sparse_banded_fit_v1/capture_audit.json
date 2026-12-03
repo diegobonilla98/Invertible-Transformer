@@ -1,0 +1,42 @@
+{
+  "uniform_bands_width": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "sparse_bands_early": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "sparse_bands_late": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "sparse_width_control": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "sparse_bands_and_width": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "dense_coupling": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "linear_coupling": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "two_torus": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  }
+}

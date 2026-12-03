@@ -1,0 +1,36 @@
+{
+  "models": [
+    "uniform_bands_width",
+    "sparse_bands_early",
+    "sparse_bands_late",
+    "sparse_width_control",
+    "sparse_bands_and_width",
+    "dense_coupling",
+    "linear_coupling",
+    "two_torus"
+  ],
+  "seeds": [
+    8123,
+    8147,
+    8161
+  ],
+  "budgets": [
+    "updates",
+    "wall_time"
+  ],
+  "steps": 600,
+  "seconds": 10.0,
+  "batch": 64,
+  "learning_rate": 0.0025,
+  "weight_decay": 0.0001,
+  "source_md5": "8d4fb7e6c68d591d4c3dfef9ec88bf0d",
+  "split_sha256": "a4196de09cc90a674455896808933e4fd859a7c9b75b0991f79f578cc91f35eb",
+  "protocol_sha256": "03a51bb3c9629bd0d5eb1dbba2eb82924cc349c3948b0fc3fcc70c1061ba33ab",
+  "development_count": 6000,
+  "train_count": 54000,
+  "validation_noise": 111007,
+  "normalization_seed": 35100,
+  "pair_backend": "fused",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.11.0+cu130"
+}
