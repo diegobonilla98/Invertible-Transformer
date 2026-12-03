@@ -1,5 +1,6 @@
+import hashlib
 import json
-from contextlib import contextmanager
+from contextlib import contextmanager,nullcontext
 from pathlib import Path
 
 import torch
@@ -10,6 +11,9 @@ from research.generative_flow.coarse_band_orientation_trial import plans
 from research.generative_flow.coarse_covariance_checkpoint import sha256
 from research.generative_flow.data import partitions,source
 from research.generative_flow.mnist_band_polar import centered_coarse,distribution_gap
+from research.generative_flow.mnist_recognition import CLASSIFIER_SEED,CONFIDENCE,EPOCHS,LABEL_COMPRESSED_SHA256
+from research.generative_flow.mnist_recognition import SAMPLE_SEEDS,SAMPLES_PER_SEED
+from research.generative_flow.mnist_recognition import feature_moments,features_and_probabilities,fit,load_labels,record
 from research.generative_flow.model import bits_per_dimension
 from research.generative_flow.paired import describe
 from research.generative_flow.pyramid_context import likelihood,position_factors,samples
@@ -21,6 +25,7 @@ ROOT=Path(__file__).resolve().parent
 STEP=500
 MODE="content"
 PAYLOAD_COUNT=16
+SAMPLE_QUALITY=False
 
 
 @contextmanager
@@ -121,6 +126,29 @@ def transport(model):
             for name,matrix in matrices.items()}
 
 
+@torch.no_grad()
+def recognition(model,classifier,raw,labels,validation):
+    features,probabilities=features_and_probabilities(classifier,raw[validation])
+    reference=feature_moments(features)
+    held_accuracy=float((probabilities.argmax(1)==labels[validation]).double().mean())
+    batches=[block for seed in SAMPLE_SEEDS for block in random_latents(SAMPLES_PER_SEED,model,seed).split(16)]
+    reports={}
+    scores={}
+    for label,control in (("native",nullcontext()),*controls(model.coarse_band_attention.blocks)):
+        with control:
+            pixels=torch.cat([model.decode(batch)[0].floor().clamp(0,255).to(torch.uint8) for batch in batches])
+        features,probabilities=features_and_probabilities(classifier,pixels)
+        peak=probabilities.amax(1)
+        confidence=(peak>=CONFIDENCE).double()
+        scores[label]=dict(peak=peak,confidence=confidence)
+        reports[label]=record(reference,features,probabilities)|dict(
+            seed_confident_fraction=[float(value.mean()) for value in confidence.split(SAMPLES_PER_SEED)])
+    paired={label:dict(peak_probability=describe(scores["native"]["peak"]-score["peak"]),
+                       confident_fraction=describe(scores["native"]["confidence"]-score["confidence"]))
+            for label,score in scores.items() if label!="native"}
+    return dict(held_accuracy=held_accuracy,models=reports,native_minus_ablation=paired)
+
+
 def main():
     torch.set_num_threads(2)
     raw,digest=source("mnist")
@@ -142,5 +170,32 @@ def main():
     print(STEP,results["interventions"],flush=True)
 
 
+def measure_sample_quality():
+    torch.set_num_threads(3)
+    raw,digest=source("mnist")
+    labels=load_labels()
+    split=partitions("mnist")
+    path=RUNS/dict(plans())[MODE].name/f"{STEP:06d}.pt"
+    model,saved=restore_model(path,"cpu")
+    if saved["source_sha256"]!=digest:
+        raise ValueError(f"Source mismatch for {path}.")
+    classifier,losses=fit(raw,labels,split["train"])
+    classifier_state=hashlib.sha256()
+    for parameter in classifier.state_dict().values():
+        classifier_state.update(parameter.numpy().tobytes())
+    scores=recognition(model,classifier,raw,labels,split["validation"])
+    report=dict(step=STEP,mode=MODE,sha256=sha256(path),source_sha256=digest,labels_sha256=LABEL_COMPRESSED_SHA256,
+                classifier_seed=CLASSIFIER_SEED,classifier_epochs=EPOCHS,training_cross_entropy=losses,
+                classifier_parameters_sha256=classifier_state.hexdigest(),seed_samples=SAMPLES_PER_SEED,
+                sample_seeds=SAMPLE_SEEDS,threshold=CONFIDENCE,pixel_bin="floor",torch_version=str(torch.__version__),
+                training_examples=len(split["train"]),validation_examples=len(split["validation"]),results=scores)
+    output=ROOT/f"mnist_coarse_band_orientation_sample_quality_{MODE}_{STEP}.json"
+    output.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+    print(STEP,scores["native_minus_ablation"],flush=True)
+
+
 if __name__=="__main__":
-    main()
+    if SAMPLE_QUALITY:
+        measure_sample_quality()
+    else:
+        main()
