@@ -1,0 +1,122 @@
+{
+  "archive_sha256": "03a754d8e6d9084bd8944540189c65a20d63644063e127bf586feb5c4eacdfe0",
+  "archive_trials": [
+    "data/3AB/identNogaps-2016-04-22T103527-orientation90formated.txt",
+    "data/3AB/identNogaps-2016-04-22T121700-orientation270formated.txt",
+    "data/3AB/identNogaps-2016-04-22T140307-orientation270formated.txt",
+    "data/3AB/identNogaps-2016-04-22T152041-orientation270formated.txt",
+    "data/3AB/identNogaps-2016-04-22T164751-orientation90formated.txt",
+    "data/3AB/identNogaps-2016-04-25T142259-orientation90formated.txt",
+    "data/3AB/identNogaps-2016-04-26T143408-orientation0formated.txt",
+    "data/3AB/identNogaps-2016-04-26T161045-orientation0formated.txt",
+    "data/3AB/identNogaps-2016-04-26T174620-orientation180formated.txt",
+    "data/3AB/identNogaps-2016-04-27T090854-orientation180formated.txt",
+    "data/3AB/identNogaps-2016-04-27T102906-orientation0formated.txt",
+    "data/3AB/identNogaps-2016-04-27T120014-orientation180formated.txt"
+  ],
+  "sources": {
+    "experiments/zebrafish_departures_transfer.py": "0bd9bc9f421c0a2e1de84145255ebb25e60c4e309fbef35e5afd28d8a12c72f0",
+    "research/zebrafish_departures_transfer_protocol.md": "3b4e09c7d0b8292bf54ba98abb2487458fb25c95f1c67303a0784591b5c9665b",
+    "src/candidates/coherent_phase_ordered.py": "df63a6bf3e973a33a5b724b16b90da2c41e998e4d883aed62ca68f2a60f04108",
+    "research/zebrafish_ordered_development_protocol.md": "eced15cd04136b8964ef59cf46280954e593a5816a395876ee786f731b7919e3",
+    "experiments/zebrafish_ordered_development.py": "c6b59ee68c247c7de8519fb8ae5cac03b54bb42ef65e74745e6b322bbc342f75",
+    "src/candidates/coherent_phase_hybrid.py": "4d5289f15283a8a475c61c835c371113aa85f7060df1f871b95f539feffca3ef",
+    "experiments/results/stage_e_zebrafish_ordered_v1/config.json": "cb000638832740df5cbfde12e53420e00877a4f92882dc220f9fe2af0739b97c",
+    "experiments/results/stage_e_zebrafish_ordered_v1/summary.json": "04bd7093d2b9c61a65a79f1137b7f50710a9dafa51aaf96697e27809dcc3f8a3",
+    "experiments/results/stage_e_zebrafish_hybrid_capacity_v1/config.json": "ebe0e472c1a571a5968d90ff2eb1a027c7cd826e8fbddf6c6c4afd047b94d292",
+    "experiments/results/stage_e_zebrafish_hybrid_capacity_v1/summary.json": "e92ae797284c29ddd2d26b2f4d4586d0d1a42b28eb16d4f1b1e8fbbc4211ac32"
+  },
+  "models": {
+    "phase": {
+      "4511": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_motion_capacity_v1/updates_pre_phase_wide_4511.pt",
+        "sha256": "ad0774568b8a029a6c3bea0b9cb1d1d2e52dc90b9730df069b51a192b527f603"
+      },
+      "4517": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_motion_capacity_v1/updates_pre_phase_wide_4517.pt",
+        "sha256": "4d5375d237f540950096f97bf04b7e7d0cbff44df2b47653a3077c4c38c41ee8"
+      },
+      "4523": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_motion_capacity_v1/updates_pre_phase_wide_4523.pt",
+        "sha256": "5d8414ae5ca952a95b3855cda8227a0bc56a5a013ba819d1f9766f1b3ea95d56"
+      }
+    },
+    "temporal": {
+      "4511": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_motion_capacity_v1/updates_pre_temporal_4511.pt",
+        "sha256": "18e2b91200f0f4dce21043b1d51c2ca6f6f233d274a09e3654b8e5bdfc63d448"
+      },
+      "4517": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_motion_capacity_v1/updates_pre_temporal_4517.pt",
+        "sha256": "9403ba9dce7b3425abafa042359e7a095f706584811c1abba64d42e86550c334"
+      },
+      "4523": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_motion_capacity_v1/updates_pre_temporal_4523.pt",
+        "sha256": "4e15d60005776d84b78d582e40e075393f400e1bd2d123a27052775c3acdfd05"
+      }
+    },
+    "circular": {
+      "4511": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_hybrid_capacity_v1/pre_circular_independent_width20_4511.pt",
+        "sha256": "249b90f207882ef24f27c1cf2ff74f114d061fb4e062158629a30b12612c0600"
+      },
+      "4517": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_hybrid_capacity_v1/pre_circular_independent_width20_4517.pt",
+        "sha256": "f44ff2a224e2d07bedacc5e4c72b352f1d70866f0b89eb9de77e7d23046b7725"
+      },
+      "4523": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_hybrid_capacity_v1/pre_circular_independent_width20_4523.pt",
+        "sha256": "a9b02927309735aca439fe8acd0f5167a519fd099ab539fc0eac00906e298253"
+      }
+    },
+    "ordered_prefix": {
+      "4511": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_ordered_v1/updates_prefix_4511.pt",
+        "sha256": "fd98449ba80812f647891dcaad6fffa67abc1669fa0351fa288e86f1708d311b"
+      },
+      "4517": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_ordered_v1/updates_prefix_4517.pt",
+        "sha256": "3923edbf0e8d5ff63bf1cc713812997e8fe7fb74e4a9331f84611cb46602b274"
+      },
+      "4523": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_ordered_v1/updates_prefix_4523.pt",
+        "sha256": "18eaa87609456137901c31ce346a0c172746dc70e3ab82e81e6a2997aa9e2ca3"
+      }
+    },
+    "ordered_neighbor": {
+      "4511": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_ordered_v1/updates_neighbor_4511.pt",
+        "sha256": "8f8a97c075b443b2ee1598547ff9b5d7cc0b916f63f09aeaf48721b908b2f9ab"
+      },
+      "4517": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_ordered_v1/updates_neighbor_4517.pt",
+        "sha256": "d11c374c0468f3ac01cbe7fda598ddd2796cfac521d08ad4de086e5c97b85596"
+      },
+      "4523": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_ordered_v1/updates_neighbor_4523.pt",
+        "sha256": "3f2ab3428b0404307caf1a26879dd2fe998d0b19022e1a458c6b6b2ea0a73e68"
+      }
+    },
+    "ordered_blend": {
+      "4511": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_ordered_v1/updates_prefix_neighbor_4511.pt",
+        "sha256": "ce19d9ca59f6456b630188c271e629795ff050a7ab037354152cef4b1dfc4979"
+      },
+      "4517": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_ordered_v1/updates_prefix_neighbor_4517.pt",
+        "sha256": "6271f96a35517becccfb04f4cc5152a939be2da153dc88767f078d1b74ce3611"
+      },
+      "4523": {
+        "checkpoint": "experiments/results/stage_e_zebrafish_ordered_v1/updates_prefix_neighbor_4523.pt",
+        "sha256": "e2e5aaec9b204e97216b8bdbb118bd9298f28e8fa662d21a1f733bd0d936815d"
+      }
+    }
+  },
+  "source_calibration_lock": "09a8a90993357616633821770d3cee60aca5f8b456d6360583dd1002c1b8dce3",
+  "source_capacity_lock": "86d9bd747bf8b3f1611e733955db0ffa91ad9632667131486c9810f4f025e30f",
+  "seed": 1470446,
+  "bootstrap_draws": 10000,
+  "rate": 15,
+  "stride": 2,
+  "jitter_half_width_m_s": 0.00375
+}
