@@ -1,0 +1,77 @@
+{
+  "validation_count": 1024,
+  "stages": {
+    "10000": {
+      "scores": {
+        "gram_d12": {
+          "mean": 4.76869805422398,
+          "standard_error": 0.019769160078823605
+        },
+        "directional_d12": {
+          "mean": 4.783330060632626,
+          "standard_error": 0.019789405053283225
+        },
+        "coupling_d12": {
+          "mean": 4.8177498128243785,
+          "standard_error": 0.021075822847461206
+        }
+      },
+      "mismatched_routing_bpd": {
+        "gram_d12": {
+          "mean": 0.0920747434720397,
+          "standard_error": 0.008081751709350915
+        },
+        "directional_d12": {
+          "mean": 0.09136206936091183,
+          "standard_error": 0.009392491349221483
+        }
+      },
+      "paired_minus_gram": {
+        "directional_d12": {
+          "mean": 0.014632006408646701,
+          "standard_error": 0.0007924487755009059
+        },
+        "coupling_d12": {
+          "mean": 0.049051758600398905,
+          "standard_error": 0.006171269506102081
+        }
+      }
+    },
+    "12500": {
+      "scores": {
+        "gram_d12": {
+          "mean": 4.753622102409328,
+          "standard_error": 0.019986267791967504
+        },
+        "directional_d12": {
+          "mean": 4.764191011523555,
+          "standard_error": 0.019979482382092874
+        },
+        "coupling_d12": {
+          "mean": 4.802959858996521,
+          "standard_error": 0.021109265734518424
+        }
+      },
+      "mismatched_routing_bpd": {
+        "gram_d12": {
+          "mean": 0.08941916935145854,
+          "standard_error": 0.00768812965671717
+        },
+        "directional_d12": {
+          "mean": 0.0865856697782874,
+          "standard_error": 0.008904771955717865
+        }
+      },
+      "paired_minus_gram": {
+        "directional_d12": {
+          "mean": 0.010568909114226697,
+          "standard_error": 0.0007804935374962418
+        },
+        "coupling_d12": {
+          "mean": 0.049337756587192416,
+          "standard_error": 0.006233146122552824
+        }
+      }
+    }
+  }
+}

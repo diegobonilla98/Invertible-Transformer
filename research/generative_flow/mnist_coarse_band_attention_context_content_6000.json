@@ -1,0 +1,112 @@
+{
+  "count": 512,
+  "donors": 12,
+  "gaussian_count": 256,
+  "gaussian_seed": 942303,
+  "held_seed": 486191,
+  "gradient_count": 32,
+  "spectrum_count": 16,
+  "source_sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+  "step": 6000,
+  "mode": "content",
+  "sha256": "9cdfa15ae6307009addbdfbcd06902982b7735c88915f9667e5aee5e3a489c3c",
+  "results": {
+    "native_bpd": {
+      "mean": 1.868288164583693,
+      "standard_error": 0.014325625127250075
+    },
+    "interventions": {
+      "zero_gram": {
+        "delta_bpd": {
+          "mean": 0.004329356364905834,
+          "standard_error": 0.0002877458494069489
+        },
+        "unit_pixel_rmse": 0.02883350807269396
+      },
+      "position_routing": {
+        "delta_bpd": {
+          "mean": 0.003211317118257284,
+          "standard_error": 0.0002388891543447039
+        },
+        "unit_pixel_rmse": 0.023645788454780037
+      },
+      "identity_stack": {
+        "delta_bpd": {
+          "mean": 0.05438465438783169,
+          "standard_error": 0.0006902062601648821
+        },
+        "unit_pixel_rmse": 0.14149565355019297
+      }
+    },
+    "band_energy_correlations": [
+      [
+        0.9999999999999999,
+        0.47816401416821275,
+        0.35644938225956907
+      ],
+      [
+        0.47816401416821275,
+        1.0,
+        0.31269948104421585
+      ],
+      [
+        0.3564493822595691,
+        0.31269948104421585,
+        0.9999999999999998
+      ]
+    ],
+    "parameter_statistics": {
+      "query_key": {
+        "update_rms": 0.21034519374370575,
+        "gradient_rms": 6.423705781344324e-05
+      },
+      "strength": {
+        "update_rms": 0.19545510411262512,
+        "gradient_rms": 0.0003806755121331662
+      },
+      "local_shift": {
+        "update_rms": 0.04813004657626152,
+        "gradient_rms": 0.0013250606134533882
+      },
+      "feature_scale": {
+        "update_rms": 0.054612111300230026,
+        "gradient_rms": 0.0022701947018504143
+      },
+      "chart": {
+        "update_rms": 0.2870248258113861,
+        "gradient_rms": 9.523861081106588e-05
+      },
+      "motion": {
+        "update_rms": 0.5851563811302185,
+        "gradient_rms": 0.0002221819740952924
+      }
+    },
+    "system_max_eigenvalue_deviation": {
+      "median": 0.01628183260786531,
+      "maximum": 0.10936755818211963,
+      "count": 576
+    },
+    "inverse_stack_transport": {
+      "native": {
+        "opposite_median_largest": 0.004454952157082631,
+        "top_to_middle_median_norm": 0.0037985760320834467
+      },
+      "zero_gram": {
+        "opposite_median_largest": 0.002005793234589276,
+        "top_to_middle_median_norm": 0.0014410954476581895
+      },
+      "position_routing": {
+        "opposite_median_largest": 0.0029789356133140344,
+        "top_to_middle_median_norm": 0.0026355065089190533
+      },
+      "gram_difference": {
+        "opposite_median_largest": 0.003515989517526425,
+        "top_to_middle_median_norm": 0.0030037389750126146
+      },
+      "content_difference": {
+        "opposite_median_largest": 0.003997454454630741,
+        "top_to_middle_median_norm": 0.002177590354914066
+      }
+    }
+  }
+}

@@ -7,6 +7,8 @@ import torch
 
 from research.generative_flow.coarse_band_attention_context import COUNT,DONOR_COUNT,GAUSSIAN_COUNT,GAUSSIAN_SEED
 from research.generative_flow.coarse_band_attention_context import GRADIENT_COUNT,HELD_SEED,corner_jacobian,inverse_inputs
+from research.generative_flow.coarse_band_attention_context import without_gram
+from research.generative_flow.coarse_band_attention_trial import plans as gram_plans
 from research.generative_flow.coarse_band_orientation_trial import plans
 from research.generative_flow.coarse_covariance_checkpoint import held_images,numerical_check,sha256
 from research.generative_flow.data import partitions,source
@@ -16,7 +18,7 @@ from research.generative_flow.mnist_recognition import SAMPLE_SEEDS,SAMPLES_PER_
 from research.generative_flow.mnist_recognition import feature_moments,features_and_probabilities,fit,load_labels,record
 from research.generative_flow.model import bits_per_dimension
 from research.generative_flow.paired import describe
-from research.generative_flow.pyramid_context import likelihood,position_factors,samples
+from research.generative_flow.pyramid_context import likelihood,position_factors,position_routes,samples
 from research.generative_flow.samples import random_latents
 from research.generative_flow.train import RUNS,noise_like,restore_model
 
@@ -26,6 +28,7 @@ STEP=500
 MODE="content"
 PAYLOAD_COUNT=16
 SAMPLE_QUALITY=False
+SAMPLE_FACTOR="orientation"
 
 
 @contextmanager
@@ -127,14 +130,16 @@ def transport(model):
 
 
 @torch.no_grad()
-def recognition(model,classifier,raw,labels,validation):
+def recognition(model,classifier,raw,labels,validation,interventions=None):
     features,probabilities=features_and_probabilities(classifier,raw[validation])
     reference=feature_moments(features)
     held_accuracy=float((probabilities.argmax(1)==labels[validation]).double().mean())
     batches=[block for seed in SAMPLE_SEEDS for block in random_latents(SAMPLES_PER_SEED,model,seed).split(16)]
+    if interventions is None:
+        interventions=controls(model.coarse_band_attention.blocks)
     reports={}
     scores={}
-    for label,control in (("native",nullcontext()),*controls(model.coarse_band_attention.blocks)):
+    for label,control in (("native",nullcontext()),*interventions):
         with control:
             pixels=torch.cat([model.decode(batch)[0].floor().clamp(0,255).to(torch.uint8) for batch in batches])
         features,probabilities=features_and_probabilities(classifier,pixels)
@@ -175,7 +180,8 @@ def measure_sample_quality():
     raw,digest=source("mnist")
     labels=load_labels()
     split=partitions("mnist")
-    path=RUNS/dict(plans())[MODE].name/f"{STEP:06d}.pt"
+    trial,trial_plans={"orientation":("orientation",plans),"gram":("attention",gram_plans)}[SAMPLE_FACTOR]
+    path=RUNS/dict(trial_plans())[MODE].name/f"{STEP:06d}.pt"
     model,saved=restore_model(path,"cpu")
     if saved["source_sha256"]!=digest:
         raise ValueError(f"Source mismatch for {path}.")
@@ -183,13 +189,17 @@ def measure_sample_quality():
     classifier_state=hashlib.sha256()
     for parameter in classifier.state_dict().values():
         classifier_state.update(parameter.numpy().tobytes())
-    scores=recognition(model,classifier,raw,labels,split["validation"])
+    interventions=None
+    if SAMPLE_FACTOR=="gram":
+        stack=model.coarse_band_attention
+        interventions=(("zero_gram",without_gram(stack)),("position_routing",position_routes(stack.blocks)))
+    scores=recognition(model,classifier,raw,labels,split["validation"],interventions)
     report=dict(step=STEP,mode=MODE,sha256=sha256(path),source_sha256=digest,labels_sha256=LABEL_COMPRESSED_SHA256,
                 classifier_seed=CLASSIFIER_SEED,classifier_epochs=EPOCHS,training_cross_entropy=losses,
                 classifier_parameters_sha256=classifier_state.hexdigest(),seed_samples=SAMPLES_PER_SEED,
                 sample_seeds=SAMPLE_SEEDS,threshold=CONFIDENCE,pixel_bin="floor",torch_version=str(torch.__version__),
                 training_examples=len(split["train"]),validation_examples=len(split["validation"]),results=scores)
-    output=ROOT/f"mnist_coarse_band_orientation_sample_quality_{MODE}_{STEP}.json"
+    output=ROOT/f"mnist_coarse_band_{trial}_sample_quality_{MODE}_{STEP}.json"
     output.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print(STEP,scores["native_minus_ablation"],flush=True)
 

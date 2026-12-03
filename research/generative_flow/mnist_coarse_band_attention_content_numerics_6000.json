@@ -1,0 +1,16 @@
+{
+  "sha256": "9cdfa15ae6307009addbdfbcd06902982b7735c88915f9667e5aee5e3a489c3c",
+  "source_sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+  "step": 6000,
+  "fp64": {
+    "prelogit_cycle_max": 1.241229341530925e-13,
+    "prelogit_logdet_cycle_max": 5.400124791776761e-13,
+    "independent_draws": 256,
+    "independent_draws_inside_pixel_chart": 256,
+    "pixel_cycle_max": 0.010594121316163552,
+    "pixel_logdet_cycle_max": 0.03940990371256703,
+    "held_count": 32,
+    "held_pixel_cycle_max": 3.420552729949122e-11,
+    "held_logdet_cycle_max": 5.258016244624741e-12
+  }
+}
