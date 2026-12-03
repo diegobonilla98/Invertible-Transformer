@@ -33,6 +33,7 @@ class ModelConfig:
     coarse_joint: str = ""
     coarse_affine_bands: int = 1
     band_fusion: str = ""
+    band_rotation: str = ""
 
 
 def geometry(dataset):
@@ -255,6 +256,8 @@ class ImageGenerator(nn.Module):
         if config.band_fusion and (config.dataset!="mnist" or config.arm!="gram" or not config.pyramid
                                    or config.coarse_affine_bands!=2 or config.band_fusion not in ("content","position")):
             raise ValueError("Band fusion requires the two-band calibrated MNIST Gram hierarchy and content or position routing.")
+        if config.band_rotation and not config.pyramid:
+            raise ValueError("Band rotation requires a wavelet hierarchy.")
         self.side,self.channels,self.tile,address=geometry(config.dataset)
         self.width=self.tile**2*self.channels
         self.register_buffer("mean",torch.zeros(()) if config.pyramid else torch.zeros(16,self.width))
@@ -279,7 +282,8 @@ class ImageGenerator(nn.Module):
             coarse_grid=(7,1) if mnist else grid
             self.pyramid=WaveletAttention(self.side,self.channels,grid,coarse_grid,depths,config.heads,
                                           self.pyramid_block,transpose=mnist,
-                                          coarse_factory=partial(self.pyramid_block,coarse=True),reblock=config.coarse_reblock)
+                                          coarse_factory=partial(self.pyramid_block,coarse=True),reblock=config.coarse_reblock,
+                                          band_rotation=config.band_rotation)
             if config.coarse_affine:
                 self.coarse_affine=CoarseAffine(sum(self.pyramid.latent_sizes[-config.coarse_affine_bands:]))
             if config.band_fusion:

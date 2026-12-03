@@ -1,0 +1,46 @@
+{
+  "jacobian": {
+    "cross": {
+      "data_cycle": 2.220446049250313e-15,
+      "prior_cycle": 2.6645352591003757e-15,
+      "data_logdet_cycle": 4.440892098500626e-16,
+      "prior_logdet_cycle": 2.220446049250313e-15,
+      "ambient_logdet": 1.1102230246251565e-14
+    },
+    "detail": {
+      "data_cycle": 1.3322676295501878e-15,
+      "prior_cycle": 4.440892098500626e-15,
+      "data_logdet_cycle": 1.5543122344752192e-15,
+      "prior_logdet_cycle": 3.774758283725532e-15,
+      "ambient_logdet": 1.021405182655144e-14
+    }
+  },
+  "parent": {
+    "cross": {
+      "parameters": 5418,
+      "rotation_parameters": 20,
+      "rotation_gradient_rms": [
+        0.028597025200724602,
+        0.05247020348906517
+      ],
+      "parent_z_max": 0.0,
+      "parent_logdet_max": 0.0,
+      "prelogit_cycle_max": 4.561351296672456e-13,
+      "prelogit_logdet_cycle_max": 3.979039320256561e-13
+    },
+    "detail": {
+      "parameters": 5418,
+      "rotation_parameters": 20,
+      "rotation_gradient_rms": [
+        0.02192281186580658,
+        0.02211940474808216
+      ],
+      "parent_z_max": 0.0,
+      "parent_logdet_max": 0.0,
+      "prelogit_cycle_max": 7.838174553853605e-14,
+      "prelogit_logdet_cycle_max": 2.8421709430404007e-13
+    }
+  },
+  "parent_checkpoint": "mnist_gram_d18_s612_logit_pyramid_coarse_affine_bands2_jitter_calibration/005000.pt",
+  "parent_sha256": "b8d99d28a2c04c1450ef13f5a9c8a66bf82c7a1f06096bb6fa74d5bf5fc7ac25"
+}

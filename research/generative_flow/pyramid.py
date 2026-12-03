@@ -67,7 +67,7 @@ def boundary_exchange(side,patch):
 
 class TokenStage(nn.Module):
     def __init__(self,side,grid,channels,address,depth,heads,block_factory,generator,transpose=False,bands=False,reblock=False,
-                 splines=True):
+                 splines=True,band_rotation=""):
         super().__init__()
         self.side=side
         self.rows,self.columns=grid
@@ -82,6 +82,11 @@ class TokenStage(nn.Module):
         self.reblock=reblock
         if not 0<address<self.width or (self.width-address)%heads or (transpose and self.width!=self.tokens):
             raise ValueError("The stage chart must leave complete attention heads and transpose a square token array.")
+        if band_rotation and (not bands or self.width!=4*address or band_rotation not in ("cross","detail")):
+            raise ValueError("Band rotation requires a packed Haar stage and cross or detail rotation.")
+        self.band_angles=nn.Parameter(torch.zeros(depth,address)) if band_rotation else None
+        detail_groups=tuple(index%3+1 for index in range(depth)) if band_rotation else ()
+        self.band_pairs=tuple((0 if band_rotation=="cross" else group%3+1,group) for group in detail_groups)
         self.register_buffer("position",position_grid(*grid))
         if reblock:
             self.register_buffer("exchange_rows",boundary_exchange(side,self.patch_height))
@@ -113,6 +118,19 @@ class TokenStage(nn.Module):
         image=self.unpack(tokens)
         return self.pack(image[...,self.exchange_rows,:][...,self.exchange_columns])
 
+    def rotate_bands(self,x,index,inverse):
+        first,second=self.band_pairs[index]
+        bands=list(x.split(self.address,-1))
+        a,b=bands[first],bands[second]
+        angle=self.band_angles[index]
+        cosine=angle.cos()
+        sine=angle.sin()
+        if inverse:
+            sine=-sine
+        bands[first]=cosine*a-sine*b
+        bands[second]=sine*a+cosine*b
+        return torch.cat(bands,-1)
+
     def forward(self,x,inverse=False,mismatch=False,static=False):
         pos=self.position.expand(len(x),-1,-1)
         total=x.new_zeros(len(x))
@@ -128,7 +146,11 @@ class TokenStage(nn.Module):
                 total=total+ld
             if not inverse:
                 x=x[...,self.order[index]]
+            if self.band_angles is not None:
+                x=self.rotate_bands(x,index,False)
             x,ld=self.blocks[index](x,pos,inverse,mismatch,static)
+            if self.band_angles is not None:
+                x=self.rotate_bands(x,index,True)
             total=total+ld
             if inverse:
                 x=x[...,self.reverse_order[index]]
@@ -143,14 +165,15 @@ class TokenStage(nn.Module):
 
 
 class WaveletAttention(nn.Module):
-    def __init__(self,side,channels,grid,coarse_grid,depths,heads,block_factory,transpose=False,coarse_factory=None,reblock=False):
+    def __init__(self,side,channels,grid,coarse_grid,depths,heads,block_factory,transpose=False,coarse_factory=None,reblock=False,
+                 band_rotation=""):
         super().__init__()
         patch_area=(side//2//grid[0])*(side//2//grid[1])
         address=channels*patch_area
         generator=torch.Generator().manual_seed(88736)
         self.stages=nn.ModuleList([
-            TokenStage(side//2,grid,4*channels,address,depths[0],heads,block_factory,generator,bands=True),
-            TokenStage(side//4,grid,4*channels,address//4,depths[1],heads,block_factory,generator,bands=True),
+            TokenStage(side//2,grid,4*channels,address,depths[0],heads,block_factory,generator,bands=True,band_rotation=band_rotation),
+            TokenStage(side//4,grid,4*channels,address//4,depths[1],heads,block_factory,generator,bands=True,band_rotation=band_rotation),
         ])
         coarse_width=channels*(side//4//coarse_grid[0])*(side//4//coarse_grid[1])
         width_residue=coarse_width%heads

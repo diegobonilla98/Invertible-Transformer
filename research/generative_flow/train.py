@@ -54,6 +54,8 @@ class Run:
             architecture+=f"_coarse_joint_{self.model.coarse_joint}"
         if self.model.band_fusion:
             architecture+=f"_band_fusion_{self.model.band_fusion}"
+        if self.model.band_rotation:
+            architecture+=f"_band_rotation_{self.model.band_rotation}"
         if self.model.coarse_read_width:
             mode="local" if self.model.coarse_read_local else "attention"
             architecture+=f"_coarse_{mode}_{self.model.coarse_read_width}"
@@ -89,7 +91,7 @@ def load_fork(model,parent_path,source_sha,jitter_calibration):
     parent=checkpoint(parent_path)
     config=model.config
     base=ModelConfig(**parent["run"]["model"])
-    allowed=("energy_scale","coarse_read_width","coarse_read_local","coarse_directional","coarse_joint","band_fusion")
+    allowed=("energy_scale","coarse_read_width","coarse_read_local","coarse_directional","coarse_joint","band_fusion","band_rotation")
     expected=asdict(config)|{key:getattr(base,key) for key in allowed}
     assert asdict(base)==expected and parent["source_sha256"]==source_sha
     assert parent["run"].get("jitter_calibration",False)==jitter_calibration
@@ -98,10 +100,12 @@ def load_fork(model,parent_path,source_sha,jitter_calibration):
     added_directional=config.coarse_directional and not base.coarse_directional
     added_joint=config.coarse_joint and not base.coarse_joint
     added_fusion=config.band_fusion and not base.band_fusion
+    added_rotation=config.band_rotation and not base.band_rotation
     expected_missing={name for name in model.state_dict()
                       if (added_scale and name.endswith(".energy_scale")) or (added_read and ".context_read." in name)
                       or (added_directional and name.endswith(".directional_gain")) or (added_joint and ".joint." in name)
-                      or (added_fusion and name.startswith("band_fusion."))}
+                      or (added_fusion and name.startswith("band_fusion."))
+                      or (added_rotation and name.endswith(".band_angles"))}
     loaded=model.load_state_dict(parent["model"],strict=False)
     assert not loaded.unexpected_keys and set(loaded.missing_keys)==expected_missing
     return parent

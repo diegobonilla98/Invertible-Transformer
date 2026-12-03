@@ -11,6 +11,7 @@ from torch import nn
 from torch.nn.functional import cross_entropy
 
 from research.generative_flow.band_fusion_trial import plans as fusion_plans
+from research.generative_flow.band_rotation_trial import plans as rotation_plans
 from research.generative_flow.coarse_read_ablation import intervention
 from research.generative_flow.coarse_read_trial import plans
 from research.generative_flow.data import ROOT,partitions,source
@@ -39,6 +40,8 @@ ANCHOR_BANDS=False
 ANCHOR_COUNT=1024
 ANCHOR_NOISE_SEED=486191
 BAND_FUSION_FINAL=False
+BAND_ROTATION_STEP=0
+BAND_ROTATION_MATCHED=True
 
 
 def load_labels():
@@ -126,6 +129,11 @@ def record(reference,features,probabilities):
 
 
 def checkpoints():
+    if BAND_ROTATION_STEP:
+        pair=rotation_plans()
+        candidates=pair if BAND_ROTATION_MATCHED else pair[:1]
+        paths={f"band_rotation_{label}":RUNS/run.name/f"{BAND_ROTATION_STEP:06d}.pt" for label,run in candidates}
+        return paths|{"band_calibrated":RUNS/pair[0][1].parent}
     if BAND_FUSION_FINAL:
         pair=fusion_plans()
         files={f"band_fusion_{label}":RUNS/run.name/f"{run.updates:06d}.pt" for label,run in pair}
@@ -168,6 +176,7 @@ def evaluate(classifier,raw,labels,validation,files):
     pairs=[("wavelet","flat"),("copula_energy","copula_continuation")]
     pairs.extend((f"wavelet_attention_{step}",f"wavelet_local_{step}") for step in (500,1500,3000,4000))
     pairs.extend(("band_fusion_content",other) for other in ("band_fusion_position","band_calibrated"))
+    pairs.extend(("band_rotation_cross",other) for other in ("band_rotation_detail","band_calibrated"))
     paired={f"{a}_minus_{b}":dict(peak_probability=describe(scores[a]-scores[b]),confident_fraction=describe(
         (scores[a]>=CONFIDENCE).double()-(scores[b]>=CONFIDENCE).double())) for a,b in pairs if a in scores and b in scores}
     return comparison,report,paired
@@ -258,6 +267,8 @@ def main():
     else:
         references,models,paired=evaluate(classifier,data,labels,split["validation"],checkpoints())
         output=OUTPUT.with_name("mnist_band_fusion_recognition.json") if BAND_FUSION_FINAL else OUTPUT
+        if BAND_ROTATION_STEP:
+            output=OUTPUT.with_name(f"mnist_band_rotation_recognition_{BAND_ROTATION_STEP}.json")
     state=hashlib.sha256()
     for weight in classifier.state_dict().values():
         state.update(weight.numpy().tobytes())
