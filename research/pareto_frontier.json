@@ -340,6 +340,24 @@
       "candidate": "triangular_banded_pair",
       "evidence": "experiments/results/stage_d_triangular_banded_fit_v1/summary.json",
       "limit": "The frame choice improves all seed-paired fits relative to the symmetric schedule. Dense coupling still leads on the 6000-image development partition."
+    },
+    {
+      "objective": "Stable extensive Cartesian cross-cut response with direct inverse and subquadratic context",
+      "candidate": "signed_carrier_triangular",
+      "evidence": "experiments/results/stage_d_signed_carrier_fit_v1/rank_diagnostics.json",
+      "limit": "The proof uses specified cuts and a constructed state. The fitted image fourth singular value improves by orders of magnitude, mainly from the static signed carrier. Density remains similar to the original direct arm."
+    },
+    {
+      "objective": "Adaptive channel routing with length-uniform stable cut directions",
+      "candidate": "orthogonal_channel_carrier",
+      "evidence": "experiments/results/routing_capacity_checks.json",
+      "limit": "The proof concerns channel selection with fixed uncentered Walsh token-block gain. Arbitrary learned token matching is open."
+    },
+    {
+      "objective": "Best current equal-time direct triangular image density",
+      "candidate": "dense_context_triangular",
+      "evidence": "experiments/results/stage_d_rotating_carrier_fit_v1/summary.json",
+      "limit": "The unit-scale dense chart improves all three fresh matched-time comparisons and loses at equal updates. It has quadratic token arithmetic and trails dense coupling."
     }
   ]
 }

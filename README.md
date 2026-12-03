@@ -202,6 +202,16 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.sparse_banded_guard_matching
 & $python -m experiments.uci_electricity_rounding_attribution
 & $python -m experiments.uci_electricity_mixed_cuda_audit
+& $python -m experiments.carrier_triangular_checks
+& $python -m experiments.receiver_response_checks
+& $python -m experiments.routing_capacity_checks
+& $python -m experiments.stage_d_signed_carrier_fit
+& $python -m experiments.stage_d_rotating_carrier_fit
+& $python -m experiments.signed_carrier_modulation_ablation
+& $python -m experiments.plot_signed_carrier_image
+& $python -m experiments.cross_site_prsa_data
+& $python -m experiments.cross_site_prsa_fit
+& $python -m experiments.cross_site_prsa_confirmation_checks
 & $python -m experiments.noaa_ndbc_data
 & $python -m experiments.stage_d_mnist
 & $python -m experiments.stage_d_mnist_extension

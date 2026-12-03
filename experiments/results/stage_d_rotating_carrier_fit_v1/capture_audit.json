@@ -1,0 +1,27 @@
+{
+  "triangular_full": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "rotating_carrier": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "dense_chart_t1": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "dense_chart_t4": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  },
+  "dense_coupling": {
+    "loss_max": 0.0,
+    "state_normalized_max": 0.0,
+    "logdet_normalized_max": 0.0
+  }
+}

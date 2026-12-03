@@ -44,6 +44,12 @@ lean proofs/formal/ConflictMatching.lean
 lean proofs/formal/WalshHeads.lean
 ~~~
 
+[DyadicCarrier.lean](DyadicCarrier.lean) generalizes the discrete sign check to all finite binary depths. Identical Walsh rows agree at every position, and distinct rows have equal agreement and disagreement counts. The first pair of dyadic quarters contains the unscaled smaller Walsh sign chart. Lean 4.3.0 compiled the count statements with its standard quotient and propositional extensionality axioms, and the quarter identity without axioms. The real normalization, spectral perturbation estimates and guarded Cartesian pullbacks use conventional proofs. [Carrier proof](../derivations/carrier_triangular_banded.md)
+
+~~~powershell
+lean proofs/formal/DyadicCarrier.lean
+~~~
+
 [IncidenceCharacters.lean](IncidenceCharacters.lean) checks cancellation between the signed columns on every edge and proves that the complete Gram has zero off-diagonal entries and twice the incident-edge count on the diagonal, for arbitrary finite loopless edge lists. Repeated edges count separately. Lean 4.3.0 compiled both aggregate statements and reported its standard classical and quotient axioms. The implementation and continuous transport bounds have separate proofs. [Incidence geometry](../derivations/extensive_character_conditioning.md)
 
 The same file checks every edge coefficient of the shared-pair weighted ordinary and complementary Grams. Off-diagonal coefficients vanish for both matrices, and the complementary diagonal has coefficients (+2) and (-2) on the first and second endpoint of each edge. Lean checks the signed integer coefficient lists. The weighted real sums, circle density separation and ambient transport bounds use conventional proofs. [Pair metric derivation](../derivations/pair_metric_cycle_phase.md)

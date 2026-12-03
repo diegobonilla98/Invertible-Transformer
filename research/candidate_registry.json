@@ -661,6 +661,41 @@
       "decision": "Retain for higher direct-chart throughput and matched image likelihood gains over the symmetric schedule. Dense coupling remains ahead. Removing the unweighted mean increases relative secondary response while reducing the dominant amplitude in the four-band layer."
     },
     {
+      "id": "signed_carrier_triangular",
+      "parent": "triangular_banded_pair",
+      "source": "src/candidates/carrier_triangular_banded.py",
+      "definition": "Padded Walsh signed carrier on recoverable frame values, with a value mean and a separately guarded query and key modulation.",
+      "inverse": "Recover the same chart signatures and evaluate the same carrier before the scalar inverse.",
+      "invariants": ["triangular row-orthonormal frames", "bandwise guard values", "conditional arithmetic mean of head values"],
+      "proof": "proofs/derivations/carrier_triangular_banded.md",
+      "evidence": "experiments/results/carrier_triangular_checks.json",
+      "related_evidence": ["experiments/results/stage_d_signed_carrier_fit_v1/summary.json", "experiments/results/stage_d_signed_carrier_fit_v1/modulation_ablation.json"],
+      "decision": "Retain the stable ambient cross-cut mechanism and the efficient fixed carrier. Density comparisons at four blocks do not favor the signed carrier consistently."
+    },
+    {
+      "id": "orthogonal_channel_carrier",
+      "parent": "signed_carrier_triangular",
+      "source": "src/candidates/orthogonal_triangular_banded.py",
+      "definition": "Content-dependent rotations before and after the signed two-channel carrier with a bounded radial output and mean separation.",
+      "inverse": "Recover bounded descriptors from the output of the enclosing Gram chart or radial phase lift.",
+      "invariants": ["recovered chart descriptors", "conditional mean of head values", "fixed uncentered cross-cut singular values before saturation"],
+      "proof": "proofs/derivations/routing_capacity_stable_cuts.md",
+      "evidence": "experiments/results/routing_capacity_checks.json",
+      "related_evidence": ["experiments/results/stage_d_rotating_carrier_fit_v1/summary.json"],
+      "decision": "Retain as an exact channel-selection separation and a signed control. The fitted image chart has broad receiver sensitivity with a time and likelihood penalty."
+    },
+    {
+      "id": "dense_context_triangular",
+      "parent": "triangular_banded_pair",
+      "source": "src/candidates/orthogonal_triangular_banded.py",
+      "definition": "Ordinary dense softmax attention reads the jointly recovered Gram-frame signatures before the unchanged exact quadratic chart.",
+      "inverse": "The output gives identical queries, keys and values for the same dense operation, followed by direct scalar inverses.",
+      "invariants": ["triangular row-orthonormal frames", "bandwise guard values"],
+      "proof": "proofs/derivations/triangular_banded_pair.md",
+      "evidence": "experiments/results/stage_d_rotating_carrier_fit_v1/summary.json",
+      "decision": "Retain as a stronger high-dimensional density control at small sequence lengths. Unit logit scale improves the equal-time direct comparison and leaves a gap to dense coupling."
+    },
+    {
       "id": "arithmetic_head_average",
       "parent": "exponential_seed",
       "source": "experiments/discovery.py",

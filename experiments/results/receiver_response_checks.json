@@ -1,0 +1,70 @@
+{
+  "device": "cpu",
+  "seed": 86069,
+  "exact_moment_checks": {
+    "nonuniform_rank_one_counterexample": {
+      "value_weights_rank": 1,
+      "mean_center_only_energy": 6.008747423916737e-05,
+      "common_null_contrast_energy": 1.255066822251366e-34,
+      "common_energy": 0.41237735352107896,
+      "unobserved_source_frobenius_error": 1.1384122811097797e-18,
+      "finite_common_response_drift": 0.0,
+      "finite_contrast_size": 0.0,
+      "exact_secant_parity_error": 4.130640870580321e-17
+    },
+    "diverse": {
+      "value_weights_rank": 3,
+      "mean_center_only_energy": 0.00016991226191107349,
+      "common_null_contrast_energy": 0.00013684578064290594,
+      "common_energy": 0.41124758472093154,
+      "unobserved_source_frobenius_error": 1.7889335846010823e-18,
+      "finite_common_response_drift": 2.7755575615628915e-18,
+      "finite_contrast_size": 0.0010274867751260688,
+      "exact_secant_parity_error": 5.898059818321144e-17
+    }
+  },
+  "metric_scale_gradients": {
+    "absolute_squared_sigma2": {
+      "score": 0.16000000000000003,
+      "scale_gradients": [
+        0.0,
+        0.8
+      ]
+    },
+    "inverse_trace": {
+      "score": 0.15929203539823014,
+      "scale_gradients": [
+        0.00023494400501212348,
+        0.7929360169159685
+      ]
+    },
+    "stable_rank": {
+      "score": 1.0044444444444445,
+      "scale_gradients": [
+        -0.0014814814814814816,
+        0.022222222222222223
+      ]
+    },
+    "determinant": {
+      "score": 5.760000000000002,
+      "scale_gradients": [
+        1.9200000000000004,
+        28.8
+      ]
+    }
+  },
+  "physical_chart": {
+    "normalization": "unit Frobenius tangent per donor",
+    "donor_gram_perturbation_max": 2.220446049250313e-16,
+    "central_difference_ad_max": 3.754537587948026e-12,
+    "two_probe_squared_sigma2": 1.2369780247972799e-07,
+    "two_probe_inverse_trace": 1.2106570031803054e-07,
+    "full_four_probe_squared_sigma2": 2.5122064395439813e-07,
+    "receiver_centered_response_energy": 5.565583198875266e-07,
+    "two_probe_inverse_trace_with_rising_common": [
+      5.7255853768811026e-08,
+      1.6476769966913205e-07,
+      5.933267651514826e-07
+    ]
+  }
+}

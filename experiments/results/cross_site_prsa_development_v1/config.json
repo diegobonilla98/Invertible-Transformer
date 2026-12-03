@@ -1,0 +1,75 @@
+{
+  "eligibility_sha256": "72b03848f7211226be2b971fa2333895a2648a23c090b1915ebd52ea14844c56",
+  "archive_sha256": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+  "fit_protocol_sha256": "ed1639f2dd059238773bd297c29fe623a852bd070bda1b4a65c5afc0fdc4b47f",
+  "runner_sha256": "96c15a9626a707af074010f3f3dcffc8f38080e2f21e92ac3b6456e8cb288860",
+  "shared_runner_sha256": "2b1bbdc5bbbece9c04c1d8f437627331c5750fa3bfa74e3f359c17d38d0d1138",
+  "models": [
+    "signed_joint",
+    "sign_blind",
+    "signed_pool",
+    "linear_affine",
+    "dense_spline"
+  ],
+  "seeds": [
+    49131,
+    49139,
+    49157
+  ],
+  "budgets": [
+    "updates",
+    "wall_time"
+  ],
+  "lengths": [
+    64,
+    128
+  ],
+  "fixed_updates": 600,
+  "wall_time_seconds": 8.0,
+  "batch_size": 96,
+  "learning_rate": 0.0025,
+  "features": 4,
+  "depth": 4,
+  "radial_width_per_head": 7,
+  "coupling_total_widths": {
+    "linear_affine": 32,
+    "dense_spline": 10
+  },
+  "bootstrap_seed": 49181,
+  "bootstrap_draws": 10000,
+  "prior_components": 16,
+  "prior_updates": 200,
+  "margin": 0.005,
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "input_receipts": {
+    "train": {
+      "shape": [
+        716,
+        64,
+        4
+      ],
+      "values_sha256_le_f64": "2a21857cc3fdb651622a0ae50974b489a4ab03c0eb57115ee13756fa1d3cc390",
+      "site_time_order_sha256": "51bf311239c2977ea060e86f97f33dcd85c513cf62fc269daeb2e1c839e9550d"
+    },
+    "development_seen": {
+      "shape": [
+        358,
+        64,
+        4
+      ],
+      "values_sha256_le_f64": "2ab8fffc5316205ef79c2ebde4864e44205b56d8f20771cbab1afda45f6db02a",
+      "site_time_order_sha256": "6fcff83e216e65b6e062d24df8aec0df2dceaaf16fd244d9a912fece791f269d"
+    },
+    "development_unseen": {
+      "shape": [
+        164,
+        64,
+        4
+      ],
+      "values_sha256_le_f64": "6315c23a51fa8ae3778446e8e05413e2b7441be28fc634575b8557bb16871ab3",
+      "site_time_order_sha256": "73cebeb7378e7dcc3be80e4139dc3d368cd9b555f417e649259c4a15d75e266c"
+    }
+  }
+}

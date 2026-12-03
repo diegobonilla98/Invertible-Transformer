@@ -1,0 +1,748 @@
+{
+  "scope": "CPU eager fallback and offline CUDA compiler evidence. No CUDA execution.",
+  "fallback": {
+    "torch.float64": [
+      {
+        "label": "matrix",
+        "shape": [
+          3,
+          5
+        ],
+        "stride": [
+          5,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0,
+        "backward_relative_max": 8.383107806107333e-17
+      },
+      {
+        "label": "contiguous",
+        "shape": [
+          2,
+          3,
+          24,
+          18
+        ],
+        "stride": [
+          1296,
+          432,
+          18,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 3.6046306372279286e-16,
+        "backward_relative_max": 4.1027443267186375e-16
+      },
+      {
+        "label": "head_stride",
+        "shape": [
+          4,
+          3,
+          49,
+          9
+        ],
+        "stride": [
+          1323,
+          9,
+          27,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 5.808524898252507e-16,
+        "backward_relative_max": 3.977060594819046e-16
+      },
+      {
+        "label": "feature_stride",
+        "shape": [
+          2,
+          2,
+          97,
+          15
+        ],
+        "stride": [
+          5820,
+          2910,
+          30,
+          2
+        ],
+        "custom_backward": false,
+        "state_relative_max": 5.936769194917535e-16,
+        "backward_relative_max": 7.214819741992437e-16
+      },
+      {
+        "label": "broadcast_stride",
+        "shape": [
+          3,
+          3,
+          129,
+          10
+        ],
+        "stride": [
+          1290,
+          0,
+          10,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 7.451175065514234e-16,
+        "backward_relative_max": 7.527129344717545e-16
+      },
+      {
+        "label": "five_axes",
+        "shape": [
+          2,
+          3,
+          2,
+          7,
+          8
+        ],
+        "stride": [
+          336,
+          112,
+          8,
+          16,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 2.1008686364805417e-16,
+        "backward_relative_max": 1.6609360966533152e-16
+      },
+      {
+        "label": "long_ragged",
+        "shape": [
+          3,
+          519,
+          7
+        ],
+        "stride": [
+          3633,
+          7,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0,
+        "backward_relative_max": 3.1003028138236837e-16
+      },
+      {
+        "label": "two_thousand",
+        "shape": [
+          1,
+          2048,
+          5
+        ],
+        "stride": [
+          10240,
+          5,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0,
+        "backward_relative_max": 2.2028190903476757e-16
+      },
+      {
+        "label": "beyond_kernel",
+        "shape": [
+          1,
+          2049,
+          3
+        ],
+        "stride": [
+          6147,
+          3,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0,
+        "backward_relative_max": 3.3271675448088215e-16
+      }
+    ],
+    "torch.float32": [
+      {
+        "label": "matrix",
+        "shape": [
+          3,
+          5
+        ],
+        "stride": [
+          5,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 6.305517530336147e-08,
+        "backward_relative_max": 9.001293932442422e-08
+      },
+      {
+        "label": "contiguous",
+        "shape": [
+          2,
+          3,
+          24,
+          18
+        ],
+        "stride": [
+          1296,
+          432,
+          18,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 8.442423649057673e-08,
+        "backward_relative_max": 7.706402982421423e-08
+      },
+      {
+        "label": "head_stride",
+        "shape": [
+          4,
+          3,
+          49,
+          9
+        ],
+        "stride": [
+          1323,
+          9,
+          27,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 1.4173167528497288e-07,
+        "backward_relative_max": 7.587958350541157e-08
+      },
+      {
+        "label": "feature_stride",
+        "shape": [
+          2,
+          2,
+          97,
+          15
+        ],
+        "stride": [
+          5820,
+          2910,
+          30,
+          2
+        ],
+        "custom_backward": false,
+        "state_relative_max": 1.4762055400296958e-07,
+        "backward_relative_max": 1.118816186362892e-07
+      },
+      {
+        "label": "broadcast_stride",
+        "shape": [
+          3,
+          3,
+          129,
+          10
+        ],
+        "stride": [
+          1290,
+          0,
+          10,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 8.841003307225037e-08,
+        "backward_relative_max": 7.30895095557571e-08
+      },
+      {
+        "label": "five_axes",
+        "shape": [
+          2,
+          3,
+          2,
+          7,
+          8
+        ],
+        "stride": [
+          336,
+          112,
+          8,
+          16,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 7.66726415690755e-08,
+        "backward_relative_max": 7.862033868377694e-08
+      },
+      {
+        "label": "long_ragged",
+        "shape": [
+          3,
+          519,
+          7
+        ],
+        "stride": [
+          3633,
+          7,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 7.46570307796901e-08,
+        "backward_relative_max": 9.022230074151594e-08
+      },
+      {
+        "label": "two_thousand",
+        "shape": [
+          1,
+          2048,
+          5
+        ],
+        "stride": [
+          10240,
+          5,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 1.227248418445015e-07,
+        "backward_relative_max": 1.238323079633119e-07
+      },
+      {
+        "label": "beyond_kernel",
+        "shape": [
+          1,
+          2049,
+          3
+        ],
+        "stride": [
+          6147,
+          3,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 9.94072095750198e-08,
+        "backward_relative_max": 7.535008705872315e-08
+      }
+    ],
+    "torch.float16": [
+      {
+        "label": "matrix",
+        "shape": [
+          3,
+          5
+        ],
+        "stride": [
+          5,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0005164146423339844,
+        "backward_relative_max": 0.0007376670837402344
+      },
+      {
+        "label": "contiguous",
+        "shape": [
+          2,
+          3,
+          24,
+          18
+        ],
+        "stride": [
+          1296,
+          432,
+          18,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0007658004760742188,
+        "backward_relative_max": 0.0006055831909179688
+      },
+      {
+        "label": "head_stride",
+        "shape": [
+          4,
+          3,
+          49,
+          9
+        ],
+        "stride": [
+          1323,
+          9,
+          27,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0008454322814941406,
+        "backward_relative_max": 0.0006079673767089844
+      },
+      {
+        "label": "feature_stride",
+        "shape": [
+          2,
+          2,
+          97,
+          15
+        ],
+        "stride": [
+          5820,
+          2910,
+          30,
+          2
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0011739730834960938,
+        "backward_relative_max": 0.0005664825439453125
+      },
+      {
+        "label": "broadcast_stride",
+        "shape": [
+          3,
+          3,
+          129,
+          10
+        ],
+        "stride": [
+          1290,
+          0,
+          10,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0006761550903320312,
+        "backward_relative_max": 0.0007028579711914062
+      },
+      {
+        "label": "five_axes",
+        "shape": [
+          2,
+          3,
+          2,
+          7,
+          8
+        ],
+        "stride": [
+          336,
+          112,
+          8,
+          16,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0007309913635253906,
+        "backward_relative_max": 0.0006341934204101562
+      },
+      {
+        "label": "long_ragged",
+        "shape": [
+          3,
+          519,
+          7
+        ],
+        "stride": [
+          3633,
+          7,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0010194778442382812,
+        "backward_relative_max": 0.0014400482177734375
+      },
+      {
+        "label": "two_thousand",
+        "shape": [
+          1,
+          2048,
+          5
+        ],
+        "stride": [
+          10240,
+          5,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0009131431579589844,
+        "backward_relative_max": 0.000911712646484375
+      },
+      {
+        "label": "beyond_kernel",
+        "shape": [
+          1,
+          2049,
+          3
+        ],
+        "stride": [
+          6147,
+          3,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.001056671142578125,
+        "backward_relative_max": 0.0007262229919433594
+      }
+    ],
+    "torch.bfloat16": [
+      {
+        "label": "matrix",
+        "shape": [
+          3,
+          5
+        ],
+        "stride": [
+          5,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0020599365234375,
+        "backward_relative_max": 0.0014801025390625
+      },
+      {
+        "label": "contiguous",
+        "shape": [
+          2,
+          3,
+          24,
+          18
+        ],
+        "stride": [
+          1296,
+          432,
+          18,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0052490234375,
+        "backward_relative_max": 0.00506591796875
+      },
+      {
+        "label": "head_stride",
+        "shape": [
+          4,
+          3,
+          49,
+          9
+        ],
+        "stride": [
+          1323,
+          9,
+          27,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.004974365234375,
+        "backward_relative_max": 0.00384521484375
+      },
+      {
+        "label": "feature_stride",
+        "shape": [
+          2,
+          2,
+          97,
+          15
+        ],
+        "stride": [
+          5820,
+          2910,
+          30,
+          2
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0037078857421875,
+        "backward_relative_max": 0.004730224609375
+      },
+      {
+        "label": "broadcast_stride",
+        "shape": [
+          3,
+          3,
+          129,
+          10
+        ],
+        "stride": [
+          1290,
+          0,
+          10,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.005767822265625,
+        "backward_relative_max": 0.005706787109375
+      },
+      {
+        "label": "five_axes",
+        "shape": [
+          2,
+          3,
+          2,
+          7,
+          8
+        ],
+        "stride": [
+          336,
+          112,
+          8,
+          16,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0106201171875,
+        "backward_relative_max": 0.0076904296875
+      },
+      {
+        "label": "long_ragged",
+        "shape": [
+          3,
+          519,
+          7
+        ],
+        "stride": [
+          3633,
+          7,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.005584716796875,
+        "backward_relative_max": 0.005767822265625
+      },
+      {
+        "label": "two_thousand",
+        "shape": [
+          1,
+          2048,
+          5
+        ],
+        "stride": [
+          10240,
+          5,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.0081787109375,
+        "backward_relative_max": 0.0081787109375
+      },
+      {
+        "label": "beyond_kernel",
+        "shape": [
+          1,
+          2049,
+          3
+        ],
+        "stride": [
+          6147,
+          3,
+          1
+        ],
+        "custom_backward": false,
+        "state_relative_max": 0.00836181640625,
+        "backward_relative_max": 0.005889892578125
+      }
+    ]
+  },
+  "tensor_function_transforms": {
+    "state": 1.0066661394432704e-16,
+    "jvp": 1.9398947470245211e-16,
+    "vjp": 1.9398947470245211e-16,
+    "vmap": 1.0066661394432704e-16,
+    "jacrev": 0.0
+  },
+  "offline_sm89": [
+    {
+      "length": 3,
+      "channels": 9,
+      "dtype": "fp32",
+      "warp_shuffle": true,
+      "shared_bytes": 0,
+      "ptx_bytes": 7078,
+      "warp_shuffle_instructions": 4,
+      "barrier_instructions": 0
+    },
+    {
+      "length": 24,
+      "channels": 16,
+      "dtype": "fp32",
+      "warp_shuffle": true,
+      "shared_bytes": 1152,
+      "ptx_bytes": 10749,
+      "warp_shuffle_instructions": 10,
+      "barrier_instructions": 3
+    },
+    {
+      "length": 24,
+      "channels": 18,
+      "dtype": "fp16",
+      "warp_shuffle": true,
+      "shared_bytes": 1152,
+      "ptx_bytes": 11243,
+      "warp_shuffle_instructions": 10,
+      "barrier_instructions": 3
+    },
+    {
+      "length": 24,
+      "channels": 18,
+      "dtype": "bf16",
+      "warp_shuffle": true,
+      "shared_bytes": 1152,
+      "ptx_bytes": 11247,
+      "warp_shuffle_instructions": 10,
+      "barrier_instructions": 3
+    },
+    {
+      "length": 24,
+      "channels": 9,
+      "dtype": "fp64",
+      "warp_shuffle": false,
+      "shared_bytes": 4096,
+      "ptx_bytes": 15472,
+      "warp_shuffle_instructions": 16,
+      "barrier_instructions": 5
+    },
+    {
+      "length": 49,
+      "channels": 24,
+      "dtype": "fp32",
+      "warp_shuffle": false,
+      "shared_bytes": 4096,
+      "ptx_bytes": 17203,
+      "warp_shuffle_instructions": 20,
+      "barrier_instructions": 5
+    },
+    {
+      "length": 98,
+      "channels": 16,
+      "dtype": "fp32",
+      "warp_shuffle": false,
+      "shared_bytes": 8192,
+      "ptx_bytes": 24654,
+      "warp_shuffle_instructions": 40,
+      "barrier_instructions": 13
+    },
+    {
+      "length": 256,
+      "channels": 24,
+      "dtype": "fp32",
+      "warp_shuffle": false,
+      "shared_bytes": 8192,
+      "ptx_bytes": 26550,
+      "warp_shuffle_instructions": 40,
+      "barrier_instructions": 21
+    },
+    {
+      "length": 519,
+      "channels": 7,
+      "dtype": "fp16",
+      "warp_shuffle": false,
+      "shared_bytes": 1536,
+      "ptx_bytes": 41286,
+      "warp_shuffle_instructions": 80,
+      "barrier_instructions": 55
+    },
+    {
+      "length": 1024,
+      "channels": 16,
+      "dtype": "fp32",
+      "warp_shuffle": false,
+      "shared_bytes": 4096,
+      "ptx_bytes": 40217,
+      "warp_shuffle_instructions": 80,
+      "barrier_instructions": 55
+    },
+    {
+      "length": 2048,
+      "channels": 5,
+      "dtype": "fp32",
+      "warp_shuffle": false,
+      "shared_bytes": 4096,
+      "ptx_bytes": 69025,
+      "warp_shuffle_instructions": 160,
+      "barrier_instructions": 111
+    }
+  ]
+}
