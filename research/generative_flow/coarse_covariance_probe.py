@@ -9,6 +9,7 @@ from research.generative_flow.coherence_probe import neighborhoods
 from research.generative_flow.data import partitions,source
 from research.generative_flow.energy_evaluate import components
 from research.generative_flow.paired import describe
+from research.generative_flow.pyramid import affine_coarse_latents
 from research.generative_flow.pyramid_trial import CIFAR_CONFIG,CONFIG
 from research.generative_flow.samples import grid,random_latents
 from research.generative_flow.train import RUNS,Run,noise_like,restore_model
@@ -46,9 +47,7 @@ def factors(fit,tokens,width):
 
 
 def color_top(gaussian,center,lower):
-    flat=gaussian.flatten(1).to(lower)
-    size=len(center)
-    return torch.cat((flat[:,:-size],flat[:,-size:]@lower.mT+center),-1).reshape_as(gaussian).to(gaussian)
+    return affine_coarse_latents(gaussian,center,lower,inverse=True)[0]
 
 
 def fit_for_model(model,raw):

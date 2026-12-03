@@ -6,7 +6,7 @@ import torch
 from torch import nn
 from torch.nn.functional import scaled_dot_product_attention
 
-from research.generative_flow.pyramid import WaveletAttention
+from research.generative_flow.pyramid import CoarseAffine,WaveletAttention
 from src.architectures.spline_transport import SplineTransport
 from src.candidates.directional_tiles import DirectionalTiles
 from src.candidates.headwise_tiles import HeadwiseTiles
@@ -29,6 +29,7 @@ class ModelConfig:
     coarse_read_local: bool = False
     coarse_reblock: bool = False
     coarse_directional: str = ""
+    coarse_affine: bool = False
 
 
 def geometry(dataset):
@@ -187,6 +188,8 @@ class ImageGenerator(nn.Module):
             raise ValueError("Coarse reblocking requires a wavelet hierarchy.")
         if config.coarse_directional and (not config.pyramid or config.arm!="gram" or config.coarse_directional not in ("content","position")):
             raise ValueError("A coarse directional factor requires a Gram wavelet hierarchy and content or position routing.")
+        if config.coarse_affine and not config.pyramid:
+            raise ValueError("A coarse affine calibration requires a wavelet hierarchy.")
         self.side,self.channels,self.tile,address=geometry(config.dataset)
         self.width=self.tile**2*self.channels
         self.register_buffer("mean",torch.zeros(()) if config.pyramid else torch.zeros(16,self.width))
@@ -199,6 +202,7 @@ class ImageGenerator(nn.Module):
             self.register_buffer("color",torch.eye(dimensions))
             self.register_buffer("copula_ld",torch.tensor(0.))
         self.pyramid=None
+        self.coarse_affine=None
         if config.pyramid:
             if config.depth<3 or config.spatial_tokens or config.arm=="hybrid":
                 raise ValueError("The wavelet hierarchy needs at least three stages and one common attention family.")
@@ -210,6 +214,8 @@ class ImageGenerator(nn.Module):
             self.pyramid=WaveletAttention(self.side,self.channels,grid,coarse_grid,depths,config.heads,
                                           self.pyramid_block,transpose=mnist,
                                           coarse_factory=partial(self.pyramid_block,coarse=True),reblock=config.coarse_reblock)
+            if config.coarse_affine:
+                self.coarse_affine=CoarseAffine(self.pyramid.latent_sizes[-1])
             return
         basis_size=self.tile if config.spatial_tokens else self.side
         basis=dct_basis(basis_size).float()
@@ -352,9 +358,15 @@ class ImageGenerator(nn.Module):
         if self.pyramid is not None:
             static=self.config.arm=="static"
             if inverse:
+                affine_ld=0.
+                if self.coarse_affine is not None:
+                    x,affine_ld=self.coarse_affine(x,inverse=True)
                 image,ld=self.pyramid.decode(x.flatten(1),mismatch,static)
-                return self.pack_patches(image),ld
+                return self.pack_patches(image),ld+affine_ld
             z,ld=self.pyramid.encode(self.unpack_patches(x),mismatch,static)
+            if self.coarse_affine is not None:
+                z,affine_ld=self.coarse_affine(z)
+                ld=ld+affine_ld
             return z.reshape_as(x),ld
         features=1.2*self.scale.tanh()
         pos=self.pos.expand(len(x),-1,-1)

@@ -6,6 +6,28 @@ from torch import nn
 from src.architectures.spline_transport import SplineTransport
 
 
+def affine_coarse_latents(x,center,lower,inverse=False):
+    flat=x.flatten(1)
+    width=len(center)
+    top=flat[:,-width:].to(lower)
+    if inverse:
+        top=top@lower.mT+center
+    else:
+        top=torch.linalg.solve_triangular(lower,(top-center).mT,upper=False).mT
+    logdet=lower.diagonal().log().sum().to(x)
+    return torch.cat((flat[:,:-width],top.to(x)),-1).reshape_as(x),logdet if inverse else -logdet
+
+
+class CoarseAffine(nn.Module):
+    def __init__(self,width):
+        super().__init__()
+        self.register_buffer("center",torch.zeros(width,dtype=torch.float64))
+        self.register_buffer("lower",torch.eye(width,dtype=torch.float64))
+
+    def forward(self,x,inverse=False):
+        return affine_coarse_latents(x,self.center,self.lower,inverse)
+
+
 def haar(image):
     a=image[...,::2,::2]
     b=image[...,::2,1::2]

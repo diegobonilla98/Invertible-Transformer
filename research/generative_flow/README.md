@@ -42,6 +42,15 @@ The MNIST linear and logit preprocessing trials produced noisy samples. A traini
 
 Download from the [checkpoint release](https://github.com/diegobonilla98/Invertible-Transformer/releases/tag/generative-checkpoints-v1). Weights and calibration are release assets. Raw image caches and rendered grids are excluded from Git. The release includes the MNIST Gram model and multiple matched CIFAR milestones. The checksum manifests and GitHub asset digests identify the exact bytes. Downloaded MNIST and CIFAR Gram weights were checked by regenerating Gaussian samples on CPU.
 
+The release also contains the CIFAR wavelet checkpoint with its fixed joint coarse covariance calibration. Set these variables in `interface.py` to generate the published grid on CPU. [Calibration measurements and verification](pyramid_iteration.md#portable-calibrated-checkpoint) · [Checkpoint](https://github.com/diegobonilla98/Invertible-Transformer/releases/download/generative-checkpoints-v1/cifar-wavelet-5000-coarse-covariance.pt)
+
+```python
+CHECKPOINT=RUNS/"cifar_gram_d18_s612_logit_pyramid_coarse_affine_jitter_calibration"/"005000.pt"
+DOWNLOAD_URL="https://github.com/diegobonilla98/Invertible-Transformer/releases/download/generative-checkpoints-v1/cifar-wavelet-5000-coarse-covariance.pt"
+EXPECTED_SHA256="f0c21b94d055272b0d520b9ce9ffa65cfde8206c33bb3f0333bc953e3e457414"
+SEED=942303
+```
+
 From the repository root, the default command downloads the MNIST checkpoint with its pinned SHA-256 and writes one uncurated grid using CPU. The tested Python 3.11 environment uses PyTorch 2.11.0, NumPy 1.26.4, Pillow 11.3.0, PyArrow 24.0.0, and Matplotlib 3.9.4 for learning curves. Training used the CUDA 13.0 PyTorch build for the primary runs.
 
 ~~~~powershell

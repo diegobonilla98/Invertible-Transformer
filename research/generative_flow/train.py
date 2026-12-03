@@ -44,6 +44,8 @@ class Run:
             architecture+="_pyramid"
         if self.model.coarse_reblock:
             architecture+="_coarse_reblock"
+        if self.model.coarse_affine:
+            architecture+="_coarse_affine"
         if self.model.coarse_directional:
             architecture+=f"_coarse_directional_{self.model.coarse_directional}"
         if self.model.coarse_read_width:

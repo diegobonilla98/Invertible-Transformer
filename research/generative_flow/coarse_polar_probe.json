@@ -1,0 +1,98 @@
+{
+  "configuration": {
+    "affine_fit_count": 4096,
+    "affine_dequantization_seed": 963330,
+    "affine_regularization": 0.0001,
+    "validation_count": 512,
+    "held_dequantization_seed": 486191,
+    "gaussian_seed": 942303,
+    "source_sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883",
+    "checkpoint_sha256": "7c18d154b86f73bbfaab9f7312a48433d79aa349a729902e7c4c58e4ad0162d8"
+  },
+  "results": {
+    "native": {
+      "spatial": {
+        "edge_rmse": 0.13590067625045776,
+        "seam_rmse": 0.23760364949703217,
+        "other_edge_rmse": 0.11999588459730148,
+        "coarse_image_std": 0.22878146171569824,
+        "sample_min": 7.210806700254517e-25,
+        "sample_max": 256.0,
+        "outside_open_domain": 15
+      },
+      "held_4x4_pooled_rmse": 0.31874216430379954,
+      "held_boundary_edge_rmse": 0.25468868988955,
+      "native_4x4_pooled_rmse": 0.0
+    },
+    "joint_radii": {
+      "spatial": {
+        "edge_rmse": 0.14608389139175415,
+        "seam_rmse": 0.25522851943969727,
+        "other_edge_rmse": 0.12902529537677765,
+        "coarse_image_std": 0.22771990299224854,
+        "sample_min": 1.0271184652131114e-73,
+        "sample_max": 256.0,
+        "outside_open_domain": 186
+      },
+      "held_4x4_pooled_rmse": 0.3191573504591653,
+      "held_boundary_edge_rmse": 0.2713656576597387,
+      "native_4x4_pooled_rmse": 0.1078199859937566
+    },
+    "shuffled_radii": {
+      "spatial": {
+        "edge_rmse": 0.14914903044700623,
+        "seam_rmse": 0.26053595542907715,
+        "other_edge_rmse": 0.13174264132976532,
+        "coarse_image_std": 0.23141588270664215,
+        "sample_min": 7.80872238745275e-81,
+        "sample_max": 256.0,
+        "outside_open_domain": 151
+      },
+      "held_4x4_pooled_rmse": 0.32110549349792905,
+      "held_boundary_edge_rmse": 0.2763491142386791,
+      "native_4x4_pooled_rmse": 0.11074829784370639
+    },
+    "joint_directions": {
+      "spatial": {
+        "edge_rmse": 0.12767255306243896,
+        "seam_rmse": 0.21489045023918152,
+        "other_edge_rmse": 0.1144513413310051,
+        "coarse_image_std": 0.2481519877910614,
+        "sample_min": 7.527121554140652e-30,
+        "sample_max": 256.0,
+        "outside_open_domain": 16
+      },
+      "held_4x4_pooled_rmse": 0.11747852507153253,
+      "held_boundary_edge_rmse": 0.20562425619338243,
+      "native_4x4_pooled_rmse": 0.33021236261390585
+    },
+    "shuffled_directions": {
+      "spatial": {
+        "edge_rmse": 0.13542483747005463,
+        "seam_rmse": 0.23644988238811493,
+        "other_edge_rmse": 0.1196439191699028,
+        "coarse_image_std": 0.23812100291252136,
+        "sample_min": 7.715200900160566e-25,
+        "sample_max": 256.0,
+        "outside_open_domain": 17
+      },
+      "held_4x4_pooled_rmse": 0.2811205395291548,
+      "held_boundary_edge_rmse": 0.2538167875886345,
+      "native_4x4_pooled_rmse": 0.31844419817753933
+    },
+    "both_joint": {
+      "spatial": {
+        "edge_rmse": 0.128824844956398,
+        "seam_rmse": 0.21085727214813232,
+        "other_edge_rmse": 0.11666325479745865,
+        "coarse_image_std": 0.2250334620475769,
+        "sample_min": 0.0002791679742985614,
+        "sample_max": 255.9999060789866,
+        "outside_open_domain": 0
+      },
+      "held_4x4_pooled_rmse": 0.0572763324434715,
+      "held_boundary_edge_rmse": 0.19397932234621,
+      "native_4x4_pooled_rmse": 0.3119435134930152
+    }
+  }
+}
