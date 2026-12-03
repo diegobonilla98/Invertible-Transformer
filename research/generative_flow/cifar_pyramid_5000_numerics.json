@@ -1,0 +1,19 @@
+{
+  "checkpoint": "cifar_gram_d18_s612_logit_pyramid_jitter_calibration/005000.pt",
+  "seed": 395100,
+  "count": 16,
+  "fp32": {
+    "max_logit": 62.280174255371094,
+    "images_inside_open_chart": 15,
+    "stage_closure": 0.00011971592903137207,
+    "stage_determinant_cycle": 0.00146484375,
+    "end_to_end_latent_cycle": 4.3839216232299805e-05
+  },
+  "fp64": {
+    "max_logit": 62.280273103149625,
+    "images_inside_open_chart": 15,
+    "stage_closure": 3.6282088444750116e-13,
+    "stage_determinant_cycle": 4.547473508864641e-12,
+    "end_to_end_latent_cycle": 1.1627010465531384e-10
+  }
+}

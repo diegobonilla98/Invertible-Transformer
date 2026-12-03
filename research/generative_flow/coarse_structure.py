@@ -15,6 +15,7 @@ CASES=(("cifar_gram_d12_s612_logit_dct",10000),("cifar_directional_d12_s612_logi
        ("cifar_coupling_d12_s612_logit_dct",10000),("cifar_gram_d12_s612_logit_dct_energy_fork",1500))
 MATCHED_FORKS=(("cifar_gram_d12_s612_logit_dct_energy_fork",5000),("cifar_gram_d12_s612_logit_dct_fork",5000))
 MATCHED=False
+RECORD=None
 COUNT=512
 SEED=942303
 
@@ -25,6 +26,13 @@ def repeat_pixels(x,ratio):
 
 def scale_record(images):
     current=images.double()/256
+    jump=(current[...,1:]-current[...,:-1]).square()
+    columns=torch.arange(1,current.size(-1),device=current.device)
+    edges_by_stride={}
+    for stride in (2,4,8):
+        at_boundary=columns.remainder(stride)==0
+        edges_by_stride[str(stride)]=dict(boundary_rms=float(jump[...,at_boundary].mean().sqrt()),
+                                           interior_rms=float(jump[...,~at_boundary].mean().sqrt()))
     sidelengths=[]
     band_energies=[]
     while current.shape[-1]>4:
@@ -40,7 +48,7 @@ def scale_record(images):
     edges=(current[...,1:]-current[...,:-1]).square().mean((1,2,3)).sqrt()
     return dict(pyramid_sides=sidelengths,band_rms=energies.mean(-1).sqrt().tolist(),
                 band_energy_correlations=torch.corrcoef(energies).tolist(),
-                coarse_edge_rmse=float(edges.square().mean().sqrt()))
+                coarse_edge_rmse=float(edges.square().mean().sqrt()),horizontal_edges_by_stride=edges_by_stride)
 
 
 @torch.no_grad()
@@ -62,7 +70,7 @@ def main():
         grid(repeat_pixels(avg_pool2d(fixed_images,4,4),4),OUTPUT/f"{folder}_{saved['step']:06d}_8px.png")
         report["generated"][folder]=dict(step=saved["step"])|scale_record(generated)
         print(folder,report["generated"][folder]["band_rms"],flush=True)
-    record="coarse_structure_matched.json" if MATCHED else "coarse_structure.json"
+    record=RECORD or ("coarse_structure_matched.json" if MATCHED else "coarse_structure.json")
     (ROOT/record).write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
 
 

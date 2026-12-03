@@ -1,0 +1,127 @@
+{
+  "count": 64,
+  "seed": 550702,
+  "quantization": "floor to uint8",
+  "results": {
+    "cifar_gram_d18_s612_logit_pyramid_jitter_calibration/000500": {
+      "sha256": "ec4e14e9309520dee315f5b48a5a1f5e74aedc105af6830dfbc4a4f470e3ec37",
+      "horizontal": {
+        "2": {
+          "boundary_rms": 0.19413896351441667,
+          "interior_rms": 0.10342624017059163,
+          "ratio": 1.8770764865299476
+        },
+        "4": {
+          "boundary_rms": 0.2581213213430737,
+          "interior_rms": 0.10608851180475007,
+          "ratio": 2.4330751459510664
+        },
+        "8": {
+          "boundary_rms": 0.37372411465499245,
+          "interior_rms": 0.10648469208999088,
+          "ratio": 3.509651080543632
+        }
+      }
+    },
+    "cifar_gram_d18_s612_logit_pyramid_jitter_calibration/001500": {
+      "sha256": "15a0cfc618351af048aab50381c482b9b1f0cbc66781ddf2f1bddf3051f799ab",
+      "horizontal": {
+        "2": {
+          "boundary_rms": 0.18784960367037246,
+          "interior_rms": 0.11468943691913465,
+          "ratio": 1.6378980376616694
+        },
+        "4": {
+          "boundary_rms": 0.24439768672883447,
+          "interior_rms": 0.11576901753260531,
+          "ratio": 2.1110802521927083
+        },
+        "8": {
+          "boundary_rms": 0.34758865756625434,
+          "interior_rms": 0.11608450592346481,
+          "ratio": 2.9942726189093793
+        }
+      }
+    },
+    "cifar_gram_d18_s612_logit_pyramid_jitter_calibration/003000": {
+      "sha256": "1489505ab5689d767cbd8dc7dea46a59f27499777373293fc5a085d8033f1ea1",
+      "horizontal": {
+        "2": {
+          "boundary_rms": 0.19903171585730453,
+          "interior_rms": 0.12692112641671643,
+          "ratio": 1.5681527691759487
+        },
+        "4": {
+          "boundary_rms": 0.25631481764780023,
+          "interior_rms": 0.12781283774690116,
+          "ratio": 2.0053918070058234
+        },
+        "8": {
+          "boundary_rms": 0.35954032771545374,
+          "interior_rms": 0.12874950406139496,
+          "ratio": 2.792556991473962
+        }
+      }
+    },
+    "cifar_gram_d18_s612_logit_pyramid_jitter_calibration/005000": {
+      "sha256": "25602c7da6198da2083074004274fc78839a1f8c59e4054bb371dc1a780832c5",
+      "horizontal": {
+        "2": {
+          "boundary_rms": 0.191626744414522,
+          "interior_rms": 0.12528774426995706,
+          "ratio": 1.529493132238254
+        },
+        "4": {
+          "boundary_rms": 0.2439788347668076,
+          "interior_rms": 0.12670252838053886,
+          "ratio": 1.92560352098137
+        },
+        "8": {
+          "boundary_rms": 0.33924888199387965,
+          "interior_rms": 0.12771271159036746,
+          "ratio": 2.656343896933334
+        }
+      }
+    },
+    "cifar_gram_d12_s612_logit_dct_energy_fork/005000": {
+      "sha256": "9b410733a5597da1af7c3108b836a78e2dd08374c074d0859fa34c9f7f58180b",
+      "horizontal": {
+        "2": {
+          "boundary_rms": 0.09297308515455269,
+          "interior_rms": 0.09290047697861702,
+          "ratio": 1.0007815694633342
+        },
+        "4": {
+          "boundary_rms": 0.09193795290548878,
+          "interior_rms": 0.09322459129298209,
+          "ratio": 0.9861985086805077
+        },
+        "8": {
+          "boundary_rms": 0.09372364221144877,
+          "interior_rms": 0.09285078911213052,
+          "ratio": 1.0094005996897255
+        }
+      }
+    },
+    "cifar_coupling_d12_s612_logit_dct/010000": {
+      "sha256": "1e3cf7a1c4753e5bced05017ea5bd5c351d96bf334a187a6ff019089d0d18ae3",
+      "horizontal": {
+        "2": {
+          "boundary_rms": 0.1034793886303017,
+          "interior_rms": 0.1056499315744493,
+          "ratio": 0.9794553303366973
+        },
+        "4": {
+          "boundary_rms": 0.1043322773694186,
+          "interior_rms": 0.10468478837858586,
+          "ratio": 0.9966326434372449
+        },
+        "8": {
+          "boundary_rms": 0.10598755615070324,
+          "interior_rms": 0.10445610844480036,
+          "ratio": 1.014661159875702
+        }
+      }
+    }
+  }
+}
