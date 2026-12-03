@@ -32,6 +32,7 @@ class Run:
     learning_rate: float=.0015
     decay_horizon: int=25000
     parent: str = ""
+    jitter_calibration: bool = False
 
     @property
     def name(self):
@@ -39,6 +40,8 @@ class Run:
         architecture="_energy" if self.model.energy_scale else ""
         if self.model.spatial_tokens:
             architecture+="_spatial"
+        if self.jitter_calibration:
+            architecture+="_jitter_calibration"
         return name+architecture+("_fork" if self.parent else "")
 
 
@@ -71,20 +74,26 @@ def noise_like(images,generator,device):
 
 
 @torch.no_grad()
-def calibrate(model,images,indices):
+def calibrate(model,images,indices,jitter=False):
     if model.config.preprocessing=="copula":
         install_copula(model,images,indices)
+    calibrate_features(model,images,indices,jitter)
+
+
+@torch.no_grad()
+def calibrate_features(model,images,indices,jitter):
     moments=torch.zeros_like(model.mean,dtype=torch.float64)
     power=torch.zeros_like(moments)
+    rng=torch.Generator().manual_seed(43409)
     for ids in indices.split(256):
-        data=images[ids].to(model.mean)+.5
+        data=noise_like(images[ids],rng,model.mean.device) if jitter else images[ids].to(model.mean)+.5
         prepared,_=model.pixel_chart(data)
         patches=model.pixels_to_coefficients(prepared).double()
         moments+=patches.sum(0)
         power+=patches.square().sum(0)
     mean=moments/len(indices)
     var=power/len(indices)-mean.square()
-    if model.config.preprocessing=="linear_dct":
+    if model.config.preprocessing=="linear_dct" and not jitter:
         var=var+1/12
     model.mean.copy_(mean)
     model.std.copy_(var.clamp_min(0).sqrt().clamp_min(.08))
@@ -179,6 +188,7 @@ def train(run,data=None,device=DEVICE):
         old=checkpoint(latest)
         assert ModelConfig(**old["run"]["model"])==run.model and old["source_sha256"]==source_sha
         assert old["run"].get("parent","")==run.parent
+        assert old["run"].get("jitter_calibration",False)==run.jitter_calibration
         assert all(old["run"][key]==getattr(run,key) for key in ("batch","learning_rate","decay_horizon"))
         optimizer.load_state_dict(old["optimizer"])
         model.load_state_dict(old["model"])
@@ -188,6 +198,7 @@ def train(run,data=None,device=DEVICE):
                   for key,value in row.items()} for row in old["history"]]
     elif run.parent:
         parent=checkpoint(RUNS/run.parent)
+        assert parent["run"].get("jitter_calibration",False)==run.jitter_calibration
         parent_model=ModelConfig(**parent["run"]["model"])
         expected=asdict(run.model)|{"energy_scale":parent_model.energy_scale}
         assert asdict(parent_model)==expected and parent["source_sha256"]==source_sha
@@ -196,7 +207,7 @@ def train(run,data=None,device=DEVICE):
         assert set(loaded.missing_keys)==({f"blocks.{i}.energy_scale" for i in range(run.model.depth)} if run.model.energy_scale else set())
         rng.manual_seed(run.model.seed+43301)
     else:
-        calibrate(model,images,train_ids)
+        calibrate(model,images,train_ids,run.jitter_calibration)
     print(run.name,"parameters",parameter_count(model),"start",begin,"target",run.updates,flush=True)
     losses=[]
     for step in range(begin+1,run.updates+1):

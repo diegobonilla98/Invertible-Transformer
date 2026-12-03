@@ -1,16 +1,19 @@
 import json
+from dataclasses import replace
 
 import torch
 from scipy.fft import dctn
 
+from research.generative_flow.data import source
 from research.generative_flow.model import ImageGenerator,ModelConfig
 from research.generative_flow.replay import accurate
 from research.generative_flow.train import RUNS,Run,train
 
 
 UPDATES=5000
-MILESTONES=(500,1500,3000,5000)
+MILESTONES=(100,500,1500,3000,5000)
 CONFIG=ModelConfig("mnist","gram",6,612,preprocessing="copula",spatial_tokens=True)
+JITTER_CALIBRATION=True
 
 
 def verify():
@@ -39,4 +42,7 @@ if __name__=="__main__":
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("highest")
     verify()
-    train(Run(CONFIG,UPDATES,48,MILESTONES))
+    data=source("mnist")
+    train(Run(CONFIG,UPDATES,48,MILESTONES,jitter_calibration=JITTER_CALIBRATION),data)
+    if JITTER_CALIBRATION:
+        train(Run(replace(CONFIG,spatial_tokens=False),UPDATES,48,MILESTONES,jitter_calibration=True),data)

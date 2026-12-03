@@ -1,0 +1,94 @@
+{
+  "mnist": {
+    "step": 3000,
+    "validation_count": 512,
+    "native_bpd": {
+      "mean": 1.4551507755859818,
+      "standard_error": 0.014264748570545742
+    },
+    "native_token_energy_corr_rms": 0.10856472700834274,
+    "ablations": {
+      "constant": {
+        "delta_bpd": {
+          "mean": 0.11785290529951453,
+          "standard_error": 0.001062267975227208
+        },
+        "latent_token_energy_corr_rms": 0.10907292366027832
+      },
+      "local_energy": {
+        "delta_bpd": {
+          "mean": 0.0661670194240287,
+          "standard_error": 0.0012154315797639759
+        },
+        "latent_token_energy_corr_rms": 0.1074099987745285
+      },
+      "global_energy": {
+        "delta_bpd": {
+          "mean": 0.1693248979281634,
+          "standard_error": 0.0022020337889810645
+        },
+        "latent_token_energy_corr_rms": 0.14195197820663452
+      },
+      "attention_energy_read": {
+        "delta_bpd": {
+          "mean": 0.004181379219517112,
+          "standard_error": 0.00020273863155444142
+        },
+        "latent_token_energy_corr_rms": 0.11066542565822601
+      },
+      "all_scales": {
+        "delta_bpd": {
+          "mean": 0.0844017555937171,
+          "standard_error": 0.0016870193658020203
+        },
+        "latent_token_energy_corr_rms": 0.15785641968250275
+      }
+    }
+  },
+  "cifar": {
+    "step": 1500,
+    "validation_count": 512,
+    "native_bpd": {
+      "mean": 4.645673853203382,
+      "standard_error": 0.028355615106350027
+    },
+    "native_token_energy_corr_rms": 0.5621120929718018,
+    "ablations": {
+      "constant": {
+        "delta_bpd": {
+          "mean": 0.1433421093970537,
+          "standard_error": 0.004608406837023598
+        },
+        "latent_token_energy_corr_rms": 0.7180497646331787
+      },
+      "local_energy": {
+        "delta_bpd": {
+          "mean": 0.07109927153214812,
+          "standard_error": 0.002849597645121652
+        },
+        "latent_token_energy_corr_rms": 0.4631888270378113
+      },
+      "global_energy": {
+        "delta_bpd": {
+          "mean": 0.10723684076219797,
+          "standard_error": 0.0037138883470624307
+        },
+        "latent_token_energy_corr_rms": 0.7837124466896057
+      },
+      "attention_energy_read": {
+        "delta_bpd": {
+          "mean": 0.0006965603679418564,
+          "standard_error": 8.576801647146098e-05
+        },
+        "latent_token_energy_corr_rms": 0.5736308097839355
+      },
+      "all_scales": {
+        "delta_bpd": {
+          "mean": 0.1458584456704557,
+          "standard_error": 0.010249166960087916
+        },
+        "latent_token_energy_corr_rms": 0.9086868762969971
+      }
+    }
+  }
+}
