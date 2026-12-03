@@ -1,0 +1,21 @@
+{
+  "checkpoint_sha256": "b520e231e5a461ea748bf18beebd417449eae13b7616c80aa2b549612413c6e3",
+  "step": 4000,
+  "count": 256,
+  "seed": 643901,
+  "same_eight_bit_pixels": true,
+  "results": {
+    "original": {
+      "valid_count": 256,
+      "maximum_latent_error": 0.1583706452600121,
+      "p99_latent_error": 0.00012271280822625808,
+      "worst_sample_distance_from_256": 5.684341886080802e-14
+    },
+    "stable": {
+      "valid_count": 256,
+      "maximum_latent_error": 0.014222256437967595,
+      "p99_latent_error": 4.035643048040313e-05,
+      "worst_sample_distance_from_256": 8.526512829121202e-14
+    }
+  }
+}

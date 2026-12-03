@@ -242,6 +242,33 @@ def measure_numerical_replay():
     print(STEP,scores,flush=True)
 
 
+@torch.no_grad()
+def measure_upper_tail():
+    torch.set_num_threads(2)
+    path=RUNS/dict(plans())[MODE].name/f"{STEP:06d}.pt"
+    model,saved=restore_model(path,"cpu")
+    model.double()
+    latent=random_latents(256,model,643901)
+    prelogit=torch.cat([model.transform(chunk,inverse=True)[0] for chunk in latent.split(16)])
+    original=256*model.unpack_patches(prelogit).sigmoid()
+    stable=model.unpreprocess(prelogit)[0]
+    metrics={}
+    for label,pixels in (("original",original),("stable",stable)):
+        valid=((pixels>0)&(pixels<256)).flatten(1).all(-1)
+        recovered=torch.cat([model.encode(chunk)[0] for chunk in pixels[valid].split(16)])
+        errors=(recovered-latent[valid]).abs().flatten(1).amax(1)
+        margin=(256-pixels[valid]).flatten(1).amin(1)
+        metrics[label]=dict(valid_count=int(valid.sum()),maximum_latent_error=float(errors.max()),
+                            p99_latent_error=float(errors.quantile(.99)),
+                            worst_sample_distance_from_256=float(margin[errors.argmax()]))
+    report=dict(checkpoint_sha256=sha256(path),step=saved["step"],count=len(latent),seed=643901,
+                same_eight_bit_pixels=bool(torch.equal(original.floor().clamp(0,255),stable.floor().clamp(0,255))),
+                results=metrics)
+    output=ROOT/f"mnist_coarse_band_orientation_upper_tail_{STEP}.json"
+    output.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+    print(report,flush=True)
+
+
 if __name__=="__main__":
     if SAMPLE_QUALITY:
         measure_sample_quality()

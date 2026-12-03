@@ -487,7 +487,9 @@ class ImageGenerator(nn.Module):
             pixels=torch.where(upper,left+1-from_high,left+from_low).mT.reshape_as(state)
             ld=ld-self.copula_ld+(-.5*rank.square()-.5*math.log(2*math.pi)-mass.mT.log()).sum(-1).to(ld)
         elif self.config.preprocessing in ("logit","logit_dct"):
-            pixels=256*state.double().sigmoid()
+            logits=state.double()
+            tail=torch.where(logits>0,-logits,logits).sigmoid()
+            pixels=256*torch.where(logits>0,1-tail,tail)
             slope=math.log(256)-torch.nn.functional.softplus(state)-torch.nn.functional.softplus(-state)
             ld=ld+slope.flatten(1).sum(-1)
         else:

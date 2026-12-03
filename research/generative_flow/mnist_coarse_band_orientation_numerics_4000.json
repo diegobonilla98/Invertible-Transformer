@@ -1,0 +1,58 @@
+{
+  "checkpoint_sha256": "b520e231e5a461ea748bf18beebd417449eae13b7616c80aa2b549612413c6e3",
+  "source_sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+  "step": 4000,
+  "results": {
+    "torch.float32_native": {
+      "held_raw_pixel_max": 0.014618582895295162,
+      "held_exact_pixel_value": 110.68582916259766,
+      "held_returned_pixel_value": 110.67121057970236,
+      "pixel_chart_only_max": 3.1552693258163345e-06,
+      "held_prelogit_max": 0.0002326667308807373,
+      "held_flow_logdet_max": 0.0004425048828125,
+      "held_chart_logdet_cycle_max": 6.103515625e-05,
+      "held_full_logdet_cycle_max": 0.002197265625
+    },
+    "torch.float32_zero_orientation": {
+      "held_raw_pixel_max": 0.01574950545882814,
+      "held_exact_pixel_value": 110.68582916259766,
+      "held_returned_pixel_value": 110.67007965713883,
+      "pixel_chart_only_max": 3.1552693258163345e-06,
+      "held_prelogit_max": 0.0002506673336029053,
+      "held_flow_logdet_max": 0.00042724609375,
+      "held_chart_logdet_cycle_max": 6.103515625e-05,
+      "held_full_logdet_cycle_max": 0.0021820068359375
+    },
+    "torch.float64_native": {
+      "held_raw_pixel_max": 2.532374310248997e-11,
+      "held_exact_pixel_value": 110.68582916259766,
+      "held_returned_pixel_value": 110.68582916262298,
+      "pixel_chart_only_max": 2.842170943040401e-14,
+      "held_prelogit_max": 5.773159728050814e-13,
+      "held_flow_logdet_max": 1.0231815394945443e-12,
+      "held_chart_logdet_cycle_max": 1.1368683772161603e-13,
+      "held_full_logdet_cycle_max": 4.206412995699793e-12
+    },
+    "torch.float64_zero_orientation": {
+      "held_raw_pixel_max": 3.319655661471188e-11,
+      "held_exact_pixel_value": 110.68582916259766,
+      "held_returned_pixel_value": 110.68582916263085,
+      "pixel_chart_only_max": 2.842170943040401e-14,
+      "held_prelogit_max": 5.280220705117245e-13,
+      "held_flow_logdet_max": 1.0231815394945443e-12,
+      "held_chart_logdet_cycle_max": 1.1368683772161603e-13,
+      "held_full_logdet_cycle_max": 4.376943252282217e-12
+    },
+    "fp64_independent_and_held": {
+      "prelogit_cycle_max": 2.098460294419624e-13,
+      "prelogit_logdet_cycle_max": 5.684341886080801e-13,
+      "independent_draws": 256,
+      "independent_draws_inside_pixel_chart": 256,
+      "pixel_cycle_max": 0.15837068082822492,
+      "pixel_logdet_cycle_max": 0.34809865888200875,
+      "held_count": 32,
+      "held_pixel_cycle_max": 2.532374310248997e-11,
+      "held_logdet_cycle_max": 4.206412995699793e-12
+    }
+  }
+}
