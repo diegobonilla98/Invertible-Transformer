@@ -1,0 +1,55 @@
+{
+  "ambient": [
+    {
+      "balance": false,
+      "radix": 2,
+      "inverse": false,
+      "signed": true,
+      "state": 1.3322676295501878e-15,
+      "logdet_cycle": 8.881784197001252e-16,
+      "full_logdet": 5.329070518200751e-15,
+      "gradient": 3.2367974966973634e-10
+    },
+    {
+      "balance": false,
+      "radix": 2,
+      "inverse": true,
+      "signed": true,
+      "state": 1.3322676295501878e-15,
+      "logdet_cycle": 0.0,
+      "full_logdet": 5.329070518200751e-15,
+      "gradient": 3.18927106945921e-11
+    },
+    {
+      "balance": false,
+      "radix": 8,
+      "inverse": false,
+      "signed": true,
+      "state": 1.3322676295501878e-15,
+      "logdet_cycle": 1.7763568394002505e-15,
+      "full_logdet": 2.6645352591003757e-15,
+      "gradient": 1.0585043952460182e-10
+    },
+    {
+      "balance": false,
+      "radix": 8,
+      "inverse": true,
+      "signed": true,
+      "state": 1.7763568394002505e-15,
+      "logdet_cycle": 0.0,
+      "full_logdet": 0.0,
+      "gradient": 8.857863748046313e-11
+    }
+  ],
+  "oracle": {
+    "contracting": {
+      "uniform": 4.935274826826852,
+      "best": 4.8048672642244625
+    },
+    "amplifying": {
+      "uniform": -1.6653345369377348e-15,
+      "best": -1.6653345369377348e-15
+    },
+    "best_identity_kl": 1.0461515285127758
+  }
+}

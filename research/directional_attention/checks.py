@@ -20,9 +20,9 @@ def absmax(x):
     return x.detach().abs().max().item()
 
 
-def ambient(balance,radix,inverse):
+def ambient(balance,radix,inverse,signed=False):
     model=SpectralFlow(8,2,heads=3).double()
-    model.attention=DirectionalTiles(2,6,heads=3,radix=radix,balance_mean=balance).double()
+    model.attention=DirectionalTiles(2,6,heads=3,radix=radix,balance_mean=balance,signed_steps=signed).double()
     with torch.no_grad():
         model.motion.normal_(std=.2)
     x=torch.randn(1,3,8,dtype=torch.float64,requires_grad=True)
@@ -42,7 +42,7 @@ def ambient(balance,radix,inverse):
             a,b=trial(x+sign*1e-5*directions[0],inverse)
             values.append(((a*probe).sum()+.3*b.sum()).item())
         z,ild=model(y,not inverse)
-    return dict(balance=balance,radix=radix,inverse=inverse,state=absmax(x-z),logdet_cycle=absmax(ld+ild),
+    return dict(balance=balance,radix=radix,inverse=inverse,signed=signed,state=absmax(x-z),logdet_cycle=absmax(ld+ild),
                 full_logdet=absmax(ld-torch.linalg.slogdet(matrix).logabsdet),
                 gradient=abs((values[1]-values[0])/2e-5-analytic.item()))
 

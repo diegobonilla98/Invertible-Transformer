@@ -1,7 +1,6 @@
 import hashlib
 import io
 import json
-import math
 import zipfile
 from pathlib import Path
 
@@ -11,7 +10,7 @@ import torch
 from PIL import Image
 
 from research.attention_discovery.cifar_data import acquire, load
-from research.attention_discovery.cifar_fit import ImageFlow, image_positions, loss, matched_width, size
+from research.attention_discovery.cifar_fit import ImageFlow, loss, matched_width, size
 from research.attention_discovery.weight_bundle import run as restore_weights
 from research.directional_attention.cifar_evaluate import frozen_interventions
 from src.candidates.directional_tiles import DirectionalTiles
@@ -30,11 +29,11 @@ TRAIN_DEVICE="cuda"
 
 
 def build(arm,width):
-    family="coupling" if arm=="coupling" else ("static" if arm=="directional_static" else "dynamic")
+    family="coupling" if arm=="coupling" else ("static" if arm.endswith("_static") else "dynamic")
     model=ImageFlow(family,width,headwise=True)
-    if arm.startswith("directional"):
+    if arm.startswith(("directional","signed")):
         for block in model.blocks:
-            learned=DirectionalTiles(52,144,heads=3,radix=16)
+            learned=DirectionalTiles(52,144,heads=3,radix=16,signed_steps=arm.startswith("signed"))
             learned.load_state_dict(block.transport.state_dict())
             block.transport=learned
     elif arm=="gram_dense":
