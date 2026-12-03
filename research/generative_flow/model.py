@@ -30,6 +30,7 @@ class ModelConfig:
     coarse_reblock: bool = False
     coarse_directional: str = ""
     coarse_affine: bool = False
+    coarse_joint: str = ""
 
 
 def geometry(dataset):
@@ -67,8 +68,41 @@ class ContextRead(nn.Module):
         return self.output(features.transpose(1,2).flatten(-2))
 
 
+class JointChannelAttention(nn.Module):
+    def __init__(self,address,width,heads,rank=3):
+        super().__init__()
+        self.heads=heads
+        self.width=width//heads
+        self.rank=rank
+        self.query_key=nn.Linear(address,2*rank*width)
+        self.strength=nn.Parameter(torch.zeros(heads))
+
+    def skew_pair(self,tensor):
+        first,second=tensor.split(self.rank,dim=-2)
+        return torch.cat((second,-first),dim=-2)
+
+    def forward(self,context,value,inverse=False):
+        b,n,_=value.shape
+        shape=(b,n,self.heads,self.width,2*self.rank)
+        vectors=self.query_key(context).reshape(shape).transpose(1,2).flatten(2,3).tanh()/math.sqrt(n*self.width)
+        packed=value.reshape(b,n,self.heads,self.width).transpose(1,2).flatten(2,3).unsqueeze(-1)
+        gram=vectors.mT@vectors
+        gain=.5*self.strength.tanh()[None,:,None,None]
+        rhs=gain*self.skew_pair(vectors.mT@packed)
+        eye=torch.eye(2*self.rank,device=value.device,dtype=value.dtype)
+        reduced=eye+gain*self.skew_pair(gram)
+        lu,pivots=torch.linalg.lu_factor(reduced)
+        determinant=lu.diagonal(dim1=-2,dim2=-1).abs().log().sum((1,2))
+        if inverse:
+            transported=packed+vectors@rhs
+        else:
+            transported=packed-vectors@torch.linalg.lu_solve(lu,pivots,rhs)
+        out=transported.squeeze(-1).unflatten(-1,(n,self.width)).transpose(1,2).flatten(-2)
+        return out,determinant if inverse else -determinant
+
+
 class AttentionBlock(nn.Module):
-    def __init__(self,width,address,heads,kind,energy_scale=False,radix=16,read_width=0,read_local=False,directional=""):
+    def __init__(self,width,address,heads,kind,energy_scale=False,radix=16,read_width=0,read_local=False,directional="",joint=""):
         super().__init__()
         self.address=address
         self.chart=nn.Linear(width-address,address)
@@ -83,6 +117,8 @@ class AttentionBlock(nn.Module):
         self.context_read=ContextRead(address+4,width-address,heads,read_width,read_local) if read_width else None
         self.directional=directional
         self.directional_gain=nn.Parameter(torch.zeros(heads)) if directional else None
+        self.joint_mode=joint
+        self.joint=JointChannelAttention(address+4,width-address,heads) if joint else None
 
     def directional_payload(self,context,pos,value,inverse):
         if self.directional=="position":
@@ -138,7 +174,14 @@ class AttentionBlock(nn.Module):
         directional_ld=0.
         if inverse and self.directional_gain is not None:
             value,directional_ld=self.directional_payload(context,pos,value,True)
+        joint_ld=0.
+        if self.joint is not None:
+            joint_context=torch.cat((torch.zeros_like(route),pos),-1) if self.joint_mode=="position" else context
+            if not inverse:
+                value,joint_ld=self.joint(joint_context,value)
         value,v_ld=self.transport(context,value,inverse)
+        if inverse and self.joint is not None:
+            value,joint_ld=self.joint(joint_context,value,True)
         if not inverse:
             if self.directional_gain is not None:
                 value,directional_ld=self.directional_payload(context,pos,value,False)
@@ -146,7 +189,7 @@ class AttentionBlock(nn.Module):
                 value=value*gain.exp()
             value=value+location
         raw=target-.3*self.chart(value).tanh()
-        return torch.cat((raw,value),-1),s_ld.sum((1,2))+v_ld+directional_ld+(-payload_ld if inverse else payload_ld)
+        return torch.cat((raw,value),-1),s_ld.sum((1,2))+v_ld+directional_ld+joint_ld+(-payload_ld if inverse else payload_ld)
 
 
 class CouplingBlock(nn.Module):
@@ -190,6 +233,8 @@ class ImageGenerator(nn.Module):
             raise ValueError("A coarse directional factor requires a Gram wavelet hierarchy and content or position routing.")
         if config.coarse_affine and not config.pyramid:
             raise ValueError("A coarse affine calibration requires a wavelet hierarchy.")
+        if config.coarse_joint and (not config.pyramid or config.arm!="gram" or config.coarse_joint not in ("content","position")):
+            raise ValueError("Joint coarse attention requires a Gram wavelet hierarchy and content or position routing.")
         self.side,self.channels,self.tile,address=geometry(config.dataset)
         self.width=self.tile**2*self.channels
         self.register_buffer("mean",torch.zeros(()) if config.pyramid else torch.zeros(16,self.width))
@@ -249,8 +294,9 @@ class ImageGenerator(nn.Module):
         kind="directional" if config.arm=="directional" else "gram"
         read_width=config.coarse_read_width if coarse else 0
         directional=config.coarse_directional if coarse else ""
+        joint=config.coarse_joint if coarse else ""
         block=AttentionBlock(width,address,heads,kind,config.energy_scale,radix=tokens,
-                             read_width=read_width,read_local=config.coarse_read_local,directional=directional)
+                             read_width=read_width,read_local=config.coarse_read_local,directional=directional,joint=joint)
         if config.arm!="coupling":
             return block
         target=parameter_count(block)

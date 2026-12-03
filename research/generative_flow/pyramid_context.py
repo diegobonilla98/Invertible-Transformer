@@ -6,6 +6,7 @@ from pathlib import Path
 import torch
 
 from research.generative_flow.coarse_directional_trial import plans as directional_plans
+from research.generative_flow.coarse_joint_trial import plans as joint_plans
 from research.generative_flow.coarse_reblock_trial import CONFIG as REBLOCKED
 from research.generative_flow.coherence_probe import neighborhoods,phase_dependencies,rms
 from research.generative_flow.data import partitions,source
@@ -24,6 +25,7 @@ GAUSSIAN_SEED=942303
 STEPS=(1500,5000)
 STAGES=("fine","middle","top")
 DIRECTIONAL=False
+JOINT=False
 
 
 def stage_blocks(model):
@@ -42,15 +44,15 @@ def position_routes(blocks):
 
 
 @contextmanager
-def position_factors(blocks):
-    settings=[(block,block.directional) for block in blocks if block.directional_gain is not None]
+def position_factors(blocks,attribute):
+    settings=[(block,getattr(block,attribute)) for block in blocks if getattr(block,attribute)]
     for block,_ in settings:
-        block.directional="position"
+        setattr(block,attribute,"position")
     try:
         yield
     finally:
         for block,mode in settings:
-            block.directional=mode
+            setattr(block,attribute,mode)
 
 
 def likelihood(model,held):
@@ -72,28 +74,37 @@ def signed_probe(block,x,pos):
     support[:,:,0]=torch.eye(width,device=x.device,dtype=x.dtype)
     support=support.flatten(0,1)
     position_batch=pos.repeat_interleave(width,0)
+    frozen_batch=frozen.repeat_interleave(width,0)
     def mapped(condition,factor_condition):
-        result=operator(condition.repeat_interleave(width,0),support)[0]
+        factor_batch=factor_condition.repeat_interleave(width,0)
+        values=support
+        if block.joint is not None:
+            joint_context=frozen_batch if block.joint_mode=="position" else factor_batch
+            values=block.joint(joint_context,values)[0]
+        result=operator(condition.repeat_interleave(width,0),values)[0]
         if block.directional_gain is not None:
-            result=block.directional_payload(factor_condition.repeat_interleave(width,0),position_batch,result,False)[0]
+            result=block.directional_payload(factor_batch,position_batch,result,False)[0]
         return result.unflatten(0,(b,width)).permute(0,2,3,1)
     dynamic=mapped(live,live)
     position=mapped(frozen,frozen)
     result={}
     cases={"dynamic":dynamic,"position":position,"dynamic_minus_position":dynamic-position}
-    if block.directional_gain is not None:
+    if block.directional_gain is not None or block.joint is not None:
         cases["added_factor_content_signal"]=dynamic-mapped(live,frozen)
     for label,matrix in cases.items():
         singular=torch.linalg.svdvals(matrix)
         result[label]=dict(donor_to_neighbor_median_largest=float(singular[:,[1,4],0].median()),
                            donor_to_opposite_median_largest=float(singular[:,-1,0].median()),
                            donor_to_opposite_fraction_above_005=float((singular[:,-1]>.05).double().mean()),
-                           donor_to_other_rms=rms(matrix[:,1:]))
+                           donor_to_other_rms=rms(matrix[:,1:]),
+                           donor_to_other_cross_feature_rms=rms(matrix[:,1:,~torch.eye(width,dtype=torch.bool,device=x.device)]))
     w=next(operator.attention_tiles(live))[-1]
     w0=next(operator.attention_tiles(frozen))[-1]
     result["attention_weight_rms_change"]=rms(w-w0)
     if block.directional_gain is not None:
         result["directional_gains"]=(.4*block.directional_gain.tanh()).tolist()
+    if block.joint is not None:
+        result["joint_gains"]=(.5*block.joint.strength.tanh()).tolist()
     return result
 
 
@@ -104,6 +115,10 @@ def gradients(blocks):
                 "strength":[layer.transport.strength for layer in layers],
                 "moving_chart":[p for layer in layers for p in layer.chart.parameters()],
                 "location":[p for layer in layers for p in layer.location.parameters()]}
+        joint=[layer.joint for layer in layers if layer.joint is not None]
+        if joint:
+            groups["joint_query_key"]=[p for layer in joint for p in layer.query_key.parameters()]
+            groups["joint_strength"]=[layer.strength for layer in joint]
         result[name]={label:rms(torch.cat([p.grad.flatten() for p in params])) for label,params in groups.items()}
     return result
 
@@ -129,10 +144,11 @@ def measure(model,blocks,held):
         with position_routes(layers):
             result["position_routing_interventions"][name]=dict(delta_bpd=describe(likelihood(model,held)-reference),
                        samples=neighborhoods(samples(model,z),8))
-    if any(block.directional_gain is not None for block in blocks["top"]):
-        with position_factors(blocks["top"]):
-            result["position_routing_interventions"]["added_directional_factor"]=dict(
-                delta_bpd=describe(likelihood(model,held)-reference),samples=neighborhoods(samples(model,z),8))
+    for attribute,label in (("directional","added_directional_factor"),("joint_mode","added_joint_factor")):
+        if any(getattr(block,attribute) for block in blocks["top"]):
+            with position_factors(blocks["top"],attribute):
+                result["position_routing_interventions"][label]=dict(delta_bpd=describe(likelihood(model,held)-reference),
+                           samples=neighborhoods(samples(model,z),8))
     latents=torch.cat([model.encode(batch)[0] for batch in held.split(32)]).flatten(1)
     noise=random_latents(len(held),model,GAUSSIAN_SEED).flatten(1)
     coarse=model.pyramid.coarse
@@ -153,6 +169,8 @@ def main():
            for name,config in (("original",CIFAR_CONFIG),("reblocked",REBLOCKED))}
     if DIRECTIONAL:
         cases={name:RUNS/run.name for name,run in directional_plans()}
+    if JOINT:
+        cases={name:RUNS/run.name for name,run in joint_plans()}
     report=dict(count=COUNT,gaussian_count=GAUSSIAN_COUNT,gaussian_seed=GAUSSIAN_SEED,source_sha256=digest,results={})
     for step in STEPS:
         for name,folder in cases.items():
@@ -171,6 +189,8 @@ def main():
             report["results"][f"{name}_{step:06d}"]=result
             print(name,step,{key:row["delta_bpd"]["mean"] for key,row in result["position_routing_interventions"].items()},flush=True)
     output="coarse_directional_context.json" if DIRECTIONAL else "pyramid_context.json"
+    if JOINT:
+        output="coarse_joint_context.json"
     (ROOT/output).write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
 
 
