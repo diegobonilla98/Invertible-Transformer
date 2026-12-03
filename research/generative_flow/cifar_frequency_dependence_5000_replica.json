@@ -1,0 +1,124 @@
+{
+  "step": 5000,
+  "source_sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883",
+  "validation_ids_sha256": "a46d0d6ef3342d5773b22eafd92077164df0618299d056a22607568c8575e5e0",
+  "median_fit_ids_sha256": "3f9cf10dec7e8ba2cbfab2c4c508149e9a931156681f94609ae6df769f0fcaec",
+  "validation_start": 0,
+  "count": 1024,
+  "likelihood_count": 512,
+  "pixel_seed": 813091,
+  "latent_seeds": [
+    137931,
+    670023
+  ],
+  "low_side": 8,
+  "reference_squared_covariance": 0.0017065029639105212,
+  "shuffled_held": {
+    "shared_covariance_ratio": -0.0004251283017177798,
+    "squared_covariance_gap_ratio": 1.0486767539777582,
+    "within_2x2": {
+      "shared_covariance_ratio": 0.03339278605842095,
+      "squared_covariance_gap_ratio": 1.207188083891862
+    },
+    "between_2x2": {
+      "shared_covariance_ratio": -0.000934153569162152,
+      "squared_covariance_gap_ratio": 1.0462908507182245
+    }
+  },
+  "runs": {
+    "gram": {
+      "checkpoint_sha256": "7a18627b8930027958dcc14596ce2dee79d3583908495f5aced2c37639f50d23",
+      "native": {
+        "shared_covariance_ratio": 0.3150488092643325,
+        "squared_covariance_gap_ratio": 0.5911071874316401,
+        "within_2x2": {
+          "shared_covariance_ratio": 0.14551610526408595,
+          "squared_covariance_gap_ratio": 1.1238363425921323
+        },
+        "between_2x2": {
+          "shared_covariance_ratio": 0.31760060560148357,
+          "squared_covariance_gap_ratio": 0.5830885793710375
+        }
+      },
+      "position_only": {
+        "shared_covariance_ratio": 0.3376072301996461,
+        "squared_covariance_gap_ratio": 0.574260607194822,
+        "within_2x2": {
+          "shared_covariance_ratio": 0.16628694722482876,
+          "squared_covariance_gap_ratio": 1.123859563367816
+        },
+        "between_2x2": {
+          "shared_covariance_ratio": 0.34018593307088796,
+          "squared_covariance_gap_ratio": 0.5659880758768393
+        }
+      },
+      "no_token_transport": {
+        "shared_covariance_ratio": 0.3375763058334519,
+        "squared_covariance_gap_ratio": 0.5742827469039542,
+        "within_2x2": {
+          "shared_covariance_ratio": 0.16463638976918954,
+          "squared_covariance_gap_ratio": 1.1303789452548252
+        },
+        "between_2x2": {
+          "shared_covariance_ratio": 0.34017938732715214,
+          "squared_covariance_gap_ratio": 0.5659124194770211
+        }
+      },
+      "position_only_delta_bpd": {
+        "mean": 0.09124935185536742,
+        "standard_error": 0.009357916635080883
+      },
+      "no_token_transport_delta_bpd": {
+        "mean": 0.09125358937308192,
+        "standard_error": 0.009358495348690427
+      }
+    },
+    "reblocked_gram": {
+      "checkpoint_sha256": "e691f283e8b0d54e106dcf99e489b17a0cb7cb3a6c227eea956602849b524970",
+      "native": {
+        "shared_covariance_ratio": 0.009447790690826708,
+        "squared_covariance_gap_ratio": 0.9784567296099161,
+        "within_2x2": {
+          "shared_covariance_ratio": -0.12120681138044802,
+          "squared_covariance_gap_ratio": 1.5475269884932874
+        },
+        "between_2x2": {
+          "shared_covariance_ratio": 0.011414396113441392,
+          "squared_covariance_gap_ratio": 0.969891117383274
+        }
+      },
+      "position_only": {
+        "shared_covariance_ratio": -0.0034530857485491145,
+        "squared_covariance_gap_ratio": 0.9925068148195717,
+        "within_2x2": {
+          "shared_covariance_ratio": -0.04497888791269413,
+          "squared_covariance_gap_ratio": 1.5344456871926726
+        },
+        "between_2x2": {
+          "shared_covariance_ratio": -0.0028280418050538646,
+          "squared_covariance_gap_ratio": 0.9843495826345683
+        }
+      },
+      "no_token_transport": {
+        "shared_covariance_ratio": -0.0031816375371486664,
+        "squared_covariance_gap_ratio": 0.9920845931303895,
+        "within_2x2": {
+          "shared_covariance_ratio": -0.042154434246303336,
+          "squared_covariance_gap_ratio": 1.5314543597212085
+        },
+        "between_2x2": {
+          "shared_covariance_ratio": -0.0025950212823238105,
+          "squared_covariance_gap_ratio": 0.9839660309752404
+        }
+      },
+      "position_only_delta_bpd": {
+        "mean": 0.09433624520897865,
+        "standard_error": 0.009696921600133402
+      },
+      "no_token_transport_delta_bpd": {
+        "mean": 0.09433893952518702,
+        "standard_error": 0.009697324687637508
+      }
+    }
+  }
+}
