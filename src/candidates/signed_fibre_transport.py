@@ -22,6 +22,8 @@ def hyperbolic_scaling(x, time):
 
 
 class SignedFibreTransport(nn.Module):
+    scalar_map = staticmethod(hyperbolic_scaling)
+
     def __init__(self, heads=2, width=6, gauge=0.55, time_limit=1.0, shift_limit=1.0,
                  positional=False, receiver="signed", learn_gauge=False):
         super().__init__()
@@ -53,7 +55,7 @@ class SignedFibreTransport(nn.Module):
     def _chart(self, first, second):
         if not self.active_chart:
             return first
-        return hyperbolic_scaling(first, -self._gauge_strength(first) * second.tanh())[0]
+        return self.scalar_map(first, -self._gauge_strength(first) * second.tanh())[0]
 
     def _condition(self, summary):
         signed = summary[..., None].tanh()
@@ -79,13 +81,13 @@ class SignedFibreTransport(nn.Module):
         summary = self._chart(first, second)
         shift, time = self._condition(summary)
         if direction == 1:
-            moved, log_slope = hyperbolic_scaling(second, time)
+            moved, log_slope = self.scalar_map(second, time)
             moved = moved + shift
         else:
-            moved, log_slope = hyperbolic_scaling(second - shift, -time)
+            moved, log_slope = self.scalar_map(second - shift, -time)
         if self.active_chart:
             gate_delta = self._gauge_strength(first) * (moved.tanh() - second.tanh())
-            first, chart_slope = hyperbolic_scaling(first, gate_delta)
+            first, chart_slope = self.scalar_map(first, gate_delta)
             log_slope = log_slope + chart_slope
         return torch.stack((first, moved), dim=-1).to(original_dtype), log_slope.sum(dim=-1)
 

@@ -43,38 +43,73 @@ def checked_runs():
     return rows
 
 
+def expected_sources(commit):
+    entries = {f"experiments/{name}" for name in EXPERIMENTS}
+    entries.update(path for path in git("ls-tree", "-r", "--name-only", commit, "--", "src", "experiments").splitlines()
+                   if path.endswith(".py"))
+    return entries
+
+
+def expected_receipts():
+    return ({relative(study.OUTPUT / name) for name in DEVELOPMENT}
+            | {relative(data.OUTPUT), relative(study.PROTOCOL), "research/uci_electricity_data_protocol.md"})
+
+
+def expected_checkpoints():
+    return {relative(study.OUTPUT / f"{budget}_{name}_{seed}.pt")
+            for budget in study.BUDGETS for name in study.MODELS for seed in study.SEEDS}
+
+
+def expected_calibrations():
+    return {relative(study.OUTPUT / f"calibration_{length}.pt") for length in data.LENGTHS}
+
+
+def design():
+    return {"candidate": study.wind.CANDIDATE, "primary_references": list(study.wind.PRIMARY),
+            "seeds": list(study.SEEDS), "budgets": list(study.BUDGETS),
+            "primary_length": data.LENGTHS[0], "sensitivity_length": data.LENGTHS[1],
+            "bootstrap_draws": study.BOOTSTRAP_DRAWS, "bootstrap_seed": study.BOOTSTRAP_SEED,
+            "one_sided_upper_margin": study.MARGIN}
+
+
 def freeze():
     if LOCK.exists() or RESULT.exists():
         raise FileExistsError("the electricity confirmation is already locked or scored")
     eligibility = study.study_source()
     rows = checked_runs()
-    sources = {f"experiments/{name}" for name in EXPERIMENTS}
-    sources.update(path for path in git("ls-files", "src").splitlines() if path.endswith(".py"))
-    receipts = {relative(study.OUTPUT / name) for name in DEVELOPMENT}
-    receipts.update((relative(data.OUTPUT), relative(study.PROTOCOL), "research/uci_electricity_data_protocol.md"))
+    source_commit = git("rev-parse", "HEAD")
+    sources, receipts = expected_sources(source_commit), expected_receipts()
     tracked = set(git("ls-files").splitlines())
     changed = set(git("diff", "--name-only", "HEAD").splitlines())
     if not (sources | receipts) <= tracked or (sources | receipts) & changed:
         raise ValueError("commit the development data receipts, complete run results and source before the lock")
     capture = json.loads((study.OUTPUT / "capture_audit.json").read_text(encoding="utf-8"))
-    if set(capture) != set(study.MODELS) or any(max(row.values()) >= 2e-4 for row in capture.values()):
+    if set(capture) != set(study.MODELS) or any(not max(row.values()) < 2e-4 for row in capture.values()):
         raise ValueError("captured and eager optimizer parity must pass for all locked arms")
+    config = json.loads((study.OUTPUT / "config.json").read_text(encoding="utf-8"))
+    if (config["protocol_sha256"] != study.file_sha256(study.PROTOCOL)
+            or config["data_sha256"] != study.file_sha256(data.OUTPUT)
+            or config["panel_archive_sha256"] != eligibility["archive_sha256"]
+            or config["settings"] != {"seeds": list(study.SEEDS), "models": list(study.MODELS),
+                                      "budgets": list(study.BUDGETS)}):
+        raise ValueError("fitted configuration disagrees with the initial protocol or the data receipt")
+    scoring = json.loads((study.OUTPUT / "scoring_audit.json").read_text(encoding="utf-8"))
+    names = {row["local_checkpoint"] for row in rows}
+    if (set(scoring) != set(map(str, data.LENGTHS))
+            or any(set(length_rows) != names for length_rows in scoring.values())
+            or any(not np.isfinite(list(row.values())).all() or not row["sampled_scoring_max_abs_nats_per_coord"] < 2e-5
+                   for length_rows in scoring.values() for row in length_rows.values())):
+        raise ValueError("physical scoring replay must cover every model at both lengths")
     checkpoint_paths = [study.OUTPUT / row["local_checkpoint"] for row in rows]
     for file in checkpoint_paths:
         arrays = torch.load(file, map_location="cpu", weights_only=True)
         if not arrays or any(not value.isfinite().all() for value in arrays.values()):
             raise ValueError(f"invalid trained checkpoint {file.name}")
-    calibrations = [study.OUTPUT / f"calibration_{length}.pt" for length in data.LENGTHS]
-    record = {"source_commit": git("rev-parse", "HEAD"),
-              "candidate": study.wind.CANDIDATE, "primary_references": list(study.wind.PRIMARY),
-              "seeds": list(study.SEEDS), "budgets": list(study.BUDGETS),
-              "primary_length": data.LENGTHS[0], "sensitivity_length": data.LENGTHS[1],
+    record = {"source_commit": source_commit, **design(),
               "raw_held_lines_sha256": eligibility["partitions"]["confirmation"]["raw_line_sha256"],
               "checkpoints": file_hashes(relative(file) for file in checkpoint_paths),
-              "calibrations": file_hashes(relative(file) for file in calibrations),
-              "sources": file_hashes(sources), "receipts": file_hashes(receipts),
-              "bootstrap_draws": study.BOOTSTRAP_DRAWS, "bootstrap_seed": study.BOOTSTRAP_SEED,
-              "one_sided_upper_margin": study.MARGIN}
+              "calibrations": file_hashes(expected_calibrations()),
+              "sources": file_hashes(sources), "receipts": file_hashes(receipts)}
     study.wind.write(LOCK, record)
     print(LOCK, flush=True)
 
@@ -89,9 +124,18 @@ def verify_lock():
                    cwd=study.ROOT, check=True)
     if record["source_commit"] == commit:
         raise ValueError("the fitted source commit must precede the release lock")
+    required = {"sources": expected_sources(record["source_commit"]), "receipts": expected_receipts(),
+                "checkpoints": expected_checkpoints(), "calibrations": expected_calibrations()}
+    if any(record[key] != value for key, value in design().items()) or any(
+        set(record[key]) != paths for key, paths in required.items()
+    ):
+        raise ValueError("the committed lock is missing part of the registered design")
     expected = record["sources"] | record["receipts"] | record["checkpoints"] | record["calibrations"]
     if expected != file_hashes(expected):
         raise ValueError("a trained checkpoint, fitted calibration, source or receipt differs from the release lock")
+    receipt = json.loads(data.OUTPUT.read_text(encoding="utf-8"))
+    if record["raw_held_lines_sha256"] != receipt["partitions"]["confirmation"]["raw_line_sha256"]:
+        raise ValueError("the locked held digest disagrees with the original eligibility receipt")
     return record, commit
 
 
@@ -200,8 +244,13 @@ def evaluate(cohort, length):
     chart, prior, prefix = study.restore_calibration(torch.load(study.OUTPUT / f"calibration_{length}.pt",
                                                                map_location="cpu", weights_only=True))
     prior, prefix = (module.to(device=study.DEVICE, dtype=torch.float32) for module in (prior, prefix))
-    metadata = {"eligible_windows": len(raw), "distinct_time_blocks": len(np.unique(cohort["starts_local"])),
+    _, first_in_block, block_sizes = np.unique(cohort["starts_local"], return_index=True, return_counts=True)
+    selected = np.linspace(0, len(first_in_block) - 1, min(24, len(first_in_block)), dtype=np.int64)
+    within_block = (23 + 17 * np.arange(len(selected))) % block_sizes[selected]
+    spaced = first_in_block[selected] + within_block
+    metadata = {"eligible_windows": len(raw), "distinct_time_blocks": len(first_in_block),
                 "pair_ids": cohort["pair_ids"].tolist(), "civil_hour": cohort["starts_local"].astype(str).tolist(),
+                "closure_window_positions": spaced.tolist(),
                 "raw_windows_sha256_le_f32": bytes_digest(cohort["windows"].numpy(), "<f4"),
                 "jittered_windows_sha256_le_f32": bytes_digest(raw.numpy(), "<f4")}
     arrays = {}
@@ -217,7 +266,11 @@ def evaluate(cohort, length):
                 log_density = torch.cat([scorer.score(batch) for batch in raw.split(96)]).numpy()
                 if log_density.shape != (len(raw),) or not np.isfinite(log_density).all():
                     raise FloatingPointError((length, budget, name, seed))
-                closure[name][seed] = scorer.audit(raw[:24])
+                diagnostic = scorer.audit(raw[spaced])
+                diagnostic["meets_numerical_tolerances"] = (
+                    max(diagnostic["observed_state_max_relative"], diagnostic["latent_state_max_abs"]) < 2e-4
+                    and max(diagnostic["observed_logdet_max_abs"], diagnostic["latent_logdet_max_abs"]) < 1e-2)
+                closure[name][seed] = diagnostic
                 per_arm[name][seed] = -log_density / (2 * length)
                 detail[name][seed] = bytes_digest(log_density, "<f8")
                 arrays[f"{budget}_{name}_{seed}"] = per_arm[name][seed]
@@ -231,6 +284,32 @@ def evaluate(cohort, length):
     return {"windows": metadata, "budgets": summaries}, arrays
 
 
+def evaluate_length(length, commit):
+    journal = study.ROOT / "tmp" / "electricity_confirmation" / commit / f"length_{length}.json"
+    journal.parent.mkdir(parents=True, exist_ok=True)
+    path = study.OUTPUT / f"confirmation_losses_{length}.npz"
+    pending = path.with_suffix(".npz.part")
+    if journal.exists():
+        report = json.loads(journal.read_text(encoding="utf-8"))
+        digest = report["per_window_scores_sha256"]
+        if not path.exists() and pending.exists() and study.file_sha256(pending) == digest:
+            pending.replace(path)
+        if not path.exists() or study.file_sha256(path) != digest:
+            raise ValueError(f"saved confirmation scores at length {length} do not match the journal")
+        return report
+    if path.exists():
+        raise FileExistsError(f"confirmation scores at length {length} already exist")
+    cohort, receipt = release.load_confirmation(verify_lock=verify_lock, length=length)
+    scores, arrays = evaluate(cohort, length)
+    with pending.open("wb") as file:
+        np.savez_compressed(file, **arrays)
+    report = scores | {"release_receipt": receipt, "per_window_scores": relative(path),
+                       "per_window_scores_sha256": study.file_sha256(pending)}
+    study.wind.write(journal, report)
+    pending.replace(path)
+    return report
+
+
 def main():
     if RESULT.exists():
         raise FileExistsError("the registered electricity confirmation has been scored")
@@ -239,15 +318,10 @@ def main():
     torch.set_float32_matmul_precision("highest")
     reports = {}
     for length in data.LENGTHS:
-        cohort, receipt = release.load_confirmation(verify_lock=verify_lock, length=length)
-        scores, arrays = evaluate(cohort, length)
-        path = study.OUTPUT / f"confirmation_losses_{length}.npz"
-        with path.open("wb") as file:
-            np.savez_compressed(file, **arrays)
-        reports[str(length)] = scores | {"release_receipt": receipt, "per_window_scores": relative(path),
-                                         "per_window_scores_sha256": study.file_sha256(path)}
-        print("electricity held year", length, scores["windows"]["eligible_windows"],
-              {budget: value["primary_margin_checks"] for budget, value in scores["budgets"].items()}, flush=True)
+        report = evaluate_length(length, commit)
+        reports[str(length)] = report
+        print("electricity held year", length, report["windows"]["eligible_windows"],
+              {budget: value["primary_margin_checks"] for budget, value in report["budgets"].items()}, flush=True)
     decisions = reports[str(data.LENGTHS[0])]["budgets"]
     study.wind.write(RESULT, {"source_commit": record["source_commit"], "lock_commit": commit,
                               "raw_held_lines_sha256": record["raw_held_lines_sha256"], "lengths": reports,

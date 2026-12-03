@@ -183,6 +183,11 @@ $env:PYTHONUTF8 = '1'
 & $python -c 'from pathlib import Path; from experiments import guarded_metric_shear_checks as audit; audit.OUTPUT = Path("tmp/guarded_receiver_rerun.json"); audit.OUTPUT.parent.mkdir(exist_ok=True); audit.run()'
 & $python -m experiments.signed_fibre_transport_checks
 & $python -m experiments.signed_fibre_gauge_learning
+& $python -m experiments.signed_fibre_role_reachability
+& $python -m experiments.stage_e_curved_signed_wind
+& $python -m experiments.uci_electricity_release_checks
+& $python -m experiments.uci_electricity_data
+& $python -m experiments.stage_e_uci_electricity
 & $python -m experiments.noaa_ndbc_data
 & $python -m experiments.stage_d_mnist
 & $python -m experiments.stage_d_mnist_extension

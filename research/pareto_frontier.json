@@ -321,7 +321,13 @@
       "objective": "Length-uniform conditioning while preserving local signed content and moving both raw channels",
       "candidate": "signed_fibre_transport",
       "evidence": "experiments/results/signed_fibre_gauge_learning.json",
-      "limit": "Each layer retains a curved fibre in its own chart. Evidence is teacher-matched and the raw control wins on its own teacher."
+      "limit": "Each layer retains a curved fibre in its own chart. Fitted curvature helps the matched synthetic teacher and has no consistent wind development gain."
+    },
+    {
+      "objective": "Normalized receiver likelihood under restricted radius broadcast",
+      "candidate": "receiver_probability_transport",
+      "evidence": "experiments/results/recoverable_receiver_likelihood_fit.json",
+      "limit": "The controlled fits receive the correct local observables and tags. Average KL bounds require conditional-law restrictions and affine rank or bounded decoder regularity."
     }
   ]
 }

@@ -629,9 +629,24 @@
       "proof": "proofs/derivations/signed_fibre_transport.md",
       "evidence": "experiments/results/signed_fibre_transport_checks.json",
       "related_evidence": [
-        "experiments/results/signed_fibre_gauge_learning.json"
+        "experiments/results/signed_fibre_gauge_learning.json",
+        "experiments/results/signed_fibre_role_reachability.json",
+        "experiments/results/stage_e_curved_signed_wind_v1/noaa/summary.json",
+        "experiments/results/stage_e_curved_signed_wind_v1/jena/summary.json"
       ],
-      "decision": "Retain as a globally bounded curved-coupling comparator and controlled chart-learning experiment. Role-swapped chart foliations are transverse. The matched synthetic benefit reverses on the raw-channel teacher."
+      "decision": "Retain as a curved-coupling comparator with a length-uniform single-layer bound and exact reachability in the independently shifted two-role family. Learned curvature gives no consistent wind development gain. Repeated BF16 state rounding can materially affect the physical inverse."
+    },
+    {
+      "id": "receiver_probability_transport",
+      "parent": "recoverable_metric_shear",
+      "source": "src/evaluators/recoverable_receiver_likelihood.py",
+      "definition": "Apply the guarded receiver shear after a fixed guarded angular preload on a continuous payload and nuisance radius law",
+      "inverse": "Recover the radius-conditioned receiver metric and reverse the shear, then invert the fixed circle preload",
+      "invariants": ["physical radii", "receiver L angles across both layers"],
+      "proof": "proofs/derivations/recoverable_receiver_likelihood.md",
+      "evidence": "experiments/results/recoverable_receiver_likelihood_checks.json",
+      "related_evidence": ["experiments/results/recoverable_receiver_likelihood_fit.json"],
+      "decision": "Retain for a normalized density and a positive population KL separation under an explicit receiver-law factorization and transcript restriction. The fits estimate effective mixing with known radius tags and phase laws. Rank by itself supplies no average KL floor."
     },
     {
       "id": "arithmetic_head_average",

@@ -69,6 +69,8 @@ Exact tagged receiver demands give a cut-limited communication separation when c
 
 The signed curved fibre layer uses the classical sinh–arcsinh map and an ordinary conditional transform in a different chart. Its specific invariant and transverse role-swap theorem provide a comparison for genuine changes in what a layer must preserve. The matched teacher estimates chart suitability. [Scalar and coupling precedents](../proofs/derivations/signed_fibre_transport.md)
 
+The normalized receiver example combines a wrapped Poisson-kernel law, a recoverable nonlinear shear, and conditional information bounds. The kernel law, Pinsker inequality and latent-width limits have substantial prior art. The narrower contribution gives a computable density teacher and a regularity-scoped link between communication width and normalized joint likelihood. A radius–phase collider defeats phase-only arguments for arbitrary radius-changing flows. Priority of the specific teacher and bound combination requires further review. [Receiver density and precedents](../proofs/derivations/recoverable_receiver_likelihood.md)
+
 ## Searches to resume before submission
 
 - Search geometric integration, conservative mixing and invariant-conditioned matrix maps for explicit Cayley twists of quadratic momentum maps and their differentials.
