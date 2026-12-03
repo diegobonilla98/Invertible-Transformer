@@ -1,0 +1,51 @@
+{
+  "device": "cpu",
+  "scope": "exact Gaussian tail integration and Cartesian/context grid refinements",
+  "radial_comparison_sums": {
+    "radial_intervals": 1024,
+    "mean_amplitude_interval": [
+      0.40652807860259726,
+      0.4074377072950865
+    ],
+    "affine_excess_interval_nats": [
+      0.2327488450872205,
+      0.23350529489595664
+    ],
+    "uniform_fixed_linear_kl_floor_from_lower_radial_sum": 0.007442157061266625
+  },
+  "refinements": [
+    {
+      "nodes": 112,
+      "context_angles": 48,
+      "axis_aligned_full_product_oracle_nats": 0.20098184761772067,
+      "axis_aligned_guarded_product_oracle_nats": 0.20057940677990338,
+      "guarded_product_direct_integral_nats": 0.2005793545425071,
+      "maximum_conditional_guarded_product_discrepancy_nats": 5.000661195125877e-05,
+      "conditional_guarded_product_minimum_at_grid_angles": 0.16643070909592705,
+      "conditional_guarded_product_maximum_at_grid_angles": 0.22640897863210885,
+      "central_square_normalization_max": 1.7251897943992844e-05
+    },
+    {
+      "nodes": 176,
+      "context_angles": 88,
+      "axis_aligned_full_product_oracle_nats": 0.20098079048521134,
+      "axis_aligned_guarded_product_oracle_nats": 0.20057834523576634,
+      "guarded_product_direct_integral_nats": 0.20057833710507475,
+      "maximum_conditional_guarded_product_discrepancy_nats": 2.6764328417416827e-07,
+      "conditional_guarded_product_minimum_at_grid_angles": 0.16624468563248207,
+      "conditional_guarded_product_maximum_at_grid_angles": 0.22644793793776702,
+      "central_square_normalization_max": 8.294671649533569e-08
+    },
+    {
+      "nodes": 224,
+      "context_angles": 120,
+      "axis_aligned_full_product_oracle_nats": 0.20098078595349186,
+      "axis_aligned_guarded_product_oracle_nats": 0.20057834067442012,
+      "guarded_product_direct_integral_nats": 0.2005783395529169,
+      "maximum_conditional_guarded_product_discrepancy_nats": 1.0734888117314156e-08,
+      "conditional_guarded_product_minimum_at_grid_angles": 0.16624819587738499,
+      "conditional_guarded_product_maximum_at_grid_angles": 0.22644672854458958,
+      "central_square_normalization_max": 3.5189651192979454e-09
+    }
+  ]
+}

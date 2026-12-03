@@ -1,0 +1,246 @@
+{
+  "scope": "CPU FP64 audit of the actual fourth-norm primitive and Cartesian companion",
+  "isolated_reference": {
+    "2": {
+      "independent_reference_forward_state": 1.1102230246251565e-16,
+      "independent_reference_inverse_state": 1.1102230246251565e-16,
+      "independent_reference_forward_logdet": 2.498001805406602e-16,
+      "independent_reference_inverse_logdet": 5.551115123125783e-16,
+      "forward_roundtrip": 5.551115123125783e-17,
+      "independent_output_roundtrip": 5.551115123125783e-17,
+      "forward_logdet_closure": 1.6653345369377348e-16,
+      "independent_logdet_closure": 2.662800535624399e-16,
+      "forward_full_ad_logdet": 3.946495907847236e-16,
+      "independent_inverse_full_ad_logdet": 2.1790346838157875e-16,
+      "fourth_mass_preservation_abs": 2.220446049250313e-16,
+      "maximum_motion_from_interior": 0.29541914280953024,
+      "maximum_observed_condition": 1.7167408218602287
+    },
+    "4": {
+      "independent_reference_forward_state": 1.1102230246251565e-16,
+      "independent_reference_inverse_state": 1.1102230246251565e-16,
+      "independent_reference_forward_logdet": 7.771561172376096e-16,
+      "independent_reference_inverse_logdet": 7.229460086133344e-16,
+      "forward_roundtrip": 1.6653345369377348e-16,
+      "independent_output_roundtrip": 1.1102230246251565e-16,
+      "forward_logdet_closure": 1.5543122344752192e-15,
+      "independent_logdet_closure": 5.134781488891349e-16,
+      "forward_full_ad_logdet": 6.661338147750939e-16,
+      "independent_inverse_full_ad_logdet": 2.220446049250313e-16,
+      "fourth_mass_preservation_abs": 1.1102230246251565e-16,
+      "maximum_motion_from_interior": 0.30291212916314025,
+      "maximum_observed_condition": 3.903128128812068
+    },
+    "8": {
+      "independent_reference_forward_state": 2.220446049250313e-16,
+      "independent_reference_inverse_state": 2.220446049250313e-16,
+      "independent_reference_forward_logdet": 9.992007221626409e-16,
+      "independent_reference_inverse_logdet": 1.304512053934559e-15,
+      "forward_roundtrip": 1.1102230246251565e-16,
+      "independent_output_roundtrip": 1.6653345369377348e-16,
+      "forward_logdet_closure": 1.2212453270876722e-15,
+      "independent_logdet_closure": 1.1966742115419152e-15,
+      "forward_full_ad_logdet": 1.141448047192739e-15,
+      "independent_inverse_full_ad_logdet": 4.440892098500626e-16,
+      "fourth_mass_preservation_abs": 1.6653345369377348e-16,
+      "maximum_motion_from_interior": 0.47167350799327884,
+      "maximum_observed_condition": 3.4266801070419026
+    }
+  },
+  "seams": {
+    "origin": {
+      "displacement": 0.0,
+      "logdet_abs": 0.0,
+      "jacobian_departure_from_identity": 0.0
+    },
+    "nonaxis_shell": {
+      "displacement": 0.0,
+      "logdet_abs": 7.222008189845357e-32,
+      "jacobian_departure_from_identity": 5.109402213137867e-16
+    },
+    "axis_shell": {
+      "displacement": 0.0,
+      "logdet_abs": 0.0,
+      "jacobian_departure_from_identity": 0.0
+    },
+    "outside_cube": {
+      "displacement": 0.0,
+      "logdet_abs": 0.0,
+      "jacobian_departure_from_identity": 0.0
+    },
+    "approach_nonaxis_shell": {
+      "distances": [
+        0.001,
+        1e-05,
+        1e-07
+      ],
+      "inside_jacobian_departure": [
+        0.008735497788739024,
+        8.775847024872846e-05,
+        8.776250627376969e-07
+      ],
+      "outside_jacobian_departure": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "approach_axis_shell": {
+      "distances": [
+        0.001,
+        1e-05,
+        1e-07
+      ],
+      "inside_jacobian_departure": [
+        0.01557744111921395,
+        0.0001564711722440696,
+        1.56478143698626e-06
+      ],
+      "outside_jacobian_departure": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "full_ambient": {
+    "2_1_0": {
+      "forward_relative_closure": 2.017862198680168e-16,
+      "independent_inverse_relative_closure": 1.8855762126550266e-16,
+      "logdet_closure": 2.7755575615628914e-16,
+      "forward_logdet_error": 3.3306690738754696e-16,
+      "independent_inverse_logdet_error": 5.551115123125783e-17,
+      "inverse_jacobian_product_error": 6.661338147750939e-16,
+      "jacobian_condition": 6.879538462860428
+    },
+    "4_1_1": {
+      "forward_relative_closure": 9.096309793554555e-17,
+      "independent_inverse_relative_closure": 2.6085069722773734e-16,
+      "logdet_closure": 1.4918621893400541e-15,
+      "forward_logdet_error": 1.2212453270876722e-15,
+      "independent_inverse_logdet_error": 8.673617379884035e-16,
+      "inverse_jacobian_product_error": 4.440892098500626e-16,
+      "jacobian_condition": 1.8447668513375644
+    },
+    "8_1_0": {
+      "forward_relative_closure": 1.5456415200719525e-16,
+      "independent_inverse_relative_closure": 1.0531048415015321e-16,
+      "logdet_closure": 9.43689570931383e-16,
+      "forward_logdet_error": 1.3322676295501878e-15,
+      "independent_inverse_logdet_error": 1.1102230246251565e-16,
+      "inverse_jacobian_product_error": 4.440892098500626e-16,
+      "jacobian_condition": 1.7358791743200093
+    },
+    "8_2_1": {
+      "forward_relative_closure": 8.048545685450934e-17,
+      "independent_inverse_relative_closure": 1.9602011206715417e-16,
+      "logdet_closure": 8.881784197001252e-16,
+      "forward_logdet_error": 0.0,
+      "independent_inverse_logdet_error": 6.661338147750939e-16,
+      "inverse_jacobian_product_error": 5.464498647867063e-16,
+      "jacobian_condition": 2.5323542901778997
+    },
+    "anchor_origin": {
+      "forward_relative_closure": 6.618362529439457e-17,
+      "independent_inverse_relative_closure": 6.618362529439457e-17,
+      "logdet_closure": 4.440892098500626e-16,
+      "forward_logdet_error": 3.885780586188048e-16,
+      "independent_inverse_logdet_error": 2.220446049250313e-16,
+      "inverse_jacobian_product_error": 1.7127566935105416e-16,
+      "jacobian_condition": 1.3706924765355286
+    },
+    "companion_origin": {
+      "forward_relative_closure": 0.0,
+      "independent_inverse_relative_closure": 9.554901402795643e-17,
+      "logdet_closure": 5.828670879282072e-16,
+      "forward_logdet_error": 4.440892098500626e-16,
+      "independent_inverse_logdet_error": 1.1102230246251565e-16,
+      "inverse_jacobian_product_error": 2.220446049250313e-16,
+      "jacobian_condition": 1.511797559923505
+    },
+    "companion_nonaxis_shell": {
+      "forward_relative_closure": 0.0,
+      "independent_inverse_relative_closure": 9.554901402795643e-17,
+      "logdet_closure": 5.828670879282072e-16,
+      "forward_logdet_error": 4.440892098500626e-16,
+      "independent_inverse_logdet_error": 1.1102230246251565e-16,
+      "inverse_jacobian_product_error": 2.220446049250313e-16,
+      "jacobian_condition": 1.511797559923505
+    },
+    "companion_single_axis_shell": {
+      "forward_relative_closure": 0.0,
+      "independent_inverse_relative_closure": 9.554901402795643e-17,
+      "logdet_closure": 5.828670879282072e-16,
+      "forward_logdet_error": 4.440892098500626e-16,
+      "independent_inverse_logdet_error": 1.1102230246251565e-16,
+      "inverse_jacobian_product_error": 2.220446049250313e-16,
+      "jacobian_condition": 1.511797559923505
+    }
+  },
+  "dimension_conditioning": {
+    "inverse_radial_norm": {
+      "4": {
+        "stationary_fourth_radius": 0.4473921775695763,
+        "measured_inverse_radial_derivative": 0.9391741226747202,
+        "independent_ray_ratio": 0.9391741226747202,
+        "analytic_lower_bound": 0.7602296125327918
+      },
+      "8": {
+        "stationary_fourth_radius": 0.4473921775695763,
+        "measured_inverse_radial_derivative": 1.0516953408704446,
+        "independent_ray_ratio": 1.0516953408704446,
+        "analytic_lower_bound": 0.9395912821652729
+      },
+      "32": {
+        "stationary_fourth_radius": 0.4473921775695763,
+        "measured_inverse_radial_derivative": 1.4048919853078428,
+        "independent_ray_ratio": 1.404891985307844,
+        "analytic_lower_bound": 1.3630283597756
+      },
+      "128": {
+        "stationary_fourth_radius": 0.4473921775695763,
+        "measured_inverse_radial_derivative": 1.9542134392554948,
+        "independent_ray_ratio": 1.9542134392554995,
+        "analytic_lower_bound": 1.939167834711934
+      },
+      "512": {
+        "stationary_fourth_radius": 0.4473921775695763,
+        "measured_inverse_radial_derivative": 2.751779663388713,
+        "independent_ray_ratio": 2.7517796633887075,
+        "analytic_lower_bound": 2.7464373310936114
+      }
+    },
+    "condition_number": {
+      "8": {
+        "twodimensional_condition_lower_bound": 2.0364905321515363,
+        "shear_bound": 0.26504423520285436,
+        "radial_to_tangent_scale_ratio": 1.6601216202398994,
+        "normalized_radial_angular_shear": 0.3995666463591583
+      },
+      "128": {
+        "twodimensional_condition_lower_bound": 3.24969377376399,
+        "shear_bound": 1.4251067329852558,
+        "radial_to_tangent_scale_ratio": 1.4358631346839483,
+        "normalized_radial_angular_shear": 0.9962473365474237
+      },
+      "512": {
+        "twodimensional_condition_lower_bound": 5.400019479107877,
+        "shear_bound": 3.4834481310897845,
+        "radial_to_tangent_scale_ratio": 1.3739018159627177,
+        "normalized_radial_angular_shear": 1.5923070770157184
+      },
+      "2048": {
+        "twodimensional_condition_lower_bound": 10.247485583899818,
+        "shear_bound": 8.263073742724758,
+        "radial_to_tangent_scale_ratio": 1.3302692233619067,
+        "normalized_radial_angular_shear": 2.492304160867084
+      },
+      "8192": {
+        "twodimensional_condition_lower_bound": 20.944141516339805,
+        "shear_bound": 18.922881992830174,
+        "radial_to_tangent_scale_ratio": 1.2994480906637362,
+        "normalized_radial_angular_shear": 3.8160510228838262
+      }
+    }
+  }
+}

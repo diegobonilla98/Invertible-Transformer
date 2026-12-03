@@ -1,0 +1,828 @@
+{
+  "protocol": {
+    "fit_year": 2021,
+    "development_year": 2022,
+    "steps": 300,
+    "batch": 48,
+    "seed": [
+      53113,
+      53137,
+      53147
+    ],
+    "train_slots": 8,
+    "development_slots": [
+      8,
+      16
+    ],
+    "source_receipt_sha256": "98168a5a754b19c14ecb7dc6236cfde3785402f027af016e24f49922422a0f03",
+    "uses_real_readings_as_routing_payloads_in_resampled_windows": true,
+    "native_future_year_read": false
+  },
+  "teacher_checks": {
+    "exact_addressed_moment_vs_dense_teacher_max": 2.220446049250313e-16,
+    "ambient_logdet_error": 0.0,
+    "ambient_logdet_error_with_zero_donor": 2.220446049250313e-16,
+    "ambient_max_cross_bank_jacobian": 0.11083055767869499,
+    "ambient_fixture_max_state_change": 0.09295557306271562,
+    "state_closure_max": 2.220446049250313e-16,
+    "logdet_closure_max": 3.9968028886505635e-15
+  },
+  "runs": [
+    {
+      "mode": "joint",
+      "seed": 53113,
+      "parameters": 1161,
+      "initialization_sha256": "e0c258c5ba4f64513b2c98425effa5dae2daf0da0ba5d9e034e8b6e8cfe00a12",
+      "metrics": {
+        "8": {
+          "routing_rmse": 0.050441890954971313,
+          "forward_radius_rmse": 0.004672491457313299,
+          "inverse_radius_rmse": 0.004795965272933245,
+          "scrambled_query_rmse": 0.8310254812240601,
+          "teacher_query_scramble_response_rms": 0.8401359915733337,
+          "same_payload_and_key_donor_permutation_max": 2.384185791015625e-07,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.832741379737854,
+              "learned_response_rms": 0.8146790266036987,
+              "response_error_rms": 0.06904490292072296,
+              "response_correlation": 0.9967269897460938
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.4356856942176819,
+              "learned_response_rms": 0.44205212593078613,
+              "response_error_rms": 0.17990459501743317,
+              "response_correlation": 0.9300373196601868
+            }
+          },
+          "state_closure_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 2.384185791015625e-06,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.0034884659107774496,
+            "2022-02": 0.003096125554293394,
+            "2022-03": 0.002587484195828438,
+            "2022-04": 0.0022074205335229635,
+            "2022-05": 0.002087191678583622,
+            "2022-06": 0.001971236662939191,
+            "2022-07": 0.0020254873670637608,
+            "2022-08": 0.002123116748407483,
+            "2022-09": 0.002292989520356059,
+            "2022-10": 0.0025968377012759447,
+            "2022-11": 0.002880128100514412,
+            "2022-12": 0.0031761277932673693
+          }
+        },
+        "16": {
+          "routing_rmse": 0.05083702132105827,
+          "forward_radius_rmse": 0.004578178748488426,
+          "inverse_radius_rmse": 0.004699884448200464,
+          "scrambled_query_rmse": 0.8318860530853271,
+          "teacher_query_scramble_response_rms": 0.8429582118988037,
+          "same_payload_and_key_donor_permutation_max": 2.384185791015625e-07,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.8441407084465027,
+              "learned_response_rms": 0.8192901611328125,
+              "response_error_rms": 0.06989193707704544,
+              "response_correlation": 0.9969161152839661
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.43760037422180176,
+              "learned_response_rms": 0.4533085227012634,
+              "response_error_rms": 0.19970934092998505,
+              "response_correlation": 0.9125881791114807
+            }
+          },
+          "state_closure_max": 1.7881393432617188e-07,
+          "logdet_closure_max": 5.7220458984375e-06,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.003310117404907942,
+            "2022-02": 0.003075704677030444,
+            "2022-03": 0.00276534934528172,
+            "2022-04": 0.0023125617299228907,
+            "2022-05": 0.0021200880873948336,
+            "2022-06": 0.0020707526709884405,
+            "2022-07": 0.0019426539074629545,
+            "2022-08": 0.0021543516777455807,
+            "2022-09": 0.0021527677308768034,
+            "2022-10": 0.002528107026591897,
+            "2022-11": 0.0031092416029423475,
+            "2022-12": 0.003471134230494499
+          }
+        }
+      }
+    },
+    {
+      "mode": "pooled",
+      "seed": 53113,
+      "parameters": 1161,
+      "initialization_sha256": "e0c258c5ba4f64513b2c98425effa5dae2daf0da0ba5d9e034e8b6e8cfe00a12",
+      "metrics": {
+        "8": {
+          "routing_rmse": 0.5566322207450867,
+          "forward_radius_rmse": 0.0664505809545517,
+          "inverse_radius_rmse": 0.06597596406936646,
+          "scrambled_query_rmse": 0.5566322207450867,
+          "teacher_query_scramble_response_rms": 0.8401359915733337,
+          "same_payload_and_key_donor_permutation_max": 1.7881393432617188e-07,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.832741379737854,
+              "learned_response_rms": 0.00844358280301094,
+              "response_error_rms": 0.8327792286872864,
+              "response_correlation": 0.0005769658600911498
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.4356856942176819,
+              "learned_response_rms": 0.18357551097869873,
+              "response_error_rms": 0.4206792116165161,
+              "response_correlation": 0.28656700253486633
+            }
+          },
+          "state_closure_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 2.86102294921875e-06,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.34780386090278625,
+            "2022-02": 0.3495015799999237,
+            "2022-03": 0.3449600636959076,
+            "2022-04": 0.2800101935863495,
+            "2022-05": 0.272475004196167,
+            "2022-06": 0.2692623436450958,
+            "2022-07": 0.26188912987709045,
+            "2022-08": 0.25668174028396606,
+            "2022-09": 0.2806396186351776,
+            "2022-10": 0.3183840215206146,
+            "2022-11": 0.3590455651283264,
+            "2022-12": 0.37741994857788086
+          }
+        },
+        "16": {
+          "routing_rmse": 0.5793946981430054,
+          "forward_radius_rmse": 0.06772271543741226,
+          "inverse_radius_rmse": 0.0674854964017868,
+          "scrambled_query_rmse": 0.5793946981430054,
+          "teacher_query_scramble_response_rms": 0.8429582118988037,
+          "same_payload_and_key_donor_permutation_max": 1.4901161193847656e-07,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.8441407084465027,
+              "learned_response_rms": 0.007965386845171452,
+              "response_error_rms": 0.8441796898841858,
+              "response_correlation": -0.00016918207984417677
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.43760037422180176,
+              "learned_response_rms": 0.11455333232879639,
+              "response_error_rms": 0.42493754625320435,
+              "response_correlation": 0.23776723444461823
+            }
+          },
+          "state_closure_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 7.152557373046875e-06,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.36803287267684937,
+            "2022-02": 0.38398510217666626,
+            "2022-03": 0.34798726439476013,
+            "2022-04": 0.31285735964775085,
+            "2022-05": 0.29098835587501526,
+            "2022-06": 0.30049970746040344,
+            "2022-07": 0.2787584364414215,
+            "2022-08": 0.2976208031177521,
+            "2022-09": 0.3106691241264343,
+            "2022-10": 0.3454148471355438,
+            "2022-11": 0.3831806182861328,
+            "2022-12": 0.40838363766670227
+          }
+        }
+      }
+    },
+    {
+      "mode": "local",
+      "seed": 53113,
+      "parameters": 1161,
+      "initialization_sha256": "e0c258c5ba4f64513b2c98425effa5dae2daf0da0ba5d9e034e8b6e8cfe00a12",
+      "metrics": {
+        "8": {
+          "routing_rmse": 0.6113938093185425,
+          "forward_radius_rmse": 0.07235728204250336,
+          "inverse_radius_rmse": 0.07230869680643082,
+          "scrambled_query_rmse": 0.6113938093185425,
+          "teacher_query_scramble_response_rms": 0.8401359915733337,
+          "same_payload_and_key_donor_permutation_max": 0.0,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.832741379737854,
+              "learned_response_rms": 4.158798583286938e-10,
+              "response_error_rms": 0.832741379737854,
+              "response_correlation": 0.0
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.4356856942176819,
+              "learned_response_rms": 0.0,
+              "response_error_rms": 0.4356856942176819,
+              "response_correlation": 0.0
+            }
+          },
+          "state_closure_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 3.5762786865234375e-07,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.4492979645729065,
+            "2022-02": 0.41417163610458374,
+            "2022-03": 0.3907769024372101,
+            "2022-04": 0.32673588395118713,
+            "2022-05": 0.33385658264160156,
+            "2022-06": 0.3345186710357666,
+            "2022-07": 0.33262231945991516,
+            "2022-08": 0.33316951990127563,
+            "2022-09": 0.34937405586242676,
+            "2022-10": 0.3679221570491791,
+            "2022-11": 0.4129849374294281,
+            "2022-12": 0.4401974678039551
+          }
+        },
+        "16": {
+          "routing_rmse": 0.6138694286346436,
+          "forward_radius_rmse": 0.07164989411830902,
+          "inverse_radius_rmse": 0.07161003351211548,
+          "scrambled_query_rmse": 0.6138694286346436,
+          "teacher_query_scramble_response_rms": 0.8429582118988037,
+          "same_payload_and_key_donor_permutation_max": 0.0,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.8441407084465027,
+              "learned_response_rms": 6.446788658465152e-10,
+              "response_error_rms": 0.8441407084465027,
+              "response_correlation": 0.0
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.43760037422180176,
+              "learned_response_rms": 0.0,
+              "response_error_rms": 0.43760037422180176,
+              "response_correlation": 0.0
+            }
+          },
+          "state_closure_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 9.5367431640625e-07,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.43930912017822266,
+            "2022-02": 0.42081961035728455,
+            "2022-03": 0.3750172257423401,
+            "2022-04": 0.33597278594970703,
+            "2022-05": 0.3296210467815399,
+            "2022-06": 0.34409722685813904,
+            "2022-07": 0.3257007598876953,
+            "2022-08": 0.352035254240036,
+            "2022-09": 0.3484123647212982,
+            "2022-10": 0.3747271001338959,
+            "2022-11": 0.41870811581611633,
+            "2022-12": 0.45760729908943176
+          }
+        }
+      }
+    },
+    {
+      "mode": "joint",
+      "seed": 53137,
+      "parameters": 1161,
+      "initialization_sha256": "e7f8ab27c4d25db2081bcaed52c72c1e9b74601ad971eed7bd3349f12e35f029",
+      "metrics": {
+        "8": {
+          "routing_rmse": 0.05256772041320801,
+          "forward_radius_rmse": 0.004813913721591234,
+          "inverse_radius_rmse": 0.004956402350217104,
+          "scrambled_query_rmse": 0.8287255167961121,
+          "teacher_query_scramble_response_rms": 0.8401359915733337,
+          "same_payload_and_key_donor_permutation_max": 1.7881393432617188e-07,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.832741379737854,
+              "learned_response_rms": 0.8116065263748169,
+              "response_error_rms": 0.07284403592348099,
+              "response_correlation": 0.9964050650596619
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.4356856942176819,
+              "learned_response_rms": 0.43674442172050476,
+              "response_error_rms": 0.151227667927742,
+              "response_correlation": 0.9402381777763367
+            }
+          },
+          "state_closure_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 3.933906555175781e-06,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.004026284907013178,
+            "2022-02": 0.0035638059489428997,
+            "2022-03": 0.002898415317758918,
+            "2022-04": 0.002295126672834158,
+            "2022-05": 0.002195904264226556,
+            "2022-06": 0.0020361579954624176,
+            "2022-07": 0.0020772076677531004,
+            "2022-08": 0.002124436665326357,
+            "2022-09": 0.0023871250450611115,
+            "2022-10": 0.0028083319775760174,
+            "2022-11": 0.0031635803170502186,
+            "2022-12": 0.0035840061027556658
+          }
+        },
+        "16": {
+          "routing_rmse": 0.05318344384431839,
+          "forward_radius_rmse": 0.004764148965477943,
+          "inverse_radius_rmse": 0.004898135084658861,
+          "scrambled_query_rmse": 0.8291846513748169,
+          "teacher_query_scramble_response_rms": 0.8429582118988037,
+          "same_payload_and_key_donor_permutation_max": 2.384185791015625e-07,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.8441407084465027,
+              "learned_response_rms": 0.8164448738098145,
+              "response_error_rms": 0.07385143637657166,
+              "response_correlation": 0.9966010451316833
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.43760037422180176,
+              "learned_response_rms": 0.4451717138290405,
+              "response_error_rms": 0.17865720391273499,
+              "response_correlation": 0.919622540473938
+            }
+          },
+          "state_closure_max": 1.7881393432617188e-07,
+          "logdet_closure_max": 3.814697265625e-06,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.003803930478170514,
+            "2022-02": 0.0034648447763174772,
+            "2022-03": 0.003154129022732377,
+            "2022-04": 0.00249681924469769,
+            "2022-05": 0.0022177814971655607,
+            "2022-06": 0.0021489716600626707,
+            "2022-07": 0.0019853718113154173,
+            "2022-08": 0.0021976216230541468,
+            "2022-09": 0.0022365637123584747,
+            "2022-10": 0.002788738813251257,
+            "2022-11": 0.003496770514175296,
+            "2022-12": 0.003950200043618679
+          }
+        }
+      }
+    },
+    {
+      "mode": "pooled",
+      "seed": 53137,
+      "parameters": 1161,
+      "initialization_sha256": "e7f8ab27c4d25db2081bcaed52c72c1e9b74601ad971eed7bd3349f12e35f029",
+      "metrics": {
+        "8": {
+          "routing_rmse": 0.5562828183174133,
+          "forward_radius_rmse": 0.06639331579208374,
+          "inverse_radius_rmse": 0.06591124087572098,
+          "scrambled_query_rmse": 0.5562828183174133,
+          "teacher_query_scramble_response_rms": 0.8401359915733337,
+          "same_payload_and_key_donor_permutation_max": 1.4901161193847656e-07,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.832741379737854,
+              "learned_response_rms": 0.0086590014398098,
+              "response_error_rms": 0.8327865600585938,
+              "response_correlation": -2.0364012016216293e-05
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.4356856942176819,
+              "learned_response_rms": 0.1869105100631714,
+              "response_error_rms": 0.42132195830345154,
+              "response_correlation": 0.28416410088539124
+            }
+          },
+          "state_closure_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 3.5762786865234375e-06,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.34614643454551697,
+            "2022-02": 0.34902745485305786,
+            "2022-03": 0.3436235785484314,
+            "2022-04": 0.2804626524448395,
+            "2022-05": 0.27307549118995667,
+            "2022-06": 0.26853445172309875,
+            "2022-07": 0.26147857308387756,
+            "2022-08": 0.2571473717689514,
+            "2022-09": 0.28106361627578735,
+            "2022-10": 0.31763705611228943,
+            "2022-11": 0.3572884500026703,
+            "2022-12": 0.377921998500824
+          }
+        },
+        "16": {
+          "routing_rmse": 0.5792211294174194,
+          "forward_radius_rmse": 0.06765417754650116,
+          "inverse_radius_rmse": 0.0674227848649025,
+          "scrambled_query_rmse": 0.5792211294174194,
+          "teacher_query_scramble_response_rms": 0.8429582118988037,
+          "same_payload_and_key_donor_permutation_max": 1.4901161193847656e-07,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.8441407084465027,
+              "learned_response_rms": 0.0077425772324204445,
+              "response_error_rms": 0.8441798686981201,
+              "response_correlation": -0.0004757781280204654
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.43760037422180176,
+              "learned_response_rms": 0.11823021620512009,
+              "response_error_rms": 0.4249776303768158,
+              "response_correlation": 0.23499704897403717
+            }
+          },
+          "state_closure_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 4.76837158203125e-06,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.36770111322402954,
+            "2022-02": 0.3840669095516205,
+            "2022-03": 0.34795042872428894,
+            "2022-04": 0.31138667464256287,
+            "2022-05": 0.29129478335380554,
+            "2022-06": 0.2997114062309265,
+            "2022-07": 0.27809447050094604,
+            "2022-08": 0.2962362468242645,
+            "2022-09": 0.31021761894226074,
+            "2022-10": 0.3460104167461395,
+            "2022-11": 0.38393348455429077,
+            "2022-12": 0.4093623757362366
+          }
+        }
+      }
+    },
+    {
+      "mode": "local",
+      "seed": 53137,
+      "parameters": 1161,
+      "initialization_sha256": "e7f8ab27c4d25db2081bcaed52c72c1e9b74601ad971eed7bd3349f12e35f029",
+      "metrics": {
+        "8": {
+          "routing_rmse": 0.6120257377624512,
+          "forward_radius_rmse": 0.07253999263048172,
+          "inverse_radius_rmse": 0.07249097526073456,
+          "scrambled_query_rmse": 0.6120257377624512,
+          "teacher_query_scramble_response_rms": 0.8401359915733337,
+          "same_payload_and_key_donor_permutation_max": 0.0,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.832741379737854,
+              "learned_response_rms": 4.313056578553187e-10,
+              "response_error_rms": 0.832741379737854,
+              "response_correlation": 0.0
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.4356856942176819,
+              "learned_response_rms": 0.0,
+              "response_error_rms": 0.4356856942176819,
+              "response_correlation": 0.0
+            }
+          },
+          "state_closure_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 4.76837158203125e-07,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.4411294460296631,
+            "2022-02": 0.4077904224395752,
+            "2022-03": 0.38905778527259827,
+            "2022-04": 0.3307833671569824,
+            "2022-05": 0.339182585477829,
+            "2022-06": 0.3389454185962677,
+            "2022-07": 0.33931615948677063,
+            "2022-08": 0.33924487233161926,
+            "2022-09": 0.3543216288089752,
+            "2022-10": 0.3685013949871063,
+            "2022-11": 0.4097934663295746,
+            "2022-12": 0.4368402361869812
+          }
+        },
+        "16": {
+          "routing_rmse": 0.6145147681236267,
+          "forward_radius_rmse": 0.07182157039642334,
+          "inverse_radius_rmse": 0.07177995890378952,
+          "scrambled_query_rmse": 0.6145147681236267,
+          "teacher_query_scramble_response_rms": 0.8429582118988037,
+          "same_payload_and_key_donor_permutation_max": 0.0,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.8441407084465027,
+              "learned_response_rms": 5.759464016819038e-10,
+              "response_error_rms": 0.8441407084465027,
+              "response_correlation": 0.0
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.43760037422180176,
+              "learned_response_rms": 0.0,
+              "response_error_rms": 0.43760037422180176,
+              "response_correlation": 0.0
+            }
+          },
+          "state_closure_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 9.5367431640625e-07,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.4321484863758087,
+            "2022-02": 0.41648969054222107,
+            "2022-03": 0.37269407510757446,
+            "2022-04": 0.3388812839984894,
+            "2022-05": 0.334537535905838,
+            "2022-06": 0.34915614128112793,
+            "2022-07": 0.33148089051246643,
+            "2022-08": 0.3581087589263916,
+            "2022-09": 0.35289445519447327,
+            "2022-10": 0.37615150213241577,
+            "2022-11": 0.4161739647388458,
+            "2022-12": 0.452823668718338
+          }
+        }
+      }
+    },
+    {
+      "mode": "joint",
+      "seed": 53147,
+      "parameters": 1161,
+      "initialization_sha256": "f1ae5ca40b171057ca42056a7e20dc4c6895bfbb547ad827860eeca1c94526dc",
+      "metrics": {
+        "8": {
+          "routing_rmse": 0.050801269710063934,
+          "forward_radius_rmse": 0.004645103123039007,
+          "inverse_radius_rmse": 0.004773093853145838,
+          "scrambled_query_rmse": 0.8300196528434753,
+          "teacher_query_scramble_response_rms": 0.8401359915733337,
+          "same_payload_and_key_donor_permutation_max": 2.384185791015625e-07,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.832741379737854,
+              "learned_response_rms": 0.8140243291854858,
+              "response_error_rms": 0.0698273777961731,
+              "response_correlation": 0.996661901473999
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.4356856942176819,
+              "learned_response_rms": 0.44199585914611816,
+              "response_error_rms": 0.18459348380565643,
+              "response_correlation": 0.932782769203186
+            }
+          },
+          "state_closure_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 3.337860107421875e-06,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.0036429506726562977,
+            "2022-02": 0.0032324690837413073,
+            "2022-03": 0.0027053281664848328,
+            "2022-04": 0.0021813155617564917,
+            "2022-05": 0.0020832973532378674,
+            "2022-06": 0.0019533932209014893,
+            "2022-07": 0.0019858372397720814,
+            "2022-08": 0.0020601660944521427,
+            "2022-09": 0.0022903664503246546,
+            "2022-10": 0.0026159195695072412,
+            "2022-11": 0.002919708611443639,
+            "2022-12": 0.003298471448943019
+          }
+        },
+        "16": {
+          "routing_rmse": 0.051187749952077866,
+          "forward_radius_rmse": 0.004571591503918171,
+          "inverse_radius_rmse": 0.004699394106864929,
+          "scrambled_query_rmse": 0.8314033150672913,
+          "teacher_query_scramble_response_rms": 0.8429582118988037,
+          "same_payload_and_key_donor_permutation_max": 2.384185791015625e-07,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.8441407084465027,
+              "learned_response_rms": 0.8192771077156067,
+              "response_error_rms": 0.07044868171215057,
+              "response_correlation": 0.9968599081039429
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.43760037422180176,
+              "learned_response_rms": 0.44897913932800293,
+              "response_error_rms": 0.19528363645076752,
+              "response_correlation": 0.9204334020614624
+            }
+          },
+          "state_closure_max": 1.7881393432617188e-07,
+          "logdet_closure_max": 3.814697265625e-06,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.003446737304329872,
+            "2022-02": 0.0031852219253778458,
+            "2022-03": 0.002832615515217185,
+            "2022-04": 0.0023116155061870813,
+            "2022-05": 0.0021128819789737463,
+            "2022-06": 0.002060194732621312,
+            "2022-07": 0.0019009561510756612,
+            "2022-08": 0.002106789965182543,
+            "2022-09": 0.002145300153642893,
+            "2022-10": 0.0025794263929128647,
+            "2022-11": 0.0031974671874195337,
+            "2022-12": 0.003563022008165717
+          }
+        }
+      }
+    },
+    {
+      "mode": "pooled",
+      "seed": 53147,
+      "parameters": 1161,
+      "initialization_sha256": "f1ae5ca40b171057ca42056a7e20dc4c6895bfbb547ad827860eeca1c94526dc",
+      "metrics": {
+        "8": {
+          "routing_rmse": 0.5564332008361816,
+          "forward_radius_rmse": 0.06642686575651169,
+          "inverse_radius_rmse": 0.06594593077898026,
+          "scrambled_query_rmse": 0.5564332008361816,
+          "teacher_query_scramble_response_rms": 0.8401359915733337,
+          "same_payload_and_key_donor_permutation_max": 1.7881393432617188e-07,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.832741379737854,
+              "learned_response_rms": 0.0074505931697785854,
+              "response_error_rms": 0.8327742218971252,
+              "response_correlation": 6.726657011313364e-05
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.4356856942176819,
+              "learned_response_rms": 0.18283499777317047,
+              "response_error_rms": 0.4207560420036316,
+              "response_correlation": 0.2861368656158447
+            }
+          },
+          "state_closure_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 5.245208740234375e-06,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.3474869430065155,
+            "2022-02": 0.34776976704597473,
+            "2022-03": 0.34416452050209045,
+            "2022-04": 0.28025946021080017,
+            "2022-05": 0.2720396816730499,
+            "2022-06": 0.2704189717769623,
+            "2022-07": 0.26198258996009827,
+            "2022-08": 0.25634369254112244,
+            "2022-09": 0.2800692915916443,
+            "2022-10": 0.3177189230918884,
+            "2022-11": 0.3602585792541504,
+            "2022-12": 0.37690266966819763
+          }
+        },
+        "16": {
+          "routing_rmse": 0.5789289474487305,
+          "forward_radius_rmse": 0.06770198792219162,
+          "inverse_radius_rmse": 0.06746400892734528,
+          "scrambled_query_rmse": 0.5789289474487305,
+          "teacher_query_scramble_response_rms": 0.8429582118988037,
+          "same_payload_and_key_donor_permutation_max": 1.1920928955078125e-07,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.8441407084465027,
+              "learned_response_rms": 0.007440035231411457,
+              "response_error_rms": 0.8441740870475769,
+              "response_correlation": -8.09306075097993e-05
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.43760037422180176,
+              "learned_response_rms": 0.11393938958644867,
+              "response_error_rms": 0.4250580370426178,
+              "response_correlation": 0.23812943696975708
+            }
+          },
+          "state_closure_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 7.62939453125e-06,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.3674232065677643,
+            "2022-02": 0.38438063859939575,
+            "2022-03": 0.34807804226875305,
+            "2022-04": 0.31088656187057495,
+            "2022-05": 0.2909573018550873,
+            "2022-06": 0.2999527156352997,
+            "2022-07": 0.2784540057182312,
+            "2022-08": 0.2968202233314514,
+            "2022-09": 0.31064572930336,
+            "2022-10": 0.3449425995349884,
+            "2022-11": 0.38246896862983704,
+            "2022-12": 0.4068951904773712
+          }
+        }
+      }
+    },
+    {
+      "mode": "local",
+      "seed": 53147,
+      "parameters": 1161,
+      "initialization_sha256": "f1ae5ca40b171057ca42056a7e20dc4c6895bfbb547ad827860eeca1c94526dc",
+      "metrics": {
+        "8": {
+          "routing_rmse": 0.610942006111145,
+          "forward_radius_rmse": 0.07224839180707932,
+          "inverse_radius_rmse": 0.07219608873128891,
+          "scrambled_query_rmse": 0.610942006111145,
+          "teacher_query_scramble_response_rms": 0.8401359915733337,
+          "same_payload_and_key_donor_permutation_max": 0.0,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.832741379737854,
+              "learned_response_rms": 3.6638034273117626e-10,
+              "response_error_rms": 0.832741379737854,
+              "response_correlation": 0.0
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.4356856942176819,
+              "learned_response_rms": 0.0,
+              "response_error_rms": 0.4356856942176819,
+              "response_correlation": 0.0
+            }
+          },
+          "state_closure_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 4.76837158203125e-07,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.4524235129356384,
+            "2022-02": 0.41583654284477234,
+            "2022-03": 0.390849769115448,
+            "2022-04": 0.3254033029079437,
+            "2022-05": 0.3310072720050812,
+            "2022-06": 0.3325325548648834,
+            "2022-07": 0.32987698912620544,
+            "2022-08": 0.32979097962379456,
+            "2022-09": 0.3466915488243103,
+            "2022-10": 0.3681996762752533,
+            "2022-11": 0.4146421551704407,
+            "2022-12": 0.44174715876579285
+          }
+        },
+        "16": {
+          "routing_rmse": 0.6135234236717224,
+          "forward_radius_rmse": 0.0715712234377861,
+          "inverse_radius_rmse": 0.07152564078569412,
+          "scrambled_query_rmse": 0.6135234236717224,
+          "teacher_query_scramble_response_rms": 0.8429582118988037,
+          "same_payload_and_key_donor_permutation_max": 0.0,
+          "interventions": {
+            "donor_payload_reassignment": {
+              "teacher_response_rms": 0.8441407084465027,
+              "learned_response_rms": 5.737009756145994e-10,
+              "response_error_rms": 0.8441407084465027,
+              "response_correlation": 0.0
+            },
+            "donor_mask": {
+              "teacher_response_rms": 0.43760037422180176,
+              "learned_response_rms": 0.0,
+              "response_error_rms": 0.43760037422180176,
+              "response_correlation": 0.0
+            }
+          },
+          "state_closure_max": 1.1920928955078125e-07,
+          "logdet_closure_max": 9.5367431640625e-07,
+          "windows": 672,
+          "monthly_mse": {
+            "2022-01": 0.4426366984844208,
+            "2022-02": 0.4228850305080414,
+            "2022-03": 0.3757023215293884,
+            "2022-04": 0.33411353826522827,
+            "2022-05": 0.32770130038261414,
+            "2022-06": 0.3416867256164551,
+            "2022-07": 0.3227861523628235,
+            "2022-08": 0.3489055037498474,
+            "2022-09": 0.3465190827846527,
+            "2022-10": 0.37428781390190125,
+            "2022-11": 0.42003530263900757,
+            "2022-12": 0.45967260003089905
+          }
+        }
+      }
+    }
+  ],
+  "paired_month_bootstrap_mse_control_minus_joint": {
+    "8": {
+      "pooled": [
+        0.28392668858529463,
+        0.3302306145447397
+      ],
+      "local": [
+        0.34836766761323407,
+        0.395547606946396
+      ]
+    },
+    "16": {
+      "pooled": [
+        0.3101120912638079,
+        0.3554725898470981
+      ],
+      "local": [
+        0.3511934827303372,
+        0.39879625990045797
+      ]
+    }
+  }
+}

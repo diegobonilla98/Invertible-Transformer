@@ -6,7 +6,7 @@ from src.candidates.fourth_norm_companion import FourthNormCompanionTransport
 
 
 OUTPUT = study.OUTPUT.parent / "stage_d_fourth_norm_companion_fit_v1"
-PROTOCOL = study.ROOT / "research" / "fourth_norm_image_protocol.md"
+PROTOCOL = study.ROOT / "research" / "fourth_norm_image_protocol_as_registered.md"
 MODELS = ("anchor_full", "ball_angular", "fourth_norm")
 COMPARISONS = (("fourth_norm", "ball_angular"), ("fourth_norm", "anchor_full"), ("ball_angular", "anchor_full"))
 

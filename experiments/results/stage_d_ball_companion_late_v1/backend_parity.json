@@ -1,0 +1,37 @@
+{
+  "selected_pair_backend": "fused",
+  "checks": [
+    {
+      "arm": "ball_angular",
+      "inverse": false,
+      "state": 1.1517678773090786e-07,
+      "logdet": 2.811054942068843e-06,
+      "input_vjp": 1.8564519812895473e-09,
+      "parameter_vjp": 6.061010421834689e-08
+    },
+    {
+      "arm": "ball_angular",
+      "inverse": true,
+      "state": 1.1073719099036013e-07,
+      "logdet": 1.1621290048418167e-06,
+      "input_vjp": 1.8553886064982018e-09,
+      "parameter_vjp": 7.441359851958611e-08
+    },
+    {
+      "arm": "ball_rotation",
+      "inverse": false,
+      "state": 1.3941716375856405e-07,
+      "logdet": 1.4203382014636112e-06,
+      "input_vjp": 1.625829724809485e-09,
+      "parameter_vjp": 5.3701869934017316e-08
+    },
+    {
+      "arm": "ball_rotation",
+      "inverse": true,
+      "state": 1.1233956926537673e-07,
+      "logdet": 3.9937663013416486e-07,
+      "input_vjp": 1.8581737339706291e-09,
+      "parameter_vjp": 5.955120130405221e-08
+    }
+  ]
+}

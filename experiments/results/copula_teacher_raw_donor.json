@@ -1,0 +1,91 @@
+{
+  "device": "cpu",
+  "scope": "raw Gaussian donor scalar, fixed sixth-harmonic order and radial envelope",
+  "width": 16,
+  "epochs": 12,
+  "batch": 256,
+  "initial_learning_rate": 0.004,
+  "optimizer": "Adam",
+  "training_count": 16384,
+  "held_count": 8192,
+  "models": [
+    {
+      "seed": 93289,
+      "held_seed": 193289,
+      "context_free_gaussian_excess_nats": 0.23607510752108107,
+      "context_free_gaussian_excess_se": 0.007413787098772855,
+      "raw_donor_results": [
+        {
+          "readout": "raw_donor_mlp",
+          "trainable_parameters": 338,
+          "held_joint_nll_excess_nats": 0.0016210590932883764,
+          "held_joint_nll_excess_se": 0.0006250484756136388,
+          "population_joint_nll_excess_quadrature_nats": 0.0015629004868573926,
+          "quadrature_disagreement_nats": 0.00011382382383652969,
+          "held_center_rmse": 0.04027516969802039
+        },
+        {
+          "readout": "raw_donor_affine",
+          "trainable_parameters": 4,
+          "held_joint_nll_excess_nats": 0.1840940985470961,
+          "held_joint_nll_excess_se": 0.006603842362204498,
+          "population_joint_nll_excess_quadrature_nats": 0.17985168436065263,
+          "quadrature_disagreement_nats": 2.1345350498247484e-07,
+          "held_center_rmse": 0.5143988109783149
+        }
+      ]
+    },
+    {
+      "seed": 93299,
+      "held_seed": 193299,
+      "context_free_gaussian_excess_nats": 0.22067567294177637,
+      "context_free_gaussian_excess_se": 0.007396588862197923,
+      "raw_donor_results": [
+        {
+          "readout": "raw_donor_mlp",
+          "trainable_parameters": 338,
+          "held_joint_nll_excess_nats": 0.0019438638223477278,
+          "held_joint_nll_excess_se": 0.0008549816982978226,
+          "population_joint_nll_excess_quadrature_nats": 0.002974286545078117,
+          "quadrature_disagreement_nats": 1.3220306721726562e-05,
+          "held_center_rmse": 0.05534954423346304
+        },
+        {
+          "readout": "raw_donor_affine",
+          "trainable_parameters": 4,
+          "held_joint_nll_excess_nats": 0.16536152164233664,
+          "held_joint_nll_excess_se": 0.006643700300336125,
+          "population_joint_nll_excess_quadrature_nats": 0.1755346107626589,
+          "quadrature_disagreement_nats": 6.5518514339169e-06,
+          "held_center_rmse": 0.4965873850596748
+        }
+      ]
+    },
+    {
+      "seed": 93307,
+      "held_seed": 193307,
+      "context_free_gaussian_excess_nats": 0.236164811395503,
+      "context_free_gaussian_excess_se": 0.007406978732583818,
+      "raw_donor_results": [
+        {
+          "readout": "raw_donor_mlp",
+          "trainable_parameters": 338,
+          "held_joint_nll_excess_nats": 0.001843625337482249,
+          "held_joint_nll_excess_se": 0.0008113648127764877,
+          "population_joint_nll_excess_quadrature_nats": 0.002649081583304911,
+          "quadrature_disagreement_nats": 5.6215597374210946e-05,
+          "held_center_rmse": 0.051611557178453144
+        },
+        {
+          "readout": "raw_donor_affine",
+          "trainable_parameters": 4,
+          "held_joint_nll_excess_nats": 0.17211954438184568,
+          "held_joint_nll_excess_se": 0.006617172022508932,
+          "population_joint_nll_excess_quadrature_nats": 0.17444339078661936,
+          "quadrature_disagreement_nats": 1.038543056533503e-05,
+          "held_center_rmse": 0.49291706710866806
+        }
+      ]
+    }
+  ]
+}

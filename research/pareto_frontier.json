@@ -372,6 +372,18 @@
       "limit": "The compact shape guard lowers activation under collinearity. Dense image likelihood has not been tested for this multirow QR variant."
     },
     {
+      "objective": "Joint motion of the aligned companion coordinates with unchanged contextual signature",
+      "candidate": "ball_companion",
+      "evidence": "experiments/results/stage_d_ball_companion_fit_v1/summary.json",
+      "limit": "All three fixed-600-update angular fits improve the original aligned chart. The equal-time baseline and dense coupling retain lower mean development BPD."
+    },
+    {
+      "objective": "Exact joint non-elliptical density with a regular collapsed-phase boundary",
+      "candidate": "compactified_joint_ball",
+      "evidence": "experiments/results/joint_angular_checks.json",
+      "limit": "The map preserves token norm and a phase, and the known normalized conditional law uses a specific ball base. End-to-end natural density experiments remain open."
+    },
+    {
       "objective": "Four-channel physical likelihood at independent unseen sites",
       "candidate": "compact_pair_radial",
       "evidence": "experiments/results/cross_site_naps_development_v1/confirmation_fp64.json",

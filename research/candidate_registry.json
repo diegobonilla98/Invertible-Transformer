@@ -742,6 +742,40 @@
       "decision": "Retain as a scalar amplitude control for exact chart transports."
     },
     {
+      "id": "ball_companion",
+      "parent": "orthogonal_anchor_transport",
+      "source": "src/candidates/ball_companion_transport.py",
+      "definition": "A compact spherical conformal transport changes the active signed companion coordinates jointly after the aligned scalar stage.",
+      "inverse": "Recover the common attention signature, negate the angular boost, and apply the scalar inverse.",
+      "invariants": ["recoverable direction and tails", "normalized companion Euclidean radius during the angular stage"],
+      "proof": "proofs/derivations/ball_companion_transport.md",
+      "evidence": "experiments/results/ball_companion_audit.json",
+      "related_evidence": ["experiments/results/stage_d_ball_companion_fit_v1/summary.json", "experiments/results/stage_d_ball_companion_late_v1/summary.json"],
+      "decision": "Retain as a geometric control. Its 600-update advantage contracts with mixed seeds at 2320, and the original scalar chart wins at the ten-second budget."
+    },
+    {
+      "id": "fourth_norm_companion",
+      "parent": "ball_companion",
+      "source": "src/candidates/fourth_norm_companion.py",
+      "definition": "Transport directions on fourth-norm shells, re-embedding them with their original fourth norm to extend active support within the companion cube.",
+      "inverse": "Read the fourth norm and invariant attention signature, negate the boost, and re-embed the recovered direction.",
+      "invariants": ["recoverable direction and tails", "normalized companion fourth norm during the angular stage"],
+      "proof": "proofs/derivations/fourth_norm_companion.md",
+      "evidence": "experiments/results/stage_d_fourth_norm_companion_fit_v1/summary.json",
+      "decision": "Retain as an exact support control. Larger active coverage and movement do not yield a likelihood gain, and independent analysis gives dimension-growing conditioning."
+    },
+    {
+      "id": "compactified_joint_ball",
+      "parent": "orthogonal_anchor_transport",
+      "source": "src/candidates/joint_angular.py",
+      "definition": "Move all coordinates of a compactified ball by translation and a radial twist, with a coupled anchor rescale and context recomputed from unchanged token radii.",
+      "inverse": "Recover total radius and anchor phase, undo the radial twist, reverse the compactified translation.",
+      "invariants": ["full token radius", "anchor phase"],
+      "proof": "proofs/derivations/joint_angular.md",
+      "evidence": "experiments/results/joint_angular_checks.json",
+      "decision": "Retain as an independent joint fibre mechanism. It establishes a conditional density separation from affine-elliptical laws and awaits matched natural-density training."
+    },
+    {
       "id": "arithmetic_head_average",
       "parent": "exponential_seed",
       "source": "experiments/discovery.py",
