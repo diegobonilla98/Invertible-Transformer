@@ -1,3 +1,4 @@
+import hashlib
 import json
 import math
 import subprocess
@@ -29,7 +30,12 @@ def relative(path):
 
 
 def file_hashes(paths):
-    return {path: file_sha256(study.ROOT / path) for path in sorted(paths)}
+    hashes = {}
+    for path in sorted(paths):
+        source = study.ROOT / path
+        hashes[path] = (file_sha256(source) if source.suffix == ".pt" else
+                        hashlib.sha256(source.read_text(encoding="utf-8").encode("utf-8")).hexdigest())
+    return hashes
 
 
 def checkpoints():
@@ -85,7 +91,8 @@ def freeze():
               "reserve_stations": list(data.STATIONS), "reserve_years": list(data.RESERVED_YEARS),
               "confirmation_cache_absent_at_freeze": True,
               "calibration": {"path": relative(CALIBRATION), "sha256": file_sha256(CALIBRATION)},
-              "checkpoints": checkpoints(), "receipts": file_hashes(receipt), "sources": file_hashes(source)}
+              "text_hash_line_endings": "LF", "checkpoints": checkpoints(),
+              "receipts": file_hashes(receipt), "sources": file_hashes(source)}
     study.write(LOCK, record)
     print(LOCK, flush=True)
 
