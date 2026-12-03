@@ -1,0 +1,124 @@
+{
+  "device": "cpu",
+  "seed": 67319,
+  "rank_cases": [
+    {
+      "factor_width": 2,
+      "physical_pairs": 29,
+      "controlled_receivers": 4,
+      "factored_rank": 4,
+      "smallest_singular": 0.010944602557233772,
+      "largest_singular": 0.06285356575640451,
+      "analytic_derivative_max_error": 1.3877787807814457e-17,
+      "pooled": [
+        {
+          "layers": 1,
+          "labeled_transcript_width": 4,
+          "measured_rank": 4
+        }
+      ]
+    },
+    {
+      "factor_width": 3,
+      "physical_pairs": 44,
+      "controlled_receivers": 9,
+      "factored_rank": 9,
+      "smallest_singular": 0.006659582197271696,
+      "largest_singular": 0.05758040766031759,
+      "analytic_derivative_max_error": 1.3877787807814457e-17,
+      "pooled": [
+        {
+          "layers": 1,
+          "labeled_transcript_width": 6,
+          "measured_rank": 6
+        },
+        {
+          "layers": 2,
+          "labeled_transcript_width": 9,
+          "measured_rank": 9
+        }
+      ]
+    },
+    {
+      "factor_width": 5,
+      "physical_pairs": 92,
+      "controlled_receivers": 25,
+      "factored_rank": 25,
+      "smallest_singular": 0.0030512835379764305,
+      "largest_singular": 0.04260234048212814,
+      "analytic_derivative_max_error": 5.204170427930421e-18,
+      "pooled": [
+        {
+          "layers": 1,
+          "labeled_transcript_width": 10,
+          "measured_rank": 10
+        },
+        {
+          "layers": 2,
+          "labeled_transcript_width": 20,
+          "measured_rank": 20
+        }
+      ]
+    },
+    {
+      "factor_width": 7,
+      "physical_pairs": 164,
+      "controlled_receivers": 49,
+      "factored_rank": 49,
+      "smallest_singular": 0.0016916589193520244,
+      "largest_singular": 0.032332403125446316,
+      "analytic_derivative_max_error": 6.938893903907228e-18,
+      "pooled": [
+        {
+          "layers": 1,
+          "labeled_transcript_width": 14,
+          "measured_rank": 14
+        },
+        {
+          "layers": 2,
+          "labeled_transcript_width": 28,
+          "measured_rank": 28
+        }
+      ]
+    }
+  ],
+  "routing": {
+    "target_directions": 128,
+    "target_sphere_radius": 0.00023842882343332058,
+    "pooled_uniform_chord_floor": 0.0001517885032999908,
+    "maximum_payload": 0.03659138130852694,
+    "absolute_target_error": 2.7755575615628914e-16,
+    "donor_permutation_error": 0.0
+  },
+  "full_pool_control": {
+    "width": 4,
+    "full_moment_transcript": 24,
+    "absolute_receiver_message_error": 0.0
+  },
+  "ambient": {
+    "dense_two_layer_error": 2.220446049250313e-16,
+    "preserved_l_phase_error": 0.0,
+    "ambient": {
+      "forward_inverse_max": 2.220446049250313e-16,
+      "independent_inverse_forward_max": 2.220446049250313e-16,
+      "forward_logdet_error": 2.220446049250313e-15,
+      "inverse_logdet_error": 4.440892098500626e-16,
+      "independent_inverse_logdet_error": 1.6653345369377348e-16,
+      "logdet_closure_max": 0.0,
+      "inverse_jacobian_product_max": 1.7206087980117991e-15,
+      "sigma_min": 0.7726294360402457,
+      "sigma_max": 1.2942815188676176
+    },
+    "zero_plane_ambient": {
+      "forward_inverse_max": 2.220446049250313e-16,
+      "independent_inverse_forward_max": 2.220446049250313e-16,
+      "forward_logdet_error": 1.7763568394002505e-15,
+      "inverse_logdet_error": 1.3322676295501878e-15,
+      "independent_inverse_logdet_error": 1.6653345369377348e-16,
+      "logdet_closure_max": 0.0,
+      "inverse_jacobian_product_max": 4.595303047055593e-16,
+      "sigma_min": 0.7357155355172382,
+      "sigma_max": 1.3592209919788616
+    }
+  }
+}

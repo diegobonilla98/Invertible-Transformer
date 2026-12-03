@@ -65,6 +65,10 @@ The independent audit traces the antipodal radius argument to existing nonlinear
 
 **Complementary lattice discovery.** Phase harmonic statistics and orthogonal identification from fourth moments have classical precedents. The narrower contribution here is support of specified second phase harmonics from a two-stage complementary lattice, with both pair membership and the cycle hidden. The known-Givens pilot uses a fourth moment and a kurtosis sign. It fits within moment-based identification and has sharper restrictions than generic blind mixing. This is an identification result for a dependent two-layout law. Priority for that exact support argument remains open. [Phase harmonic moments](https://arxiv.org/abs/1810.12136) · [Higher-order contrasts](https://www2.iap.fr/users/cardoso/papers/neuralcomp_2ppf.pdf) · [Complementary recovery](../proofs/derivations/complementary_pair_recovery.md)
 
+Exact tagged receiver demands give a cut-limited communication separation when combined with the guarded reversible phase shear. The dimension argument and factor kernel have precedents in shared summaries and associative attention. The full moment control is algebraically equivalent. The narrower contribution combines receiver-specific control and an explicit uniform ambient guard in a reversible phase action. [Receiver construction and precedents](../proofs/derivations/recoverable_metric_receiver.md)
+
+The signed curved fibre layer uses the classical sinh–arcsinh map and an ordinary conditional transform in a different chart. Its specific invariant and transverse role-swap theorem provide a comparison for genuine changes in what a layer must preserve. The matched teacher estimates chart suitability. [Scalar and coupling precedents](../proofs/derivations/signed_fibre_transport.md)
+
 ## Searches to resume before submission
 
 - Search geometric integration, conservative mixing and invariant-conditioned matrix maps for explicit Cayley twists of quadratic momentum maps and their differentials.

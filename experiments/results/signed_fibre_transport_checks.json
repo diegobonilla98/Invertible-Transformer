@@ -1,0 +1,1307 @@
+{
+  "config": {
+    "threads": 2,
+    "tokens": 12,
+    "heads": 2,
+    "width": 3,
+    "gauge": 0.65,
+    "train_windows": 512,
+    "development_windows": 512,
+    "batch_size": 48,
+    "steps": 160,
+    "learning_rate": 0.025,
+    "teacher_seed": 19821,
+    "seeds": [
+      4601,
+      4627,
+      4643
+    ]
+  },
+  "numeric_audit": {
+    "errors": {
+      "forward_inverse": 4.440892098500626e-16,
+      "inverse_forward_independent": 2.220446049250313e-16,
+      "conservation_abs": 2.220446049250313e-16,
+      "both_logdet_closures": 1.1102230246251565e-15,
+      "forward_autodiff_logdet": 1.3322676295501878e-15,
+      "inverse_independent_autodiff_logdet": 6.661338147750939e-16,
+      "jacobian_product": 4.440892098500626e-16,
+      "dense_forward_parity": 0.0,
+      "dense_logdet_parity": 4.440892098500626e-16
+    },
+    "derivatives": {
+      "forward": {
+        "input_relative_discrepancy": 1.7878724893848944e-11,
+        "parameter_relative_discrepancy": 1.1542582412352724e-10
+      },
+      "inverse": {
+        "input_relative_discrepancy": 8.650390203792503e-12,
+        "parameter_relative_discrepancy": 4.267845940500545e-12
+      }
+    },
+    "max_distant_token_derivative": 0.053999052421439334,
+    "max_context_dependence_of_distant_derivative": 0.008126495820925887,
+    "nonzero_displacement_rank": 14,
+    "linear_invariant_test_dimension": 14,
+    "min_displacement_singular": 0.3350484588359101,
+    "condition_sweep": {
+      "4_exp_-6": {
+        "min_singular": 0.7912406498125083,
+        "max_singular": 1.7122290184440958
+      },
+      "4_exp_0": {
+        "min_singular": 0.4683187896783314,
+        "max_singular": 2.3246638438373477
+      },
+      "4_exp_3": {
+        "min_singular": 1.0,
+        "max_singular": 1.0
+      },
+      "12_exp_-6": {
+        "min_singular": 0.7781564872496566,
+        "max_singular": 1.7299500858501413
+      },
+      "12_exp_0": {
+        "min_singular": 0.6498279234070434,
+        "max_singular": 1.9563169956914406
+      },
+      "12_exp_3": {
+        "min_singular": 1.0,
+        "max_singular": 1.0
+      },
+      "32_exp_-6": {
+        "min_singular": 0.7780712209705426,
+        "max_singular": 1.7281930704724224
+      },
+      "32_exp_0": {
+        "min_singular": 0.3518502997988751,
+        "max_singular": 2.859949858436468
+      },
+      "32_exp_3": {
+        "min_singular": 1.0,
+        "max_singular": 1.0
+      },
+      "96_exp_-6": {
+        "min_singular": 0.7780705777364992,
+        "max_singular": 1.7281931961882704
+      },
+      "96_exp_0": {
+        "min_singular": 0.3377363748625756,
+        "max_singular": 2.9720324289156745
+      },
+      "96_exp_3": {
+        "min_singular": 0.9999999999999988,
+        "max_singular": 1.0
+      }
+    }
+  },
+  "precision_audit": {
+    "by_precision": {
+      "torch.float64": {
+        "1e-05": {
+          "scaled_forward_inverse": 6.496708774329546e-19,
+          "scaled_inverse_forward": 4.30164861742169e-18,
+          "logdet_closure": 8.881784197001252e-16
+        },
+        "1": {
+          "scaled_forward_inverse": 2.3940212340059094e-16,
+          "scaled_inverse_forward": 2.9112464425899153e-16,
+          "logdet_closure": 1.3322676295501878e-15
+        },
+        "16": {
+          "scaled_forward_inverse": 2.0195419029230801e-16,
+          "scaled_inverse_forward": 2.3902305973065516e-16,
+          "logdet_closure": 5.689893001203927e-15
+        },
+        "1000.0": {
+          "scaled_forward_inverse": 0.0,
+          "scaled_inverse_forward": 0.0,
+          "logdet_closure": 8.326672684688674e-16
+        },
+        "1000000.0": {
+          "scaled_forward_inverse": 0.0,
+          "scaled_inverse_forward": 0.0,
+          "logdet_closure": 6.106226635438361e-16
+        }
+      },
+      "torch.float32": {
+        "1e-05": {
+          "scaled_forward_inverse": 3.392386094258626e-10,
+          "scaled_inverse_forward": 3.0340185919186524e-09,
+          "logdet_closure": 9.5367431640625e-07
+        },
+        "1": {
+          "scaled_forward_inverse": 1.5395869468193268e-07,
+          "scaled_inverse_forward": 1.57442059389723e-07,
+          "logdet_closure": 1.1920928955078125e-06
+        },
+        "16": {
+          "scaled_forward_inverse": 1.1373839470252278e-07,
+          "scaled_inverse_forward": 1.6210303499519796e-07,
+          "logdet_closure": 3.3155083656311035e-06
+        },
+        "1000.0": {
+          "scaled_forward_inverse": 7.338787355593013e-08,
+          "scaled_inverse_forward": 9.584233851001045e-08,
+          "logdet_closure": 4.76837158203125e-07
+        },
+        "1000000.0": {
+          "scaled_forward_inverse": 0.0,
+          "scaled_inverse_forward": 0.0,
+          "logdet_closure": 4.76837158203125e-07
+        }
+      },
+      "torch.bfloat16": {
+        "1e-05": {
+          "scaled_forward_inverse": 2.276897430419922e-05,
+          "scaled_inverse_forward": 3.4332275390625e-05,
+          "logdet_closure": 1.9550323486328125e-05
+        },
+        "1": {
+          "scaled_forward_inverse": 0.004638671875,
+          "scaled_inverse_forward": 0.00396728515625,
+          "logdet_closure": 0.00244140625
+        },
+        "16": {
+          "scaled_forward_inverse": 0.004241943359375,
+          "scaled_inverse_forward": 0.003875732421875,
+          "logdet_closure": 0.0010519027709960938
+        },
+        "1000.0": {
+          "scaled_forward_inverse": 0.003936767578125,
+          "scaled_inverse_forward": 0.00384521484375,
+          "logdet_closure": 0.00014688074588775635
+        },
+        "1000000.0": {
+          "scaled_forward_inverse": 0.0,
+          "scaled_inverse_forward": 0.0,
+          "logdet_closure": 3.8743019104003906e-07
+        }
+      }
+    },
+    "scalar_errors": {
+      "group_law": 0.0,
+      "scalar_logdet_chain": 2.9121548566963173e-16
+    }
+  },
+  "runs": [
+    {
+      "task": "curved_teacher",
+      "objective": "paired",
+      "model": "signed_curved",
+      "seed": 4601,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.491663932800293,
+      "fixed_receiver_mse_lower_bound": 0.026589835062623024,
+      "energy_receiver_moving_mse_lower_bound": 0.31082582473754883,
+      "forward_rmse": 0.01052126195281744,
+      "inverse_rmse": 0.009776823222637177,
+      "receiver_mse": 1.2818395589420106e-05,
+      "moving_mse": 0.00020857551135122776,
+      "nll": 1.491851568222046,
+      "excess_vs_oracle": 0.00018750340677797794
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "paired",
+      "model": "signed_raw",
+      "seed": 4601,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.491663932800293,
+      "fixed_receiver_mse_lower_bound": 0.026589835062623024,
+      "energy_receiver_moving_mse_lower_bound": 0.31082582473754883,
+      "forward_rmse": 0.1217670664191246,
+      "inverse_rmse": 0.12376731634140015,
+      "receiver_mse": 0.026589835062623024,
+      "moving_mse": 0.003064600517973304,
+      "nll": 1.5051040649414062,
+      "excess_vs_oracle": 0.013440174050629139
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "paired",
+      "model": "energy_curved",
+      "seed": 4601,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.491663932800293,
+      "fixed_receiver_mse_lower_bound": 0.026589835062623024,
+      "energy_receiver_moving_mse_lower_bound": 0.31082582473754883,
+      "forward_rmse": 0.4152950048446655,
+      "inverse_rmse": 0.34730029106140137,
+      "receiver_mse": 0.029118748381733894,
+      "moving_mse": 0.3158211410045624,
+      "nll": 1.5732183456420898,
+      "excess_vs_oracle": 0.0815543681383133,
+      "antithetic_moving_mse": 0.31422677636146545
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "paired",
+      "model": "no_direct_curved",
+      "seed": 4601,
+      "stored_parameters": 124,
+      "effective_parameters": 122,
+      "oracle_nll": 1.491663932800293,
+      "fixed_receiver_mse_lower_bound": 0.026589835062623024,
+      "energy_receiver_moving_mse_lower_bound": 0.31082582473754883,
+      "forward_rmse": 0.06357534974813461,
+      "inverse_rmse": 0.05848577246069908,
+      "receiver_mse": 0.0005251105758361518,
+      "moving_mse": 0.0075585381127893925,
+      "nll": 1.4933208227157593,
+      "excess_vs_oracle": 0.0016568151768296957
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "density",
+      "model": "signed_curved",
+      "seed": 4601,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.491663932800293,
+      "fixed_receiver_mse_lower_bound": 0.026589835062623024,
+      "energy_receiver_moving_mse_lower_bound": 0.31082582473754883,
+      "forward_rmse": 0.02669326215982437,
+      "inverse_rmse": 0.02455989085137844,
+      "receiver_mse": 6.986683001741767e-05,
+      "moving_mse": 0.001355193555355072,
+      "nll": 1.492200493812561,
+      "excess_vs_oracle": 0.000536592211574316
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "density",
+      "model": "signed_raw",
+      "seed": 4601,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.491663932800293,
+      "fixed_receiver_mse_lower_bound": 0.026589835062623024,
+      "energy_receiver_moving_mse_lower_bound": 0.31082582473754883,
+      "forward_rmse": 0.12831708788871765,
+      "inverse_rmse": 0.12491917610168457,
+      "receiver_mse": 0.026589835062623024,
+      "moving_mse": 0.00634071184322238,
+      "nll": 1.5053335428237915,
+      "excess_vs_oracle": 0.013669596053659916
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "density",
+      "model": "energy_curved",
+      "seed": 4601,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.491663932800293,
+      "fixed_receiver_mse_lower_bound": 0.026589835062623024,
+      "energy_receiver_moving_mse_lower_bound": 0.31082582473754883,
+      "forward_rmse": 0.4366847574710846,
+      "inverse_rmse": 0.33130455017089844,
+      "receiver_mse": 0.03294507786631584,
+      "moving_mse": 0.34844207763671875,
+      "nll": 1.571652889251709,
+      "excess_vs_oracle": 0.0799889862537384,
+      "antithetic_moving_mse": 0.3404262214899063
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "density",
+      "model": "no_direct_curved",
+      "seed": 4601,
+      "stored_parameters": 124,
+      "effective_parameters": 122,
+      "oracle_nll": 1.491663932800293,
+      "fixed_receiver_mse_lower_bound": 0.026589835062623024,
+      "energy_receiver_moving_mse_lower_bound": 0.31082582473754883,
+      "forward_rmse": 0.1266961246728897,
+      "inverse_rmse": 0.11570829898118973,
+      "receiver_mse": 0.0020230284426361322,
+      "moving_mse": 0.03008078597486019,
+      "nll": 1.5010114908218384,
+      "excess_vs_oracle": 0.009347621351480484
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "paired",
+      "model": "signed_curved",
+      "seed": 4627,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4740101099014282,
+      "fixed_receiver_mse_lower_bound": 0.025011250749230385,
+      "energy_receiver_moving_mse_lower_bound": 0.3120424747467041,
+      "forward_rmse": 0.017279205843806267,
+      "inverse_rmse": 0.016191208735108376,
+      "receiver_mse": 3.474747427389957e-05,
+      "moving_mse": 0.0005623943288810551,
+      "nll": 1.4741172790527344,
+      "excess_vs_oracle": 0.00010718242265284061
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "paired",
+      "model": "signed_raw",
+      "seed": 4627,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4740101099014282,
+      "fixed_receiver_mse_lower_bound": 0.025011250749230385,
+      "energy_receiver_moving_mse_lower_bound": 0.3120424747467041,
+      "forward_rmse": 0.11965394020080566,
+      "inverse_rmse": 0.12152881175279617,
+      "receiver_mse": 0.025011250749230385,
+      "moving_mse": 0.0036228764802217484,
+      "nll": 1.4845603704452515,
+      "excess_vs_oracle": 0.01055019162595272
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "paired",
+      "model": "energy_curved",
+      "seed": 4627,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4740101099014282,
+      "fixed_receiver_mse_lower_bound": 0.025011250749230385,
+      "energy_receiver_moving_mse_lower_bound": 0.3120424747467041,
+      "forward_rmse": 0.41183364391326904,
+      "inverse_rmse": 0.35041534900665283,
+      "receiver_mse": 0.026670420542359352,
+      "moving_mse": 0.31254348158836365,
+      "nll": 1.5630093812942505,
+      "excess_vs_oracle": 0.08899912983179092,
+      "antithetic_moving_mse": 0.3143063336610794
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "paired",
+      "model": "no_direct_curved",
+      "seed": 4627,
+      "stored_parameters": 124,
+      "effective_parameters": 122,
+      "oracle_nll": 1.4740101099014282,
+      "fixed_receiver_mse_lower_bound": 0.025011250749230385,
+      "energy_receiver_moving_mse_lower_bound": 0.3120424747467041,
+      "forward_rmse": 0.06570956110954285,
+      "inverse_rmse": 0.059767428785562515,
+      "receiver_mse": 0.00048293813597410917,
+      "moving_mse": 0.008152552880346775,
+      "nll": 1.476764440536499,
+      "excess_vs_oracle": 0.002754273358732462
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "density",
+      "model": "signed_curved",
+      "seed": 4627,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4740101099014282,
+      "fixed_receiver_mse_lower_bound": 0.025011250749230385,
+      "energy_receiver_moving_mse_lower_bound": 0.3120424747467041,
+      "forward_rmse": 0.03546440601348877,
+      "inverse_rmse": 0.03255286440253258,
+      "receiver_mse": 0.00013091998698655516,
+      "moving_mse": 0.00238452828489244,
+      "nll": 1.4743142127990723,
+      "excess_vs_oracle": 0.0003040826413780451
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "density",
+      "model": "signed_raw",
+      "seed": 4627,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4740101099014282,
+      "fixed_receiver_mse_lower_bound": 0.025011250749230385,
+      "energy_receiver_moving_mse_lower_bound": 0.3120424747467041,
+      "forward_rmse": 0.1276831477880478,
+      "inverse_rmse": 0.12474263459444046,
+      "receiver_mse": 0.025011250749230385,
+      "moving_mse": 0.007594721857458353,
+      "nll": 1.48455011844635,
+      "excess_vs_oracle": 0.010539974085986614
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "density",
+      "model": "energy_curved",
+      "seed": 4627,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4740101099014282,
+      "fixed_receiver_mse_lower_bound": 0.025011250749230385,
+      "energy_receiver_moving_mse_lower_bound": 0.3120424747467041,
+      "forward_rmse": 0.4240227937698364,
+      "inverse_rmse": 0.32749173045158386,
+      "receiver_mse": 0.0296121034771204,
+      "moving_mse": 0.3299786150455475,
+      "nll": 1.556952953338623,
+      "excess_vs_oracle": 0.08294282108545303,
+      "antithetic_moving_mse": 0.3342527896165848
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "density",
+      "model": "no_direct_curved",
+      "seed": 4627,
+      "stored_parameters": 124,
+      "effective_parameters": 122,
+      "oracle_nll": 1.4740101099014282,
+      "fixed_receiver_mse_lower_bound": 0.025011250749230385,
+      "energy_receiver_moving_mse_lower_bound": 0.3120424747467041,
+      "forward_rmse": 0.19041480123996735,
+      "inverse_rmse": 0.17111676931381226,
+      "receiver_mse": 0.005070571321994066,
+      "moving_mse": 0.06744502484798431,
+      "nll": 1.4944239854812622,
+      "excess_vs_oracle": 0.02041397988796234
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "paired",
+      "model": "signed_curved",
+      "seed": 4643,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4842381477355957,
+      "fixed_receiver_mse_lower_bound": 0.027072416618466377,
+      "energy_receiver_moving_mse_lower_bound": 0.32226479053497314,
+      "forward_rmse": 0.014559166505932808,
+      "inverse_rmse": 0.013819257728755474,
+      "receiver_mse": 2.419914562779013e-05,
+      "moving_mse": 0.0003997395688202232,
+      "nll": 1.4846833944320679,
+      "excess_vs_oracle": 0.0004453277215361595
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "paired",
+      "model": "signed_raw",
+      "seed": 4643,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4842381477355957,
+      "fixed_receiver_mse_lower_bound": 0.027072416618466377,
+      "energy_receiver_moving_mse_lower_bound": 0.32226479053497314,
+      "forward_rmse": 0.12319611757993698,
+      "inverse_rmse": 0.12515656650066376,
+      "receiver_mse": 0.027072416618466377,
+      "moving_mse": 0.0032821502536535263,
+      "nll": 1.496436595916748,
+      "excess_vs_oracle": 0.012198474258184433
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "paired",
+      "model": "energy_curved",
+      "seed": 4643,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4842381477355957,
+      "fixed_receiver_mse_lower_bound": 0.027072416618466377,
+      "energy_receiver_moving_mse_lower_bound": 0.32226479053497314,
+      "forward_rmse": 0.42262032628059387,
+      "inverse_rmse": 0.35097479820251465,
+      "receiver_mse": 0.02997918426990509,
+      "moving_mse": 0.32723668217658997,
+      "nll": 1.5662897825241089,
+      "excess_vs_oracle": 0.08205153048038483,
+      "antithetic_moving_mse": 0.32708173990249634
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "paired",
+      "model": "no_direct_curved",
+      "seed": 4643,
+      "stored_parameters": 124,
+      "effective_parameters": 122,
+      "oracle_nll": 1.4842381477355957,
+      "fixed_receiver_mse_lower_bound": 0.027072416618466377,
+      "energy_receiver_moving_mse_lower_bound": 0.32226479053497314,
+      "forward_rmse": 0.060356758534908295,
+      "inverse_rmse": 0.05574893206357956,
+      "receiver_mse": 0.00046599749475717545,
+      "moving_mse": 0.006819880101829767,
+      "nll": 1.487070083618164,
+      "excess_vs_oracle": 0.002831795485690236
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "density",
+      "model": "signed_curved",
+      "seed": 4643,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4842381477355957,
+      "fixed_receiver_mse_lower_bound": 0.027072416618466377,
+      "energy_receiver_moving_mse_lower_bound": 0.32226479053497314,
+      "forward_rmse": 0.02317749336361885,
+      "inverse_rmse": 0.022082380950450897,
+      "receiver_mse": 4.549197547021322e-05,
+      "moving_mse": 0.0010289005003869534,
+      "nll": 1.4847941398620605,
+      "excess_vs_oracle": 0.0005559730343520641
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "density",
+      "model": "signed_raw",
+      "seed": 4643,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4842381477355957,
+      "fixed_receiver_mse_lower_bound": 0.027072416618466377,
+      "energy_receiver_moving_mse_lower_bound": 0.32226479053497314,
+      "forward_rmse": 0.12743109464645386,
+      "inverse_rmse": 0.12613174319267273,
+      "receiver_mse": 0.027072416618466377,
+      "moving_mse": 0.00540495477616787,
+      "nll": 1.4961144924163818,
+      "excess_vs_oracle": 0.011876355856657028
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "density",
+      "model": "energy_curved",
+      "seed": 4643,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4842381477355957,
+      "fixed_receiver_mse_lower_bound": 0.027072416618466377,
+      "energy_receiver_moving_mse_lower_bound": 0.32226479053497314,
+      "forward_rmse": 0.4445737898349762,
+      "inverse_rmse": 0.3340941071510315,
+      "receiver_mse": 0.034096334129571915,
+      "moving_mse": 0.3611954152584076,
+      "nll": 1.56315016746521,
+      "excess_vs_oracle": 0.07891199737787247,
+      "antithetic_moving_mse": 0.3612111508846283
+    },
+    {
+      "task": "curved_teacher",
+      "objective": "density",
+      "model": "no_direct_curved",
+      "seed": 4643,
+      "stored_parameters": 124,
+      "effective_parameters": 122,
+      "oracle_nll": 1.4842381477355957,
+      "fixed_receiver_mse_lower_bound": 0.027072416618466377,
+      "energy_receiver_moving_mse_lower_bound": 0.32226479053497314,
+      "forward_rmse": 0.10875852406024933,
+      "inverse_rmse": 0.09833645820617676,
+      "receiver_mse": 0.0015403112629428506,
+      "moving_mse": 0.02211652137339115,
+      "nll": 1.4911220073699951,
+      "excess_vs_oracle": 0.0068839360028505325
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "paired",
+      "model": "signed_curved",
+      "seed": 4601,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.484161615371704,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.26190346479415894,
+      "forward_rmse": 0.10797429829835892,
+      "inverse_rmse": 0.10772907733917236,
+      "receiver_mse": 0.01870812103152275,
+      "moving_mse": 0.004608780145645142,
+      "nll": 1.494215726852417,
+      "excess_vs_oracle": 0.010054031386971474
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "paired",
+      "model": "signed_raw",
+      "seed": 4601,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.484161615371704,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.26190346479415894,
+      "forward_rmse": 0.010872318409383297,
+      "inverse_rmse": 0.0100934449583292,
+      "receiver_mse": 0.0,
+      "moving_mse": 0.00023641464940737933,
+      "nll": 1.4843097925186157,
+      "excess_vs_oracle": 0.00014823256060481071
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "paired",
+      "model": "energy_curved",
+      "seed": 4601,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.484161615371704,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.26190346479415894,
+      "forward_rmse": 0.36595019698143005,
+      "inverse_rmse": 0.3047087490558624,
+      "receiver_mse": 0.001440370106138289,
+      "moving_mse": 0.26639869809150696,
+      "nll": 1.5378913879394531,
+      "excess_vs_oracle": 0.05372980609536171,
+      "antithetic_moving_mse": 0.26471324265003204
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "paired",
+      "model": "no_direct_curved",
+      "seed": 4601,
+      "stored_parameters": 124,
+      "effective_parameters": 122,
+      "oracle_nll": 1.484161615371704,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.26190346479415894,
+      "forward_rmse": 0.12129811197519302,
+      "inverse_rmse": 0.11782971024513245,
+      "receiver_mse": 0.01596333645284176,
+      "moving_mse": 0.013463128358125687,
+      "nll": 1.4944593906402588,
+      "excess_vs_oracle": 0.010297915898263454
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "density",
+      "model": "signed_curved",
+      "seed": 4601,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.484161615371704,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.26190346479415894,
+      "forward_rmse": 0.1146029457449913,
+      "inverse_rmse": 0.11087021231651306,
+      "receiver_mse": 0.018576962873339653,
+      "moving_mse": 0.007690709084272385,
+      "nll": 1.4941247701644897,
+      "excess_vs_oracle": 0.009963128715753555
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "density",
+      "model": "signed_raw",
+      "seed": 4601,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.484161615371704,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.26190346479415894,
+      "forward_rmse": 0.027825895696878433,
+      "inverse_rmse": 0.025195037946105003,
+      "receiver_mse": 0.0,
+      "moving_mse": 0.0015485608018934727,
+      "nll": 1.4847015142440796,
+      "excess_vs_oracle": 0.0005399698857218027
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "density",
+      "model": "energy_curved",
+      "seed": 4601,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.484161615371704,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.26190346479415894,
+      "forward_rmse": 0.38934606313705444,
+      "inverse_rmse": 0.2904222309589386,
+      "receiver_mse": 0.003174450248479843,
+      "moving_mse": 0.300006240606308,
+      "nll": 1.5351864099502563,
+      "excess_vs_oracle": 0.05102481320500374,
+      "antithetic_moving_mse": 0.2927746921777725
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "density",
+      "model": "no_direct_curved",
+      "seed": 4601,
+      "stored_parameters": 124,
+      "effective_parameters": 122,
+      "oracle_nll": 1.484161615371704,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.26190346479415894,
+      "forward_rmse": 0.1601477414369583,
+      "inverse_rmse": 0.14872711896896362,
+      "receiver_mse": 0.012371428310871124,
+      "moving_mse": 0.03892316296696663,
+      "nll": 1.4991480112075806,
+      "excess_vs_oracle": 0.014986409805715084
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "paired",
+      "model": "signed_curved",
+      "seed": 4627,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4665367603302002,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.2601170241832733,
+      "forward_rmse": 0.10545617341995239,
+      "inverse_rmse": 0.1042507141828537,
+      "receiver_mse": 0.01772782951593399,
+      "moving_mse": 0.0045141782611608505,
+      "nll": 1.478013277053833,
+      "excess_vs_oracle": 0.011476501822471619
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "paired",
+      "model": "signed_raw",
+      "seed": 4627,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4665367603302002,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.2601170241832733,
+      "forward_rmse": 0.013107413426041603,
+      "inverse_rmse": 0.01216090563684702,
+      "receiver_mse": 0.0,
+      "moving_mse": 0.0003436085826251656,
+      "nll": 1.4665411710739136,
+      "excess_vs_oracle": 4.523433744907379e-06
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "paired",
+      "model": "energy_curved",
+      "seed": 4627,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4665367603302002,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.2601170241832733,
+      "forward_rmse": 0.3617052435874939,
+      "inverse_rmse": 0.3068269193172455,
+      "receiver_mse": 0.0012013505911454558,
+      "moving_mse": 0.2604599893093109,
+      "nll": 1.5282518863677979,
+      "excess_vs_oracle": 0.06171523779630661,
+      "antithetic_moving_mse": 0.2619512677192688
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "paired",
+      "model": "no_direct_curved",
+      "seed": 4627,
+      "stored_parameters": 124,
+      "effective_parameters": 122,
+      "oracle_nll": 1.4665367603302002,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.2601170241832733,
+      "forward_rmse": 0.12178079783916473,
+      "inverse_rmse": 0.11658010631799698,
+      "receiver_mse": 0.015153762884438038,
+      "moving_mse": 0.014507360756397247,
+      "nll": 1.4794059991836548,
+      "excess_vs_oracle": 0.012869276106357574
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "density",
+      "model": "signed_curved",
+      "seed": 4627,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4665367603302002,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.2601170241832733,
+      "forward_rmse": 0.11586811393499374,
+      "inverse_rmse": 0.10897166281938553,
+      "receiver_mse": 0.01625884510576725,
+      "moving_mse": 0.010591995902359486,
+      "nll": 1.4782640933990479,
+      "excess_vs_oracle": 0.011727363802492619
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "density",
+      "model": "signed_raw",
+      "seed": 4627,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4665367603302002,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.2601170241832733,
+      "forward_rmse": 0.03376501053571701,
+      "inverse_rmse": 0.03057018667459488,
+      "receiver_mse": 0.0,
+      "moving_mse": 0.002280151704326272,
+      "nll": 1.466723084449768,
+      "excess_vs_oracle": 0.00018645240925252438
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "density",
+      "model": "energy_curved",
+      "seed": 4627,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4665367603302002,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.2601170241832733,
+      "forward_rmse": 0.3762751519680023,
+      "inverse_rmse": 0.2851478159427643,
+      "receiver_mse": 0.002760910429060459,
+      "moving_mse": 0.28040504455566406,
+      "nll": 1.520918369293213,
+      "excess_vs_oracle": 0.05438161641359329,
+      "antithetic_moving_mse": 0.28481002151966095
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "density",
+      "model": "no_direct_curved",
+      "seed": 4627,
+      "stored_parameters": 124,
+      "effective_parameters": 122,
+      "oracle_nll": 1.4665367603302002,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.2601170241832733,
+      "forward_rmse": 0.1691964864730835,
+      "inverse_rmse": 0.15436306595802307,
+      "receiver_mse": 0.011075175367295742,
+      "moving_mse": 0.04617973044514656,
+      "nll": 1.4850876331329346,
+      "excess_vs_oracle": 0.01855078898370266
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "paired",
+      "model": "signed_curved",
+      "seed": 4643,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4775878190994263,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.2699696123600006,
+      "forward_rmse": 0.11021987348794937,
+      "inverse_rmse": 0.10969055444002151,
+      "receiver_mse": 0.019206827506422997,
+      "moving_mse": 0.005090012215077877,
+      "nll": 1.4895310401916504,
+      "excess_vs_oracle": 0.011943363584578037
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "paired",
+      "model": "signed_raw",
+      "seed": 4643,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4775878190994263,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.2699696123600006,
+      "forward_rmse": 0.017858803272247314,
+      "inverse_rmse": 0.016751326620578766,
+      "receiver_mse": 0.0,
+      "moving_mse": 0.0006378738326020539,
+      "nll": 1.4780961275100708,
+      "excess_vs_oracle": 0.0005083850119262934
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "paired",
+      "model": "energy_curved",
+      "seed": 4643,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4775878190994263,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.2699696123600006,
+      "forward_rmse": 0.3712778389453888,
+      "inverse_rmse": 0.3064911961555481,
+      "receiver_mse": 0.0015094982227310538,
+      "moving_mse": 0.27418503165245056,
+      "nll": 1.5315598249435425,
+      "excess_vs_oracle": 0.053972166031599045,
+      "antithetic_moving_mse": 0.2743547409772873
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "paired",
+      "model": "no_direct_curved",
+      "seed": 4643,
+      "stored_parameters": 124,
+      "effective_parameters": 122,
+      "oracle_nll": 1.4775878190994263,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.2699696123600006,
+      "forward_rmse": 0.12172004580497742,
+      "inverse_rmse": 0.11810736358165741,
+      "receiver_mse": 0.016498174518346786,
+      "moving_mse": 0.013133364729583263,
+      "nll": 1.490309715270996,
+      "excess_vs_oracle": 0.012722080573439598
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "density",
+      "model": "signed_curved",
+      "seed": 4643,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4775878190994263,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.2699696123600006,
+      "forward_rmse": 0.1146906316280365,
+      "inverse_rmse": 0.11026442795991898,
+      "receiver_mse": 0.018699387088418007,
+      "moving_mse": 0.007608495187014341,
+      "nll": 1.4891736507415771,
+      "excess_vs_oracle": 0.011586003936827183
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "density",
+      "model": "signed_raw",
+      "seed": 4643,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4775878190994263,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.2699696123600006,
+      "forward_rmse": 0.025052247568964958,
+      "inverse_rmse": 0.02351701818406582,
+      "receiver_mse": 0.0,
+      "moving_mse": 0.0012552301632240415,
+      "nll": 1.4782248735427856,
+      "excess_vs_oracle": 0.0006372607313096523
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "density",
+      "model": "energy_curved",
+      "seed": 4643,
+      "stored_parameters": 124,
+      "effective_parameters": 124,
+      "oracle_nll": 1.4775878190994263,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.2699696123600006,
+      "forward_rmse": 0.3932913541793823,
+      "inverse_rmse": 0.29133903980255127,
+      "receiver_mse": 0.003543463535606861,
+      "moving_mse": 0.30581268668174744,
+      "nll": 1.527663230895996,
+      "excess_vs_oracle": 0.05007537454366684,
+      "antithetic_moving_mse": 0.30656376481056213
+    },
+    {
+      "task": "raw_teacher",
+      "objective": "density",
+      "model": "no_direct_curved",
+      "seed": 4643,
+      "stored_parameters": 124,
+      "effective_parameters": 122,
+      "oracle_nll": 1.4775878190994263,
+      "fixed_receiver_mse_lower_bound": 0.0,
+      "energy_receiver_moving_mse_lower_bound": 0.2699696123600006,
+      "forward_rmse": 0.15607142448425293,
+      "inverse_rmse": 0.1465672105550766,
+      "receiver_mse": 0.011355243623256683,
+      "moving_mse": 0.03736133873462677,
+      "nll": 1.4930083751678467,
+      "excess_vs_oracle": 0.015420733951032162
+    }
+  ],
+  "summary": {
+    "curved_teacher/paired/signed_curved": {
+      "nll": {
+        "mean": 1.483550747235616,
+        "seed_sd": 0.008921234238540798
+      },
+      "excess_vs_oracle": {
+        "mean": 0.0002466711836556594,
+        "seed_sd": 0.00017666686207296373
+      },
+      "forward_rmse": {
+        "mean": 0.014119878100852171,
+        "seed_sd": 0.0034003208871468318
+      },
+      "inverse_rmse": {
+        "mean": 0.013262429895500341,
+        "seed_sd": 0.003243243484933841
+      }
+    },
+    "curved_teacher/paired/signed_raw": {
+      "nll": {
+        "mean": 1.4953670104344685,
+        "seed_sd": 0.010313527801667203
+      },
+      "excess_vs_oracle": {
+        "mean": 0.012062946644922098,
+        "seed_sd": 0.0014497501178486196
+      },
+      "forward_rmse": {
+        "mean": 0.12153904139995575,
+        "seed_sd": 0.0017820638886786911
+      },
+      "inverse_rmse": {
+        "mean": 0.12348423153162003,
+        "seed_sd": 0.0018303698765045101
+      }
+    },
+    "curved_teacher/paired/energy_curved": {
+      "nll": {
+        "mean": 1.5675058364868164,
+        "seed_sd": 0.005211988938402139
+      },
+      "excess_vs_oracle": {
+        "mean": 0.08420167615016301,
+        "seed_sd": 0.0041621465578613875
+      },
+      "forward_rmse": {
+        "mean": 0.41658299167950946,
+        "seed_sd": 0.005507477797362202
+      },
+      "inverse_rmse": {
+        "mean": 0.34956347942352295,
+        "seed_sd": 0.0019798388880208247
+      }
+    },
+    "curved_teacher/paired/no_direct_curved": {
+      "nll": {
+        "mean": 1.4857184489568074,
+        "seed_sd": 0.008360540347954016
+      },
+      "excess_vs_oracle": {
+        "mean": 0.0024142946737507978,
+        "seed_sd": 0.0006571406327673696
+      },
+      "forward_rmse": {
+        "mean": 0.06321388979752858,
+        "seed_sd": 0.0026946453983173104
+      },
+      "inverse_rmse": {
+        "mean": 0.05800071110328039,
+        "seed_sd": 0.0020526914932577156
+      }
+    },
+    "curved_teacher/density/signed_curved": {
+      "nll": {
+        "mean": 1.4837696154912312,
+        "seed_sd": 0.008987046220154291
+      },
+      "excess_vs_oracle": {
+        "mean": 0.00046554929576814175,
+        "seed_sd": 0.00014016959168390914
+      },
+      "forward_rmse": {
+        "mean": 0.028445053845643997,
+        "seed_sd": 0.006328004124466374
+      },
+      "inverse_rmse": {
+        "mean": 0.026398378734787304,
+        "seed_sd": 0.0054720000185635945
+      }
+    },
+    "curved_teacher/density/signed_raw": {
+      "nll": {
+        "mean": 1.4953327178955078,
+        "seed_sd": 0.010413743839960837
+      },
+      "excess_vs_oracle": {
+        "mean": 0.012028641998767853,
+        "seed_sd": 0.0015703587860565738
+      },
+      "forward_rmse": {
+        "mean": 0.1278104434410731,
+        "seed_sd": 0.0004565075506425194
+      },
+      "inverse_rmse": {
+        "mean": 0.1252645179629326,
+        "seed_sd": 0.0007562085858203332
+      }
+    },
+    "curved_teacher/density/energy_curved": {
+      "nll": {
+        "mean": 1.563918670018514,
+        "seed_sd": 0.007380039030590186
+      },
+      "excess_vs_oracle": {
+        "mean": 0.08061460157235463,
+        "seed_sd": 0.0020869668985309406
+      },
+      "forward_rmse": {
+        "mean": 0.4350937803586324,
+        "seed_sd": 0.010367461885466838
+      },
+      "inverse_rmse": {
+        "mean": 0.33096346259117126,
+        "seed_sd": 0.003314377780690571
+      }
+    },
+    "curved_teacher/density/no_direct_curved": {
+      "nll": {
+        "mean": 1.4955191612243652,
+        "seed_sd": 0.00503488114728455
+      },
+      "excess_vs_oracle": {
+        "mean": 0.012215179080764452,
+        "seed_sd": 0.007206433749181702
+      },
+      "forward_rmse": {
+        "mean": 0.1419564833243688,
+        "seed_sd": 0.042913818407845784
+      },
+      "inverse_rmse": {
+        "mean": 0.1283871755003929,
+        "seed_sd": 0.03801064132020077
+      }
+    },
+    "raw_teacher/paired/signed_curved": {
+      "nll": {
+        "mean": 1.4872533480326335,
+        "seed_sd": 0.008337910772330436
+      },
+      "excess_vs_oracle": {
+        "mean": 0.011157965598007044,
+        "seed_sd": 0.0009841204362019528
+      },
+      "forward_rmse": {
+        "mean": 0.1078834484020869,
+        "seed_sd": 0.002383149148122728
+      },
+      "inverse_rmse": {
+        "mean": 0.10722344865401585,
+        "seed_sd": 0.0027549429724253323
+      }
+    },
+    "raw_teacher/paired/signed_raw": {
+      "nll": {
+        "mean": 1.4763156970342,
+        "seed_sd": 0.00901711852649389
+      },
+      "excess_vs_oracle": {
+        "mean": 0.00022038033542533716,
+        "seed_sd": 0.0002595632842882912
+      },
+      "forward_rmse": {
+        "mean": 0.013946178369224072,
+        "seed_sd": 0.0035679668800580157
+      },
+      "inverse_rmse": {
+        "mean": 0.013001892405251661,
+        "seed_sd": 0.003407681193363534
+      }
+    },
+    "raw_teacher/paired/energy_curved": {
+      "nll": {
+        "mean": 1.5325676997502644,
+        "seed_sd": 0.0048981482579649235
+      },
+      "excess_vs_oracle": {
+        "mean": 0.05647240330775579,
+        "seed_sd": 0.004542044659668894
+      },
+      "forward_rmse": {
+        "mean": 0.36631109317143756,
+        "seed_sd": 0.004796491427748953
+      },
+      "inverse_rmse": {
+        "mean": 0.3060089548428853,
+        "seed_sd": 0.0011384545782686802
+      }
+    },
+    "raw_teacher/paired/no_direct_curved": {
+      "nll": {
+        "mean": 1.48805836836497,
+        "seed_sd": 0.007775125127925268
+      },
+      "excess_vs_oracle": {
+        "mean": 0.011963090859353542,
+        "seed_sd": 0.0014439606537259883
+      },
+      "forward_rmse": {
+        "mean": 0.12159965187311172,
+        "seed_sd": 0.00026290194929305823
+      },
+      "inverse_rmse": {
+        "mean": 0.11750572671492894,
+        "seed_sd": 0.0008135432890960561
+      }
+    },
+    "raw_teacher/density/signed_curved": {
+      "nll": {
+        "mean": 1.4871875047683716,
+        "seed_sd": 0.00811473035501597
+      },
+      "excess_vs_oracle": {
+        "mean": 0.011092165485024452,
+        "seed_sd": 0.0009803257992522108
+      },
+      "forward_rmse": {
+        "mean": 0.11505389710267384,
+        "seed_sd": 0.0007064941549978581
+      },
+      "inverse_rmse": {
+        "mean": 0.11003543436527252,
+        "seed_sd": 0.0009697685796377558
+      }
+    },
+    "raw_teacher/density/signed_raw": {
+      "nll": {
+        "mean": 1.4765498240788777,
+        "seed_sd": 0.009105510831202751
+      },
+      "excess_vs_oracle": {
+        "mean": 0.0004545610087613265,
+        "seed_sd": 0.00023722993699516114
+      },
+      "forward_rmse": {
+        "mean": 0.028881051267186802,
+        "seed_sd": 0.004451187997250407
+      },
+      "inverse_rmse": {
+        "mean": 0.026427414268255234,
+        "seed_sd": 0.003684543389416848
+      }
+    },
+    "raw_teacher/density/energy_curved": {
+      "nll": {
+        "mean": 1.5279226700464885,
+        "seed_sd": 0.00713755753408457
+      },
+      "excess_vs_oracle": {
+        "mean": 0.05182726805408796,
+        "seed_sd": 0.0022624942208083094
+      },
+      "forward_rmse": {
+        "mean": 0.3863041897614797,
+        "seed_sd": 0.008906600341848528
+      },
+      "inverse_rmse": {
+        "mean": 0.2889696955680847,
+        "seed_sd": 0.0033414379414798655
+      }
+    },
+    "raw_teacher/density/no_direct_curved": {
+      "nll": {
+        "mean": 1.4924146731694539,
+        "seed_sd": 0.0070489658424245545
+      },
+      "excess_vs_oracle": {
+        "mean": 0.016319310913483303,
+        "seed_sd": 0.0019446799606114588
+      },
+      "forward_rmse": {
+        "mean": 0.16180521746476492,
+        "seed_sd": 0.006717680636925694
+      },
+      "inverse_rmse": {
+        "mean": 0.1498857984940211,
+        "seed_sd": 0.004025014788451465
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ This repository investigates exact contextual sequence diffeomorphisms on real-v
 - [Independent adversarial review](research/adversarial_review.md)
 - [Open mathematical and experimental work](research/next_experiments.md)
 - [Scientific report](manuscript/recoverable_attention.pdf) and [editable source](manuscript/recoverable_attention.md)
+- [Held-period NOAA wind study](research/noaa_ndbc_wind_results.md)
 
 ## Reproduce
 
@@ -175,6 +176,13 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.jena_temporal_summary_affine_replay
 & $python -m experiments.stage_e_jena_signed_radial
 & $python -m experiments.stage_e_jena_fused_radial
+& $python -m experiments.noaa_ndbc_confirmation_checks
+& $python -m experiments.noaa_ndbc_replay_audit
+& $python -m experiments.plot_noaa_confirmation
+& $python -c 'from pathlib import Path; from experiments import recoverable_metric_receiver_checks as audit; audit.OUTPUT = Path("tmp/receiver_rerun.json"); audit.OUTPUT.parent.mkdir(exist_ok=True); audit.run()'
+& $python -c 'from pathlib import Path; from experiments import guarded_metric_shear_checks as audit; audit.OUTPUT = Path("tmp/guarded_receiver_rerun.json"); audit.OUTPUT.parent.mkdir(exist_ok=True); audit.run()'
+& $python -m experiments.signed_fibre_transport_checks
+& $python -m experiments.signed_fibre_gauge_learning
 & $python -m experiments.noaa_ndbc_data
 & $python -m experiments.stage_d_mnist
 & $python -m experiments.stage_d_mnist_extension

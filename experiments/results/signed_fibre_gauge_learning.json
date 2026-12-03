@@ -1,0 +1,307 @@
+{
+  "config": {
+    "threads": 2,
+    "tokens": 12,
+    "heads": 2,
+    "width": 3,
+    "gauge": 0.65,
+    "train_windows": 512,
+    "development_windows": 512,
+    "batch_size": 48,
+    "steps": 160,
+    "learning_rate": 0.025,
+    "teacher_seed": 19821,
+    "seeds": [
+      4601,
+      4627,
+      4643
+    ]
+  },
+  "gauge_initialized_at": 0.0,
+  "rows": [
+    {
+      "teacher": "curved_teacher",
+      "true_gauge": 0.65,
+      "seed": 4601,
+      "objective": "paired",
+      "learned_gauge": 0.6559978723526001,
+      "stored_parameters": 125,
+      "forward_rmse": 0.010357648134231567,
+      "inverse_rmse": 0.009712742641568184,
+      "receiver_mse": 1.091170543077169e-05,
+      "moving_mse": 0.0002036500518443063,
+      "nll": 1.4918122291564941,
+      "excess_vs_oracle": 0.00014833500608801842
+    },
+    {
+      "teacher": "curved_teacher",
+      "true_gauge": 0.65,
+      "seed": 4601,
+      "objective": "density",
+      "learned_gauge": 0.6189898252487183,
+      "stored_parameters": 125,
+      "forward_rmse": 0.02743161842226982,
+      "inverse_rmse": 0.025261616334319115,
+      "receiver_mse": 0.00012848035839851946,
+      "moving_mse": 0.001376506988890469,
+      "nll": 1.4923202991485596,
+      "excess_vs_oracle": 0.0006564655341207981
+    },
+    {
+      "teacher": "curved_teacher",
+      "true_gauge": 0.65,
+      "seed": 4627,
+      "objective": "paired",
+      "learned_gauge": 0.6569583415985107,
+      "stored_parameters": 125,
+      "forward_rmse": 0.016974641010165215,
+      "inverse_rmse": 0.015900744125247,
+      "receiver_mse": 3.213151649106294e-05,
+      "moving_mse": 0.0005441452958621085,
+      "nll": 1.4741175174713135,
+      "excess_vs_oracle": 0.00010745017789304256
+    },
+    {
+      "teacher": "curved_teacher",
+      "true_gauge": 0.65,
+      "seed": 4627,
+      "objective": "density",
+      "learned_gauge": 0.6674917936325073,
+      "stored_parameters": 125,
+      "forward_rmse": 0.03383004665374756,
+      "inverse_rmse": 0.0309784896671772,
+      "receiver_mse": 0.00010934771125903353,
+      "moving_mse": 0.002179596573114395,
+      "nll": 1.4743537902832031,
+      "excess_vs_oracle": 0.00034362543374300003
+    },
+    {
+      "teacher": "curved_teacher",
+      "true_gauge": 0.65,
+      "seed": 4643,
+      "objective": "paired",
+      "learned_gauge": 0.6552861928939819,
+      "stored_parameters": 125,
+      "forward_rmse": 0.018116861581802368,
+      "inverse_rmse": 0.01718004234135151,
+      "receiver_mse": 3.414094680920243e-05,
+      "moving_mse": 0.0006223004311323166,
+      "nll": 1.4847602844238281,
+      "excess_vs_oracle": 0.00052209896966815
+    },
+    {
+      "teacher": "curved_teacher",
+      "true_gauge": 0.65,
+      "seed": 4643,
+      "objective": "density",
+      "learned_gauge": 0.6013985872268677,
+      "stored_parameters": 125,
+      "forward_rmse": 0.025187959894537926,
+      "inverse_rmse": 0.0241975337266922,
+      "receiver_mse": 0.00016801901801954955,
+      "moving_mse": 0.0011008474975824356,
+      "nll": 1.4848231077194214,
+      "excess_vs_oracle": 0.0005847748834639788
+    },
+    {
+      "teacher": "raw_teacher",
+      "true_gauge": 0.0,
+      "seed": 4601,
+      "objective": "paired",
+      "learned_gauge": -0.00010628560994518921,
+      "stored_parameters": 125,
+      "forward_rmse": 0.010825146920979023,
+      "inverse_rmse": 0.010060129687190056,
+      "receiver_mse": 6.248131456665362e-10,
+      "moving_mse": 0.0002343669766560197,
+      "nll": 1.4843347072601318,
+      "excess_vs_oracle": 0.00017315358854830265
+    },
+    {
+      "teacher": "raw_teacher",
+      "true_gauge": 0.0,
+      "seed": 4601,
+      "objective": "density",
+      "learned_gauge": -0.03161704167723656,
+      "stored_parameters": 125,
+      "forward_rmse": 0.02952849678695202,
+      "inverse_rmse": 0.026726866140961647,
+      "receiver_mse": 5.6433171266689897e-05,
+      "moving_mse": 0.0016874308930709958,
+      "nll": 1.4847873449325562,
+      "excess_vs_oracle": 0.0006256725173443556
+    },
+    {
+      "teacher": "raw_teacher",
+      "true_gauge": 0.0,
+      "seed": 4627,
+      "objective": "paired",
+      "learned_gauge": 0.0024723531678318977,
+      "stored_parameters": 125,
+      "forward_rmse": 0.014209640212357044,
+      "inverse_rmse": 0.013180027715861797,
+      "receiver_mse": 3.1478029427489673e-07,
+      "moving_mse": 0.00040351299685426056,
+      "nll": 1.4665518999099731,
+      "excess_vs_oracle": 1.5132827684283257e-05
+    },
+    {
+      "teacher": "raw_teacher",
+      "true_gauge": 0.0,
+      "seed": 4627,
+      "objective": "density",
+      "learned_gauge": 0.0038698723074048758,
+      "stored_parameters": 125,
+      "forward_rmse": 0.03389432281255722,
+      "inverse_rmse": 0.030649716034531593,
+      "receiver_mse": 7.424723094118235e-07,
+      "moving_mse": 0.0022969075944274664,
+      "nll": 1.4667375087738037,
+      "excess_vs_oracle": 0.0002007076982408762
+    },
+    {
+      "teacher": "raw_teacher",
+      "true_gauge": 0.0,
+      "seed": 4643,
+      "objective": "paired",
+      "learned_gauge": 0.0002505910524632782,
+      "stored_parameters": 125,
+      "forward_rmse": 0.016285564750432968,
+      "inverse_rmse": 0.01535365916788578,
+      "receiver_mse": 3.5332108350161207e-09,
+      "moving_mse": 0.0005304356454871595,
+      "nll": 1.4780250787734985,
+      "excess_vs_oracle": 0.0004372077528387308
+    },
+    {
+      "teacher": "raw_teacher",
+      "true_gauge": 0.0,
+      "seed": 4643,
+      "objective": "density",
+      "learned_gauge": -0.03978204354643822,
+      "stored_parameters": 125,
+      "forward_rmse": 0.025869574397802353,
+      "inverse_rmse": 0.024747628718614578,
+      "receiver_mse": 9.371235501021147e-05,
+      "moving_mse": 0.0012447573244571686,
+      "nll": 1.4781708717346191,
+      "excess_vs_oracle": 0.000583029817789793
+    }
+  ],
+  "summary": {
+    "curved_teacher/paired": {
+      "learned_gauge": {
+        "mean": 0.6560808022816976,
+        "seed_sd": 0.0008391533545004927
+      },
+      "excess_vs_oracle": {
+        "mean": 0.0002592947178830703,
+        "seed_sd": 0.00022851137468705976
+      },
+      "forward_rmse": {
+        "mean": 0.01514971690873305,
+        "seed_sd": 0.004189165706108065
+      },
+      "inverse_rmse": {
+        "mean": 0.014264509702722231,
+        "seed_sd": 0.00399350579261972
+      },
+      "signed_curved_excess_vs_oracle": {
+        "mean": 0.0002466711836556594,
+        "seed_sd": 0.00017666686207296373
+      },
+      "signed_raw_excess_vs_oracle": {
+        "mean": 0.012062946644922098,
+        "seed_sd": 0.0014497501178486196
+      }
+    },
+    "curved_teacher/density": {
+      "learned_gauge": {
+        "mean": 0.6292934020360311,
+        "seed_sd": 0.034230114726709
+      },
+      "excess_vs_oracle": {
+        "mean": 0.000528288617109259,
+        "seed_sd": 0.00016389098759883033
+      },
+      "forward_rmse": {
+        "mean": 0.02881654165685177,
+        "seed_sd": 0.004484409120797333
+      },
+      "inverse_rmse": {
+        "mean": 0.02681254657606284,
+        "seed_sd": 0.0036468314092875393
+      },
+      "signed_curved_excess_vs_oracle": {
+        "mean": 0.00046554929576814175,
+        "seed_sd": 0.00014016959168390914
+      },
+      "signed_raw_excess_vs_oracle": {
+        "mean": 0.012028641998767853,
+        "seed_sd": 0.0015703587860565738
+      }
+    },
+    "raw_teacher/paired": {
+      "learned_gauge": {
+        "mean": 0.0008722195367833289,
+        "seed_sd": 0.0013971975400609822
+      },
+      "excess_vs_oracle": {
+        "mean": 0.00020849805635710558,
+        "seed_sd": 0.00021324571312115223
+      },
+      "forward_rmse": {
+        "mean": 0.013773450627923012,
+        "seed_sd": 0.002756217831237434
+      },
+      "inverse_rmse": {
+        "mean": 0.012864605523645878,
+        "seed_sd": 0.0026608235492522627
+      },
+      "signed_curved_excess_vs_oracle": {
+        "mean": 0.011157965598007044,
+        "seed_sd": 0.0009841204362019528
+      },
+      "signed_raw_excess_vs_oracle": {
+        "mean": 0.00022038033542533716,
+        "seed_sd": 0.0002595632842882912
+      }
+    },
+    "raw_teacher/density": {
+      "learned_gauge": {
+        "mean": -0.022509737638756633,
+        "seed_sd": 0.023207319525631
+      },
+      "excess_vs_oracle": {
+        "mean": 0.0004698033444583416,
+        "seed_sd": 0.0002340169867044306
+      },
+      "forward_rmse": {
+        "mean": 0.0297641313324372,
+        "seed_sd": 0.00401756014383073
+      },
+      "inverse_rmse": {
+        "mean": 0.027374736964702606,
+        "seed_sd": 0.003003907642449784
+      },
+      "signed_curved_excess_vs_oracle": {
+        "mean": 0.011092165485024452,
+        "seed_sd": 0.0009803257992522108
+      },
+      "signed_raw_excess_vs_oracle": {
+        "mean": 0.0004545610087613265,
+        "seed_sd": 0.00023722993699516114
+      }
+    }
+  },
+  "autodiff_vs_fd_including_gauge": {
+    "forward": {
+      "input_relative_discrepancy": 3.70193172251736e-11,
+      "parameter_relative_discrepancy": 2.832722153396695e-11
+    },
+    "inverse": {
+      "input_relative_discrepancy": 1.8875404906370028e-11,
+      "parameter_relative_discrepancy": 6.797638531953455e-11
+    }
+  }
+}

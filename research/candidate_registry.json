@@ -371,8 +371,8 @@
       "invariants": ["Cartesian pair-plane directions", "support interval membership", "tapered direction signatures"],
       "proof": "proofs/derivations/compact_pair_radial.md",
       "evidence": "experiments/results/compact_pair_radial_checks.json",
-      "related_evidence": ["experiments/results/stage_d_compact_radial_time_v1/summary.json"],
-      "decision": "Retain as a cheaper full-rank local contextual chart with explicit width-normalized bounds. High radial occupancy and more changing coordinates did not beat the matched pair-polar reference in image likelihood."
+      "related_evidence": ["experiments/results/stage_d_compact_radial_time_v1/summary.json", "experiments/results/stage_e_jena_fused_radial_v1/summary.json", "experiments/results/stage_e_noaa_wind_v1/confirmation.json"],
+      "decision": "Retain as a cheaper full-rank local contextual chart with explicit width-normalized bounds. High radial occupancy and more changing coordinates did not beat the matched pair-polar reference in image likelihood. The fused signed version passes predefined density noninferiority bounds against two matched coupling controls on the independent NOAA held period."
     },
     {
       "id": "radial_phase_transport",
@@ -597,6 +597,41 @@
       "proof": "proofs/derivations/temporal_summary_affine.md",
       "evidence": "experiments/results/jena_temporal_summary_affine_replay.json",
       "decision": "Retain for an exact compact summary mechanism and negative frozen-checkpoint attribution. Replacing local retained values with projections loses much more likelihood than compressing global attention statistics. End-to-end fitted performance remains open."
+    },
+    {
+      "id": "recoverable_metric_shear",
+      "parent": "contextual_pair_metric",
+      "source": "src/candidates/recoverable_metric_shear.py",
+      "definition": "Cancel a fixed orthogonal quotient lift against the recoverable diagonal metric lift and bound its remaining Cartesian phase shear with a local radius envelope",
+      "inverse": "Read invariant radii and the preserved phase quotient and negate the recovered shear",
+      "invariants": [
+        "all plane radii",
+        "the complementary L phase quotient",
+        "ambient volume"
+      ],
+      "proof": "proofs/derivations/recoverable_metric_receiver.md",
+      "evidence": "experiments/results/guarded_metric_shear_checks.json",
+      "related_evidence": [
+        "experiments/results/recoverable_metric_receiver_checks.json"
+      ],
+      "decision": "Retain the guarded construction for a uniform ambient bound and an exact receiver-rank separation under a scoped transcript budget. The unguarded version fails conditioning on asymmetric radii. Designed tag control does not establish density or tag learning."
+    },
+    {
+      "id": "signed_fibre_transport",
+      "parent": "temporal_summary_affine",
+      "source": "src/candidates/signed_fibre_transport.py",
+      "definition": "Use a bounded signed sinh-asinh chart and noncausal attention to choose a conditional scalar warp and shift while moving both raw channels",
+      "inverse": "Recover the signed nonlinear chart label from output, subtract its conditioned translation and invert the scalar group map",
+      "invariants": [
+        "one nonlinear signed fibre label per token in a single role",
+        "sign of the charted channel in a single layer"
+      ],
+      "proof": "proofs/derivations/signed_fibre_transport.md",
+      "evidence": "experiments/results/signed_fibre_transport_checks.json",
+      "related_evidence": [
+        "experiments/results/signed_fibre_gauge_learning.json"
+      ],
+      "decision": "Retain as a globally bounded curved-coupling comparator and controlled chart-learning experiment. Role-swapped chart foliations are transverse. The matched synthetic benefit reverses on the raw-channel teacher."
     },
     {
       "id": "arithmetic_head_average",
