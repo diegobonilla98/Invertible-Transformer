@@ -1,0 +1,121 @@
+{
+  "radial_recovery": [
+    {
+      "vertices": 3,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "draws": 12,
+      "max_tangent_feature_error": 2.220446049250313e-16,
+      "max_recovered_invnorm_error": 3.3306690738754696e-16,
+      "critical_min_singular_value_undamped": 2.1014926162724017e-16,
+      "critical_min_singular_value_damped": 0.1461803744499326
+    },
+    {
+      "vertices": 4,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "draws": 12,
+      "max_tangent_feature_error": 4.440892098500626e-16,
+      "max_recovered_invnorm_error": 3.3306690738754696e-16,
+      "critical_min_singular_value_undamped": 5.267458878988821e-16,
+      "critical_min_singular_value_damped": 0.16850916960402926
+    },
+    {
+      "vertices": 5,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "draws": 12,
+      "max_tangent_feature_error": 3.885780586188048e-16,
+      "max_recovered_invnorm_error": 3.3306690738754696e-16,
+      "critical_min_singular_value_undamped": 4.468523279928404e-16,
+      "critical_min_singular_value_damped": 0.10991800851441152
+    },
+    {
+      "vertices": 7,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "draws": 12,
+      "max_tangent_feature_error": 4.440892098500626e-16,
+      "max_recovered_invnorm_error": 5.551115123125783e-16,
+      "critical_min_singular_value_undamped": 4.502940219723403e-16,
+      "critical_min_singular_value_damped": 0.09278039150667565
+    }
+  ],
+  "production_collisions": {
+    "collisions": [
+      {
+        "ray": "equal",
+        "undamped_phase_error": 1.1102230246251565e-16,
+        "undamped_logdet_error": 0.0,
+        "damped_phase_separation": 0.08726872873778724
+      },
+      {
+        "ray": "bipartition_unequal",
+        "undamped_phase_error": 3.3306690738754696e-16,
+        "undamped_logdet_error": 0.0,
+        "damped_phase_separation": 0.06333770841169412
+      }
+    ],
+    "critical_undamped_scale_derivative": 5.495323605393215e-16
+  }
+}
