@@ -1,0 +1,85 @@
+{
+  "calibration": {
+    "regularized_covariance_error": 1.4988010832439613e-15,
+    "independent_whitening_error": 5.10702591327572e-15,
+    "complete_logdet_error": 0.0,
+    "all_constant_fit_reconstructible": true
+  },
+  "independent_active_state_errors": {
+    "True": 3.552713678800501e-15,
+    "False": 1.7763568394002505e-15
+  },
+  "ambient": {
+    "single_parity_0": {
+      "both_reconstruction": 2.3314683517128287e-15,
+      "both_logdet_closures": 4.440892098500626e-15,
+      "full_ad_error": 2.220446049250313e-16,
+      "jacobian_product": 5.8490306261470655e-15
+    },
+    "single_parity_1": {
+      "both_reconstruction": 2.1899149160731213e-14,
+      "both_logdet_closures": 2.842170943040401e-14,
+      "full_ad_error": 1.7763568394002505e-15,
+      "jacobian_product": 2.6645352591003757e-14
+    },
+    "local_parallel_splines": {
+      "both_reconstruction": 2.657180031562234e-13,
+      "both_logdet_closures": 1.723066134218243e-13,
+      "full_ad_error": 7.105427357601002e-15,
+      "jacobian_product": 5.739034471731643e-13
+    },
+    "calibrated_all_16": {
+      "both_reconstruction": 4.348521542851813e-12,
+      "both_logdet_closures": 1.828937001846498e-11,
+      "full_ad_error": 2.1316282072803006e-13,
+      "jacobian_product": 2.5379704062215137e-11
+    }
+  },
+  "input_and_parameter_gradients": {
+    "readout_parameter_fd_error": {
+      "1": 5.309317360757682e-10,
+      "-1": 2.056568249031443e-09
+    },
+    "remote_recipient_jacobian": [
+      [
+        0.2550644019658255,
+        -0.1488686961643978
+      ],
+      [
+        -0.08504837496357512,
+        0.12213714117482342
+      ]
+    ],
+    "minimum_token_move_two_masks": 1.3145528921326877
+  },
+  "descriptive_cpu_timing": {
+    "softmax,within_token=True": {
+      "ms_batch32_n16": {
+        "forward": 4.314272499868821,
+        "inverse": 3.555264999886276
+      },
+      "parameters": 2166
+    },
+    "softmax,within_token=False": {
+      "ms_batch32_n16": {
+        "forward": 2.5370762499733246,
+        "inverse": 3.1373762500152225
+      },
+      "parameters": 1880
+    },
+    "linear,within_token=True": {
+      "ms_batch32_n16": {
+        "forward": 4.330544999902486,
+        "inverse": 3.7736025000413065
+      },
+      "parameters": 2166
+    },
+    "linear,within_token=False": {
+      "ms_batch32_n16": {
+        "forward": 2.9096050000589457,
+        "inverse": 2.895673750026617
+      },
+      "parameters": 1880
+    }
+  }
+}

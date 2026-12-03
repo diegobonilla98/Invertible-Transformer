@@ -1,0 +1,77 @@
+{
+  "updates": 160,
+  "batch": 64,
+  "tokens": 16,
+  "train_windows": 4096,
+  "held_windows": 4096,
+  "oracle_nll_per_coordinate": 1.4101862907409668,
+  "frozen_gaussian_nll_per_coordinate": 1.4945049285888672,
+  "runs": [
+    {
+      "architecture": "bivariate",
+      "seed": 38017,
+      "parameters": 2166,
+      "nll_nats_per_coordinate": 1.4499351978302002,
+      "excess_over_oracle": 0.03974880278110504,
+      "excess_standard_error": 0.0007400323520414531,
+      "cpu_fit_seconds": 2.116586800009827,
+      "held_fp32_state_closure_max": 1.3709068298339844e-06,
+      "held_fp32_logdet_closure_max": 1.430511474609375e-06
+    },
+    {
+      "architecture": "feature_spline_attention",
+      "seed": 38017,
+      "parameters": 2168,
+      "nll_nats_per_coordinate": 1.4896873235702515,
+      "excess_over_oracle": 0.07950089126825333,
+      "excess_standard_error": 0.0010651774937286973,
+      "cpu_fit_seconds": 2.263634400005685,
+      "held_fp32_state_closure_max": 7.152557373046875e-07,
+      "held_fp32_logdet_closure_max": 3.0994415283203125e-06
+    },
+    {
+      "architecture": "bivariate",
+      "seed": 51031,
+      "parameters": 2166,
+      "nll_nats_per_coordinate": 1.452407717704773,
+      "excess_over_oracle": 0.04222128540277481,
+      "excess_standard_error": 0.0007602796540595591,
+      "cpu_fit_seconds": 2.16309070000716,
+      "held_fp32_state_closure_max": 1.259148120880127e-06,
+      "held_fp32_logdet_closure_max": 1.1324882507324219e-06
+    },
+    {
+      "architecture": "feature_spline_attention",
+      "seed": 51031,
+      "parameters": 2168,
+      "nll_nats_per_coordinate": 1.4892005920410156,
+      "excess_over_oracle": 0.07901428639888763,
+      "excess_standard_error": 0.0010464724618941545,
+      "cpu_fit_seconds": 2.0131358000071486,
+      "held_fp32_state_closure_max": 1.6689300537109375e-06,
+      "held_fp32_logdet_closure_max": 2.6226043701171875e-06
+    },
+    {
+      "architecture": "bivariate",
+      "seed": 62047,
+      "parameters": 2166,
+      "nll_nats_per_coordinate": 1.4513847827911377,
+      "excess_over_oracle": 0.04119839891791344,
+      "excess_standard_error": 0.000728653627447784,
+      "cpu_fit_seconds": 2.263152200001059,
+      "held_fp32_state_closure_max": 1.2069940567016602e-06,
+      "held_fp32_logdet_closure_max": 9.5367431640625e-07
+    },
+    {
+      "architecture": "feature_spline_attention",
+      "seed": 62047,
+      "parameters": 2168,
+      "nll_nats_per_coordinate": 1.4890729188919067,
+      "excess_over_oracle": 0.07888655364513397,
+      "excess_standard_error": 0.0010344883194193244,
+      "cpu_fit_seconds": 2.10900669998955,
+      "held_fp32_state_closure_max": 1.430511474609375e-06,
+      "held_fp32_logdet_closure_max": 4.112720489501953e-06
+    }
+  ]
+}

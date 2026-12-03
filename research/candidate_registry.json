@@ -935,8 +935,31 @@
       "invariants": ["windowed mean phase", "pair equality", "recoverable mean-energy window"],
       "proof": "proofs/derivations/coherent_phase_window_production.md",
       "evidence": "experiments/results/stage_e_noaa_coherent_prospective_v1/unseen_confirmation.json",
-      "related_evidence": ["experiments/results/coherent_phase_window_production_checks.json", "experiments/results/stage_e_noaa_coherent_prospective_v1/phase_window_fixed_weight_bypasses.json", "experiments/results/stage_e_noaa_coherent_prospective_v1/exploratory_phase_contrasts.json"],
-      "decision": "Promote as a secondary held geometric result. This exact raw-space arm has the best pooled likelihood at both budgets. Mean energy, detail energy and remote context contribute at fitted weights. Confirm its placement and its transfer beyond wind separately."
+      "related_evidence": ["experiments/results/coherent_phase_window_production_checks.json", "experiments/results/stage_e_noaa_coherent_prospective_v1/phase_window_fixed_weight_bypasses.json", "experiments/results/stage_e_noaa_coherent_prospective_v1/exploratory_phase_contrasts.json", "experiments/results/stage_e_zebrafish_motion_v1/held_results.json", "experiments/results/stage_e_zebrafish_motion_capacity_v1/held_capacity.json"],
+      "decision": "Held wind gains support mean energy, detail energy and remote context at fitted weights. Both prespecified equal-step placement and affine comparisons pass on independent zebrafish trials. Strong temporal bivariate controls lead under matched width and time."
+    },
+    {
+      "id": "coherent_phase_anisotropic",
+      "parent": "windowed_coherent_phase",
+      "source": "src/candidates/coherent_phase_anisotropic.py",
+      "definition": "Replace the conditional detail radial and angle pair with guarded signed scalar-energy warps in a selected rotated Cartesian frame",
+      "inverse": "Recover the quotient mean and undo the output-frame rotation, the independent scalar energies and the input-frame rotation",
+      "invariants": ["recoverable window weights", "exact pair equality"],
+      "proof": "proofs/derivations/coherent_phase_anisotropy.md",
+      "evidence": "experiments/results/stage_e_zebrafish_anisotropic_v1/summary.json",
+      "related_evidence": ["experiments/results/coherent_phase_anisotropy_checks.json"],
+      "decision": "Escapes the fixed-matching conditional Poisson restriction. Raw replacement loses on development in both capacities. Preserve the proven mechanism as a candidate component."
+    },
+    {
+      "id": "temporal_bivariate",
+      "source": "src/baselines/temporal_bivariate.py",
+      "definition": "Alternate an explicit bipartite temporal conditioner with receiver rotations and independently invertible scalar splines",
+      "inverse": "Use the copied temporal bank to recover each receiver rotation and invert its two scalar splines",
+      "invariants": ["conditioning bank within each layer"],
+      "proof": "proofs/derivations/temporal_bivariate_baseline.md",
+      "evidence": "experiments/results/stage_e_zebrafish_motion_capacity_v1/held_capacity.json",
+      "related_evidence": ["experiments/results/temporal_bivariate_checks.json", "experiments/results/temporal_bivariate_synthetic.json"],
+      "decision": "Retain as a stronger local expressive baseline. It leads phase at matched capacity on zebrafish. The per-layer preserved partition leaves it outside the partition-free line."
     },
     {
       "id": "multiresolution_coherent_feedback",

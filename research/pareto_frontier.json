@@ -429,7 +429,13 @@
       "objective": "Coherent raw-space motion that can change mean and support nonlocal detail",
       "candidate": "windowed_coherent_phase",
       "evidence": "experiments/results/stage_e_noaa_coherent_prospective_v1/exploratory_phase_contrasts.json",
-      "limit": "The secondary pooled held comparisons favor the windowed phase model against residual monomial and matched affine. Calibration placement for this geometry and transfer beyond wind remain open."
+      "limit": "Secondary held wind scores favor phase against residual monomial and affine. Held zebrafish tests confirm placement and affine gains at matched steps. A local bivariate coupling comparator leads phase at matched capacity."
+    },
+    {
+      "objective": "Exact expressive conditional temporal transport with matched model capacity",
+      "candidate": "temporal_bivariate",
+      "evidence": "experiments/results/stage_e_zebrafish_motion_capacity_v1/held_capacity.json",
+      "limit": "Leads phase at matched steps and six optimizer seconds in the archived fish domain. Each layer has a preserved conditioning partition."
     },
     {
       "objective": "Conditional anisotropic Cartesian tails with explicit inverse",
