@@ -25,6 +25,9 @@ class PairMetricCyclePhase(OverlapCyclePhase):
         following = (log_weight - log_mass.roll(-1, dims=-1)).exp() * delta.roll(-1, dims=-1)
         return 0.5 * torch.stack((current + following, current - following), dim=-1)
 
+    def _allocation_weights(self, energies, log_weight, log_mass):
+        return log_weight, log_mass
+
     def _transform(self, inputs, direction):
         dtype = inputs.dtype
         state = inputs.float() if dtype in (torch.float16, torch.bfloat16) else inputs
@@ -46,6 +49,7 @@ class PairMetricCyclePhase(OverlapCyclePhase):
         center = (direction * guard).unsqueeze(-1) * self._center(desc)
         offset_x, offset_y = _complex_product(character, _complex_conjugate(center)).unbind(dim=-1)
         delta = -2 * torch.atan2(offset_y, 1 + offset_x)
+        log_weight, log_mass = self._allocation_weights(energies, log_weight, log_mass)
         rotation = self._phase_lift(delta, log_weight, log_mass)
         sine = rotation.sin()
         cosine_delta = -2 * (0.5 * rotation).sin().square()

@@ -1,0 +1,438 @@
+{
+  "updates": {
+    "32": {
+      "joint": {
+        "excess_nats_per_coord": 0.010505087644277242,
+        "seed_sd": 0.0001066998664374919,
+        "minus_joint": 0.0,
+        "paired_held_95": [
+          0.0,
+          0.0
+        ],
+        "mean_updates": 1200.0,
+        "receiver_kappa_rmse": 0.15341139398399686,
+        "swap_kappa_rmse": 0.19423060191576483,
+        "swap_kappa_prediction_rms": 0.8213807728728996,
+        "swap_kappa_truth_rms": 0.7403801916623894
+      },
+      "pooled": {
+        "excess_nats_per_coord": 0.01053640863687576,
+        "seed_sd": 0.00011756322776988565,
+        "minus_joint": 3.1320992598517064e-05,
+        "paired_held_95": [
+          -8.631601215003883e-05,
+          0.00014690511961816806
+        ],
+        "mean_updates": 1200.0,
+        "receiver_kappa_rmse": 0.14368238897347688,
+        "swap_kappa_rmse": 0.17401319748952138,
+        "swap_kappa_prediction_rms": 0.7881046619531032,
+        "swap_kappa_truth_rms": 0.7403801916623894
+      },
+      "exchange": {
+        "excess_nats_per_coord": 0.013846292894231671,
+        "seed_sd": 7.271789201179131e-05,
+        "minus_joint": 0.003341205249954429,
+        "paired_held_95": [
+          0.0028091225098048904,
+          0.0038631493558770862
+        ],
+        "mean_updates": 1200.0,
+        "receiver_kappa_rmse": 0.4009541885621359,
+        "swap_kappa_rmse": 0.7403801915225005,
+        "swap_kappa_prediction_rms": 4.1104464260262815e-08,
+        "swap_kappa_truth_rms": 0.7403801916623894
+      },
+      "local": {
+        "excess_nats_per_coord": 0.021103786119985805,
+        "seed_sd": 4.431099381820904e-05,
+        "minus_joint": 0.010598698475708565,
+        "paired_held_95": [
+          0.009810376726899347,
+          0.011400343673691773
+        ],
+        "mean_updates": 1200.0,
+        "receiver_kappa_rmse": 0.6563357276147684,
+        "swap_kappa_rmse": 0.7403801916623894,
+        "swap_kappa_prediction_rms": 0.0,
+        "swap_kappa_truth_rms": 0.7403801916623894
+      },
+      "native": {
+        "excess_nats_per_coord": 0.021159549741464043,
+        "seed_sd": 4.346161418767112e-05,
+        "minus_joint": 0.010654462097186802,
+        "paired_held_95": [
+          0.009838330908840159,
+          0.011471305761612408
+        ],
+        "mean_updates": 1200.0,
+        "receiver_kappa_rmse": 0.6599290790501768,
+        "swap_kappa_rmse": 0.7403801916623894,
+        "swap_kappa_prediction_rms": 0.0,
+        "swap_kappa_truth_rms": 0.7403801916623894
+      }
+    },
+    "128": {
+      "joint": {
+        "excess_nats_per_coord": 0.014996322942479236,
+        "seed_sd": 0.0008415760214393321,
+        "minus_joint": 0.0,
+        "paired_held_95": [
+          0.0,
+          0.0
+        ],
+        "mean_updates": 1200.0,
+        "receiver_kappa_rmse": 0.4413391252736322,
+        "swap_kappa_rmse": 0.7634830544691639,
+        "swap_kappa_prediction_rms": 0.31963408690157447,
+        "swap_kappa_truth_rms": 0.7180291684762171
+      },
+      "pooled": {
+        "excess_nats_per_coord": 0.014955586873663003,
+        "seed_sd": 0.0005473752433571408,
+        "minus_joint": -4.073606881623467e-05,
+        "paired_held_95": [
+          -0.0001499264931933592,
+          6.770978119069087e-05
+        ],
+        "mean_updates": 1200.0,
+        "receiver_kappa_rmse": 0.43488807738856244,
+        "swap_kappa_rmse": 0.759646470010046,
+        "swap_kappa_prediction_rms": 0.28028765560564883,
+        "swap_kappa_truth_rms": 0.7180291684762171
+      },
+      "exchange": {
+        "excess_nats_per_coord": 0.01405282119415352,
+        "seed_sd": 6.073356963349468e-05,
+        "minus_joint": -0.0009435017483257172,
+        "paired_held_95": [
+          -0.0010695891763639843,
+          -0.0008140241521080801
+        ],
+        "mean_updates": 1200.0,
+        "receiver_kappa_rmse": 0.38992601853551595,
+        "swap_kappa_rmse": 0.7180291683923077,
+        "swap_kappa_prediction_rms": 4.880110703074753e-08,
+        "swap_kappa_truth_rms": 0.7180291684762171
+      },
+      "local": {
+        "excess_nats_per_coord": 0.021134772309097598,
+        "seed_sd": 4.1388751930868804e-05,
+        "minus_joint": 0.006138449366618362,
+        "paired_held_95": [
+          0.005648474089846585,
+          0.006632385473979714
+        ],
+        "mean_updates": 1200.0,
+        "receiver_kappa_rmse": 0.6480816823168282,
+        "swap_kappa_rmse": 0.7180291684762171,
+        "swap_kappa_prediction_rms": 0.0,
+        "swap_kappa_truth_rms": 0.7180291684762171
+      },
+      "native": {
+        "excess_nats_per_coord": 0.02118311640376601,
+        "seed_sd": 4.662862582363092e-05,
+        "minus_joint": 0.006186793461286773,
+        "paired_held_95": [
+          0.005694051420141476,
+          0.00669294773461944
+        ],
+        "mean_updates": 1200.0,
+        "receiver_kappa_rmse": 0.6522887160090702,
+        "swap_kappa_rmse": 0.7180291684762171,
+        "swap_kappa_prediction_rms": 0.0,
+        "swap_kappa_truth_rms": 0.7180291684762171
+      }
+    },
+    "512": {
+      "joint": {
+        "excess_nats_per_coord": 0.014499322389683914,
+        "seed_sd": 0.0010111241373033713,
+        "minus_joint": 0.0,
+        "paired_held_95": [
+          0.0,
+          0.0
+        ],
+        "mean_updates": 1200.0,
+        "receiver_kappa_rmse": 0.416439176845836,
+        "swap_kappa_rmse": 0.70573354566493,
+        "swap_kappa_prediction_rms": 0.23381390042801964,
+        "swap_kappa_truth_rms": 0.6777119303458884
+      },
+      "pooled": {
+        "excess_nats_per_coord": 0.014255740338333076,
+        "seed_sd": 0.0005405437368775136,
+        "minus_joint": -0.00024358205135083862,
+        "paired_held_95": [
+          -0.00030491771418989324,
+          -0.00017706711918839994
+        ],
+        "mean_updates": 1200.0,
+        "receiver_kappa_rmse": 0.4046291277075451,
+        "swap_kappa_rmse": 0.6959473294105786,
+        "swap_kappa_prediction_rms": 0.17460011274964127,
+        "swap_kappa_truth_rms": 0.6777119303458884
+      },
+      "exchange": {
+        "excess_nats_per_coord": 0.013399134249081755,
+        "seed_sd": 8.874680480555084e-05,
+        "minus_joint": -0.0011001881406021614,
+        "paired_held_95": [
+          -0.00116535264225806,
+          -0.0010381279534259296
+        ],
+        "mean_updates": 1200.0,
+        "receiver_kappa_rmse": 0.3696711203039729,
+        "swap_kappa_rmse": 0.6777119303286597,
+        "swap_kappa_prediction_rms": 6.889889128265905e-08,
+        "swap_kappa_truth_rms": 0.6777119303458884
+      },
+      "local": {
+        "excess_nats_per_coord": 0.0215890123974707,
+        "seed_sd": 4.814963182845325e-05,
+        "minus_joint": 0.007089690007786783,
+        "paired_held_95": [
+          0.006675994743515426,
+          0.007494989692834983
+        ],
+        "mean_updates": 1200.0,
+        "receiver_kappa_rmse": 0.658522110906825,
+        "swap_kappa_rmse": 0.6777119303458884,
+        "swap_kappa_prediction_rms": 0.0,
+        "swap_kappa_truth_rms": 0.6777119303458884
+      },
+      "native": {
+        "excess_nats_per_coord": 0.021640178587098213,
+        "seed_sd": 5.398553657170675e-05,
+        "minus_joint": 0.0071408561974142986,
+        "paired_held_95": [
+          0.006724439401457656,
+          0.007546467472760316
+        ],
+        "mean_updates": 1200.0,
+        "receiver_kappa_rmse": 0.6626824562778686,
+        "swap_kappa_rmse": 0.6777119303458884,
+        "swap_kappa_prediction_rms": 0.0,
+        "swap_kappa_truth_rms": 0.6777119303458884
+      }
+    }
+  },
+  "wall_time": {
+    "32": {
+      "joint": {
+        "excess_nats_per_coord": 0.00872122255099782,
+        "seed_sd": 0.00029543446586984093,
+        "minus_joint": 0.0,
+        "paired_held_95": [
+          0.0,
+          0.0
+        ],
+        "mean_updates": 5613.333333333333,
+        "receiver_kappa_rmse": 0.14512261632560672,
+        "swap_kappa_rmse": 0.17370527258498783,
+        "swap_kappa_prediction_rms": 0.8429452460113294,
+        "swap_kappa_truth_rms": 0.7403801916623894
+      },
+      "pooled": {
+        "excess_nats_per_coord": 0.008729674862802751,
+        "seed_sd": 0.00013639636067603065,
+        "minus_joint": 8.452311804932017e-06,
+        "paired_held_95": [
+          -0.00011954335115862907,
+          0.00012727669212229858
+        ],
+        "mean_updates": 5960.0,
+        "receiver_kappa_rmse": 0.14996066105148734,
+        "swap_kappa_rmse": 0.18834576176896442,
+        "swap_kappa_prediction_rms": 0.8641999751634777,
+        "swap_kappa_truth_rms": 0.7403801916623894
+      },
+      "exchange": {
+        "excess_nats_per_coord": 0.012671887470100384,
+        "seed_sd": 0.00010216261144708829,
+        "minus_joint": 0.0039506649191025645,
+        "paired_held_95": [
+          0.003358781216229546,
+          0.0045382067925755915
+        ],
+        "mean_updates": 6024.0,
+        "receiver_kappa_rmse": 0.40349313086313204,
+        "swap_kappa_rmse": 0.7403801914496525,
+        "swap_kappa_prediction_rms": 3.671837149691642e-08,
+        "swap_kappa_truth_rms": 0.7403801916623894
+      },
+      "local": {
+        "excess_nats_per_coord": 0.020265559051161525,
+        "seed_sd": 0.00014425361479444547,
+        "minus_joint": 0.011544336500163706,
+        "paired_held_95": [
+          0.010718025388147603,
+          0.012405829332177135
+        ],
+        "mean_updates": 6632.0,
+        "receiver_kappa_rmse": 0.6547099378452573,
+        "swap_kappa_rmse": 0.7403801916623894,
+        "swap_kappa_prediction_rms": 0.0,
+        "swap_kappa_truth_rms": 0.7403801916623894
+      },
+      "native": {
+        "excess_nats_per_coord": 0.020232258509794352,
+        "seed_sd": 6.33361808430197e-05,
+        "minus_joint": 0.011511035958796531,
+        "paired_held_95": [
+          0.010673686793112817,
+          0.012378365363919225
+        ],
+        "mean_updates": 7397.333333333333,
+        "receiver_kappa_rmse": 0.6599290790501768,
+        "swap_kappa_rmse": 0.7403801916623894,
+        "swap_kappa_prediction_rms": 0.0,
+        "swap_kappa_truth_rms": 0.7403801916623894
+      }
+    },
+    "128": {
+      "joint": {
+        "excess_nats_per_coord": 0.013394799436179335,
+        "seed_sd": 0.0004432408808770149,
+        "minus_joint": 0.0,
+        "paired_held_95": [
+          0.0,
+          0.0
+        ],
+        "mean_updates": 5613.333333333333,
+        "receiver_kappa_rmse": 0.4144251057103419,
+        "swap_kappa_rmse": 0.7142606537708356,
+        "swap_kappa_prediction_rms": 0.34125738837453623,
+        "swap_kappa_truth_rms": 0.7180291684762171
+      },
+      "pooled": {
+        "excess_nats_per_coord": 0.012971353866129527,
+        "seed_sd": 0.001243624131680164,
+        "minus_joint": -0.00042344557004980743,
+        "paired_held_95": [
+          -0.0005568224592328383,
+          -0.00029478541352242853
+        ],
+        "mean_updates": 5960.0,
+        "receiver_kappa_rmse": 0.3856005658214053,
+        "swap_kappa_rmse": 0.6489251901754834,
+        "swap_kappa_prediction_rms": 0.47431271955952475,
+        "swap_kappa_truth_rms": 0.7180291684762171
+      },
+      "exchange": {
+        "excess_nats_per_coord": 0.012917341186065467,
+        "seed_sd": 0.00010244379820795392,
+        "minus_joint": -0.00047745825011386635,
+        "paired_held_95": [
+          -0.0006383739685083533,
+          -0.0003158605672878265
+        ],
+        "mean_updates": 6024.0,
+        "receiver_kappa_rmse": 0.38944035580121356,
+        "swap_kappa_rmse": 0.7180291682449762,
+        "swap_kappa_prediction_rms": 4.3029891290064246e-08,
+        "swap_kappa_truth_rms": 0.7180291684762171
+      },
+      "local": {
+        "excess_nats_per_coord": 0.020190234635796847,
+        "seed_sd": 3.994177779608372e-05,
+        "minus_joint": 0.0067954351996175125,
+        "paired_held_95": [
+          0.0062898521338259645,
+          0.007319961086533213
+        ],
+        "mean_updates": 6632.0,
+        "receiver_kappa_rmse": 0.6455650634555833,
+        "swap_kappa_rmse": 0.7180291684762171,
+        "swap_kappa_prediction_rms": 0.0,
+        "swap_kappa_truth_rms": 0.7180291684762171
+      },
+      "native": {
+        "excess_nats_per_coord": 0.020256524077948423,
+        "seed_sd": 6.968182939961588e-05,
+        "minus_joint": 0.00686172464176909,
+        "paired_held_95": [
+          0.006368112553011289,
+          0.007390815646795089
+        ],
+        "mean_updates": 7397.333333333333,
+        "receiver_kappa_rmse": 0.6522887160090702,
+        "swap_kappa_rmse": 0.7180291684762171,
+        "swap_kappa_prediction_rms": 0.0,
+        "swap_kappa_truth_rms": 0.7180291684762171
+      }
+    },
+    "512": {
+      "joint": {
+        "excess_nats_per_coord": 0.012817039828402842,
+        "seed_sd": 0.00041709551698172916,
+        "minus_joint": 0.0,
+        "paired_held_95": [
+          0.0,
+          0.0
+        ],
+        "mean_updates": 5613.333333333333,
+        "receiver_kappa_rmse": 0.3887891534097714,
+        "swap_kappa_rmse": 0.6479987098640642,
+        "swap_kappa_prediction_rms": 0.2590271281944713,
+        "swap_kappa_truth_rms": 0.6777119303458884
+      },
+      "pooled": {
+        "excess_nats_per_coord": 0.012277213696200943,
+        "seed_sd": 0.0011690244121748022,
+        "minus_joint": -0.0005398261322019001,
+        "paired_held_95": [
+          -0.0006182252410023162,
+          -0.0004622359832865188
+        ],
+        "mean_updates": 5960.0,
+        "receiver_kappa_rmse": 0.3564101827265976,
+        "swap_kappa_rmse": 0.5747750687094542,
+        "swap_kappa_prediction_rms": 0.42181281049806985,
+        "swap_kappa_truth_rms": 0.6777119303458884
+      },
+      "exchange": {
+        "excess_nats_per_coord": 0.01220041924908232,
+        "seed_sd": 6.0330721019775033e-05,
+        "minus_joint": -0.0006166205793205234,
+        "paired_held_95": [
+          -0.0007036207196910658,
+          -0.0005295662979026223
+        ],
+        "mean_updates": 6024.0,
+        "receiver_kappa_rmse": 0.3691321848931201,
+        "swap_kappa_rmse": 0.6777119299878773,
+        "swap_kappa_prediction_rms": 5.968660130992036e-08,
+        "swap_kappa_truth_rms": 0.6777119303458884
+      },
+      "local": {
+        "excess_nats_per_coord": 0.020692277940318114,
+        "seed_sd": 6.260308453056062e-05,
+        "minus_joint": 0.007875238111915274,
+        "paired_held_95": [
+          0.007448303169156943,
+          0.008277192397347083
+        ],
+        "mean_updates": 6632.0,
+        "receiver_kappa_rmse": 0.6559014026049962,
+        "swap_kappa_rmse": 0.6777119303458884,
+        "swap_kappa_prediction_rms": 0.0,
+        "swap_kappa_truth_rms": 0.6777119303458884
+      },
+      "native": {
+        "excess_nats_per_coord": 0.020741774785970772,
+        "seed_sd": 9.190398169518321e-05,
+        "minus_joint": 0.007924734957567934,
+        "paired_held_95": [
+          0.007509823127960166,
+          0.008330756755539268
+        ],
+        "mean_updates": 7397.333333333333,
+        "receiver_kappa_rmse": 0.6626824562778686,
+        "swap_kappa_rmse": 0.6777119303458884,
+        "swap_kappa_prediction_rms": 0.0,
+        "swap_kappa_truth_rms": 0.6777119303458884
+      }
+    }
+  }
+}

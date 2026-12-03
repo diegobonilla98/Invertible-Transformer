@@ -1,0 +1,35 @@
+{
+  "seeds": [
+    5563,
+    5581,
+    5591
+  ],
+  "training_length": 32,
+  "test_lengths": [
+    32,
+    128,
+    512
+  ],
+  "train_examples": 8192,
+  "held_examples": 1536,
+  "batch": 96,
+  "updates": 1200,
+  "wall_time": 8.0,
+  "lr": 0.006,
+  "teacher_seed": 7713,
+  "held_seed": 24107,
+  "bootstrap_seed": 23911,
+  "models": [
+    "joint",
+    "pooled",
+    "exchange",
+    "local",
+    "native"
+  ],
+  "budgets": [
+    "updates",
+    "wall_time"
+  ],
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.11.0+cu130"
+}

@@ -2,7 +2,7 @@ import json
 import math
 from hashlib import sha256
 from pathlib import Path
-from statistics import median
+from statistics import median, stdev
 
 
 ROOT = Path(__file__).parent.parent
@@ -872,12 +872,31 @@ def verify_pair_metric_density():
     return len(rows)
 
 
-def verify_haar_residual():
-    folder = RESULTS / "stage_e_jena_haar_residual_v1"
-    config = load_json(folder / "config.json")
-    rows = [json.loads(line) for line in (folder / "runs.jsonl").read_text(encoding="utf-8").splitlines()]
+class IncompleteStudy(Exception):
+    pass
+
+
+def load_complete_study(folder, expected_count, extra_files=()):
+    run_path = folder / "runs.jsonl"
+    lines = run_path.read_text(encoding="utf-8").splitlines() if run_path.is_file() else []
+    missing = [name for name in ("config.json", "runs.jsonl", "summary.json", *extra_files) if not (folder / name).is_file()]
+    if len(lines) < expected_count or missing:
+        detail = f"; missing {', '.join(missing)}" if missing else ""
+        raise IncompleteStudy(f"{folder.name} has {len(lines)} of {expected_count} rows{detail}")
+    return load_json(folder / "config.json"), [json.loads(line) for line in lines], load_json(folder / "summary.json")
+
+
+def verify_haar_residual(folder_name="stage_e_jena_haar_residual_v1", expected_count=36,
+                         audit_names=("lag_joint", "metric_joint"), phase_probe=True, expected_models=None,
+                         expected_budgets=("updates", "wall_time")):
+    folder = RESULTS / folder_name
+    extras = ("calibration.json", "capture_audit.json") + (("phase_probe.json",) if phase_probe else ())
+    config, rows, summary = load_complete_study(folder, expected_count, extras)
+    if expected_models is not None:
+        assert set(config["models"]) == expected_models and config["seeds"] == [2411, 2417, 2423]
+        assert set(config["budgets"]) == set(expected_budgets) and (config["steps"], config["seconds"]) == (600, 8.0)
     expected = {(seed, name, budget) for seed in config["seeds"] for name in config["models"] for budget in config["budgets"]}
-    assert len(rows) == len(expected) == 36, f'{folder.name}: {len(rows)} of 36 runs'
+    assert len(rows) == len(expected) == expected_count, (folder.name, len(rows), expected_count)
     assert {(row["seed"], row["name"], row["budget"]) for row in rows} == expected
     assert_finite(rows)
     assert config["development_windows"] == 408
@@ -904,16 +923,16 @@ def verify_haar_residual():
     assert calibration["closure"]["state"] < 1e-4 and calibration["closure"]["logdet"] < 1e-3
     capture = load_json(folder / "capture_audit.json")
     assert_finite(capture)
-    assert set(capture) == {"lag_joint", "metric_joint"}
+    assert set(capture) == set(audit_names)
     for row in capture.values():
         assert row["loss_max"] < 1e-4 and row["state_max"] < 1e-3 and row["logdet_max"] < 0.03
-    probe = load_json(folder / "phase_probe.json")
-    assert_finite(probe)
-    assert set(probe) == {"adjacent", "adjacent_offset", "banked", "random_matching"}
-    for row in probe.values():
-        assert len(row["per_window_gain"]) == 408
-        assert abs(math.fsum(row["per_window_gain"]) / 408 - row["joint_gain"]) < 1e-6
-    summary = load_json(folder / "summary.json")
+    if phase_probe:
+        probe = load_json(folder / "phase_probe.json")
+        assert_finite(probe)
+        assert set(probe) == {"adjacent", "adjacent_offset", "banked", "random_matching"}
+        for row in probe.values():
+            assert len(row["per_window_gain"]) == 408
+            assert abs(math.fsum(row["per_window_gain"]) / 408 - row["joint_gain"]) < 1e-6
     assert_finite(summary)
     assert set(summary) == set(config["budgets"])
     for budget, groups in summary.items():
@@ -927,6 +946,210 @@ def verify_haar_residual():
                 lower, upper = paired["monthly_95"]
                 assert lower <= upper and abs(paired["difference_mean"] - group["validation_nll"] + score) < 1e-12
     return len(rows)
+
+
+def verify_complementary_pair_recovery():
+    report = load_json(RESULTS / "complementary_pair_recovery_checks.json")
+    assert_finite(report)
+    assert report["device"] == "cpu" and report["known_planes"] and not report["known_bank_partition"]
+    seeds = {6637, 6661, 6673}
+    plane_counts = {16, 64, 256, 512}
+    rows = report["layout_trials"]
+    observed = {(row["seed"], row["planes"], row["calibration_states"], row.get("haar_null", False)) for row in rows}
+    expected = {(seed, planes, size, False) for seed in seeds for planes in plane_counts for size in (256, 2048, 8192)}
+    expected |= {(seed, planes, 2048, True) for seed in seeds for planes in plane_counts}
+    assert len(rows) == len(expected) and observed == expected
+    for row in rows:
+        assert 0 <= row["pair_recall"] <= 1 and row["pair_score_gap"] >= 0
+        if row.get("haar_null"):
+            assert not row["exact_directed_signed_layout_up_to_rotation"]
+        else:
+            assert 0 <= row["radius_only_pair_recall"] <= 1 and row["fit_seconds"] > 0
+            if row["calibration_states"] >= 2048:
+                assert row["exact_directed_signed_layout_up_to_rotation"] and row["pair_recall"] == 1
+                assert min(row["pair_score_gap"], row["cycle_score_gap"], row["lane_score_gap"]) > 0
+    lattice = report["lattice_and_integral"]
+    assert lattice["integer_support_tests"] == 2786 and lattice["quadrature_identity_max_error"] < 1e-14
+    ambiguity = report["ambiguity_witness"]
+    assert ambiguity["exact_density_equality_from_one_active_row"] and 0 < ambiguity["center"] < 1
+    for layout in ambiguity["different_partitions"]:
+        frequency = [0] * 6
+        frequency[layout[0][0]] = frequency[layout[0][1]] = frequency[layout[-1][0]] = 1
+        frequency[layout[-1][1]] = -1
+        assert frequency == ambiguity["common_active_frequency"]
+    first, second = ambiguity["different_partitions"]
+    assert {frozenset(pair) for pair in first} != {frozenset(pair) for pair in second}
+    givens = report["near_permutation_chart"]
+    assert len(givens["blind_angle_trials"]) == 3 and {row["seed"] for row in givens["blind_angle_trials"]} == seeds
+    for row in givens["blind_angle_trials"]:
+        assert abs(row["angle"] - 0.31) == row["angle_error_radians"] < 0.03
+        assert row["signed_kurtosis_moment_magnitude"] > 0 and row["corrected_layout"]["exact_directed_signed_layout_up_to_rotation"]
+    ambient = givens["trainable_chart_ambient"]
+    for key in ("forward_inverse_max", "independent_inverse_forward_max", "forward_logdet_error", "inverse_logdet_error",
+                "independent_inverse_logdet_error", "logdet_closure_max", "inverse_jacobian_product_max"):
+        assert ambient[key] < 1e-10
+    directions = givens["input_and_chart_parameter_derivatives"]
+    assert len(directions) == 2 and max(value for row in directions for value in row.values()) < 2e-7
+    stress = load_json(RESULTS / "complementary_pair_givens_stress.json")
+    assert_finite(stress)
+    assert (stress["planes"], stress["true_angle"], stress["pilot_draws"], stress["independent_pair_discovery_draws"]) == (128, 0.6, 8192, 6144)
+    assert len(stress["rows"]) == 3 and {row["seed"] for row in stress["rows"]} == {6691, 6697, 6701}
+    for row in stress["rows"]:
+        assert abs(row["estimate"] - stress["true_angle"]) == row["absolute_angle_error"] < 0.003
+        assert row["raw"]["pair_recall"] == 0 and row["after_angle_fit"]["exact_directed_signed_layout_up_to_rotation"]
+    return len(rows), len(givens["blind_angle_trials"]) + len(stress["rows"])
+
+
+def verify_contextual_pair_metric():
+    report = load_json(RESULTS / "contextual_pair_metric_checks.json")
+    assert_finite(report)
+    modes = {"joint", "pooled", "exchange", "local"}
+    rows = report["autodiff"] + report["role_autodiff"]
+    assert len(rows) == 8 and all({row["mode"] for row in report[key]} == modes for key in ("autodiff", "role_autodiff"))
+    for row in rows:
+        assert max(row["maximum_logdet_error"], row["maximum_composition_error"]) < 1e-10 and row["ambient_condition"] >= 1
+        assert set(row["directional_checks"]) == {"forward", "inverse"}
+        assert max(item for direction in row["directional_checks"].values() for item in direction.values()) < 2e-7
+    trials = report["donor_intervention"] + report["role_donor_intervention"]
+    assert len(trials) == 24 and {(row["tokens"], row["mode"]) for row in trials} == {
+        (tokens, mode) for tokens in (24, 32, 128) for mode in modes
+    }
+    for row in trials:
+        mode = row["mode"]
+        gap = row["receiver_log_metric_swap_gap"]
+        remote = row["interior_pair_from_first_pair_jacobian_norm"]
+        assert (gap < 1e-13 if mode in {"local", "exchange"} else gap > 1e-7)
+        assert (remote == 0 if mode == "local" else remote > 1e-8)
+    return len(rows), len(trials)
+
+
+def verify_query_metric_study(folder_name, expected_count, expected_models, held_seed):
+    folder = RESULTS / folder_name
+    config, runs, summary = load_complete_study(folder, expected_count, ("controls.json", "capture_audit.json"))
+    lengths = {"32", "128", "512"}
+    budgets = {"updates", "wall_time"}
+    assert config["seeds"] == [5563, 5581, 5591] and config["teacher_seed"] == 7713 and config["held_seed"] == held_seed
+    assert set(config["models"]) == expected_models and set(config["budgets"]) == budgets
+    assert set(map(str, config["test_lengths"])) == lengths and config["training_length"] == 32
+    assert (config["train_examples"], config["held_examples"], config["updates"], config["wall_time"]) == (8192, 1536, 1200, 8.0)
+    expected = {(seed, mode, budget) for seed in config["seeds"] for mode in expected_models for budget in budgets}
+    observed = {(row["seed"], row["mode"], row["budget"]) for row in runs}
+    assert len(runs) == len(expected) == expected_count and observed == expected, (folder_name, observed ^ expected)
+    au = load_json(folder / "capture_audit.json")
+    assert set(au) == {"loss_max", "state_max", "logdet_max"} and all(0 <= value < 2e-5 for value in au.values())
+    controls = load_json(folder / "controls.json")
+    assert_finite(controls)
+    assert set(controls) == lengths
+    metrics = ("receiver_kappa_rmse", "swap_kappa_rmse", "swap_kappa_prediction_rms", "swap_kappa_truth_rms")
+    for key, control in controls.items():
+        assert 0 < control["swap_refit_lower"] < control["local_teacher_excess"]
+        assert 0 < control["symmetric_teacher_excess"] and 0 < control["interior_teacher_swap_rms"] < 2
+        assert 0 < control["certificate_interior_count"] <= control["full_interior_count"] == int(key) // 4 - 1
+    assert_finite(runs)
+    for row in runs:
+        assert row["parameters"] > 0 and row["training_seconds"] > 0 and row["setup_seconds"] > 0
+        assert row["local_checkpoint"] == f'{row["budget"]}_{row["mode"]}_{row["seed"]}.pt'
+        if row["budget"] == "updates":
+            assert row["updates"] == config["updates"]
+        else:
+            assert row["training_seconds"] >= config["wall_time"] and row["updates"] > 0 and row["updates"] % 8 == 0
+        assert set(row["held"]) == lengths
+        for key, held in row["held"].items():
+            values = held["excess_per_sample"]
+            assert len(values) == config["held_examples"]
+            assert math.isclose(math.fsum(values) / len(values), held["excess_nats_per_coord"], abs_tol=1e-12)
+            assert 0 <= held["scaled_state_closure_max"] < 1e-4 and 0 <= held["logdet_closure_max"] < 1e-3
+            assert all(held[metric] >= 0 for metric in metrics)
+            assert math.isclose(held["swap_kappa_truth_rms"], controls[key]["interior_teacher_swap_rms"], abs_tol=1e-12)
+            if row["mode"] in {"exchange", "local", "native"}:
+                assert held["swap_kappa_prediction_rms"] < 1e-5
+    assert_finite(summary)
+    assert set(summary) == budgets
+    for budget, by_length in summary.items():
+        assert set(by_length) == lengths
+        for length, groups in by_length.items():
+            assert set(groups) == expected_models
+            for mode, group in groups.items():
+                selected = [row for row in runs if row["mode"] == mode and row["budget"] == budget]
+                observations = [row["held"][length] for row in selected]
+                averages = [held["excess_nats_per_coord"] for held in observations]
+                assert math.isclose(group["excess_nats_per_coord"], math.fsum(averages) / len(averages), abs_tol=1e-12)
+                assert math.isclose(group["seed_sd"], stdev(averages), abs_tol=1e-12)
+                assert math.isclose(group["mean_updates"], math.fsum(row["updates"] for row in selected) / len(selected))
+                for metric in metrics:
+                    assert math.isclose(group[metric], math.fsum(held[metric] for held in observations) / len(observations), abs_tol=1e-12)
+                difference = group["excess_nats_per_coord"] - groups["joint"]["excess_nats_per_coord"]
+                assert math.isclose(group["minus_joint"], difference, abs_tol=1e-12)
+                lower, upper = group["paired_held_95"]
+                assert lower <= upper
+                if mode == "joint":
+                    assert lower == upper == 0
+    return len(runs)
+
+
+def verify_current_pair_studies():
+    checks = (
+        lambda: verify_query_metric_study("stage_e_query_pair_metric_v1", 30, {"joint", "pooled", "exchange", "local", "native"}, 24107),
+        lambda: verify_query_metric_study("stage_e_role_pair_metric_v1", 18, {"joint", "pooled", "exchange"}, 58729),
+        lambda: verify_haar_residual("stage_e_jena_signed_radial_v1", 24, ("signed_joint", "sign_blind"), phase_probe=False,
+                                     expected_models={"signed_joint", "sign_blind", "signed_pool", "shared_linear_affine"}),
+        lambda: verify_haar_residual("stage_e_jena_fused_radial_v1", 9, ("signed_fused",), phase_probe=False,
+                                     expected_models={"signed_joint", "signed_fused", "shared_linear_affine"},
+                                     expected_budgets=("wall_time",)),
+    )
+    count, incomplete = 0, []
+    for check in checks:
+        try:
+            count += check()
+        except IncompleteStudy as error:
+            incomplete.append(str(error))
+    return count, incomplete
+
+
+def verify_signed_radial_diagnostics():
+    fused = load_json(RESULTS / "stage_e_jena_fused_radial_v1" / "fused_parity.json")
+    assert_finite(fused)
+    assert {(row["tokens"], row["inverse"]) for row in fused["checks"]} == {
+        (length, inverse) for length in (128, 257) for inverse in (False, True)
+    }
+    for row in fused["checks"]:
+        assert max(row["state"], row["logdet"]) < 8e-6
+        assert max(row["input_vjp"], row["parameter_vjp"]) < 1e-4
+    coupling = load_json(RESULTS / "jena_post_haar_coupling_audit.json")
+    projected = load_json(RESULTS / "jena_temporal_summary_affine_replay.json")
+    for report, key, count in ((coupling, "ablations", 21), (projected, "comparisons", 11)):
+        assert_finite(report)
+        assert report["train_windows"] == 8206 and report["development_windows"] == 408
+        assert max(report["archived_vs_cpu_max_abs"].values()) < 2e-6
+        assert len(report[key]) == count
+        for arm in report[key].values():
+            assert len(arm["by_seed"]) == 3
+            assert abs(arm["nll"] - math.fsum(seed["nll"] for seed in arm["by_seed"].values()) / 3) < 1e-10
+    for row in projected["float64_primitive_audit"].values():
+        assert max(row["forward_then_inverse"], row["inverse_then_forward"], row["determinant_closure"],
+                   row["forward_ad_logdet_error"], row["inverse_ad_logdet_error"]) < 1e-12
+        assert row["smallest_token_max_change"] > 0
+
+
+def verify_noaa_eligibility():
+    report = load_json(RESULTS / "noaa_ndbc_wind_eligibility_v1.json")
+    assert_finite(report)
+    stations = {"46013", "46026", "46042"}
+    assert set(report["stations"]) == stations and report["window_hours"] == 128
+    expected = {f"{station}h{year}.txt.gz" for station in stations for year in range(2012, 2022)}
+    assert set(report["files"]) == expected and report["reserved_years"] == [2022, 2023]
+    for name, row in report["files"].items():
+        assert row["url"] == f'{report["archive_root"]}/{name}'
+        assert len(row["sha256"]) == 64 and int(row["sha256"], 16) >= 0 and row["gzip_bytes"] > 0
+    assert report["chronology"] == {"train": [2012, 2020], "development": [2020, 2022]}
+    for split, cohorts in report["cohorts"].items():
+        assert set(cohorts) == stations
+        assert sum(row["eligible_windows"] for row in cohorts.values()) == report["eligible_totals"][split]
+        for row in cohorts.values():
+            assert row["eligible_windows"] + row["dropped_windows"] == row["candidate_windows"]
+            assert sum(row["windows_by_start_year"].values()) == row["eligible_windows"]
+    assert report["eligible_totals"] == {"train": 980, "development": 311}
+    return len(expected)
 
 
 def verify_metric_and_haar_audits():
@@ -1179,6 +1402,12 @@ def main():
     stable = verify_stable_tape_benchmark()
     diagonal = verify_diagonal_metric_benchmark()
     count += verify_haar_residual()
+    pair_layouts, pair_charts = verify_complementary_pair_recovery()
+    metric_derivatives, metric_interventions = verify_contextual_pair_metric()
+    current_pair_rows, incomplete = verify_current_pair_studies()
+    verify_signed_radial_diagnostics()
+    noaa_files = verify_noaa_eligibility()
+    count += current_pair_rows
     print(f"{count} complete study rows, {len(candidates)} candidate entries and {len(ids)} requirement rows")
     print(f"{sum(row[1] for row in timings)} GPU model-shape cases, {sum(row[2] for row in timings)} timed paths, "
           f"{len(audit)} additional shape-matched numerical audits")
@@ -1189,6 +1418,12 @@ def main():
         print(f"{adaptive} matched adaptive and fixed GPU shape cases")
     print(f"{stable} stable taped-VJP eager and CUDA graph shape cases")
     print(f"{diagonal} paired diagonal-metric eager and CUDA graph shape cases")
+    print(f"{pair_layouts} complementary layout cases and {pair_charts} blind Givens chart cases")
+    print(f"{metric_derivatives} contextual metric derivative audits and {metric_interventions} donor interventions")
+    print(f"{current_pair_rows} query metric, role metric, and signed-radial study rows checked")
+    print(f"{noaa_files} NOAA train and development archive receipts checked")
+    if incomplete:
+        raise SystemExit("Incomplete study archives\n" + "\n".join(incomplete))
 
 
 def verify_wall_time(row, config):

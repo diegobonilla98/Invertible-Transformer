@@ -1,0 +1,24 @@
+{
+  "seeds": [
+    2411,
+    2417,
+    2423
+  ],
+  "steps": 600,
+  "seconds": 8.0,
+  "batch": 96,
+  "lr": 0.0025,
+  "bootstrap_draws": 4000,
+  "bootstrap_seed": 24809,
+  "models": [
+    "signed_fused",
+    "signed_joint",
+    "shared_linear_affine"
+  ],
+  "budgets": [
+    "wall_time"
+  ],
+  "dataset_sha256": "63d757501e92284a7de7cdbef0337f03b24e13ead7ac2b5b8c86a18d8e38ba5b",
+  "development_windows": 408,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+}

@@ -576,6 +576,29 @@
       "decision": "Retain as a parsimonious exact shared calibration. Power-of-two token length is required in the implementation. Coupling improves further when given the same calibration."
     },
     {
+      "id": "contextual_pair_metric",
+      "parent": "pair_metric_cycle",
+      "source": "src/candidates/contextual_pair_metric.py",
+      "definition": "Learn a bounded log correction to the recoverable shared-pair allocation metric with query-dependent or pooled radius attention. Leave the guarded quotient action unchanged.",
+      "inverse": "Recover the metric fields and quotient parameters from output radii, negate the offsets, and evaluate the same diagonal lift",
+      "invariants": ["all plane radii", "fixed incidence geometry", "single-layer quotient map at matched angular-center parameters"],
+      "proof": "proofs/derivations/contextual_pair_metric.md",
+      "evidence": "experiments/results/contextual_pair_metric_checks.json",
+      "related_evidence": ["experiments/results/stage_e_query_pair_metric_v1/summary.json", "experiments/results/stage_e_role_pair_metric_v1/summary.json"],
+      "decision": "Retain the role-separated variant for metric intervention transfer and a reproducible density gain over exchange pooling. Generic factored context lost the response at unseen lengths. The labeled pooled role control performs similarly to joint."
+    },
+    {
+      "id": "temporal_summary_affine",
+      "parent": "directional_moving_gram",
+      "source": "src/candidates/temporal_summary_affine.py",
+      "definition": "Rotate the first channel inside the complement of a low Fourier subspace and transform the second channel from recoverable low projections and complementary energy",
+      "inverse": "Recompute signed summaries and norm, undo the conditional rotation, and invert the diagonal affine action",
+      "invariants": ["low signed projections of the first channel", "energy of its orthogonal complement"],
+      "proof": "proofs/derivations/temporal_summary_affine.md",
+      "evidence": "experiments/results/jena_temporal_summary_affine_replay.json",
+      "decision": "Retain for an exact compact summary mechanism and negative frozen-checkpoint attribution. Replacing local retained values with projections loses much more likelihood than compressing global attention statistics. End-to-end fitted performance remains open."
+    },
+    {
       "id": "arithmetic_head_average",
       "parent": "exponential_seed",
       "source": "experiments/discovery.py",

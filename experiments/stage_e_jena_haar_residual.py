@@ -105,9 +105,9 @@ def prepare(windows):
     return train, validation, held, correction, base, prefix, calibration
 
 
-def audit(name, data, base):
+def audit(name, data, base, factory=build):
     torch.manual_seed(82719)
-    eager = temporal.ScoreDirection(build(name).to(DEVICE))
+    eager = temporal.ScoreDirection(factory(name).to(DEVICE))
     replay = copy.deepcopy(eager)
     dim = data.shape[-2] * data.shape[-1]
     opt = torch.optim.AdamW(eager.parameters(), lr=CONFIG["lr"], weight_decay=0, capturable=True)
@@ -128,9 +128,9 @@ def audit(name, data, base):
     return report
 
 
-def fit(name, budget, seed, training, validation, correction, prior, prefix):
+def fit(name, budget, seed, training, validation, correction, prior, prefix, factory=build, output=OUTPUT):
     torch.manual_seed(seed)
-    model = build(name).to(DEVICE)
+    model = factory(name).to(DEVICE)
     batch = CONFIG["batch"]
     dim = validation.shape[-2] * validation.shape[-1]
     updater = CapturedFlowUpdate(temporal.ScoreDirection(model), training[:batch], CONFIG["lr"], 0.0, dim,
@@ -152,21 +152,21 @@ def fit(name, budget, seed, training, validation, correction, prior, prefix):
                           torch.Generator(device=DEVICE).manual_seed(24919))
     assert np.isfinite(held["window_losses"]).all() and held["state_closure_max"] < 2e-4 and held["logdet_closure_max"] < 1e-2
     checkpoint = f"{budget}_{name}_{seed}.pt"
-    torch.save(model.state_dict(), OUTPUT / checkpoint)
+    torch.save(model.state_dict(), output / checkpoint)
     return {"name": name, "seed": seed, "budget": budget, "updates": count, "setup_seconds": setup,
             "training_seconds": elapsed, "parameters": sum(parameter.numel() for parameter in model.parameters()),
             "training_loss": loss, "validation": held, "local_checkpoint": checkpoint}
 
 
-def summarize(runs, months, calibration):
+def summarize(runs, months, calibration, models=MODELS, budgets=BUDGETS):
     random = np.random.default_rng(CONFIG["bootstrap_seed"])
     size = len(np.unique(months))
     draws = random.integers(size, size=(CONFIG["bootstrap_draws"], size))
     result = {}
-    for budget in BUDGETS:
+    for budget in budgets:
         rows = [row for row in runs if row["budget"] == budget]
         scores = {name: np.asarray([row["validation"]["window_losses"] for row in rows if row["name"] == name])
-                  for name in MODELS}
+                  for name in models}
         references = scores | {"static_haar": np.asarray([calibration["static_window_losses"]])}
         result[budget] = {
             name: {"validation_nll": float(score.mean()), "seed_sd": float(score.mean(axis=-1).std(ddof=1)),
@@ -181,54 +181,56 @@ def write(path, value):
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
-def main():
+def main(factory=build, models=MODELS, output=OUTPUT, audit_names=("lag_joint", "metric_joint"),
+         phase_probe=True, active_seed=None, budgets=BUDGETS):
     torch.set_num_threads(3)
     torch.set_float32_matmul_precision("highest")
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    output.mkdir(parents=True, exist_ok=True)
     windows = load_development()
     start = time.perf_counter()
     train, validation, held, correction, base, prefix, calibration = prepare(windows)
     calibration["prepare_seconds"] = time.perf_counter() - start
-    config = CONFIG | {"models": list(MODELS), "budgets": list(BUDGETS), "dataset_sha256": temporal.SHA256,
+    config = CONFIG | {"models": list(models), "budgets": list(budgets), "dataset_sha256": temporal.SHA256,
                        "development_windows": len(validation), "gpu": torch.cuda.get_device_name()}
-    config_path = OUTPUT / "config.json"
+    config_path = output / "config.json"
     if config_path.is_file():
         assert json.loads(config_path.read_text(encoding="utf-8")) == config
-        earlier = json.loads((OUTPUT / "calibration.json").read_text(encoding="utf-8"))
+        earlier = json.loads((output / "calibration.json").read_text(encoding="utf-8"))
         assert abs(earlier["static_nll"] - calibration["static_nll"]) < 1e-8
     else:
         write(config_path, config)
-        write(OUTPUT / "calibration.json", calibration)
-    probe_file = OUTPUT / "phase_probe.json"
-    if not probe_file.is_file():
+        write(output / "calibration.json", calibration)
+    probe_file = output / "phase_probe.json"
+    if phase_probe and not probe_file.is_file():
         original_train = train[:len(windows["train"][0])].cpu().double()
         remaining = held.cpu().double()
         probe = {layout: evaluate(remaining, layout, fit_moment(original_train, layout))
                  for layout in ("adjacent", "adjacent_offset", "banked", "random_matching")}
         write(probe_file, probe)
-    audit_file = OUTPUT / "capture_audit.json"
+    audit_file = output / "capture_audit.json"
     if not audit_file.is_file():
-        write(audit_file, {name: audit(name, train, base) for name in ("lag_joint", "metric_joint")})
+        write(audit_file, {name: audit(name, train, base, factory) for name in audit_names})
     print("static", calibration["static_nll"], flush=True)
-    path = OUTPUT / "runs.jsonl"
+    path = output / "runs.jsonl"
     runs = [json.loads(row) for row in path.read_text(encoding="utf-8").splitlines()] if path.is_file() else []
     seen = {(row["seed"], row["budget"], row["name"]) for row in runs}
-    for seed in CONFIG["seeds"] if ACTIVE_SEED is None else [ACTIVE_SEED]:
-        turn = seed % len(MODELS)
-        for budget in BUDGETS:
-            for name in MODELS[turn:] + MODELS[:turn]:
+    selected_seed = ACTIVE_SEED if active_seed is None else active_seed
+    for seed in CONFIG["seeds"] if selected_seed is None else [selected_seed]:
+        turn = seed % len(models)
+        for budget in budgets:
+            for name in models[turn:] + models[:turn]:
                 if (seed, budget, name) in seen:
                     continue
-                row = fit(name, budget, seed, train, validation, correction, base, prefix)
+                row = fit(name, budget, seed, train, validation, correction, base, prefix, factory, output)
                 with path.open("a", encoding="utf-8") as file:
                     file.write(json.dumps(row, allow_nan=False) + "\n")
                 runs.append(row)
                 print(seed, budget, name, row["validation"]["mean_nll_nats_per_coord"], flush=True)
                 gc.collect()
                 torch.cuda.empty_cache()
-    if len(runs) == len(CONFIG["seeds"]) * len(BUDGETS) * len(MODELS):
+    if len(runs) == len(CONFIG["seeds"]) * len(budgets) * len(models):
         months = windows["validation"][1].astype("datetime64[M]")
-        write(OUTPUT / "summary.json", summarize(runs, months, calibration))
+        write(output / "summary.json", summarize(runs, months, calibration, models, budgets))
 
 
 if __name__ == "__main__":

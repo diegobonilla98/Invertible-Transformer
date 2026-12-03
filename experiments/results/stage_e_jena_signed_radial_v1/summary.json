@@ -1,0 +1,334 @@
+{
+  "updates": {
+    "signed_joint": {
+      "validation_nll": 0.6953616230413805,
+      "seed_sd": 0.0008060762938762919,
+      "paired": {
+        "signed_joint": {
+          "difference_mean": 0.0,
+          "monthly_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sign_blind": {
+          "difference_mean": -0.006321036591638925,
+          "monthly_95": [
+            -0.0076759137617990495,
+            -0.004850009262402035
+          ]
+        },
+        "signed_pool": {
+          "difference_mean": -0.00234399925844342,
+          "monthly_95": [
+            -0.002904002107633512,
+            -0.0018406286602071387
+          ]
+        },
+        "shared_linear_affine": {
+          "difference_mean": -0.0033828930965825606,
+          "monthly_95": [
+            -0.004416139467264134,
+            -0.0021945019036652535
+          ]
+        },
+        "static_haar": {
+          "difference_mean": -0.005031594994410968,
+          "monthly_95": [
+            -0.0065538556019830345,
+            -0.003835355802485674
+          ]
+        }
+      }
+    },
+    "sign_blind": {
+      "validation_nll": 0.7016826596330193,
+      "seed_sd": 0.00611442845349676,
+      "paired": {
+        "signed_joint": {
+          "difference_mean": 0.006321036591638925,
+          "monthly_95": [
+            0.004850009262402036,
+            0.0076759137617990495
+          ]
+        },
+        "sign_blind": {
+          "difference_mean": 0.0,
+          "monthly_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "signed_pool": {
+          "difference_mean": 0.003977037333195505,
+          "monthly_95": [
+            0.002928824103549468,
+            0.0048744216427980625
+          ]
+        },
+        "shared_linear_affine": {
+          "difference_mean": 0.002938143495056364,
+          "monthly_95": [
+            0.001429804196203607,
+            0.004474790078679228
+          ]
+        },
+        "static_haar": {
+          "difference_mean": 0.0012894415972279573,
+          "monthly_95": [
+            0.00020760124798191283,
+            0.002343641097012308
+          ]
+        }
+      }
+    },
+    "signed_pool": {
+      "validation_nll": 0.6977056222998239,
+      "seed_sd": 0.004820247975468148,
+      "paired": {
+        "signed_joint": {
+          "difference_mean": 0.00234399925844342,
+          "monthly_95": [
+            0.0018406286602071387,
+            0.002904002107633512
+          ]
+        },
+        "sign_blind": {
+          "difference_mean": -0.003977037333195505,
+          "monthly_95": [
+            -0.0048744216427980625,
+            -0.002928824103549468
+          ]
+        },
+        "signed_pool": {
+          "difference_mean": 0.0,
+          "monthly_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "shared_linear_affine": {
+          "difference_mean": -0.001038893838139141,
+          "monthly_95": [
+            -0.0019303074392504962,
+            -2.543849776394377e-05
+          ]
+        },
+        "static_haar": {
+          "difference_mean": -0.0026875957359675483,
+          "monthly_95": [
+            -0.003979183022256565,
+            -0.0016801271330513748
+          ]
+        }
+      }
+    },
+    "shared_linear_affine": {
+      "validation_nll": 0.6987445161379631,
+      "seed_sd": 0.0029411378736071137,
+      "paired": {
+        "signed_joint": {
+          "difference_mean": 0.0033828930965825606,
+          "monthly_95": [
+            0.002194501903665254,
+            0.004416139467264135
+          ]
+        },
+        "sign_blind": {
+          "difference_mean": -0.002938143495056364,
+          "monthly_95": [
+            -0.004474790078679228,
+            -0.001429804196203607
+          ]
+        },
+        "signed_pool": {
+          "difference_mean": 0.001038893838139141,
+          "monthly_95": [
+            2.5438497763943934e-05,
+            0.0019303074392504962
+          ]
+        },
+        "shared_linear_affine": {
+          "difference_mean": 0.0,
+          "monthly_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "static_haar": {
+          "difference_mean": -0.0016487018978284071,
+          "monthly_95": [
+            -0.0032440828577102268,
+            -0.00021972059161719243
+          ]
+        }
+      }
+    }
+  },
+  "wall_time": {
+    "signed_joint": {
+      "validation_nll": 0.6946512880229873,
+      "seed_sd": 0.00116302299303133,
+      "paired": {
+        "signed_joint": {
+          "difference_mean": 0.0,
+          "monthly_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sign_blind": {
+          "difference_mean": -0.006666275922184678,
+          "monthly_95": [
+            -0.007931957609889528,
+            -0.005415532211174864
+          ]
+        },
+        "signed_pool": {
+          "difference_mean": -0.0005484842299635913,
+          "monthly_95": [
+            -0.0009136282668748685,
+            -0.00019070689062664908
+          ]
+        },
+        "shared_linear_affine": {
+          "difference_mean": 0.0014391456505441949,
+          "monthly_95": [
+            0.00016657563919496142,
+            0.0027918591095420307
+          ]
+        },
+        "static_haar": {
+          "difference_mean": -0.00574193001280423,
+          "monthly_95": [
+            -0.007622674601440126,
+            -0.004310242316673099
+          ]
+        }
+      }
+    },
+    "sign_blind": {
+      "validation_nll": 0.7013175639451719,
+      "seed_sd": 0.005120364150615745,
+      "paired": {
+        "signed_joint": {
+          "difference_mean": 0.006666275922184678,
+          "monthly_95": [
+            0.005415532211174864,
+            0.007931957609889528
+          ]
+        },
+        "sign_blind": {
+          "difference_mean": 0.0,
+          "monthly_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "signed_pool": {
+          "difference_mean": 0.006117791692221085,
+          "monthly_95": [
+            0.004715058788719408,
+            0.007461211578100771
+          ]
+        },
+        "shared_linear_affine": {
+          "difference_mean": 0.008105421572728873,
+          "monthly_95": [
+            0.006132502461001616,
+            0.010182380907122483
+          ]
+        },
+        "static_haar": {
+          "difference_mean": 0.0009243459093804466,
+          "monthly_95": [
+            -0.0005016854778125886,
+            0.0021790107128425713
+          ]
+        }
+      }
+    },
+    "signed_pool": {
+      "validation_nll": 0.6951997722529508,
+      "seed_sd": 0.0019760243162910405,
+      "paired": {
+        "signed_joint": {
+          "difference_mean": 0.0005484842299635913,
+          "monthly_95": [
+            0.0001907068906266491,
+            0.0009136282668748685
+          ]
+        },
+        "sign_blind": {
+          "difference_mean": -0.006117791692221085,
+          "monthly_95": [
+            -0.007461211578100771,
+            -0.004715058788719407
+          ]
+        },
+        "signed_pool": {
+          "difference_mean": 0.0,
+          "monthly_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "shared_linear_affine": {
+          "difference_mean": 0.001987629880507786,
+          "monthly_95": [
+            0.0009234174417004082,
+            0.0030662984427136226
+          ]
+        },
+        "static_haar": {
+          "difference_mean": -0.005193445782840639,
+          "monthly_95": [
+            -0.006823917814329557,
+            -0.003891144705330309
+          ]
+        }
+      }
+    },
+    "shared_linear_affine": {
+      "validation_nll": 0.693212142372443,
+      "seed_sd": 0.00027272068541879996,
+      "paired": {
+        "signed_joint": {
+          "difference_mean": -0.0014391456505441949,
+          "monthly_95": [
+            -0.00279185910954203,
+            -0.0001665756391949614
+          ]
+        },
+        "sign_blind": {
+          "difference_mean": -0.008105421572728873,
+          "monthly_95": [
+            -0.010182380907122483,
+            -0.006132502461001616
+          ]
+        },
+        "signed_pool": {
+          "difference_mean": -0.001987629880507786,
+          "monthly_95": [
+            -0.003066298442713622,
+            -0.0009234174417004081
+          ]
+        },
+        "shared_linear_affine": {
+          "difference_mean": 0.0,
+          "monthly_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "static_haar": {
+          "difference_mean": -0.007181075663348426,
+          "monthly_95": [
+            -0.00884007156369663,
+            -0.00568450311627809
+          ]
+        }
+      }
+    }
+  }
+}

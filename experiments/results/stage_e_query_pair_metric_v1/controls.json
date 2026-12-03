@@ -1,0 +1,26 @@
+{
+  "32": {
+    "local_teacher_excess": 0.015804649704278372,
+    "symmetric_teacher_excess": 0.005374844810643961,
+    "swap_refit_lower": 8.356989588726388e-07,
+    "interior_teacher_swap_rms": 0.7403801916623894,
+    "full_interior_count": 7,
+    "certificate_interior_count": 3
+  },
+  "128": {
+    "local_teacher_excess": 0.016227563903520124,
+    "symmetric_teacher_excess": 0.005532558307871495,
+    "swap_refit_lower": 1.5267997377169244e-06,
+    "interior_teacher_swap_rms": 0.7180291684762171,
+    "full_interior_count": 31,
+    "certificate_interior_count": 27
+  },
+  "512": {
+    "local_teacher_excess": 0.017093196274489558,
+    "symmetric_teacher_excess": 0.004900040197295551,
+    "swap_refit_lower": 1.5467722065572862e-06,
+    "interior_teacher_swap_rms": 0.6777119303458884,
+    "full_interior_count": 127,
+    "certificate_interior_count": 123
+  }
+}

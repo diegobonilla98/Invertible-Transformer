@@ -136,6 +136,11 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.adaptive_overlap_cycle_checks
 & $python -m experiments.pair_metric_cycle_checks
 & $python -m experiments.stage_e_pair_metric_density
+& $python -m experiments.contextual_pair_metric_checks
+& $python -m experiments.stage_e_query_pair_metric
+& $python -m experiments.stage_e_role_pair_metric
+& $python -m experiments.complementary_pair_recovery_checks
+& $python -m experiments.complementary_pair_givens_stress
 & $python -m experiments.stage_b_adaptive_cycle_transfer
 & $python -m experiments.projected_cycle_moment_checks
 & $python -m experiments.projected_cycle_timing_checks
@@ -166,6 +171,11 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.jena_post_odds_exact_haar
 & $python -m experiments.haar_post_odds_radial_refit_checks
 & $python -m experiments.stage_e_jena_haar_residual
+& $python -m experiments.jena_post_haar_coupling_audit
+& $python -m experiments.jena_temporal_summary_affine_replay
+& $python -m experiments.stage_e_jena_signed_radial
+& $python -m experiments.stage_e_jena_fused_radial
+& $python -m experiments.noaa_ndbc_data
 & $python -m experiments.stage_d_mnist
 & $python -m experiments.stage_d_mnist_extension
 & $python -m experiments.stage_d_mnist_spectral
@@ -199,6 +209,7 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.plot_extensive_phase_and_jena
 & $python -m experiments.plot_adaptive_cycle_and_jena
 & $python -m experiments.plot_pair_metric_and_haar
+& $python -m experiments.plot_learned_metric_and_signed_wind
 & $python -m experiments.trained_pair_polar_precision
 & $python -m experiments.plot_pair_polar_comparison
 & $python -m experiments.trained_extension_jacobians
@@ -238,5 +249,7 @@ The extensive cycle and dyadic studies isolate linear-work joint phase updates a
 The radius-adaptive cycle reduces held supervised state error with a length-uniform conditioning proof and costs more in eager GPU execution. On reused Jena development, a train-only temporal chart and seven-parameter energy-odds map greatly improve the reference likelihood. The matched joint residual offers no detectable advantage over its local control and trails coupling with the same prefix. The protocols document the untouched fresh-cohort gate and per-seed resumption after a CUDA upload failure. [Adaptive transfer and timing](research/adaptive_cycle_stage_b_results.md) · [Temporal comparison](research/jena_temporal_protocol.md) · [Odds comparison](research/jena_odds_transformer_protocol.md)
 
 The shared-pair phase metric reduces the exact adaptive solve to elementwise ratios. Its changed-layout density advantage holds on a controlled teacher at unseen lengths. A separate taped CUDA solver accelerates the general cyclic lift with stable tested gradients. The exact Haar-odds prefix brings adjacent direct phase fits near dense spline coupling on reused Jena development, while linear coupling with the same prefix still leads. [Pair metric proof](proofs/derivations/pair_metric_cycle_phase.md) · [Density transfer](research/pair_metric_density_protocol.md) · [Fused general solve](proofs/derivations/fused_adaptive_overlap_cycle.md) · [Shared Haar controls](research/jena_haar_residual_protocol.md)
+
+Role-separated learned metrics restore donor-swap transfer on the controlled phase teacher. Complementary moments can also identify the hidden physical pairs within that fixed lattice. In a separate real experiment, the fused signed radial model scores near linear coupling after eight matched training seconds on reused Jena development. NOAA buoy training and development data are prepared and audited for an independent comparison. [Role metric](research/role_metric_density_protocol.md) · [Latent pairing](proofs/derivations/complementary_pair_recovery.md) · [Fused signed residual](research/jena_fused_radial_protocol.md) · [NOAA provenance](research/noaa_ndbc_wind_data_protocol.md)
 
 To render the manuscript from the repository root, use `pandoc manuscript/recoverable_attention.md --from markdown+tex_math_single_backslash --pdf-engine=pdflatex --output manuscript/recoverable_attention.pdf`.

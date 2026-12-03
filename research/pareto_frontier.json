@@ -282,6 +282,18 @@
       "limit": "Seven strengths fit the shared Haar correction with a near tie to prior odds-only linear coupling. A new shared-prefix linear coupling fit improves further on reused development. The original fresh-cohort threshold remains unmet."
     },
     {
+      "objective": "Learning a recoverable context metric with extensive length-transfer response",
+      "candidate": "contextual_pair_metric",
+      "evidence": "experiments/results/stage_e_role_pair_metric_v1/summary.json",
+      "limit": "Known donor roles and complementary geometry. Separate role summaries restore the learned swap response, while labeled pooling accounts for most of the contextual benefit."
+    },
+    {
+      "objective": "Shared-prefix real wind likelihood with signed recoverable directions at equal time",
+      "candidate": "compact_pair_radial",
+      "evidence": "experiments/results/stage_e_jena_fused_radial_v1/summary.json",
+      "limit": "The fused direct point estimate leads matched linear coupling on the reused year. Paired intervals include zero. The same signed direction improves over its actual sign-blind and mean-query controls in the previous matched comparison."
+    },
+    {
       "objective": "Likelihood at fixed wall time with a common positional spline shell and optimized execution",
       "candidate": "attention_coupling_baseline",
       "evidence": "experiments/results/stage_d_kmnist_v1/summary.json",
