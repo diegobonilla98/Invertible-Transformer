@@ -16,13 +16,14 @@ from research.generative_flow.train import RUNS,noise_like,restore_model
 
 
 ROOT=Path(__file__).resolve().parent
-STEPS=(500,1500)
+STEPS=(500,1500,3000,4000)
 COUNT=512
 GAUSSIAN_COUNT=256
 GAUSSIAN_SEED=942303
 HELD_SEED=486191
 DONOR_COUNT=12
 GRADIENT_COUNT=64
+DIFFERENCE_STEP=1e-5
 
 
 @contextmanager
@@ -44,17 +45,30 @@ def band_energy(model,z):
 
 def transport(model):
     stage=model.band_fusion
-    z=random_latents(DONOR_COUNT,model,GAUSSIAN_SEED).flatten(1)
-    _,middle,top=z.split(model.pyramid.latent_sizes,-1)
+    z=random_latents(DONOR_COUNT,model,GAUSSIAN_SEED)
+    sizes=model.pyramid.latent_sizes
+    _,middle,top=z.flatten(1).split(sizes,-1)
     tokens=torch.cat((middle.unflatten(-1,(stage.tokens,3)),top.unsqueeze(-1)),-1)
     inputs=tokens[...,stage.terminal_order]
     native=torch.stack([donor_jacobian(stage,row[None]) for row in inputs]).detach()
     with position_factors(stage.blocks,"joint_mode"):
         static=torch.stack([donor_jacobian(stage,row[None]) for row in inputs]).detach()
     matrices={"native":native,"position":static,"content_difference":native-static}
-    return {name:dict(opposite_median_largest=float(torch.linalg.svdvals(matrix[:,-1])[:,0].median()),
-                      opposite_cross_band_rms=float(matrix[:,-1,:3,stage.terminal_restore[3]].square().mean().sqrt()))
-            for name,matrix in matrices.items()}
+    donor=stage.terminal_restore[3]
+    summaries={name:dict(opposite_median_largest=float(torch.linalg.svdvals(matrix[:,-1])[:,0].median()),
+                         opposite_cross_band_rms=float(matrix[:,-1,:3,donor].square().mean().sqrt()))
+               for name,matrix in matrices.items()}
+    delta=torch.zeros_like(z[:1])
+    delta.flatten(1)[0,sum(sizes[:2])]=DIFFERENCE_STEP
+    with torch.no_grad():
+        high=model.fuse_bands(z[:1]+delta,True,False)[0]
+        low=model.fuse_bands(z[:1]-delta,True,False)[0]
+    _,d_middle,d_top=((high-low)/(2*DIFFERENCE_STEP)).flatten(1).split(sizes,-1)
+    finite_difference=torch.cat((d_middle.reshape(stage.tokens,3),d_top.reshape(stage.tokens,1)),-1)
+    error=float((finite_difference-native[0,...,donor]).abs().max())
+    if not error<1e-6:
+        raise ValueError(f"Band-fusion transport derivative disagrees with finite differences by {error}.")
+    return summaries|dict(top_donor_central_difference_error=error)
 
 
 def gradient_rms(model,held):
@@ -111,7 +125,7 @@ def main():
         results[str(step)]["full_fusion_inverse_transport"]=transport(model.double())
         print(step,results[str(step)]["interventions"],flush=True)
     report=dict(count=COUNT,donors=DONOR_COUNT,gaussian_count=GAUSSIAN_COUNT,gaussian_seed=GAUSSIAN_SEED,gradient_count=GRADIENT_COUNT,
-                held_seed=HELD_SEED,source_sha256=digest,results=results)
+                held_seed=HELD_SEED,central_difference_step=DIFFERENCE_STEP,source_sha256=digest,results=results)
     output=ROOT/"band_fusion_context.json"
     output.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")
 
