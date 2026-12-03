@@ -1,0 +1,44 @@
+{
+  "seeds": [
+    3511,
+    3527,
+    3541
+  ],
+  "models": [
+    "signed_fused",
+    "sign_blind",
+    "signed_pool",
+    "shared_linear_affine",
+    "shared_dense_spline"
+  ],
+  "budgets": [
+    "updates",
+    "wall_time"
+  ],
+  "batch_size": 96,
+  "updates": 600,
+  "optimizer_seconds": 8.0,
+  "learning_rate": 0.0025,
+  "training_jitter_seeds": [
+    91217,
+    91218,
+    91219,
+    91220
+  ],
+  "development_jitter_seed": 91229,
+  "jitter_half_width_m_s": 0.05,
+  "confirm_jitter_seed": 91243,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 91307,
+  "margin": 0.005,
+  "eligibility_sha256": "ec71bd2874d58a18c9648f5e6191935fe34c3b2885d8e8fe38b453bda60becb9",
+  "protocol_sha256": "28b519f93a3467f83b51c293293c0c8c3b17b114bf89bc1d3b7850cd26f764b3",
+  "windows": {
+    "train": 980,
+    "development": 311
+  },
+  "torch": "2.11.0+cu130",
+  "numpy": "1.26.4",
+  "cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+}

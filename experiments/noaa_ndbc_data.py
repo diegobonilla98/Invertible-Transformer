@@ -31,12 +31,19 @@ MISSING_CODES = frozenset(("MM", "-", "--", "---"))
 def _archive(station, year):
     if station not in STATIONS or year not in YEARS:
         raise ValueError("the archive allowlist is limited to the specified stations and development or training years")
+    return _archive_location(station, year)
+
+
+def _archive_location(station, year):
     filename = f"{station}h{year}.txt.gz"
     return filename, f"{ARCHIVE_ROOT}/{filename}"
 
 
 def _get_archive(cache, station, year):
-    filename, url = _archive(station, year)
+    _download_file(cache, *_archive(station, year))
+
+
+def _download_file(cache, filename, url):
     target = cache / filename
     if target.is_file():
         return
@@ -81,7 +88,10 @@ def _wind_components(direction, speed):
 
 
 def _read_archive(cache, station, year):
-    filename, url = _archive(station, year)
+    return _read_file(cache, year, *_archive(station, year))
+
+
+def _read_file(cache, year, filename, url):
     data = (Path(cache) / filename).read_bytes()
     text = gzip.decompress(data).decode("ascii").splitlines()
     columns = _columns(text[0])
@@ -144,14 +154,18 @@ def _windows(observations, first_year, end_year):
 
 
 def load_development(cache=CACHE):
-    records = {split: [] for split in SPLITS}
-    cohorts = {split: {} for split in SPLITS}
+    return _load_cohorts(cache, SPLITS, _read_archive)
+
+
+def _load_cohorts(cache, splits, read_archive):
+    records = {split: [] for split in splits}
+    cohorts = {split: {} for split in splits}
     files = {}
     for station in STATIONS:
-        for split, (left, right) in SPLITS.items():
+        for split, (left, right) in splits.items():
             obs = {}
             for year in range(left, right):
-                selected, files[f"{station}h{year}.txt.gz"] = _read_archive(cache, station, year)
+                selected, files[f"{station}h{year}.txt.gz"] = read_archive(cache, station, year)
                 assert obs.keys().isdisjoint(selected)
                 obs.update(selected)
             samples, candidates = _windows(obs, left, right)
@@ -167,7 +181,7 @@ def load_development(cache=CACHE):
         windows = np.asarray([row[2] for row in sampled], dtype=np.float32).reshape(-1, LENGTH, 2)
         split_data[split] = {"windows": torch.from_numpy(windows), "stations": np.asarray([row[1] for row in sampled]),
                              "starts_utc": starts, "months": starts.astype("datetime64[M]").astype(str)}
-    audit = {"archive_root": ARCHIVE_ROOT, "stations": list(STATIONS), "chronology": {key: list(value) for key, value in SPLITS.items()},
+    audit = {"archive_root": ARCHIVE_ROOT, "stations": list(STATIONS), "chronology": {key: list(value) for key, value in splits.items()},
              "reserved_years": list(RESERVED_YEARS), "grid_anchor_utc": "2012-01-01T00:00:00Z", "window_hours": LENGTH,
              "wind_components": ["eastward_m_s", "northward_m_s"],
              "cohorts": cohorts, "eligible_totals": {key: len(value["windows"]) for key, value in split_data.items()},
