@@ -1,0 +1,63 @@
+{
+  "power_steps": 300,
+  "norm": "sequence Euclidean",
+  "rows": [
+    {
+      "length": 4,
+      "uniform_prefix_gain_lower_bound": 1.2215130049302494,
+      "largest_singular_vector_residual": 4.611102534756203e-16,
+      "hardy_bound": 2.0,
+      "first_donor_only_gain": 1.7320508075688772,
+      "dense_gain": 1.2215130049302496,
+      "dense_disagreement": 2.220446049250313e-16
+    },
+    {
+      "length": 16,
+      "uniform_prefix_gain_lower_bound": 1.4602655205688526,
+      "largest_singular_vector_residual": 3.6384558476408315e-16,
+      "hardy_bound": 2.0,
+      "first_donor_only_gain": 3.872983346207417,
+      "dense_gain": 1.460265520568853,
+      "dense_disagreement": 4.440892098500626e-16
+    },
+    {
+      "length": 64,
+      "uniform_prefix_gain_lower_bound": 1.5966471612173128,
+      "largest_singular_vector_residual": 2.807700990326015e-16,
+      "hardy_bound": 2.0,
+      "first_donor_only_gain": 7.937253933193772,
+      "dense_gain": 1.596647161217313,
+      "dense_disagreement": 2.220446049250313e-16
+    },
+    {
+      "length": 256,
+      "uniform_prefix_gain_lower_bound": 1.6862194339650234,
+      "largest_singular_vector_residual": 6.094657678390737e-16,
+      "hardy_bound": 2.0,
+      "first_donor_only_gain": 15.968719422671311,
+      "dense_gain": 1.686219433965023,
+      "dense_disagreement": 4.440892098500626e-16
+    },
+    {
+      "length": 1024,
+      "uniform_prefix_gain_lower_bound": 1.7489750487331097,
+      "largest_singular_vector_residual": 4.3895726366536966e-16,
+      "hardy_bound": 2.0,
+      "first_donor_only_gain": 31.984371183438952
+    },
+    {
+      "length": 4096,
+      "uniform_prefix_gain_lower_bound": 1.7947689798984459,
+      "largest_singular_vector_residual": 3.569849453270079e-15,
+      "hardy_bound": 2.0,
+      "first_donor_only_gain": 63.99218702310463
+    },
+    {
+      "length": 32768,
+      "uniform_prefix_gain_lower_bound": 1.8433074023443994,
+      "largest_singular_vector_residual": 2.661491594946715e-15,
+      "hardy_bound": 2.0,
+      "first_donor_only_gain": 181.01657382681842
+    }
+  ]
+}

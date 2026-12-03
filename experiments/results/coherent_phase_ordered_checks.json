@@ -1,0 +1,76 @@
+{
+  "dense_kernel_and_gradients": {
+    "torch.float64,prefix": {
+      "max_reference_error": 4.440892098500626e-16,
+      "max_gradient_error": 8.881784197001252e-16
+    },
+    "torch.float64,neighbor": {
+      "max_reference_error": 0.0,
+      "max_gradient_error": 4.860586041214197e-16
+    },
+    "torch.float64,prefix_neighbor": {
+      "max_reference_error": 4.440892098500626e-16,
+      "max_gradient_error": 1.3322676295501878e-15
+    },
+    "torch.float32,prefix": {
+      "max_reference_error": 2.384185791015625e-07,
+      "max_gradient_error": 4.76837158203125e-07
+    },
+    "torch.float32,neighbor": {
+      "max_reference_error": 0.0,
+      "max_gradient_error": 2.1620328993776639e-07
+    },
+    "torch.float32,prefix_neighbor": {
+      "max_reference_error": 2.384185791015625e-07,
+      "max_gradient_error": 2.384185791015625e-07
+    },
+    "edge_direction_support": {
+      "prefix_nonzeros": 12,
+      "neighbor_nonzeros": 2,
+      "blend_nonzeros": 12
+    }
+  },
+  "full_flow": {
+    "prefix": {
+      "closure": 3.3306690738754696e-16,
+      "logdet_closure": 2.6645352591003757e-15,
+      "dense_state_error": 1.1102230246251565e-16,
+      "dense_logdet_error": 1.1102230246251565e-16,
+      "ambient_logdet_error": 1.7763568394002505e-15,
+      "inverse_jacobian_defect": 1.5543122344752192e-15,
+      "parameters": 2176
+    },
+    "neighbor": {
+      "closure": 4.440892098500626e-16,
+      "logdet_closure": 5.329070518200751e-15,
+      "dense_state_error": 0.0,
+      "dense_logdet_error": 0.0,
+      "ambient_logdet_error": 1.7763568394002505e-15,
+      "inverse_jacobian_defect": 8.881784197001252e-16,
+      "parameters": 2176
+    },
+    "prefix_neighbor": {
+      "closure": 2.220446049250313e-16,
+      "logdet_closure": 2.6645352591003757e-15,
+      "dense_state_error": 2.220446049250313e-16,
+      "dense_logdet_error": 4.440892098500626e-16,
+      "ambient_logdet_error": 1.7763568394002505e-15,
+      "inverse_jacobian_defect": 8.881784197001252e-16,
+      "parameters": 2176
+    }
+  },
+  "normalized_conditioner_activity": {
+    "prefix": {
+      "query_key_gradient_norm": 0.025739009107693236,
+      "value_gradient_norm": 0.7104177409745673
+    },
+    "neighbor": {
+      "query_key_gradient_norm": 0.0,
+      "value_gradient_norm": 0.9309489576624043
+    },
+    "prefix_neighbor": {
+      "query_key_gradient_norm": 0.0310808240590815,
+      "value_gradient_norm": 0.7029025218251884
+    }
+  }
+}

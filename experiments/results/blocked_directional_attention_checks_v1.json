@@ -1,0 +1,1450 @@
+{
+  "seed": 126331,
+  "device": "cpu",
+  "cases": [
+    {
+      "q_shape": [
+        2,
+        1,
+        1
+      ],
+      "v_shape": [
+        2,
+        1,
+        1
+      ],
+      "dtype": "torch.float64",
+      "block_size": null,
+      "order": "prefix",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        1,
+        1
+      ],
+      "v_shape": [
+        2,
+        1,
+        1
+      ],
+      "dtype": "torch.float64",
+      "block_size": null,
+      "order": "neighbor",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        1,
+        1
+      ],
+      "v_shape": [
+        2,
+        1,
+        1
+      ],
+      "dtype": "torch.float64",
+      "block_size": null,
+      "order": "prefix_neighbor",
+      "blend": 0.37,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        1,
+        1
+      ],
+      "v_shape": [
+        2,
+        1,
+        1
+      ],
+      "dtype": "torch.float64",
+      "block_size": null,
+      "order": "prefix_neighbor",
+      "blend": 1.0,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        9,
+        1
+      ],
+      "v_shape": [
+        2,
+        9,
+        3
+      ],
+      "dtype": "torch.float64",
+      "block_size": null,
+      "order": "prefix",
+      "blend": 0.5,
+      "dense_state_error": 8.881784197001252e-16,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 3.3306690738754696e-16,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        9,
+        1
+      ],
+      "v_shape": [
+        2,
+        9,
+        3
+      ],
+      "dtype": "torch.float64",
+      "block_size": null,
+      "order": "neighbor",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        9,
+        1
+      ],
+      "v_shape": [
+        2,
+        9,
+        3
+      ],
+      "dtype": "torch.float64",
+      "block_size": null,
+      "order": "prefix_neighbor",
+      "blend": 0.37,
+      "dense_state_error": 8.881784197001252e-16,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 4.440892098500626e-16,
+      "shipped_vjp_error": 2.220446049250313e-16
+    },
+    {
+      "q_shape": [
+        2,
+        9,
+        1
+      ],
+      "v_shape": [
+        2,
+        9,
+        3
+      ],
+      "dtype": "torch.float64",
+      "block_size": null,
+      "order": "prefix_neighbor",
+      "blend": 1.0,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        13,
+        4
+      ],
+      "v_shape": [
+        2,
+        13,
+        7
+      ],
+      "dtype": "torch.float64",
+      "block_size": 1,
+      "order": "prefix",
+      "blend": 0.5,
+      "dense_state_error": 4.440892098500626e-16,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 8.881784197001252e-16,
+      "shipped_vjp_error": 1.1102230246251565e-16
+    },
+    {
+      "q_shape": [
+        2,
+        13,
+        4
+      ],
+      "v_shape": [
+        2,
+        13,
+        7
+      ],
+      "dtype": "torch.float64",
+      "block_size": 1,
+      "order": "neighbor",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        13,
+        4
+      ],
+      "v_shape": [
+        2,
+        13,
+        7
+      ],
+      "dtype": "torch.float64",
+      "block_size": 1,
+      "order": "prefix_neighbor",
+      "blend": 0.37,
+      "dense_state_error": 4.440892098500626e-16,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 4.440892098500626e-16,
+      "shipped_vjp_error": 4.440892098500626e-16
+    },
+    {
+      "q_shape": [
+        2,
+        13,
+        4
+      ],
+      "v_shape": [
+        2,
+        13,
+        7
+      ],
+      "dtype": "torch.float64",
+      "block_size": 1,
+      "order": "prefix_neighbor",
+      "blend": 1.0,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        3,
+        2,
+        13,
+        7
+      ],
+      "v_shape": [
+        3,
+        2,
+        13,
+        4
+      ],
+      "dtype": "torch.float64",
+      "block_size": null,
+      "order": "prefix",
+      "blend": 0.5,
+      "dense_state_error": 4.440892098500626e-16,
+      "shipped_state_error": 8.881784197001252e-16,
+      "dense_vjp_error": 3.3306690738754696e-16,
+      "shipped_vjp_error": 4.440892098500626e-16
+    },
+    {
+      "q_shape": [
+        3,
+        2,
+        13,
+        7
+      ],
+      "v_shape": [
+        3,
+        2,
+        13,
+        4
+      ],
+      "dtype": "torch.float64",
+      "block_size": null,
+      "order": "neighbor",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        3,
+        2,
+        13,
+        7
+      ],
+      "v_shape": [
+        3,
+        2,
+        13,
+        4
+      ],
+      "dtype": "torch.float64",
+      "block_size": null,
+      "order": "prefix_neighbor",
+      "blend": 0.37,
+      "dense_state_error": 4.440892098500626e-16,
+      "shipped_state_error": 8.881784197001252e-16,
+      "dense_vjp_error": 4.440892098500626e-16,
+      "shipped_vjp_error": 4.440892098500626e-16
+    },
+    {
+      "q_shape": [
+        3,
+        2,
+        13,
+        7
+      ],
+      "v_shape": [
+        3,
+        2,
+        13,
+        4
+      ],
+      "dtype": "torch.float64",
+      "block_size": null,
+      "order": "prefix_neighbor",
+      "blend": 1.0,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        3,
+        2,
+        17,
+        4
+      ],
+      "v_shape": [
+        2,
+        3,
+        2,
+        17,
+        7
+      ],
+      "dtype": "torch.float64",
+      "block_size": 4,
+      "order": "prefix",
+      "blend": 0.5,
+      "dense_state_error": 6.661338147750939e-16,
+      "shipped_state_error": 4.440892098500626e-16,
+      "dense_vjp_error": 8.881784197001252e-16,
+      "shipped_vjp_error": 1.1102230246251565e-15
+    },
+    {
+      "q_shape": [
+        2,
+        3,
+        2,
+        17,
+        4
+      ],
+      "v_shape": [
+        2,
+        3,
+        2,
+        17,
+        7
+      ],
+      "dtype": "torch.float64",
+      "block_size": 4,
+      "order": "neighbor",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        3,
+        2,
+        17,
+        4
+      ],
+      "v_shape": [
+        2,
+        3,
+        2,
+        17,
+        7
+      ],
+      "dtype": "torch.float64",
+      "block_size": 4,
+      "order": "prefix_neighbor",
+      "blend": 0.37,
+      "dense_state_error": 4.440892098500626e-16,
+      "shipped_state_error": 4.440892098500626e-16,
+      "dense_vjp_error": 4.440892098500626e-16,
+      "shipped_vjp_error": 4.440892098500626e-16
+    },
+    {
+      "q_shape": [
+        2,
+        3,
+        2,
+        17,
+        4
+      ],
+      "v_shape": [
+        2,
+        3,
+        2,
+        17,
+        7
+      ],
+      "dtype": "torch.float64",
+      "block_size": 4,
+      "order": "prefix_neighbor",
+      "blend": 1.0,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        3,
+        2,
+        32,
+        8
+      ],
+      "v_shape": [
+        3,
+        2,
+        32,
+        8
+      ],
+      "dtype": "torch.float64",
+      "block_size": 16,
+      "order": "prefix",
+      "blend": 0.5,
+      "dense_state_error": 3.3306690738754696e-16,
+      "shipped_state_error": 4.440892098500626e-16,
+      "dense_vjp_error": 6.661338147750939e-16,
+      "shipped_vjp_error": 8.881784197001252e-16
+    },
+    {
+      "q_shape": [
+        3,
+        2,
+        32,
+        8
+      ],
+      "v_shape": [
+        3,
+        2,
+        32,
+        8
+      ],
+      "dtype": "torch.float64",
+      "block_size": 16,
+      "order": "neighbor",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        3,
+        2,
+        32,
+        8
+      ],
+      "v_shape": [
+        3,
+        2,
+        32,
+        8
+      ],
+      "dtype": "torch.float64",
+      "block_size": 16,
+      "order": "prefix_neighbor",
+      "blend": 0.37,
+      "dense_state_error": 2.220446049250313e-16,
+      "shipped_state_error": 4.440892098500626e-16,
+      "dense_vjp_error": 8.881784197001252e-16,
+      "shipped_vjp_error": 8.881784197001252e-16
+    },
+    {
+      "q_shape": [
+        3,
+        2,
+        32,
+        8
+      ],
+      "v_shape": [
+        3,
+        2,
+        32,
+        8
+      ],
+      "dtype": "torch.float64",
+      "block_size": 16,
+      "order": "prefix_neighbor",
+      "blend": 1.0,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        2,
+        13,
+        7
+      ],
+      "v_shape": [
+        2,
+        2,
+        13,
+        4
+      ],
+      "dtype": "torch.float64",
+      "block_size": 21,
+      "order": "prefix",
+      "blend": 0.5,
+      "dense_state_error": 2.220446049250313e-16,
+      "shipped_state_error": 2.7755575615628914e-16,
+      "dense_vjp_error": 8.881784197001252e-16,
+      "shipped_vjp_error": 4.440892098500626e-16
+    },
+    {
+      "q_shape": [
+        2,
+        2,
+        13,
+        7
+      ],
+      "v_shape": [
+        2,
+        2,
+        13,
+        4
+      ],
+      "dtype": "torch.float64",
+      "block_size": 21,
+      "order": "neighbor",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        2,
+        13,
+        7
+      ],
+      "v_shape": [
+        2,
+        2,
+        13,
+        4
+      ],
+      "dtype": "torch.float64",
+      "block_size": 21,
+      "order": "prefix_neighbor",
+      "blend": 0.37,
+      "dense_state_error": 2.220446049250313e-16,
+      "shipped_state_error": 2.220446049250313e-16,
+      "dense_vjp_error": 4.440892098500626e-16,
+      "shipped_vjp_error": 4.440892098500626e-16
+    },
+    {
+      "q_shape": [
+        2,
+        2,
+        13,
+        7
+      ],
+      "v_shape": [
+        2,
+        2,
+        13,
+        4
+      ],
+      "dtype": "torch.float64",
+      "block_size": 21,
+      "order": "prefix_neighbor",
+      "blend": 1.0,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        2,
+        65,
+        16
+      ],
+      "v_shape": [
+        2,
+        2,
+        65,
+        8
+      ],
+      "dtype": "torch.float64",
+      "block_size": null,
+      "order": "prefix",
+      "blend": 0.5,
+      "dense_state_error": 4.440892098500626e-16,
+      "shipped_state_error": 3.3306690738754696e-16,
+      "dense_vjp_error": 8.881784197001252e-16,
+      "shipped_vjp_error": 6.661338147750939e-16
+    },
+    {
+      "q_shape": [
+        2,
+        2,
+        65,
+        16
+      ],
+      "v_shape": [
+        2,
+        2,
+        65,
+        8
+      ],
+      "dtype": "torch.float64",
+      "block_size": null,
+      "order": "neighbor",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        2,
+        65,
+        16
+      ],
+      "v_shape": [
+        2,
+        2,
+        65,
+        8
+      ],
+      "dtype": "torch.float64",
+      "block_size": null,
+      "order": "prefix_neighbor",
+      "blend": 0.37,
+      "dense_state_error": 4.440892098500626e-16,
+      "shipped_state_error": 2.220446049250313e-16,
+      "dense_vjp_error": 1.1102230246251565e-15,
+      "shipped_vjp_error": 6.661338147750939e-16
+    },
+    {
+      "q_shape": [
+        2,
+        2,
+        65,
+        16
+      ],
+      "v_shape": [
+        2,
+        2,
+        65,
+        8
+      ],
+      "dtype": "torch.float64",
+      "block_size": null,
+      "order": "prefix_neighbor",
+      "blend": 1.0,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        1,
+        1
+      ],
+      "v_shape": [
+        2,
+        1,
+        1
+      ],
+      "dtype": "torch.float32",
+      "block_size": null,
+      "order": "prefix",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        1,
+        1
+      ],
+      "v_shape": [
+        2,
+        1,
+        1
+      ],
+      "dtype": "torch.float32",
+      "block_size": null,
+      "order": "neighbor",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        1,
+        1
+      ],
+      "v_shape": [
+        2,
+        1,
+        1
+      ],
+      "dtype": "torch.float32",
+      "block_size": null,
+      "order": "prefix_neighbor",
+      "blend": 0.37,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        1,
+        1
+      ],
+      "v_shape": [
+        2,
+        1,
+        1
+      ],
+      "dtype": "torch.float32",
+      "block_size": null,
+      "order": "prefix_neighbor",
+      "blend": 1.0,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        9,
+        1
+      ],
+      "v_shape": [
+        2,
+        9,
+        3
+      ],
+      "dtype": "torch.float32",
+      "block_size": null,
+      "order": "prefix",
+      "blend": 0.5,
+      "dense_state_error": 2.384185791015625e-07,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 1.7881393432617188e-07,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        9,
+        1
+      ],
+      "v_shape": [
+        2,
+        9,
+        3
+      ],
+      "dtype": "torch.float32",
+      "block_size": null,
+      "order": "neighbor",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        9,
+        1
+      ],
+      "v_shape": [
+        2,
+        9,
+        3
+      ],
+      "dtype": "torch.float32",
+      "block_size": null,
+      "order": "prefix_neighbor",
+      "blend": 0.37,
+      "dense_state_error": 1.1920928955078125e-07,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 3.129243850708008e-07,
+      "shipped_vjp_error": 1.1920928955078125e-07
+    },
+    {
+      "q_shape": [
+        2,
+        9,
+        1
+      ],
+      "v_shape": [
+        2,
+        9,
+        3
+      ],
+      "dtype": "torch.float32",
+      "block_size": null,
+      "order": "prefix_neighbor",
+      "blend": 1.0,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        13,
+        4
+      ],
+      "v_shape": [
+        2,
+        13,
+        7
+      ],
+      "dtype": "torch.float32",
+      "block_size": 1,
+      "order": "prefix",
+      "blend": 0.5,
+      "dense_state_error": 1.7881393432617188e-07,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 1.341104507446289e-07,
+      "shipped_vjp_error": 1.1920928955078125e-07
+    },
+    {
+      "q_shape": [
+        2,
+        13,
+        4
+      ],
+      "v_shape": [
+        2,
+        13,
+        7
+      ],
+      "dtype": "torch.float32",
+      "block_size": 1,
+      "order": "neighbor",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        13,
+        4
+      ],
+      "v_shape": [
+        2,
+        13,
+        7
+      ],
+      "dtype": "torch.float32",
+      "block_size": 1,
+      "order": "prefix_neighbor",
+      "blend": 0.37,
+      "dense_state_error": 1.1920928955078125e-07,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 1.1920928955078125e-07,
+      "shipped_vjp_error": 1.1920928955078125e-07
+    },
+    {
+      "q_shape": [
+        2,
+        13,
+        4
+      ],
+      "v_shape": [
+        2,
+        13,
+        7
+      ],
+      "dtype": "torch.float32",
+      "block_size": 1,
+      "order": "prefix_neighbor",
+      "blend": 1.0,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        3,
+        2,
+        13,
+        7
+      ],
+      "v_shape": [
+        3,
+        2,
+        13,
+        4
+      ],
+      "dtype": "torch.float32",
+      "block_size": null,
+      "order": "prefix",
+      "blend": 0.5,
+      "dense_state_error": 1.7881393432617188e-07,
+      "shipped_state_error": 2.384185791015625e-07,
+      "dense_vjp_error": 2.384185791015625e-07,
+      "shipped_vjp_error": 2.980232238769531e-07
+    },
+    {
+      "q_shape": [
+        3,
+        2,
+        13,
+        7
+      ],
+      "v_shape": [
+        3,
+        2,
+        13,
+        4
+      ],
+      "dtype": "torch.float32",
+      "block_size": null,
+      "order": "neighbor",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        3,
+        2,
+        13,
+        7
+      ],
+      "v_shape": [
+        3,
+        2,
+        13,
+        4
+      ],
+      "dtype": "torch.float32",
+      "block_size": null,
+      "order": "prefix_neighbor",
+      "blend": 0.37,
+      "dense_state_error": 1.1920928955078125e-07,
+      "shipped_state_error": 1.1920928955078125e-07,
+      "dense_vjp_error": 1.1920928955078125e-07,
+      "shipped_vjp_error": 2.384185791015625e-07
+    },
+    {
+      "q_shape": [
+        3,
+        2,
+        13,
+        7
+      ],
+      "v_shape": [
+        3,
+        2,
+        13,
+        4
+      ],
+      "dtype": "torch.float32",
+      "block_size": null,
+      "order": "prefix_neighbor",
+      "blend": 1.0,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        3,
+        2,
+        17,
+        4
+      ],
+      "v_shape": [
+        2,
+        3,
+        2,
+        17,
+        7
+      ],
+      "dtype": "torch.float32",
+      "block_size": 4,
+      "order": "prefix",
+      "blend": 0.5,
+      "dense_state_error": 2.384185791015625e-07,
+      "shipped_state_error": 2.384185791015625e-07,
+      "dense_vjp_error": 3.5762786865234375e-07,
+      "shipped_vjp_error": 4.172325134277344e-07
+    },
+    {
+      "q_shape": [
+        2,
+        3,
+        2,
+        17,
+        4
+      ],
+      "v_shape": [
+        2,
+        3,
+        2,
+        17,
+        7
+      ],
+      "dtype": "torch.float32",
+      "block_size": 4,
+      "order": "neighbor",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        3,
+        2,
+        17,
+        4
+      ],
+      "v_shape": [
+        2,
+        3,
+        2,
+        17,
+        7
+      ],
+      "dtype": "torch.float32",
+      "block_size": 4,
+      "order": "prefix_neighbor",
+      "blend": 0.37,
+      "dense_state_error": 2.384185791015625e-07,
+      "shipped_state_error": 2.384185791015625e-07,
+      "dense_vjp_error": 2.384185791015625e-07,
+      "shipped_vjp_error": 2.384185791015625e-07
+    },
+    {
+      "q_shape": [
+        2,
+        3,
+        2,
+        17,
+        4
+      ],
+      "v_shape": [
+        2,
+        3,
+        2,
+        17,
+        7
+      ],
+      "dtype": "torch.float32",
+      "block_size": 4,
+      "order": "prefix_neighbor",
+      "blend": 1.0,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        3,
+        2,
+        32,
+        8
+      ],
+      "v_shape": [
+        3,
+        2,
+        32,
+        8
+      ],
+      "dtype": "torch.float32",
+      "block_size": 16,
+      "order": "prefix",
+      "blend": 0.5,
+      "dense_state_error": 2.384185791015625e-07,
+      "shipped_state_error": 2.384185791015625e-07,
+      "dense_vjp_error": 3.2782554626464844e-07,
+      "shipped_vjp_error": 4.3958425521850586e-07
+    },
+    {
+      "q_shape": [
+        3,
+        2,
+        32,
+        8
+      ],
+      "v_shape": [
+        3,
+        2,
+        32,
+        8
+      ],
+      "dtype": "torch.float32",
+      "block_size": 16,
+      "order": "neighbor",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        3,
+        2,
+        32,
+        8
+      ],
+      "v_shape": [
+        3,
+        2,
+        32,
+        8
+      ],
+      "dtype": "torch.float32",
+      "block_size": 16,
+      "order": "prefix_neighbor",
+      "blend": 0.37,
+      "dense_state_error": 2.384185791015625e-07,
+      "shipped_state_error": 2.384185791015625e-07,
+      "dense_vjp_error": 2.384185791015625e-07,
+      "shipped_vjp_error": 2.384185791015625e-07
+    },
+    {
+      "q_shape": [
+        3,
+        2,
+        32,
+        8
+      ],
+      "v_shape": [
+        3,
+        2,
+        32,
+        8
+      ],
+      "dtype": "torch.float32",
+      "block_size": 16,
+      "order": "prefix_neighbor",
+      "blend": 1.0,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        2,
+        13,
+        7
+      ],
+      "v_shape": [
+        2,
+        2,
+        13,
+        4
+      ],
+      "dtype": "torch.float32",
+      "block_size": 21,
+      "order": "prefix",
+      "blend": 0.5,
+      "dense_state_error": 1.1920928955078125e-07,
+      "shipped_state_error": 1.1920928955078125e-07,
+      "dense_vjp_error": 3.5762786865234375e-07,
+      "shipped_vjp_error": 2.384185791015625e-07
+    },
+    {
+      "q_shape": [
+        2,
+        2,
+        13,
+        7
+      ],
+      "v_shape": [
+        2,
+        2,
+        13,
+        4
+      ],
+      "dtype": "torch.float32",
+      "block_size": 21,
+      "order": "neighbor",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        2,
+        13,
+        7
+      ],
+      "v_shape": [
+        2,
+        2,
+        13,
+        4
+      ],
+      "dtype": "torch.float32",
+      "block_size": 21,
+      "order": "prefix_neighbor",
+      "blend": 0.37,
+      "dense_state_error": 1.1920928955078125e-07,
+      "shipped_state_error": 1.1920928955078125e-07,
+      "dense_vjp_error": 1.1920928955078125e-07,
+      "shipped_vjp_error": 2.384185791015625e-07
+    },
+    {
+      "q_shape": [
+        2,
+        2,
+        13,
+        7
+      ],
+      "v_shape": [
+        2,
+        2,
+        13,
+        4
+      ],
+      "dtype": "torch.float32",
+      "block_size": 21,
+      "order": "prefix_neighbor",
+      "blend": 1.0,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        2,
+        65,
+        16
+      ],
+      "v_shape": [
+        2,
+        2,
+        65,
+        8
+      ],
+      "dtype": "torch.float32",
+      "block_size": null,
+      "order": "prefix",
+      "blend": 0.5,
+      "dense_state_error": 1.4901161193847656e-07,
+      "shipped_state_error": 1.1920928955078125e-07,
+      "dense_vjp_error": 3.5762786865234375e-07,
+      "shipped_vjp_error": 2.384185791015625e-07
+    },
+    {
+      "q_shape": [
+        2,
+        2,
+        65,
+        16
+      ],
+      "v_shape": [
+        2,
+        2,
+        65,
+        8
+      ],
+      "dtype": "torch.float32",
+      "block_size": null,
+      "order": "neighbor",
+      "blend": 0.5,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    },
+    {
+      "q_shape": [
+        2,
+        2,
+        65,
+        16
+      ],
+      "v_shape": [
+        2,
+        2,
+        65,
+        8
+      ],
+      "dtype": "torch.float32",
+      "block_size": null,
+      "order": "prefix_neighbor",
+      "blend": 0.37,
+      "dense_state_error": 1.1920928955078125e-07,
+      "shipped_state_error": 1.1920928955078125e-07,
+      "dense_vjp_error": 4.172325134277344e-07,
+      "shipped_vjp_error": 2.384185791015625e-07
+    },
+    {
+      "q_shape": [
+        2,
+        2,
+        65,
+        16
+      ],
+      "v_shape": [
+        2,
+        2,
+        65,
+        8
+      ],
+      "dtype": "torch.float32",
+      "block_size": null,
+      "order": "prefix_neighbor",
+      "blend": 1.0,
+      "dense_state_error": 0.0,
+      "shipped_state_error": 0.0,
+      "dense_vjp_error": 0.0,
+      "shipped_vjp_error": 0.0
+    }
+  ],
+  "unbatched_forward_mode": {
+    "value_error": 2.220446049250313e-16,
+    "jvp_error": 4.440892098500626e-16
+  },
+  "half_precision_long_constant_case": {
+    "positions": 65537,
+    "dtype": "torch.float16",
+    "maximum_constant_context_error": 0.0
+  },
+  "backward_buffers": {
+    "metric": "Unique storage bytes saved for backward, excluding original input storages. Does not measure peak allocator memory or time.",
+    "rows": [
+      {
+        "positions": 512,
+        "width": 8,
+        "batch": 2,
+        "heads": 2,
+        "blocked_retained_bytes": 565760,
+        "shipped_retained_bytes": 1073664,
+        "shipped_to_blocked_ratio": 1.897737556561086
+      },
+      {
+        "positions": 512,
+        "width": 16,
+        "batch": 2,
+        "heads": 2,
+        "blocked_retained_bytes": 1090048,
+        "shipped_retained_bytes": 3170816,
+        "shipped_to_blocked_ratio": 2.908877407233443
+      },
+      {
+        "positions": 512,
+        "width": 32,
+        "batch": 2,
+        "heads": 2,
+        "blocked_retained_bytes": 2138624,
+        "shipped_retained_bytes": 10510848,
+        "shipped_to_blocked_ratio": 4.914771367009815
+      },
+      {
+        "positions": 2048,
+        "width": 8,
+        "batch": 2,
+        "heads": 2,
+        "blocked_retained_bytes": 2263040,
+        "shipped_retained_bytes": 4294656,
+        "shipped_to_blocked_ratio": 1.897737556561086
+      },
+      {
+        "positions": 2048,
+        "width": 16,
+        "batch": 2,
+        "heads": 2,
+        "blocked_retained_bytes": 4360192,
+        "shipped_retained_bytes": 12683264,
+        "shipped_to_blocked_ratio": 2.908877407233443
+      },
+      {
+        "positions": 2048,
+        "width": 32,
+        "batch": 2,
+        "heads": 2,
+        "blocked_retained_bytes": 8554496,
+        "shipped_retained_bytes": 42043392,
+        "shipped_to_blocked_ratio": 4.914771367009815
+      }
+    ]
+  }
+}
