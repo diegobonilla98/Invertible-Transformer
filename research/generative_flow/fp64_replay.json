@@ -21,13 +21,13 @@
   },
   {
     "run": "cifar_gram_d12_s612_logit_dct",
-    "step": 7500,
-    "pixel_roundtrip": 4.234834705130197e-12,
-    "latent_roundtrip": 9.453993143893058e-12,
+    "step": 10000,
+    "pixel_roundtrip": 5.087485988042317e-12,
+    "latent_roundtrip": 3.111821911261359e-11,
     "gaussian_examples": 16,
     "gaussian_roundtrip_inside_domain": 16,
-    "input_ld_cycle": 7.275957614183426e-12,
-    "latent_ld_cycle": 8.36735125631094e-11
+    "input_ld_cycle": 9.094947017729282e-12,
+    "latent_ld_cycle": 6.912159733474255e-11
   },
   {
     "run": "cifar_gram_d3_s612_logit_dct",
