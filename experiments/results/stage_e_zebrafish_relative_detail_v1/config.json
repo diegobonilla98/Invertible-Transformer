@@ -1,0 +1,42 @@
+{
+  "pinned_files_canonical_lf_sha256": {
+    "src/candidates/coherent_relative_phase.py": "ce986bed39a7e75538c3cf9bede46d8d06e8474ae4935e6344edc1e81d55ca67",
+    "research/zebrafish_relative_detail_protocol.md": "2a353da0a8d25e7558ddc851cfc886b2cb068941d1b3cb9aaa927d29a6ac506a",
+    "experiments/zebrafish_relative_detail_development.py": "4f189e0ffe8a7019339e0fab8afa8b82fbe7ad346b117f93308ec68592119d28",
+    "experiments/results/stage_e_zebrafish_ordered_v1/runs.jsonl": "c95d8c43db7f61f4a20381d6acffad7bbf3aa62a93baf209931da89656835015"
+  },
+  "primary_lock_sha256": "09a8a90993357616633821770d3cee60aca5f8b456d6360583dd1002c1b8dce3",
+  "capacity_lock_sha256": "86d9bd747bf8b3f1611e733955db0ffa91ad9632667131486c9810f4f025e30f",
+  "development_order_sha256": "5ded05f500091c45f911ff3277bfbb1e1cb1dbd0ea1cb6e50ef919a1304931c0",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "arms": [
+    "relative",
+    "marginal",
+    "joint"
+  ],
+  "width": 20,
+  "detail_scale": 0.01,
+  "charged_parameters": 2176,
+  "edge_offsets": [
+    0,
+    1
+  ],
+  "edge_order": 1,
+  "relative_limit": 1.6,
+  "invariant_attention": "prefix_neighbor",
+  "neighbor_weight": 0.5,
+  "seeds": [
+    4511,
+    4517,
+    4523
+  ],
+  "budget": "updates",
+  "optimizer_updates": 600,
+  "batch_size": 96,
+  "learning_rate": 0.0015,
+  "initialization_seed_offset": 81173,
+  "primary_contrast": [
+    "relative",
+    "marginal"
+  ]
+}
