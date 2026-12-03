@@ -1,0 +1,566 @@
+[
+  {
+    "arm": "gram_tiles",
+    "seed": 612,
+    "fp64_replay_error": 6.219935024809331e-07,
+    "cut_interventions": [
+      {
+        "delta_leading": 0.004519571064687621,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 1.6543612251060553e-23
+      },
+      {
+        "delta_leading": 0.0005943957551560332,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 6.617444900424221e-23
+      },
+      {
+        "delta_leading": 0.004347665385631647,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 2.6469779601696886e-22
+      },
+      {
+        "delta_leading": 0.005419643335639255,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 2.117582368135751e-22
+      },
+      {
+        "delta_leading": 0.004197624511367283,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 5.790264287871194e-24
+      },
+      {
+        "delta_leading": 0.0005676412774138746,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 2.895132143935597e-24
+      },
+      {
+        "delta_leading": 0.0005268222350890168,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 8.271806125530277e-24
+      },
+      {
+        "delta_leading": 0.004944831739619935,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 1.5881867761018131e-22
+      }
+    ],
+    "training_subsample_nll": 3.485233382129165,
+    "fitted_stage_strengths": [
+      [
+        0.4750800417061927,
+        0.4798248915189377,
+        0.46233936881764987
+      ],
+      [
+        0.5004950930143336,
+        0.4881434338655212,
+        0.4959020079394982
+      ],
+      [
+        0.5217432496393151,
+        0.5088355860651321,
+        0.518516798587569
+      ]
+    ],
+    "cut_delta_median": 0.0042726449484994655
+  },
+  {
+    "arm": "gram_dense",
+    "seed": 612,
+    "fp64_replay_error": 7.449768206768681e-07,
+    "cut_interventions": [
+      {
+        "delta_leading": 0.0009671189817762482,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 4.743384504624082e-20
+      },
+      {
+        "delta_leading": 0.0004645239164407779,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 5.421010862427522e-20
+      },
+      {
+        "delta_leading": 0.0025354124861000265,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 3.2526065174565133e-19
+      },
+      {
+        "delta_leading": 0.002557968289230523,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 2.168404344971009e-19
+      },
+      {
+        "delta_leading": 0.0013114742950930797,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 2.981555974335137e-19
+      },
+      {
+        "delta_leading": 0.0004387357199927074,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 4.743384504624082e-20
+      },
+      {
+        "delta_leading": 0.0001697183626780046,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 1.0164395367051604e-20
+      },
+      {
+        "delta_leading": 0.000728442358984268,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 1.6263032587282567e-19
+      }
+    ],
+    "training_subsample_nll": 3.4821553767178197,
+    "fitted_stage_strengths": [
+      [
+        0.4817733724507302,
+        0.49931079705123266,
+        0.4744722115174495
+      ],
+      [
+        0.4801169914371555,
+        0.481977761666883,
+        0.4651225077790088
+      ],
+      [
+        0.4120572917506653,
+        0.41962942890378946,
+        0.3881417262581075
+      ]
+    ],
+    "cut_delta_median": 0.000847780670380258
+  },
+  {
+    "arm": "directional_dense",
+    "seed": 612,
+    "fp64_replay_error": 5.777505043269571e-07,
+    "cut_interventions": [
+      {
+        "delta_leading": 0.18307304990934714,
+        "delta_modes_above_005": 144,
+        "corner_nonreciprocity": 0.022778718168255045,
+        "frozen_logdet_difference": 0.0
+      },
+      {
+        "delta_leading": 0.17617705976294173,
+        "delta_modes_above_005": 144,
+        "corner_nonreciprocity": 0.03557634085565135,
+        "frozen_logdet_difference": 3.410605131648481e-13
+      },
+      {
+        "delta_leading": 0.1631698922036079,
+        "delta_modes_above_005": 144,
+        "corner_nonreciprocity": 0.007972407966829626,
+        "frozen_logdet_difference": 0.0
+      },
+      {
+        "delta_leading": 0.18764323022986368,
+        "delta_modes_above_005": 144,
+        "corner_nonreciprocity": 0.0009815137960526603,
+        "frozen_logdet_difference": 2.2737367544323206e-13
+      },
+      {
+        "delta_leading": 0.3520739888247502,
+        "delta_modes_above_005": 144,
+        "corner_nonreciprocity": 0.01913361269004135,
+        "frozen_logdet_difference": 1.1368683772161603e-13
+      },
+      {
+        "delta_leading": 0.3122072696315348,
+        "delta_modes_above_005": 144,
+        "corner_nonreciprocity": 0.008524818590337572,
+        "frozen_logdet_difference": 0.0
+      },
+      {
+        "delta_leading": 0.03818362321355165,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.011836693233340596,
+        "frozen_logdet_difference": 2.2737367544323206e-13
+      },
+      {
+        "delta_leading": 0.15816110161025637,
+        "delta_modes_above_005": 144,
+        "corner_nonreciprocity": 0.0038979249976045047,
+        "frozen_logdet_difference": 0.0
+      }
+    ],
+    "training_subsample_nll": 3.7756104882764245,
+    "fitted_stage_strengths": [
+      [
+        0.26983889113499826,
+        0.2683451093209774,
+        0.2712887888732883
+      ],
+      [
+        0.39761521422705703,
+        0.40602024772723794,
+        0.4110345067112672
+      ],
+      [
+        0.44400229287079407,
+        0.4441605135849733,
+        0.4431935662035031
+      ]
+    ],
+    "cut_delta_median": 0.17962505483614444,
+    "mean_balanced_minus_native_nll": -0.0036791510488357257
+  },
+  {
+    "arm": "directional_static",
+    "seed": 612,
+    "fp64_replay_error": 8.192375720028622e-07,
+    "cut_interventions": [
+      {
+        "delta_leading": 0.0,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.0004815490507153316,
+        "frozen_logdet_difference": 4.547473508864641e-13
+      },
+      {
+        "delta_leading": 0.0,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.0004815490507153316,
+        "frozen_logdet_difference": 4.547473508864641e-13
+      },
+      {
+        "delta_leading": 0.0,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.0004815490507153316,
+        "frozen_logdet_difference": 4.547473508864641e-13
+      },
+      {
+        "delta_leading": 0.0,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.0004815490507153316,
+        "frozen_logdet_difference": 4.547473508864641e-13
+      },
+      {
+        "delta_leading": 0.0,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.0004815490507153316,
+        "frozen_logdet_difference": 4.547473508864641e-13
+      },
+      {
+        "delta_leading": 0.0,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.0004815490507153316,
+        "frozen_logdet_difference": 4.547473508864641e-13
+      },
+      {
+        "delta_leading": 0.0,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.0004815490507153316,
+        "frozen_logdet_difference": 4.547473508864641e-13
+      },
+      {
+        "delta_leading": 0.0,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.0004815490507153316,
+        "frozen_logdet_difference": 4.547473508864641e-13
+      }
+    ],
+    "training_subsample_nll": 3.608134070208412,
+    "fitted_stage_strengths": [
+      [
+        0.3639623910220998,
+        0.36558425385091103,
+        0.36266294379344793
+      ],
+      [
+        0.37005469398882757,
+        0.3601472373478094,
+        0.3312482263335113
+      ],
+      [
+        0.37478122753326487,
+        0.37708503521824793,
+        0.36487830394545584
+      ]
+    ],
+    "cut_delta_median": 0.0,
+    "mean_balanced_minus_native_nll": 0.0004534388398749426
+  },
+  {
+    "arm": "directional_static",
+    "seed": 483,
+    "fp64_replay_error": 7.267679906775015e-07,
+    "cut_interventions": [
+      {
+        "delta_leading": 0.0,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.0008626039222910239,
+        "frozen_logdet_difference": 2.2737367544323206e-13
+      },
+      {
+        "delta_leading": 0.0,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.0008626039222910239,
+        "frozen_logdet_difference": 2.2737367544323206e-13
+      },
+      {
+        "delta_leading": 0.0,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.0008626039222910239,
+        "frozen_logdet_difference": 2.2737367544323206e-13
+      },
+      {
+        "delta_leading": 0.0,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.0008626039222910239,
+        "frozen_logdet_difference": 2.2737367544323206e-13
+      },
+      {
+        "delta_leading": 0.0,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.0008626039222910239,
+        "frozen_logdet_difference": 2.2737367544323206e-13
+      },
+      {
+        "delta_leading": 0.0,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.0008626039222910239,
+        "frozen_logdet_difference": 2.2737367544323206e-13
+      },
+      {
+        "delta_leading": 0.0,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.0008626039222910239,
+        "frozen_logdet_difference": 2.2737367544323206e-13
+      },
+      {
+        "delta_leading": 0.0,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 0.0008626039222910239,
+        "frozen_logdet_difference": 2.2737367544323206e-13
+      }
+    ],
+    "training_subsample_nll": 3.6437783518397424,
+    "fitted_stage_strengths": [
+      [
+        0.3552250105776714,
+        0.33654986721394475,
+        0.3030723415893767
+      ],
+      [
+        0.3135631565982577,
+        0.367446830254219,
+        0.3600138090747911
+      ],
+      [
+        0.37059894708529545,
+        0.33836792208312105,
+        0.36233780223753526
+      ]
+    ],
+    "cut_delta_median": 0.0,
+    "mean_balanced_minus_native_nll": 0.00045702642843730747
+  },
+  {
+    "arm": "directional_dense",
+    "seed": 483,
+    "fp64_replay_error": 4.6853909196897803e-07,
+    "cut_interventions": [
+      {
+        "delta_leading": 0.13641703865115365,
+        "delta_modes_above_005": 144,
+        "corner_nonreciprocity": 0.04732778999475176,
+        "frozen_logdet_difference": 1.1368683772161603e-13
+      },
+      {
+        "delta_leading": 0.15187432241323115,
+        "delta_modes_above_005": 144,
+        "corner_nonreciprocity": 0.049256799368952955,
+        "frozen_logdet_difference": 3.410605131648481e-13
+      },
+      {
+        "delta_leading": 0.12667405445265473,
+        "delta_modes_above_005": 144,
+        "corner_nonreciprocity": 0.02212265627939276,
+        "frozen_logdet_difference": 2.2737367544323206e-13
+      },
+      {
+        "delta_leading": 0.39568324170370806,
+        "delta_modes_above_005": 144,
+        "corner_nonreciprocity": 0.037066131715574144,
+        "frozen_logdet_difference": 2.2737367544323206e-13
+      },
+      {
+        "delta_leading": 0.4357092807229856,
+        "delta_modes_above_005": 144,
+        "corner_nonreciprocity": 0.0023351783723252594,
+        "frozen_logdet_difference": 1.1368683772161603e-13
+      },
+      {
+        "delta_leading": 0.145851206142958,
+        "delta_modes_above_005": 144,
+        "corner_nonreciprocity": 0.005537238213998073,
+        "frozen_logdet_difference": 0.0
+      },
+      {
+        "delta_leading": 0.07818211421817746,
+        "delta_modes_above_005": 144,
+        "corner_nonreciprocity": 0.017576021448474095,
+        "frozen_logdet_difference": 1.1368683772161603e-13
+      },
+      {
+        "delta_leading": 0.11617697589506562,
+        "delta_modes_above_005": 144,
+        "corner_nonreciprocity": 0.000517865679740706,
+        "frozen_logdet_difference": 0.0
+      }
+    ],
+    "training_subsample_nll": 3.842674653140403,
+    "fitted_stage_strengths": [
+      [
+        0.2670617703146197,
+        0.26462532713418874,
+        0.26838012476184825
+      ],
+      [
+        0.3009164171861487,
+        0.3001577653721372,
+        0.29311828602669376
+      ],
+      [
+        0.44532563089880906,
+        0.4452007282236854,
+        0.44488314189411643
+      ]
+    ],
+    "cut_delta_median": 0.1411341223970558,
+    "mean_balanced_minus_native_nll": -0.006891836678682782
+  },
+  {
+    "arm": "gram_dense",
+    "seed": 483,
+    "fp64_replay_error": 8.165050706665511e-07,
+    "cut_interventions": [
+      {
+        "delta_leading": 0.0003903485723372752,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 6.098637220230962e-20
+      },
+      {
+        "delta_leading": 0.002036334556276885,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 3.2526065174565133e-19
+      },
+      {
+        "delta_leading": 0.0021110048327825457,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 3.2526065174565133e-19
+      },
+      {
+        "delta_leading": 0.002141436003831393,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 8.131516293641283e-20
+      },
+      {
+        "delta_leading": 0.0018183092518079926,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 5.421010862427522e-20
+      },
+      {
+        "delta_leading": 0.0004794662952378628,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 4.0657581468206416e-20
+      },
+      {
+        "delta_leading": 0.0003632456282528298,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 1.6263032587282567e-19
+      },
+      {
+        "delta_leading": 0.0004200782922400219,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 1.0842021724855044e-19
+      }
+    ],
+    "training_subsample_nll": 3.4839111297573404,
+    "fitted_stage_strengths": [
+      [
+        0.49269497502671483,
+        0.505417907889432,
+        0.47448316505865357
+      ],
+      [
+        0.4769392105564312,
+        0.4755686443246426,
+        0.4710455336905616
+      ],
+      [
+        0.475188411795763,
+        0.4903487566085768,
+        0.3798867062440547
+      ]
+    ],
+    "cut_delta_median": 0.0011488877735229277
+  },
+  {
+    "arm": "gram_tiles",
+    "seed": 483,
+    "fp64_replay_error": 1.218244463085938e-06,
+    "cut_interventions": [
+      {
+        "delta_leading": 0.015870894696938295,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 4.235164736271502e-22
+      },
+      {
+        "delta_leading": 0.0005642502320064115,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 4.632211430296955e-23
+      },
+      {
+        "delta_leading": 0.006991384918426797,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 4.235164736271502e-21
+      },
+      {
+        "delta_leading": 0.007547512720137804,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 6.776263578034403e-21
+      },
+      {
+        "delta_leading": 0.003670684582852848,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 8.470329472543003e-22
+      },
+      {
+        "delta_leading": 0.0007020160265898125,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 4.632211430296955e-23
+      },
+      {
+        "delta_leading": 0.0021784522292442555,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 1.3234889800848443e-22
+      },
+      {
+        "delta_leading": 0.017929034116353496,
+        "delta_modes_above_005": 0,
+        "corner_nonreciprocity": 2.541098841762901e-21
+      }
+    ],
+    "training_subsample_nll": 3.5199980409697007,
+    "fitted_stage_strengths": [
+      [
+        0.5094618071042248,
+        0.49682382878231857,
+        0.47589712664253636
+      ],
+      [
+        0.5026048300287784,
+        0.5045704527847333,
+        0.5002690693103812
+      ],
+      [
+        0.46890879804204416,
+        0.5106140194810552,
+        0.4960044206362404
+      ]
+    ],
+    "cut_delta_median": 0.005331034750639823
+  }
+]

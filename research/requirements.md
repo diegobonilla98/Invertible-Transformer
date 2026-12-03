@@ -1,5 +1,7 @@
 # Live requirement matrix
 
+The [focused directional iteration](directional_attention/README.md) establishes substantially stronger learned long-range signed transport on fresh CIFAR-10 images. The directional model retains the exact inverse and full nonlinear determinant. It trails the Gram density reference at 900 updates, and signed-step whitening also misses its development advancement gate.
+
 The [next research iteration](attention_discovery/README.md) records requirement-by-requirement results for positive-definite overlapping attention and its full-width variant, including fresh natural-image comparisons and deep precision failures.
 
 The [independent audit](independent_audit/README.md) records new evidence on genuine signed value exchange, exact parallel inversion, full nonlinear likelihood, learned head specialization, deep precision and comparisons at equal training time. It also gives a necessary address-separation bound for stable retrieval. The measured natural-image controls still lead.

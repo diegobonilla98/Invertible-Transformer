@@ -6,6 +6,7 @@ from pathlib import Path
 
 import torch
 
+from research.attention_discovery.cifar_data import load
 from research.attention_discovery.cifar_fit import image_positions,loss
 from research.directional_attention.cifar import CALIBRATION,CHECKPOINT,OUTPUT,build,decode_fresh,fingerprint
 
@@ -37,6 +38,11 @@ def run():
     center,scale=torch.tensor(data["center"]),torch.tensor(data["scale"])
     jitter=torch.rand(raw.shape,generator=torch.Generator().manual_seed(919037))
     sample=((raw[:128].float()+jitter[:128]-center)/scale).double()
+    training,_=load("train")
+    rng=torch.Generator().manual_seed(739152)
+    chosen=training[torch.randperm(len(training),generator=rng)[:512]].float()
+    del training
+    train_sample=((chosen+torch.rand(chosen.shape,generator=rng)-center)/scale).double()
     records=[]
     with zipfile.ZipFile(CHECKPOINT) as archive:
         manifest=json.loads(archive.read("manifest.json"))
@@ -74,6 +80,8 @@ def run():
                     row["frozen_logdet_difference"]=float((baseline-alternative).abs().max())
                 measurements.append(row)
             record=dict(arm=arm,seed=fit["seed"],fp64_replay_error=error,cut_interventions=measurements,
+                        training_subsample_nll=float(nll(model,train_sample).mean())+float(scale.log().mean()),
+                        fitted_stage_strengths=[layer.transport.strength.sigmoid().tolist() for layer in model.blocks],
                         cut_delta_median=statistics.median(r["delta_leading"] for r in measurements))
             if arm.startswith("directional"):
                 for layer in model.blocks:
