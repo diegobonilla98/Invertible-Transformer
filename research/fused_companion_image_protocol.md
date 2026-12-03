@@ -1,0 +1,7 @@
+# Same-map fused angular companion comparison
+
+The prefit production-size CUDA benchmark shows a faster captured spherical action and a faster full optimizer step on synthetic inputs. Refit the Euclidean spherical angular model with its native and fused action under otherwise identical settings on Fashion-MNIST. Refit the scalar aligned anchor as the same-day direct timing and score control. Use the same anisotropic terminal feature layer, model depth, paired shifts, data split, dequantization, seeds and optimizer as the companion-character study. Run 1,200 updates and ten synchronized optimizer seconds on the same GPU. Keep the official archive sealed.
+
+The primary runtime outcome is the paired ratio of synchronized optimizer time at fixed updates and paired completed updates at fixed time. Confirm that learning behavior agrees at fixed steps before interpreting any equal-time difference. An individually fitted network can differ at equal steps from small differences in its FP32 arithmetic, so retain every per-image result and seed. Report the native/fused forward, inverse and VJP parity at fixed weights, fused and native-equivalent action logdet closures, and the difference in likelihood at matched time against the scalar anchor.
+
+The measured change concerns the implementation of the same Euclidean spherical action. Both variants keep the rest of the flow and its dense attention fixed. Kernel speedup at the production action shape and at the full synthetic optimizer step is reported separately from this natural-data experiment.
