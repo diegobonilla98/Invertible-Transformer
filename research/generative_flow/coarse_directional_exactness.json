@@ -1,0 +1,66 @@
+{
+  "jacobian": {
+    "content": {
+      "data_cycle": 8.881784197001252e-16,
+      "prior_cycle": 1.6653345369377348e-15,
+      "data_logdet_cycle": 0.0,
+      "prior_logdet_cycle": 0.0,
+      "ambient_logdet": 4.440892098500626e-15
+    },
+    "position": {
+      "data_cycle": 1.3322676295501878e-15,
+      "prior_cycle": 1.3322676295501878e-15,
+      "data_logdet_cycle": 0.0,
+      "prior_logdet_cycle": 0.0,
+      "ambient_logdet": 4.440892098500626e-16
+    }
+  },
+  "parent": {
+    "content": {
+      "parameters": 82392,
+      "gain_grad_rms": 3.5101511478424072,
+      "fp32_shell": {
+        "mixed": {
+          "held_relative": 1.9812368918792345e-06,
+          "prior_relative": 4.25801317760488e-06,
+          "held_ld_max": 0.00146484375,
+          "prior_ld_max": 0.0009765625,
+          "pixel_max": 0.0006081378969611251,
+          "pixel_chart_ld_max": 0.00390625
+        },
+        "negative_edge": {
+          "held_relative": 9.277654498873744e-06,
+          "prior_relative": 2.4997430955409072e-05,
+          "held_ld_max": 0.00146484375,
+          "prior_ld_max": 0.001953125,
+          "pixel_max": 0.003707938852897996,
+          "pixel_chart_ld_max": 0.0078125
+        }
+      }
+    },
+    "position": {
+      "parameters": 82392,
+      "gain_grad_rms": 3.307776689529419,
+      "fp32_shell": {
+        "mixed": {
+          "held_relative": 1.9888102542608976e-06,
+          "prior_relative": 4.599771273205988e-06,
+          "held_ld_max": 0.0009765625,
+          "prior_ld_max": 0.00146484375,
+          "pixel_max": 0.0005845789038119165,
+          "pixel_chart_ld_max": 0.0029296875
+        },
+        "negative_edge": {
+          "held_relative": 3.236138809370459e-06,
+          "prior_relative": 2.541604953876231e-05,
+          "held_ld_max": 0.001953125,
+          "prior_ld_max": 0.001953125,
+          "pixel_max": 0.001049900020120731,
+          "pixel_chart_ld_max": 0.00390625
+        }
+      }
+    }
+  },
+  "parent_checkpoint": "cifar_gram_d18_s612_logit_pyramid_jitter_calibration/005000.pt",
+  "parent_sha256": "7c18d154b86f73bbfaab9f7312a48433d79aa349a729902e7c4c58e4ad0162d8"
+}

@@ -44,6 +44,8 @@ class Run:
             architecture+="_pyramid"
         if self.model.coarse_reblock:
             architecture+="_coarse_reblock"
+        if self.model.coarse_directional:
+            architecture+=f"_coarse_directional_{self.model.coarse_directional}"
         if self.model.coarse_read_width:
             mode="local" if self.model.coarse_read_local else "attention"
             architecture+=f"_coarse_{mode}_{self.model.coarse_read_width}"
@@ -79,14 +81,16 @@ def load_fork(model,parent_path,source_sha,jitter_calibration):
     parent=checkpoint(parent_path)
     config=model.config
     base=ModelConfig(**parent["run"]["model"])
-    allowed=("energy_scale","coarse_read_width","coarse_read_local")
+    allowed=("energy_scale","coarse_read_width","coarse_read_local","coarse_directional")
     expected=asdict(config)|{key:getattr(base,key) for key in allowed}
     assert asdict(base)==expected and parent["source_sha256"]==source_sha
     assert parent["run"].get("jitter_calibration",False)==jitter_calibration
     added_scale=config.energy_scale and not base.energy_scale
     added_read=config.coarse_read_width and not base.coarse_read_width
+    added_directional=config.coarse_directional and not base.coarse_directional
     expected_missing={name for name,_ in model.named_parameters()
-                      if (added_scale and name.endswith(".energy_scale")) or (added_read and ".context_read." in name)}
+                      if (added_scale and name.endswith(".energy_scale")) or (added_read and ".context_read." in name)
+                      or (added_directional and name.endswith(".directional_gain"))}
     loaded=model.load_state_dict(parent["model"],strict=False)
     assert not loaded.unexpected_keys and set(loaded.missing_keys)==expected_missing
     return parent

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import torch
 
+from research.generative_flow.coarse_directional_trial import plans as directional_plans
 from research.generative_flow.coarse_reblock_trial import CONFIG as REBLOCKED
 from research.generative_flow.coherence_probe import neighborhoods,phase_dependencies,rms
 from research.generative_flow.data import partitions,source
@@ -22,6 +23,7 @@ GAUSSIAN_COUNT=256
 GAUSSIAN_SEED=942303
 STEPS=(1500,5000)
 STAGES=("fine","middle","top")
+DIRECTIONAL=False
 
 
 def stage_blocks(model):
@@ -37,6 +39,18 @@ def position_routes(blocks):
     finally:
         for handle in handles:
             handle.remove()
+
+
+@contextmanager
+def position_factors(blocks):
+    settings=[(block,block.directional) for block in blocks if block.directional_gain is not None]
+    for block,_ in settings:
+        block.directional="position"
+    try:
+        yield
+    finally:
+        for block,mode in settings:
+            block.directional=mode
 
 
 def likelihood(model,held):
@@ -57,10 +71,19 @@ def signed_probe(block,x,pos):
     support=value.new_zeros(b,width,n,width)
     support[:,:,0]=torch.eye(width,device=x.device,dtype=x.dtype)
     support=support.flatten(0,1)
-    dynamic=operator(live.repeat_interleave(width,0),support)[0].unflatten(0,(b,width)).permute(0,2,3,1)
-    position=operator(frozen.repeat_interleave(width,0),support)[0].unflatten(0,(b,width)).permute(0,2,3,1)
+    position_batch=pos.repeat_interleave(width,0)
+    def mapped(condition,factor_condition):
+        result=operator(condition.repeat_interleave(width,0),support)[0]
+        if block.directional_gain is not None:
+            result=block.directional_payload(factor_condition.repeat_interleave(width,0),position_batch,result,False)[0]
+        return result.unflatten(0,(b,width)).permute(0,2,3,1)
+    dynamic=mapped(live,live)
+    position=mapped(frozen,frozen)
     result={}
-    for label,matrix in (("dynamic",dynamic),("position",position),("dynamic_minus_position",dynamic-position)):
+    cases={"dynamic":dynamic,"position":position,"dynamic_minus_position":dynamic-position}
+    if block.directional_gain is not None:
+        cases["added_factor_content_signal"]=dynamic-mapped(live,frozen)
+    for label,matrix in cases.items():
         singular=torch.linalg.svdvals(matrix)
         result[label]=dict(donor_to_neighbor_median_largest=float(singular[:,[1,4],0].median()),
                            donor_to_opposite_median_largest=float(singular[:,-1,0].median()),
@@ -69,6 +92,8 @@ def signed_probe(block,x,pos):
     w=next(operator.attention_tiles(live))[-1]
     w0=next(operator.attention_tiles(frozen))[-1]
     result["attention_weight_rms_change"]=rms(w-w0)
+    if block.directional_gain is not None:
+        result["directional_gains"]=(.4*block.directional_gain.tanh()).tolist()
     return result
 
 
@@ -104,6 +129,10 @@ def measure(model,blocks,held):
         with position_routes(layers):
             result["position_routing_interventions"][name]=dict(delta_bpd=describe(likelihood(model,held)-reference),
                        samples=neighborhoods(samples(model,z),8))
+    if any(block.directional_gain is not None for block in blocks["top"]):
+        with position_factors(blocks["top"]):
+            result["position_routing_interventions"]["added_directional_factor"]=dict(
+                delta_bpd=describe(likelihood(model,held)-reference),samples=neighborhoods(samples(model,z),8))
     latents=torch.cat([model.encode(batch)[0] for batch in held.split(32)]).flatten(1)
     noise=random_latents(len(held),model,GAUSSIAN_SEED).flatten(1)
     coarse=model.pyramid.coarse
@@ -122,6 +151,8 @@ def main():
     del raw
     cases={name:RUNS/Run(config,0,24,(),jitter_calibration=True).name
            for name,config in (("original",CIFAR_CONFIG),("reblocked",REBLOCKED))}
+    if DIRECTIONAL:
+        cases={name:RUNS/run.name for name,run in directional_plans()}
     report=dict(count=COUNT,gaussian_count=GAUSSIAN_COUNT,gaussian_seed=GAUSSIAN_SEED,source_sha256=digest,results={})
     for step in STEPS:
         for name,folder in cases.items():
@@ -139,7 +170,8 @@ def main():
                 result["checkpoint_sha256"]=hashlib.file_digest(file,"sha256").hexdigest()
             report["results"][f"{name}_{step:06d}"]=result
             print(name,step,{key:row["delta_bpd"]["mean"] for key,row in result["position_routing_interventions"].items()},flush=True)
-    (ROOT/"pyramid_context.json").write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
+    output="coarse_directional_context.json" if DIRECTIONAL else "pyramid_context.json"
+    (ROOT/output).write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
 
 
 if __name__=="__main__":

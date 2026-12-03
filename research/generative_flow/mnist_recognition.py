@@ -3,16 +3,18 @@ import hashlib
 import json
 import struct
 import urllib.request
+from contextlib import nullcontext
 from pathlib import Path
 
 import torch
 from torch import nn
 from torch.nn.functional import cross_entropy
 
+from research.generative_flow.coarse_read_ablation import intervention
 from research.generative_flow.coarse_read_trial import plans
 from research.generative_flow.data import ROOT,partitions,source
 from research.generative_flow.paired import describe
-from research.generative_flow.samples import random_latents
+from research.generative_flow.samples import grid,random_latents
 from research.generative_flow.train import RUNS,restore_model
 
 
@@ -31,6 +33,7 @@ BATCH=128
 SAMPLE_SEEDS=(942303,901784)
 SAMPLES_PER_SEED=1024
 CONFIDENCE=.9
+ROUTING_STEP=0
 
 
 def load_labels():
@@ -160,13 +163,45 @@ def evaluate(classifier,raw,labels,validation,files):
     return comparison,report,paired
 
 
+@torch.no_grad()
+def evaluate_routing(classifier,raw,labels,validation):
+    features,probabilities=features_and_probabilities(classifier,raw[validation])
+    reference=feature_moments(features)
+    accuracy=float((probabilities.argmax(1)==labels[validation]).double().mean())
+    folder=RUNS/plans()[0][1].name
+    path=folder/f"{ROUTING_STEP:06d}.pt"
+    model,_=restore_model(path,"cpu")
+    with path.open("rb") as file:
+        digest=hashlib.file_digest(file,"sha256").hexdigest()
+    batches=[block for seed in SAMPLE_SEEDS for block in random_latents(SAMPLES_PER_SEED,model,seed).split(16)]
+    scores={}
+    metrics={}
+    paired={}
+    samples=folder/"samples"/"routing_diagnostic"
+    samples.mkdir(parents=True,exist_ok=True)
+    for mode in ("native","position","uniform"):
+        with nullcontext() if mode=="native" else intervention(model,mode):
+            generated=torch.cat([model.decode(block)[0].floor().clamp(0,255).to(torch.uint8) for block in batches])
+        grid(generated[:64],samples/f"{ROUTING_STEP:06d}_{mode}.png")
+        features,probabilities=features_and_probabilities(classifier,generated)
+        scores[mode]=probabilities.max(1).values
+        metrics[mode]=record(reference,features,probabilities)
+        if mode!="native":
+            paired[mode]=dict(peak_probability=describe(scores[mode]-scores["native"]),confident_fraction=describe(
+                (scores[mode]>=CONFIDENCE).double()-(scores["native"]>=CONFIDENCE).double()))
+    return dict(real_accuracy=accuracy,checkpoint=str(path.relative_to(RUNS)).replace("\\","/"),sha256=digest),metrics,paired
+
+
 def main():
     torch.set_num_threads(3)
     data,source_sha=source("mnist")
     labels=load_labels()
     split=partitions("mnist")
     classifier,losses=fit(data,labels,split["train"])
-    references,models,paired=evaluate(classifier,data,labels,split["validation"],checkpoints())
+    if ROUTING_STEP:
+        references,models,paired=evaluate_routing(classifier,data,labels,split["validation"])
+    else:
+        references,models,paired=evaluate(classifier,data,labels,split["validation"],checkpoints())
     state=hashlib.sha256()
     for weight in classifier.state_dict().values():
         state.update(weight.numpy().tobytes())
@@ -174,9 +209,10 @@ def main():
               classifier_epochs=EPOCHS,training_cross_entropy=losses,classifier_parameters_sha256=state.hexdigest(),
               images_sha256=source_sha,labels_sha256=LABEL_COMPRESSED_SHA256,torch_version=str(torch.__version__),
               sample_seeds=SAMPLE_SEEDS,samples_per_seed=SAMPLES_PER_SEED,threshold=CONFIDENCE,pixel_bin="floor")
-    partial=OUTPUT.with_suffix(".pending")
+    output=OUTPUT.with_name(f"mnist_routing_recognition_{ROUTING_STEP}.json") if ROUTING_STEP else OUTPUT
+    partial=output.with_suffix(".pending")
     partial.write_text(json.dumps(dict(spec=spec,references=references,models=models,paired=paired),indent=2,allow_nan=False),encoding="utf-8")
-    partial.replace(OUTPUT)
+    partial.replace(output)
 
 
 if __name__=="__main__":
