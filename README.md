@@ -227,6 +227,7 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.cross_site_naps_screen
 & $python -m experiments.cross_site_naps_fit
 & $python -m experiments.cross_site_naps_confirmation_checks
+& $python -m experiments.plot_cross_site_naps_confirmation
 & $python -m experiments.noaa_ndbc_data
 & $python -m experiments.stage_d_mnist
 & $python -m experiments.stage_d_mnist_extension

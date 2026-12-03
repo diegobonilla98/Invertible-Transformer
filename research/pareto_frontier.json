@@ -370,6 +370,12 @@
       "candidate": "multirow_frame_chart",
       "evidence": "experiments/results/multirow_chart_checks.json",
       "limit": "The compact shape guard lowers activation under collinearity. Dense image likelihood has not been tested for this multirow QR variant."
+    },
+    {
+      "objective": "Four-channel physical likelihood at independent unseen sites",
+      "candidate": "compact_pair_radial",
+      "evidence": "experiments/results/cross_site_naps_development_v1/confirmation_fp64.json",
+      "limit": "All four registered coupling comparisons pass on 457 Canadian windows from five sites. FP64 evaluation follows the preserved FP32 development audit failure. Joint and pooled radial remain close at equal training time."
     }
   ]
 }
