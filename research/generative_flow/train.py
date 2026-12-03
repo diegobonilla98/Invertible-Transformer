@@ -58,6 +58,8 @@ class Run:
             architecture+=f"_band_rotation_{self.model.band_rotation}"
         if self.model.coarse_band_attention:
             architecture+=f"_coarse_band_attention_{self.model.coarse_band_attention}_d{self.model.coarse_band_attention_depth}"
+        if self.model.coarse_band_orientation:
+            architecture+=f"_coarse_band_orientation_{self.model.coarse_band_orientation}"
         if self.model.coarse_read_width:
             mode="local" if self.model.coarse_read_local else "attention"
             architecture+=f"_coarse_{mode}_{self.model.coarse_read_width}"
@@ -94,7 +96,7 @@ def load_fork(model,parent_path,source_sha,jitter_calibration):
     config=model.config
     base=ModelConfig(**parent["run"]["model"])
     allowed=("energy_scale","coarse_read_width","coarse_read_local","coarse_directional","coarse_joint","band_fusion","band_rotation",
-             "coarse_band_attention","coarse_band_attention_depth")
+             "coarse_band_attention","coarse_band_attention_depth","coarse_band_orientation")
     expected=asdict(config)|{key:getattr(base,key) for key in allowed}
     assert asdict(base)==expected and parent["source_sha256"]==source_sha
     assert parent["run"].get("jitter_calibration",False)==jitter_calibration
@@ -105,12 +107,14 @@ def load_fork(model,parent_path,source_sha,jitter_calibration):
     added_fusion=config.band_fusion and not base.band_fusion
     added_rotation=config.band_rotation and not base.band_rotation
     added_coarse_band_attention=config.coarse_band_attention and not base.coarse_band_attention
+    added_orientation=config.coarse_band_orientation and not base.coarse_band_orientation
     expected_missing={name for name in model.state_dict()
                       if (added_scale and name.endswith(".energy_scale")) or (added_read and ".context_read." in name)
                       or (added_directional and name.endswith(".directional_gain")) or (added_joint and ".joint." in name)
                       or (added_fusion and name.startswith("band_fusion."))
                       or (added_rotation and name.endswith(".band_angles"))
-                      or (added_coarse_band_attention and name.startswith("coarse_band_attention."))}
+                      or (added_coarse_band_attention and name.startswith("coarse_band_attention."))
+                      or (added_orientation and name.endswith(".orientation_gain"))}
     loaded=model.load_state_dict(parent["model"],strict=False)
     assert not loaded.unexpected_keys and set(loaded.missing_keys)==expected_missing
     return parent

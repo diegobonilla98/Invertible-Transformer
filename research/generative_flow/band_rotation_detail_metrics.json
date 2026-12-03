@@ -1,0 +1,347 @@
+[
+  {
+    "step": 100,
+    "training_bpd": 1.9062070763111114,
+    "gradient_norm": 0.25813108682632446
+  },
+  {
+    "step": 100,
+    "parameters": 5418,
+    "validation_bpd": 1.8937187194824219,
+    "validation_standard_error": 0.010048969648778439,
+    "samples": 1024,
+    "latent_mean": 0.003351473016664386,
+    "latent_std": 0.9970076084136963,
+    "latent_excess_kurtosis": 0.036782026290893555,
+    "latent_coordinate_mean_rms": 0.06910865753889084,
+    "latent_token_energy_corr_rms": 0.15192438662052155,
+    "pixel_reconstruction_max": 0.009114539038876046,
+    "latent_reconstruction_max": 0.0012588202953338623,
+    "latent_reconstruction_relative": 1.6186559150810353e-05,
+    "valid_inverse_roundtrips": 16,
+    "inverse_roundtrip_examples": 16,
+    "inverse_logdet_max": 0.00054931640625,
+    "forward_logdet_max": 0.001129150390625,
+    "fixed_mismatched_address_bpd": 0.14457467198371887,
+    "sample_seed_fixed": 550702,
+    "sample_seed_checkpoint": 570200,
+    "images_per_unconditional_grid": 64,
+    "image_range_before_display": [
+      4.1533704801824e-14,
+      255.99999999999994
+    ],
+    "clipped_display_fraction": 0.0,
+    "checkpoint_sha256": "833f9fc9b8eb7396d85695c678d5a618af0aaf01105850f671f288d3202d76de"
+  },
+  {
+    "step": 200,
+    "training_bpd": 1.9097975599765777,
+    "gradient_norm": 0.2781101167201996
+  },
+  {
+    "step": 300,
+    "training_bpd": 1.912693636417389,
+    "gradient_norm": 0.35208746790885925
+  },
+  {
+    "step": 400,
+    "training_bpd": 1.8986710739135741,
+    "gradient_norm": 0.3445513844490051
+  },
+  {
+    "step": 500,
+    "training_bpd": 1.895676680803299,
+    "gradient_norm": 0.41891738772392273
+  },
+  {
+    "step": 500,
+    "parameters": 5418,
+    "validation_bpd": 1.8892401456832886,
+    "validation_standard_error": 0.010050471872091293,
+    "samples": 1024,
+    "latent_mean": 0.0028845432680100203,
+    "latent_std": 0.9954471588134766,
+    "latent_excess_kurtosis": 0.036928653717041016,
+    "latent_coordinate_mean_rms": 0.0734807550907135,
+    "latent_token_energy_corr_rms": 0.15392285585403442,
+    "pixel_reconstruction_max": 0.004347232455032213,
+    "latent_reconstruction_max": 0.0018313229084014893,
+    "latent_reconstruction_relative": 1.909814636746887e-05,
+    "valid_inverse_roundtrips": 16,
+    "inverse_roundtrip_examples": 16,
+    "inverse_logdet_max": 0.0006866455078125,
+    "forward_logdet_max": 0.0018768310546875,
+    "fixed_mismatched_address_bpd": 0.14330023527145386,
+    "sample_seed_fixed": 550702,
+    "sample_seed_checkpoint": 570600,
+    "images_per_unconditional_grid": 64,
+    "image_range_before_display": [
+      9.444841867221116e-10,
+      255.99999999999926
+    ],
+    "clipped_display_fraction": 0.0,
+    "checkpoint_sha256": "23b822c56614db9a3c1fe8cdeb92d720477bd3a907a43050a2a4ffd36a05edec"
+  },
+  {
+    "step": 600,
+    "training_bpd": 1.9063583505153656,
+    "gradient_norm": 0.3405502140522003
+  },
+  {
+    "step": 700,
+    "training_bpd": 1.9042156052589416,
+    "gradient_norm": 0.3348601460456848
+  },
+  {
+    "step": 800,
+    "training_bpd": 1.8981704008579254,
+    "gradient_norm": 0.334378719329834
+  },
+  {
+    "step": 900,
+    "training_bpd": 1.9038607895374298,
+    "gradient_norm": 0.2583704888820648
+  },
+  {
+    "step": 1000,
+    "training_bpd": 1.9001481866836547,
+    "gradient_norm": 0.2842640280723572
+  },
+  {
+    "step": 1100,
+    "training_bpd": 1.8979591500759125,
+    "gradient_norm": 0.42922982573509216
+  },
+  {
+    "step": 1200,
+    "training_bpd": 1.8949141776561738,
+    "gradient_norm": 0.291989803314209
+  },
+  {
+    "step": 1300,
+    "training_bpd": 1.903756068944931,
+    "gradient_norm": 0.34543493390083313
+  },
+  {
+    "step": 1400,
+    "training_bpd": 1.9037444865703583,
+    "gradient_norm": 0.4782182574272156
+  },
+  {
+    "step": 1500,
+    "training_bpd": 1.8931317901611329,
+    "gradient_norm": 0.31735849380493164
+  },
+  {
+    "step": 1500,
+    "parameters": 5418,
+    "validation_bpd": 1.883794903755188,
+    "validation_standard_error": 0.010047288611531258,
+    "samples": 1024,
+    "latent_mean": -0.0019493449945002794,
+    "latent_std": 0.9996402859687805,
+    "latent_excess_kurtosis": 0.03551936149597168,
+    "latent_coordinate_mean_rms": 0.07516121864318848,
+    "latent_token_energy_corr_rms": 0.15196500718593597,
+    "pixel_reconstruction_max": 0.006590148035115817,
+    "latent_reconstruction_max": 0.004572540521621704,
+    "latent_reconstruction_relative": 4.648656249628402e-05,
+    "valid_inverse_roundtrips": 16,
+    "inverse_roundtrip_examples": 16,
+    "inverse_logdet_max": 0.0003662109375,
+    "forward_logdet_max": 0.0029449462890625,
+    "fixed_mismatched_address_bpd": 0.1435232162475586,
+    "sample_seed_fixed": 550702,
+    "sample_seed_checkpoint": 571600,
+    "images_per_unconditional_grid": 64,
+    "image_range_before_display": [
+      1.7039282714432218e-07,
+      255.9999999999995
+    ],
+    "clipped_display_fraction": 0.0,
+    "checkpoint_sha256": "8af4917d311bdf94b2a4f18ea8f2b5a3c5ef765ea5ff1342f5c057e88f15dfcf"
+  },
+  {
+    "step": 1600,
+    "training_bpd": 1.8995215582847595,
+    "gradient_norm": 0.386114239692688
+  },
+  {
+    "step": 1700,
+    "training_bpd": 1.899476046562195,
+    "gradient_norm": 0.3505532443523407
+  },
+  {
+    "step": 1800,
+    "training_bpd": 1.8904022908210754,
+    "gradient_norm": 0.3665890097618103
+  },
+  {
+    "step": 1900,
+    "training_bpd": 1.8930794620513915,
+    "gradient_norm": 0.3609604835510254
+  },
+  {
+    "step": 2000,
+    "training_bpd": 1.8933745813369751,
+    "gradient_norm": 0.3504641056060791
+  },
+  {
+    "step": 2100,
+    "training_bpd": 1.9024220895767212,
+    "gradient_norm": 0.3320843577384949
+  },
+  {
+    "step": 2200,
+    "training_bpd": 1.893410838842392,
+    "gradient_norm": 0.4714847803115845
+  },
+  {
+    "step": 2300,
+    "training_bpd": 1.8942894160747528,
+    "gradient_norm": 0.3736695647239685
+  },
+  {
+    "step": 2400,
+    "training_bpd": 1.8869392502307891,
+    "gradient_norm": 0.29648876190185547
+  },
+  {
+    "step": 2500,
+    "training_bpd": 1.8876786923408508,
+    "gradient_norm": 0.3904033899307251
+  },
+  {
+    "step": 2600,
+    "training_bpd": 1.890398108959198,
+    "gradient_norm": 0.3360307216644287
+  },
+  {
+    "step": 2700,
+    "training_bpd": 1.8910419869422912,
+    "gradient_norm": 0.29307740926742554
+  },
+  {
+    "step": 2800,
+    "training_bpd": 1.8976234197616577,
+    "gradient_norm": 0.40864232182502747
+  },
+  {
+    "step": 2900,
+    "training_bpd": 1.8919220316410064,
+    "gradient_norm": 0.4152584969997406
+  },
+  {
+    "step": 3000,
+    "training_bpd": 1.89285640001297,
+    "gradient_norm": 0.27188119292259216
+  },
+  {
+    "step": 3000,
+    "parameters": 5418,
+    "validation_bpd": 1.8779603242874146,
+    "validation_standard_error": 0.010059996508061886,
+    "samples": 1024,
+    "latent_mean": -0.005227414891123772,
+    "latent_std": 1.0020902156829834,
+    "latent_excess_kurtosis": 0.026052474975585938,
+    "latent_coordinate_mean_rms": 0.073753722012043,
+    "latent_token_energy_corr_rms": 0.15143033862113953,
+    "pixel_reconstruction_max": 0.006676086363299305,
+    "latent_reconstruction_max": 0.027508527040481567,
+    "latent_reconstruction_relative": 0.0002853069454431534,
+    "valid_inverse_roundtrips": 16,
+    "inverse_roundtrip_examples": 16,
+    "inverse_logdet_max": 0.000732421875,
+    "forward_logdet_max": 0.0276641845703125,
+    "fixed_mismatched_address_bpd": 0.1423848420381546,
+    "sample_seed_fixed": 550702,
+    "sample_seed_checkpoint": 573100,
+    "images_per_unconditional_grid": 64,
+    "image_range_before_display": [
+      1.6068409427248971e-07,
+      255.9999999999996
+    ],
+    "clipped_display_fraction": 0.0,
+    "checkpoint_sha256": "c43b9591a315242ccb24e5ce87c321e0a2b982294de5869536eecc39b92db1e1"
+  },
+  {
+    "step": 3100,
+    "training_bpd": 1.8893619549274445,
+    "gradient_norm": 0.3459586799144745
+  },
+  {
+    "step": 3200,
+    "training_bpd": 1.8826117861270903,
+    "gradient_norm": 0.30846306681632996
+  },
+  {
+    "step": 3300,
+    "training_bpd": 1.90078782081604,
+    "gradient_norm": 0.3659434914588928
+  },
+  {
+    "step": 3400,
+    "training_bpd": 1.8904852747917176,
+    "gradient_norm": 0.40500059723854065
+  },
+  {
+    "step": 3500,
+    "training_bpd": 1.8928599405288695,
+    "gradient_norm": 0.338640958070755
+  },
+  {
+    "step": 3600,
+    "training_bpd": 1.887709128856659,
+    "gradient_norm": 0.2856472432613373
+  },
+  {
+    "step": 3700,
+    "training_bpd": 1.88841322183609,
+    "gradient_norm": 0.300597220659256
+  },
+  {
+    "step": 3800,
+    "training_bpd": 1.8815391564369202,
+    "gradient_norm": 0.32141929864883423
+  },
+  {
+    "step": 3900,
+    "training_bpd": 1.8915573024749757,
+    "gradient_norm": 0.32864630222320557
+  },
+  {
+    "step": 4000,
+    "training_bpd": 1.8870101845264435,
+    "gradient_norm": 0.34398412704467773
+  },
+  {
+    "step": 4000,
+    "parameters": 5418,
+    "validation_bpd": 1.875213623046875,
+    "validation_standard_error": 0.010049263015389442,
+    "samples": 1024,
+    "latent_mean": -0.006602698937058449,
+    "latent_std": 0.9982218742370605,
+    "latent_excess_kurtosis": 0.03035259246826172,
+    "latent_coordinate_mean_rms": 0.07701978087425232,
+    "latent_token_energy_corr_rms": 0.15084083378314972,
+    "pixel_reconstruction_max": 0.009908358054858013,
+    "latent_reconstruction_max": 0.04305550456047058,
+    "latent_reconstruction_relative": 0.0004545471747405827,
+    "valid_inverse_roundtrips": 16,
+    "inverse_roundtrip_examples": 16,
+    "inverse_logdet_max": 0.0006256103515625,
+    "forward_logdet_max": 0.0418701171875,
+    "fixed_mismatched_address_bpd": 0.14132507145404816,
+    "sample_seed_fixed": 550702,
+    "sample_seed_checkpoint": 574100,
+    "images_per_unconditional_grid": 64,
+    "image_range_before_display": [
+      9.488022808338789e-08,
+      255.99999999999494
+    ],
+    "clipped_display_fraction": 0.0,
+    "checkpoint_sha256": "1b5bca8d04b28b1155801a754096db7f1fd7bf4e820b1368e2ce3fc4803831f4"
+  }
+]

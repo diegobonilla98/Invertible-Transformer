@@ -13,6 +13,7 @@ from torch.nn.functional import cross_entropy
 from research.generative_flow.band_fusion_trial import plans as fusion_plans
 from research.generative_flow.band_rotation_trial import plans as rotation_plans
 from research.generative_flow.coarse_band_attention_trial import plans as coarse_band_plans
+from research.generative_flow.coarse_band_orientation_trial import plans as orientation_plans
 from research.generative_flow.coarse_read_ablation import intervention
 from research.generative_flow.coarse_read_trial import plans
 from research.generative_flow.data import ROOT,partitions,source
@@ -45,6 +46,8 @@ BAND_ROTATION_STEP=0
 BAND_ROTATION_MATCHED=True
 COARSE_BAND_ATTENTION_STEP=0
 COARSE_BAND_ATTENTION_MATCHED=True
+COARSE_BAND_ORIENTATION_STEP=0
+COARSE_BAND_ORIENTATION_MATCHED=True
 
 
 def load_labels():
@@ -132,15 +135,18 @@ def record(reference,features,probabilities):
 
 
 def checkpoints():
-    if COARSE_BAND_ATTENTION_STEP or BAND_ROTATION_STEP:
-        coarse=bool(COARSE_BAND_ATTENTION_STEP)
-        pair=coarse_band_plans() if coarse else rotation_plans()
-        matched=COARSE_BAND_ATTENTION_MATCHED if coarse else BAND_ROTATION_MATCHED
-        step=COARSE_BAND_ATTENTION_STEP if coarse else BAND_ROTATION_STEP
-        name="coarse_band_attention" if coarse else "band_rotation"
-        candidates=pair if matched else pair[:1]
-        paths={f"{name}_{label}":RUNS/run.name/f"{step:06d}.pt" for label,run in candidates}
-        return paths|{"band_calibrated":RUNS/pair[0][1].parent}
+    trials=(("coarse_band_orientation",COARSE_BAND_ORIENTATION_STEP,COARSE_BAND_ORIENTATION_MATCHED,orientation_plans),
+            ("coarse_band_attention",COARSE_BAND_ATTENTION_STEP,COARSE_BAND_ATTENTION_MATCHED,coarse_band_plans),
+            ("band_rotation",BAND_ROTATION_STEP,BAND_ROTATION_MATCHED,rotation_plans))
+    for name,step,matched,trial in trials:
+        if step:
+            pair=trial()
+            candidates=pair if matched else pair[:1]
+            paths={f"{name}_{label}":RUNS/run.name/f"{step:06d}.pt" for label,run in candidates}
+            calibrated=RUNS/rotation_plans()[0][1].parent
+            if name=="coarse_band_orientation":
+                paths["coarse_band_attention_parent"]=RUNS/pair[0][1].parent
+            return paths|{"band_calibrated":calibrated}
     if BAND_FUSION_FINAL:
         pair=fusion_plans()
         files={f"band_fusion_{label}":RUNS/run.name/f"{run.updates:06d}.pt" for label,run in pair}
@@ -185,6 +191,8 @@ def evaluate(classifier,raw,labels,validation,files):
     pairs.extend(("band_fusion_content",other) for other in ("band_fusion_position","band_calibrated"))
     pairs.extend(("band_rotation_cross",other) for other in ("band_rotation_detail","band_calibrated"))
     pairs.extend(("coarse_band_attention_content",other) for other in ("coarse_band_attention_position","band_calibrated"))
+    pairs.extend(("coarse_band_orientation_content",other) for other in
+                 ("coarse_band_orientation_position","coarse_band_attention_parent","band_calibrated"))
     paired={f"{a}_minus_{b}":dict(peak_probability=describe(scores[a]-scores[b]),confident_fraction=describe(
         (scores[a]>=CONFIDENCE).double()-(scores[b]>=CONFIDENCE).double())) for a,b in pairs if a in scores and b in scores}
     return comparison,report,paired
@@ -286,6 +294,8 @@ def main():
             output=OUTPUT.with_name(f"mnist_band_rotation_recognition_{BAND_ROTATION_STEP}.json")
         if COARSE_BAND_ATTENTION_STEP:
             output=OUTPUT.with_name(f"mnist_coarse_band_attention_recognition_{COARSE_BAND_ATTENTION_STEP}.json")
+        if COARSE_BAND_ORIENTATION_STEP:
+            output=OUTPUT.with_name(f"mnist_coarse_band_orientation_recognition_{COARSE_BAND_ORIENTATION_STEP}.json")
     state=hashlib.sha256()
     for weight in classifier.state_dict().values():
         state.update(weight.numpy().tobytes())

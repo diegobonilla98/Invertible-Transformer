@@ -36,6 +36,7 @@ class ModelConfig:
     band_rotation: str = ""
     coarse_band_attention: str = ""
     coarse_band_attention_depth: int = 12
+    coarse_band_orientation: str = ""
 
 
 def geometry(dataset):
@@ -108,7 +109,7 @@ class JointChannelAttention(nn.Module):
 
 class AttentionBlock(nn.Module):
     def __init__(self,width,address,heads,kind,energy_scale=False,radix=16,read_width=0,read_local=False,directional="",joint="",
-                 joint_only=False,signed_strength=False):
+                 joint_only=False,signed_strength=False,orientation=""):
         super().__init__()
         self.address=address
         self.chart=nn.Linear(width-address,address)
@@ -125,6 +126,8 @@ class AttentionBlock(nn.Module):
         self.context_read=ContextRead(address+4,width-address,heads,read_width,read_local) if read_width else None
         self.directional=directional
         self.directional_gain=nn.Parameter(torch.zeros(heads)) if directional else None
+        self.orientation=orientation
+        self.orientation_gain=nn.Parameter(torch.zeros(heads)) if orientation else None
         self.joint_mode=joint
         self.joint=JointChannelAttention(address+4,width-address,heads) if joint else None
         self.fusion_scale=nn.Linear(address+4,width-address) if joint_only else None
@@ -147,6 +150,22 @@ class AttentionBlock(nn.Module):
         packed=value[:,indices].unflatten(-1,(self.transport.heads,width)).transpose(2,3)
         output=system@packed if inverse else torch.linalg.lu_solve(lu,pivots,packed)
         return output.transpose(2,3).flatten(-2).flatten(1,2)[:,restore],(width if inverse else -width)*logdet
+
+    def oriented_payload(self,context,pos,value,inverse):
+        if self.orientation=="position":
+            context=torch.cat((torch.zeros_like(context[...,:self.address]),pos),-1)
+        indices,_,restore,weights=next(self.transport.attention_tiles(context))
+        skew=weights-weights.mT
+        norm=torch.linalg.vector_norm(skew,dim=(-2,-1),keepdim=True)
+        gain=.75*self.orientation_gain.tanh()[None,None,:,None,None]
+        generator=gain*skew/(1+norm)
+        if inverse:
+            generator=-generator
+        identity=torch.eye(weights.size(-1),device=value.device,dtype=value.dtype)
+        width=value.size(-1)//self.transport.heads
+        packed=value[:,indices].unflatten(-1,(self.transport.heads,width)).transpose(2,3)
+        result=packed-2*torch.linalg.solve(identity+generator,generator@packed)
+        return result.transpose(2,3).flatten(-2).flatten(1,2)[:,restore]
 
     def head_logscale(self,statistic,context):
         token_energy=statistic.square().mean(-1).log1p()
@@ -188,6 +207,8 @@ class AttentionBlock(nn.Module):
             value=value-location
             if scaled:
                 value=value*(-gain).exp()
+            if self.orientation_gain is not None:
+                value=self.oriented_payload(context,pos,value,True)
         directional_ld=0.
         if inverse and self.directional_gain is not None:
             value,directional_ld=self.directional_payload(context,pos,value,True)
@@ -204,6 +225,8 @@ class AttentionBlock(nn.Module):
         if not inverse:
             if self.directional_gain is not None:
                 value,directional_ld=self.directional_payload(context,pos,value,False)
+            if self.orientation_gain is not None:
+                value=self.oriented_payload(context,pos,value,False)
             if scaled:
                 value=value*gain.exp()
             value=value+location
@@ -265,6 +288,9 @@ class ImageGenerator(nn.Module):
                                              config.coarse_affine_bands!=2 or config.band_fusion or
                                              config.coarse_band_attention not in ("content","position") or config.coarse_band_attention_depth<1):
             raise ValueError("Coarse band attention requires the calibrated MNIST Gram hierarchy and content or position routing.")
+        if config.coarse_band_orientation and (config.coarse_band_attention!="content" or
+                                               config.coarse_band_orientation not in ("content","position")):
+            raise ValueError("Coarse band orientation requires a content Gram stack and content or position orientation routing.")
         self.side,self.channels,self.tile,address=geometry(config.dataset)
         self.width=self.tile**2*self.channels
         self.register_buffer("mean",torch.zeros(()) if config.pyramid else torch.zeros(16,self.width))
@@ -352,7 +378,8 @@ class ImageGenerator(nn.Module):
         return AttentionBlock(width,address,heads,"gram",radix=tokens,joint=self.config.band_fusion,joint_only=True)
 
     def coarse_band_block(self,width,address,heads,tokens):
-        block=AttentionBlock(width,address,heads,"gram",radix=tokens,signed_strength=True)
+        block=AttentionBlock(width,address,heads,"gram",radix=tokens,signed_strength=True,
+                             orientation=self.config.coarse_band_orientation)
         nn.init.zeros_(block.location.weight)
         return block
 
