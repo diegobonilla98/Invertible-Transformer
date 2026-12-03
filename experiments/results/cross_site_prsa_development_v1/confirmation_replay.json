@@ -1,0 +1,775 @@
+{
+  "lengths": {
+    "64": {
+      "future_seen": {
+        "windows": 396,
+        "site_window_counts": {
+          "Aotizhongxin": 21,
+          "Guanyuan": 81,
+          "Gucheng": 76,
+          "Nongzhanguan": 78,
+          "Shunyi": 26,
+          "Tiantan": 88,
+          "Wanliu": 26
+        },
+        "occupied_months": 12,
+        "checks": {
+          "updates": {
+            "linear_affine": {
+              "candidate_minus_reference": -0.1887048201122782,
+              "two_sided_95": [
+                -0.3098320082983093,
+                -0.09354033899150656
+              ],
+              "one_sided_95_upper": -0.1040677748074819,
+              "site_means": {
+                "Aotizhongxin": -0.30320309563761666,
+                "Guanyuan": -0.16995437572031843,
+                "Gucheng": -0.11255677978982007,
+                "Nongzhanguan": -0.10801718196966965,
+                "Shunyi": -0.16126469236153826,
+                "Tiantan": -0.3136302364503287,
+                "Wanliu": -0.2239054252321903
+              },
+              "site_equal_candidate_minus_reference": -0.1989331124516403,
+              "site_equal_two_sided_95": [
+                -0.3067570136201713,
+                -0.11531320990283618
+              ],
+              "site_equal_valid_bootstrap_draws": 9929
+            },
+            "dense_spline": {
+              "candidate_minus_reference": -0.12080720925597029,
+              "two_sided_95": [
+                -0.17112868177781604,
+                -0.06987465987351311
+              ],
+              "one_sided_95_upper": -0.07789658664547662,
+              "site_means": {
+                "Aotizhongxin": -0.22781658917665482,
+                "Guanyuan": -0.11500981646310154,
+                "Gucheng": -0.0760047348837058,
+                "Nongzhanguan": -0.08252104629690829,
+                "Shunyi": -0.13067010665933296,
+                "Tiantan": -0.1588864465893218,
+                "Wanliu": -0.1595107624546075
+              },
+              "site_equal_candidate_minus_reference": -0.13577421464623324,
+              "site_equal_two_sided_95": [
+                -0.17934035901344275,
+                -0.09530385276830697
+              ],
+              "site_equal_valid_bootstrap_draws": 9929
+            },
+            "sign_blind": {
+              "candidate_minus_reference": 0.018748094192909875,
+              "two_sided_95": [
+                0.010328698424717656,
+                0.029120595801077048
+              ],
+              "one_sided_95_upper": 0.027322303141666122,
+              "site_means": {
+                "Aotizhongxin": -0.00036926733122931633,
+                "Guanyuan": 0.019711308395911637,
+                "Gucheng": 0.020033376846919988,
+                "Nongzhanguan": 0.026710092639311765,
+                "Shunyi": 0.0036606246080154036,
+                "Tiantan": 0.021920509805733505,
+                "Wanliu": 0.007895344820542213
+              },
+              "site_equal_candidate_minus_reference": 0.014223141397886456,
+              "site_equal_two_sided_95": [
+                0.008221801313716063,
+                0.021383407719458798
+              ],
+              "site_equal_valid_bootstrap_draws": 9929
+            },
+            "signed_pool": {
+              "candidate_minus_reference": 0.0010262748057192038,
+              "two_sided_95": [
+                -0.0010042876990263786,
+                0.0031430002880300325
+              ],
+              "one_sided_95_upper": 0.0027936035126385358,
+              "site_means": {
+                "Aotizhongxin": 0.00011744220105428542,
+                "Guanyuan": -1.0569399766925978e-06,
+                "Gucheng": 0.0035466064225163417,
+                "Nongzhanguan": 0.0011280588487274628,
+                "Shunyi": 0.0008721149120575286,
+                "Tiantan": 0.0006097739731723612,
+                "Wanliu": -0.0011477548724565636
+              },
+              "site_equal_candidate_minus_reference": 0.0007321692207278176,
+              "site_equal_two_sided_95": [
+                -0.0010963239511119097,
+                0.0024302061868673574
+              ],
+              "site_equal_valid_bootstrap_draws": 9929
+            }
+          },
+          "wall_time": {
+            "linear_affine": {
+              "candidate_minus_reference": -0.31365609111308246,
+              "two_sided_95": [
+                -0.48769119471699124,
+                -0.1866830194877202
+              ],
+              "one_sided_95_upper": -0.19330373353030372,
+              "site_means": {
+                "Aotizhongxin": -0.4345048195312894,
+                "Guanyuan": -0.29507687828913637,
+                "Gucheng": -0.29496281943692454,
+                "Nongzhanguan": -0.2128853241029458,
+                "Shunyi": -0.3067891410528086,
+                "Tiantan": -0.40326261983224837,
+                "Wanliu": -0.33446638305217785
+              },
+              "site_equal_candidate_minus_reference": -0.3259925693282187,
+              "site_equal_two_sided_95": [
+                -0.4860469352395915,
+                -0.19840663861067132
+              ],
+              "site_equal_valid_bootstrap_draws": 9929
+            },
+            "dense_spline": {
+              "candidate_minus_reference": -0.21867794082860653,
+              "two_sided_95": [
+                -0.25371179043778874,
+                -0.18507764743609478
+              ],
+              "one_sided_95_upper": -0.18967747398328622,
+              "site_means": {
+                "Aotizhongxin": -0.3183258883063756,
+                "Guanyuan": -0.21148495403704815,
+                "Gucheng": -0.1987502860526244,
+                "Nongzhanguan": -0.19119390530081892,
+                "Shunyi": -0.2335996496467254,
+                "Tiantan": -0.23417959985972353,
+                "Wanliu": -0.23391529249075127
+              },
+              "site_equal_candidate_minus_reference": -0.23163565367058106,
+              "site_equal_two_sided_95": [
+                -0.2578444025070916,
+                -0.20308466447669876
+              ],
+              "site_equal_valid_bootstrap_draws": 9929
+            },
+            "sign_blind": {
+              "candidate_minus_reference": -0.03966302530031012,
+              "two_sided_95": [
+                -0.049496737811209404,
+                -0.02890842779878269
+              ],
+              "one_sided_95_upper": -0.030746587100754796,
+              "site_means": {
+                "Aotizhongxin": -0.027802700561190417,
+                "Guanyuan": -0.03392511409987148,
+                "Gucheng": -0.06251048362045958,
+                "Nongzhanguan": -0.035599810954851985,
+                "Shunyi": -0.05695045147186671,
+                "Tiantan": -0.02971667141625376,
+                "Wanliu": -0.028900239712152744
+              },
+              "site_equal_candidate_minus_reference": -0.03934363883380666,
+              "site_equal_two_sided_95": [
+                -0.047940004901580936,
+                -0.03068697004133451
+              ],
+              "site_equal_valid_bootstrap_draws": 9929
+            },
+            "signed_pool": {
+              "candidate_minus_reference": 0.013012537249812368,
+              "two_sided_95": [
+                0.007427341476030497,
+                0.01860523601419117
+              ],
+              "one_sided_95_upper": 0.017688774267587377,
+              "site_means": {
+                "Aotizhongxin": -0.003196324620928097,
+                "Guanyuan": 0.01753857425210898,
+                "Gucheng": 0.012272666420852917,
+                "Nongzhanguan": 0.014470127148505974,
+                "Shunyi": 0.0070063815667079045,
+                "Tiantan": 0.016815943248344185,
+                "Wanliu": 0.0029269831302838343
+              },
+              "site_equal_candidate_minus_reference": 0.009690621592267955,
+              "site_equal_two_sided_95": [
+                0.0045743270279105675,
+                0.014481974365895267
+              ],
+              "site_equal_valid_bootstrap_draws": 9929
+            }
+          }
+        },
+        "closure_pass": true
+      },
+      "future_unseen": {
+        "windows": 155,
+        "site_window_counts": {
+          "Dingling": 53,
+          "Huairou": 18,
+          "Wanshouxigong": 84
+        },
+        "occupied_months": 12,
+        "checks": {
+          "updates": {
+            "linear_affine": {
+              "candidate_minus_reference": -0.21782076018912494,
+              "two_sided_95": [
+                -0.324669958803038,
+                -0.13764657009531256
+              ],
+              "one_sided_95_upper": -0.14484394363572586,
+              "site_means": {
+                "Dingling": -0.20715622854003177,
+                "Huairou": -0.2799982910078984,
+                "Wanshouxigong": -0.21122581522083947
+              },
+              "site_equal_candidate_minus_reference": -0.23279344492292323,
+              "site_equal_two_sided_95": [
+                -0.36612848185436664,
+                -0.16237989558119145
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "dense_spline": {
+              "candidate_minus_reference": -0.13962592011497865,
+              "two_sided_95": [
+                -0.17671092752604972,
+                -0.0998488686268566
+              ],
+              "one_sided_95_upper": -0.10676024492220236,
+              "site_means": {
+                "Dingling": -0.18704477833501945,
+                "Huairou": -0.17937738558760385,
+                "Wanshouxigong": -0.10118870744629509
+              },
+              "site_equal_candidate_minus_reference": -0.15587029045630613,
+              "site_equal_two_sided_95": [
+                -0.1904518931951993,
+                -0.12473326810612344
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "sign_blind": {
+              "candidate_minus_reference": 0.009103210799155693,
+              "two_sided_95": [
+                -0.0010043482049874822,
+                0.02159567887341225
+              ],
+              "one_sided_95_upper": 0.019444803127621903,
+              "site_means": {
+                "Dingling": 0.0034519078784018883,
+                "Huairou": -0.014024974571333983,
+                "Wanshouxigong": 0.017624953554736242
+              },
+              "site_equal_candidate_minus_reference": 0.002350628953934716,
+              "site_equal_two_sided_95": [
+                -0.005876750799819619,
+                0.015385481859994814
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "signed_pool": {
+              "candidate_minus_reference": 0.0008738622870496505,
+              "two_sided_95": [
+                -0.0002936542211078449,
+                0.0023771980910814567
+              ],
+              "one_sided_95_upper": 0.0021168599857400105,
+              "site_means": {
+                "Dingling": 0.0012281147189110388,
+                "Huairou": -0.005236994889047418,
+                "Wanshouxigong": 0.0019598152665864796
+              },
+              "site_equal_candidate_minus_reference": -0.0006830216345166332,
+              "site_equal_two_sided_95": [
+                -0.0015166958147324625,
+                0.0002968358742356316
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            }
+          },
+          "wall_time": {
+            "linear_affine": {
+              "candidate_minus_reference": -0.3606489377957519,
+              "two_sided_95": [
+                -0.5418818361799986,
+                -0.22744225126491793
+              ],
+              "one_sided_95_upper": -0.2371021672506259,
+              "site_means": {
+                "Dingling": -0.34769346138591284,
+                "Huairou": -0.4277729583835159,
+                "Wanshouxigong": -0.35443950778553407
+              },
+              "site_equal_candidate_minus_reference": -0.3766353091849876,
+              "site_equal_two_sided_95": [
+                -0.5985067349160752,
+                -0.2609907554535914
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "dense_spline": {
+              "candidate_minus_reference": -0.24102236950589764,
+              "two_sided_95": [
+                -0.27204053516484117,
+                -0.2053395981233291
+              ],
+              "one_sided_95_upper": -0.21099052181504524,
+              "site_means": {
+                "Dingling": -0.31416765656673684,
+                "Huairou": -0.27088460381384244,
+                "Wanshouxigong": -0.18847212627057047
+              },
+              "site_equal_candidate_minus_reference": -0.2578414622170499,
+              "site_equal_two_sided_95": [
+                -0.2842743443823908,
+                -0.23243622898266045
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "sign_blind": {
+              "candidate_minus_reference": -0.05729321177287769,
+              "two_sided_95": [
+                -0.06698900171955519,
+                -0.04610654177471336
+              ],
+              "one_sided_95_upper": -0.04799930308826861,
+              "site_means": {
+                "Dingling": -0.08043978892782203,
+                "Huairou": -0.07465270382386666,
+                "Wanshouxigong": -0.03896893265228424
+              },
+              "site_equal_candidate_minus_reference": -0.0646871418013243,
+              "site_equal_two_sided_95": [
+                -0.07570258355574569,
+                -0.04823671688544535
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "signed_pool": {
+              "candidate_minus_reference": 0.014350704095696888,
+              "two_sided_95": [
+                0.009958215124797123,
+                0.018681668215522577
+              ],
+              "one_sided_95_upper": 0.017946333799551892,
+              "site_means": {
+                "Dingling": 0.009886936196741074,
+                "Huairou": 0.016369412342707317,
+                "Wanshouxigong": 0.016734548740916774
+              },
+              "site_equal_candidate_minus_reference": 0.014330299093455054,
+              "site_equal_two_sided_95": [
+                0.010971590231271405,
+                0.017320812629622227
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            }
+          }
+        },
+        "closure_pass": true
+      }
+    },
+    "128": {
+      "future_seen": {
+        "windows": 123,
+        "site_window_counts": {
+          "Aotizhongxin": 7,
+          "Guanyuan": 23,
+          "Gucheng": 24,
+          "Nongzhanguan": 25,
+          "Shunyi": 7,
+          "Tiantan": 29,
+          "Wanliu": 8
+        },
+        "occupied_months": 12,
+        "checks": {
+          "updates": {
+            "linear_affine": {
+              "candidate_minus_reference": -0.17284526706731254,
+              "two_sided_95": [
+                -0.25550043463746697,
+                -0.10530014036499043
+              ],
+              "one_sided_95_upper": -0.11424287459884705,
+              "site_means": {
+                "Aotizhongxin": -0.21083861944221313,
+                "Guanyuan": -0.14418953867710152,
+                "Gucheng": -0.09298376459628344,
+                "Nongzhanguan": -0.12556597992777824,
+                "Shunyi": -0.14400321812856773,
+                "Tiantan": -0.29481759950004777,
+                "Wanliu": -0.19240567033799982
+              },
+              "site_equal_candidate_minus_reference": -0.17211491294428452,
+              "site_equal_two_sided_95": [
+                -0.2423875758830434,
+                -0.1231578836909392
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "dense_spline": {
+              "candidate_minus_reference": -0.11720875695065108,
+              "two_sided_95": [
+                -0.17692281756746994,
+                -0.06584898957516999
+              ],
+              "one_sided_95_upper": -0.07316689226918864,
+              "site_means": {
+                "Aotizhongxin": -0.20596737024329956,
+                "Guanyuan": -0.10429902720278586,
+                "Gucheng": -0.054974253185921244,
+                "Nongzhanguan": -0.10256858527660372,
+                "Shunyi": -0.13299550045104258,
+                "Tiantan": -0.15543990128341764,
+                "Wanliu": -0.1567131923511624
+              },
+              "site_equal_candidate_minus_reference": -0.1304225471420333,
+              "site_equal_two_sided_95": [
+                -0.21130110699176463,
+                -0.08292210798658016
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "sign_blind": {
+              "candidate_minus_reference": 0.018027925879005494,
+              "two_sided_95": [
+                0.0072062438805792425,
+                0.03130334708421718
+              ],
+              "one_sided_95_upper": 0.029302842501015818,
+              "site_means": {
+                "Aotizhongxin": -0.0016764970052809956,
+                "Guanyuan": 0.024607918400695355,
+                "Gucheng": 0.017057740233010706,
+                "Nongzhanguan": 0.026310481627782198,
+                "Shunyi": -0.008412175235294162,
+                "Tiantan": 0.02252723567787258,
+                "Wanliu": 0.00020447808007401092
+              },
+              "site_equal_candidate_minus_reference": 0.011517025968408529,
+              "site_equal_two_sided_95": [
+                0.004136112316608392,
+                0.022583062022248447
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "signed_pool": {
+              "candidate_minus_reference": 0.0017237482759041515,
+              "two_sided_95": [
+                -0.0009904347551470604,
+                0.004110668482920844
+              ],
+              "one_sided_95_upper": 0.003735340418708543,
+              "site_means": {
+                "Aotizhongxin": 0.003028607084637596,
+                "Guanyuan": -9.979242863862408e-05,
+                "Gucheng": 0.005454563225309054,
+                "Nongzhanguan": 0.00011642694473266012,
+                "Shunyi": 0.0014046813760484969,
+                "Tiantan": 0.0012713838582751396,
+                "Wanliu": 0.0015741152067979365
+              },
+              "site_equal_candidate_minus_reference": 0.0018214264667374656,
+              "site_equal_two_sided_95": [
+                -0.0007796370623342289,
+                0.004123254530408367
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            }
+          },
+          "wall_time": {
+            "linear_affine": {
+              "candidate_minus_reference": -0.31245666096204017,
+              "two_sided_95": [
+                -0.47073161471331837,
+                -0.203772261255584
+              ],
+              "one_sided_95_upper": -0.21368786927908082,
+              "site_means": {
+                "Aotizhongxin": -0.4385139317739578,
+                "Guanyuan": -0.3011264114276222,
+                "Gucheng": -0.2693349446894394,
+                "Nongzhanguan": -0.24090315431356435,
+                "Shunyi": -0.2838218992664701,
+                "Tiantan": -0.39186565321067285,
+                "Wanliu": -0.3248986930896837
+              },
+              "site_equal_candidate_minus_reference": -0.32149495539591577,
+              "site_equal_two_sided_95": [
+                -0.47029455697221595,
+                -0.2198127123577546
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "dense_spline": {
+              "candidate_minus_reference": -0.21437851910991723,
+              "two_sided_95": [
+                -0.2644208657708341,
+                -0.17803400782153075
+              ],
+              "one_sided_95_upper": -0.18201401009129153,
+              "site_means": {
+                "Aotizhongxin": -0.287847559721697,
+                "Guanyuan": -0.20838210742542704,
+                "Gucheng": -0.16989269397324988,
+                "Nongzhanguan": -0.204549388786157,
+                "Shunyi": -0.24025897043091912,
+                "Tiantan": -0.24255936772658906,
+                "Wanliu": -0.20670532869795955
+              },
+              "site_equal_candidate_minus_reference": -0.2228850595374284,
+              "site_equal_two_sided_95": [
+                -0.2945719549335829,
+                -0.18333182714070564
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "sign_blind": {
+              "candidate_minus_reference": -0.0373426864786846,
+              "two_sided_95": [
+                -0.05003772378643141,
+                -0.021893545378883345
+              ],
+              "one_sided_95_upper": -0.024661127096864573,
+              "site_means": {
+                "Aotizhongxin": -0.022862187453678677,
+                "Guanyuan": -0.03227394300958386,
+                "Gucheng": -0.0585814639925957,
+                "Nongzhanguan": -0.025717677275339784,
+                "Shunyi": -0.051146409341267185,
+                "Tiantan": -0.03469290267462017,
+                "Wanliu": -0.03472479060292244
+              },
+              "site_equal_candidate_minus_reference": -0.03714276776428683,
+              "site_equal_two_sided_95": [
+                -0.049378594663188995,
+                -0.018719981648838598
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "signed_pool": {
+              "candidate_minus_reference": 0.010413606153917183,
+              "two_sided_95": [
+                0.004112704297714444,
+                0.01566442823287785
+              ],
+              "one_sided_95_upper": 0.014928237359524704,
+              "site_means": {
+                "Aotizhongxin": -0.007290808927445184,
+                "Guanyuan": 0.010097822417383594,
+                "Gucheng": 0.009488373994827251,
+                "Nongzhanguan": 0.013413097858428969,
+                "Shunyi": 0.0037139597393217537,
+                "Tiantan": 0.01611218507262483,
+                "Wanliu": 0.005419974525769552
+              },
+              "site_equal_candidate_minus_reference": 0.007279229240130109,
+              "site_equal_two_sided_95": [
+                0.0017797698057545324,
+                0.011970556041586977
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            }
+          }
+        },
+        "closure_pass": true
+      },
+      "future_unseen": {
+        "windows": 46,
+        "site_window_counts": {
+          "Dingling": 10,
+          "Huairou": 6,
+          "Wanshouxigong": 30
+        },
+        "occupied_months": 12,
+        "checks": {
+          "updates": {
+            "linear_affine": {
+              "candidate_minus_reference": -0.19498307679010482,
+              "two_sided_95": [
+                -0.26162028570270174,
+                -0.1317613925461451
+              ],
+              "one_sided_95_upper": -0.14071781988396917,
+              "site_means": {
+                "Dingling": -0.26835890859365474,
+                "Huairou": -0.1777561580141386,
+                "Wanshouxigong": -0.1739698499441147
+              },
+              "site_equal_candidate_minus_reference": -0.20669497218396934,
+              "site_equal_two_sided_95": [
+                -0.24799556505235615,
+                -0.16903156166352526
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "dense_spline": {
+              "candidate_minus_reference": -0.11995229875479926,
+              "two_sided_95": [
+                -0.16292572322833757,
+                -0.0684207049697589
+              ],
+              "one_sided_95_upper": -0.07689546743437413,
+              "site_means": {
+                "Dingling": -0.20507835398117708,
+                "Huairou": -0.15506667147080114,
+                "Wanshouxigong": -0.08455407246947291
+              },
+              "site_equal_candidate_minus_reference": -0.1482330326404837,
+              "site_equal_two_sided_95": [
+                -0.1889430112198547,
+                -0.10112730802481427
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "sign_blind": {
+              "candidate_minus_reference": 0.00842023964809335,
+              "two_sided_95": [
+                -0.00419558672900933,
+                0.023437661732362745
+              ],
+              "one_sided_95_upper": 0.021173630396907145,
+              "site_means": {
+                "Dingling": 0.00033016304175059014,
+                "Huairou": -0.018004097872310214,
+                "Wanshouxigong": 0.016401799354288312
+              },
+              "site_equal_candidate_minus_reference": -0.0004240451587571037,
+              "site_equal_two_sided_95": [
+                -0.010764876892638022,
+                0.013051866284180966
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "signed_pool": {
+              "candidate_minus_reference": 0.0012420767891234278,
+              "two_sided_95": [
+                -0.00037092250947496047,
+                0.0031907330499961984
+              ],
+              "one_sided_95_upper": 0.002847692561455261,
+              "site_means": {
+                "Dingling": 0.0018178582191467434,
+                "Huairou": -0.005073260929849412,
+                "Wanshouxigong": 0.0023132171895768904
+              },
+              "site_equal_candidate_minus_reference": -0.0003140618403752594,
+              "site_equal_two_sided_95": [
+                -0.0025973964142413514,
+                0.0007943178217775845
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            }
+          },
+          "wall_time": {
+            "linear_affine": {
+              "candidate_minus_reference": -0.3343062544430512,
+              "two_sided_95": [
+                -0.4435015808377861,
+                -0.23584256354204539
+              ],
+              "one_sided_95_upper": -0.2467943808414799,
+              "site_means": {
+                "Dingling": -0.37555348922808984,
+                "Huairou": -0.26409415238433415,
+                "Wanshouxigong": -0.33459959659311506
+              },
+              "site_equal_candidate_minus_reference": -0.32474907940184633,
+              "site_equal_two_sided_95": [
+                -0.38154552113737855,
+                -0.26187594753669374
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "dense_spline": {
+              "candidate_minus_reference": -0.22102159045744638,
+              "two_sided_95": [
+                -0.2548668513042948,
+                -0.17889097227359493
+              ],
+              "one_sided_95_upper": -0.18612890046800062,
+              "site_means": {
+                "Dingling": -0.3272484799226127,
+                "Huairou": -0.2605501181549497,
+                "Wanshouxigong": -0.17770692176289027
+              },
+              "site_equal_candidate_minus_reference": -0.2551685066134842,
+              "site_equal_two_sided_95": [
+                -0.2824897423248256,
+                -0.21563043603135854
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "sign_blind": {
+              "candidate_minus_reference": -0.05956967585328697,
+              "two_sided_95": [
+                -0.07563109574142647,
+                -0.040892487183793826
+              ],
+              "one_sided_95_upper": -0.04377830652800661,
+              "site_means": {
+                "Dingling": -0.08440773685773226,
+                "Huairou": -0.09762890140215554,
+                "Wanshouxigong": -0.04367847707536483
+              },
+              "site_equal_candidate_minus_reference": -0.07523837177841754,
+              "site_equal_two_sided_95": [
+                -0.0945990669277096,
+                -0.05209902078741128
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            },
+            "signed_pool": {
+              "candidate_minus_reference": 0.011980259764021709,
+              "two_sided_95": [
+                0.005977329008723324,
+                0.0174681833344568
+              ],
+              "one_sided_95_upper": 0.016694211396046002,
+              "site_means": {
+                "Dingling": 0.010105677445729572,
+                "Huairou": 0.012192530764473809,
+                "Wanshouxigong": 0.012562666336695333
+              },
+              "site_equal_candidate_minus_reference": 0.011620291515632904,
+              "site_equal_two_sided_95": [
+                0.0068129477046178395,
+                0.01635533699282892
+              ],
+              "site_equal_valid_bootstrap_draws": 9699
+            }
+          }
+        },
+        "closure_pass": true
+      }
+    }
+  },
+  "checked_log_density_arrays": 120,
+  "decision": {
+    "coverage_pass": false,
+    "closure_pass": true,
+    "site_window_counts": {
+      "Dingling": 53,
+      "Huairou": 18,
+      "Wanshouxigong": 84
+    },
+    "occupied_months": 12,
+    "primary_margin_checks": {
+      "updates": {
+        "linear_affine": true,
+        "dense_spline": true
+      },
+      "wall_time": {
+        "linear_affine": true,
+        "dense_spline": true
+      }
+    },
+    "passes_all_primary": false
+  },
+  "confirmation_json_sha256": "ec564f0d413c7ee0eab0af3af680675843a8101b67de2f5a38421bbbf4822f64"
+}

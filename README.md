@@ -212,6 +212,8 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.cross_site_prsa_data
 & $python -m experiments.cross_site_prsa_fit
 & $python -m experiments.cross_site_prsa_confirmation_checks
+& $python -m experiments.cross_site_prsa_replay
+& $python -m experiments.plot_cross_site_prsa_confirmation
 & $python -m experiments.noaa_ndbc_data
 & $python -m experiments.stage_d_mnist
 & $python -m experiments.stage_d_mnist_extension
