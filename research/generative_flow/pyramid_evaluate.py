@@ -7,7 +7,7 @@ from torch.nn.functional import avg_pool2d
 
 from research.generative_flow.coherence_probe import neighborhoods
 from research.generative_flow.data import partitions,source
-from research.generative_flow.energy_evaluate import components
+from research.generative_flow.energy_evaluate import component_rows,components
 from research.generative_flow.interface import ENDPOINT_CORRECTION_BPD
 from research.generative_flow.model import bits_per_dimension
 from research.generative_flow.paired import describe
@@ -28,21 +28,25 @@ def key(path):
 
 
 @torch.no_grad()
-def main():
+def compare_runs(runs,output):
     torch.set_num_threads(2)
-    data,sha=source(CONFIG.dataset)
-    held=data[partitions(CONFIG.dataset)["validation"][:COUNT]]
+    left,right=runs
+    primary,comparator=left[0],right[0]
+    dataset=left[1].model.dataset
+    assert dataset==right[1].model.dataset=="mnist"
+    data,sha=source(dataset)
+    held=data[partitions(dataset)["validation"][:COUNT]]
     continuous=noise_like(held,torch.Generator().manual_seed(486191),"cpu")
     del data
     arms={}
-    for name,config in (("hierarchy",CONFIG),("flat",matched_control(CONFIG))):
-        folder=RUNS/Run(config,0,48,(),jitter_calibration=True).name
+    for name,run in runs:
+        folder=RUNS/run.name
         arms[name]={int(path.stem):path for path in folder.glob("[0-9]*.pt")}
-    common=sorted(set(arms["hierarchy"])&set(arms["flat"]))
+    common=sorted(set(arms[primary])&set(arms[comparator]))
     if not common:
-        raise ValueError("The hierarchy and flat control have no common checkpoint.")
-    output=ROOT/"pyramid_evaluation.json"
-    spec=dict(validation_count=COUNT,gaussian_samples=SAMPLE_COUNT,gaussian_seed=SAMPLE_SEED,source_sha256=sha,spatial_stride=4)
+        raise ValueError("The two models have no common checkpoint.")
+    spec=dict(validation_count=COUNT,gaussian_samples=SAMPLE_COUNT,gaussian_seed=SAMPLE_SEED,source_sha256=sha,
+              spatial_stride=4,paired_morphology=True)
     report=dict(spec=spec,
                 held=components(held[:SAMPLE_COUNT]),held_coarse=components(avg_pool2d(held[:SAMPLE_COUNT].float(),4,4)),stages={})
     old=json.loads(output.read_text(encoding="utf-8")) if output.exists() else {}
@@ -56,6 +60,7 @@ def main():
             continue
         records={}
         scores={}
+        morphology={}
         for arm,checkpoints in arms.items():
             flow,saved=restore_model(checkpoints[step],"cpu")
             assert saved["source_sha256"]==sha
@@ -64,16 +69,26 @@ def main():
             noise=random_latents(SAMPLE_COUNT,flow,SAMPLE_SEED)
             images=torch.cat([flow.decode(x)[0] for x in noise.split(16)])
             displayed=images.floor().clamp(0,255)
+            coarse=avg_pool2d(displayed,4,4)
+            morphology[arm]=(torch.from_numpy(component_rows(displayed)[:,1]),torch.from_numpy(component_rows(coarse)[:,1]))
             records[arm]=dict(bpd=describe(scores[arm]),foreground=components(displayed),
-                              coarse_foreground=components(avg_pool2d(displayed,4,4)),spatial=neighborhoods(images,4),
+                              coarse_foreground=components(coarse),spatial=neighborhoods(images,4),
                               sha256=fingerprints[arm],
                               checkpoint=f"{checkpoints[step].parent.name}/{checkpoints[step].name}")
-        records["hierarchy_minus_flat_bpd"]=describe(scores["hierarchy"]-scores["flat"])
+        records[f"{primary}_minus_{comparator}_bpd"]=describe(scores[primary]-scores[comparator])
+        records[f"{primary}_minus_{comparator}_foreground_fraction"]=describe(morphology[primary][0]-morphology[comparator][0])
+        records[f"{primary}_minus_{comparator}_coarse_fraction"]=describe(morphology[primary][1]-morphology[comparator][1])
         stages[str(step)]=records
         print(step,records,flush=True)
     partial=output.with_suffix(".pending")
     partial.write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
     partial.replace(output)
+
+
+def main():
+    runs=tuple((name,Run(config,0,48,(),jitter_calibration=True))
+               for name,config in (("hierarchy",CONFIG),("flat",matched_control(CONFIG))))
+    compare_runs(runs,ROOT/"pyramid_evaluation.json")
 
 
 if __name__=="__main__":

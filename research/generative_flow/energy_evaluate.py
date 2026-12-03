@@ -22,7 +22,7 @@ SAMPLE_COUNT=512
 SAMPLE_SEED=942303
 
 
-def components(images):
+def component_rows(images):
     masks=images[:,0].detach().cpu().numpy()>=128
     rows=[]
     for mask in masks:
@@ -30,7 +30,12 @@ def components(images):
         sizes=np.bincount(marks.ravel())[1:]
         total=mask.sum()
         rows.append((count,float(sizes.max()/total) if total else 0.,float((sizes<=2).sum()),float(total)))
-    return dict(zip(("components","largest_foreground_fraction","tiny_components","foreground_pixels"),np.mean(rows,axis=0).tolist()))
+    return np.asarray(rows)
+
+
+def components(images):
+    return dict(zip(("components","largest_foreground_fraction","tiny_components","foreground_pixels"),
+                    component_rows(images).mean(0).tolist()))
 
 
 def record(checkpoint,held,source_sha):

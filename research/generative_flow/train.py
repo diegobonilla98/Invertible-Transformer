@@ -42,6 +42,9 @@ class Run:
             architecture+="_spatial"
         if self.model.pyramid:
             architecture+="_pyramid"
+        if self.model.coarse_read_width:
+            mode="local" if self.model.coarse_read_local else "attention"
+            architecture+=f"_coarse_{mode}_{self.model.coarse_read_width}"
         if self.jitter_calibration:
             architecture+="_jitter_calibration"
         return name+architecture+("_fork" if self.parent else "")
@@ -68,6 +71,23 @@ def save_history(path,rows):
     partial=path.with_suffix(".pending")
     partial.write_text(json.dumps(rows,indent=2,allow_nan=False),encoding="utf-8")
     partial.replace(path)
+
+
+def load_fork(model,parent_path,source_sha,jitter_calibration):
+    parent=checkpoint(parent_path)
+    config=model.config
+    base=ModelConfig(**parent["run"]["model"])
+    allowed=("energy_scale","coarse_read_width","coarse_read_local")
+    expected=asdict(config)|{key:getattr(base,key) for key in allowed}
+    assert asdict(base)==expected and parent["source_sha256"]==source_sha
+    assert parent["run"].get("jitter_calibration",False)==jitter_calibration
+    added_scale=config.energy_scale and not base.energy_scale
+    added_read=config.coarse_read_width and not base.coarse_read_width
+    expected_missing={name for name,_ in model.named_parameters()
+                      if (added_scale and name.endswith(".energy_scale")) or (added_read and ".context_read." in name)}
+    loaded=model.load_state_dict(parent["model"],strict=False)
+    assert not loaded.unexpected_keys and set(loaded.missing_keys)==expected_missing
+    return parent
 
 
 def noise_like(images,generator,device):
@@ -203,14 +223,7 @@ def train(run,data=None,device=DEVICE):
         history=[{key:(None if isinstance(value,float) and not math.isfinite(value) else value)
                   for key,value in row.items()} for row in old["history"]]
     elif run.parent:
-        parent=checkpoint(RUNS/run.parent)
-        assert parent["run"].get("jitter_calibration",False)==run.jitter_calibration
-        parent_model=ModelConfig(**parent["run"]["model"])
-        expected=asdict(run.model)|{"energy_scale":parent_model.energy_scale}
-        assert asdict(parent_model)==expected and parent["source_sha256"]==source_sha
-        loaded=model.load_state_dict(parent["model"],strict=False)
-        assert not loaded.unexpected_keys
-        assert set(loaded.missing_keys)==({f"blocks.{i}.energy_scale" for i in range(run.model.depth)} if run.model.energy_scale else set())
+        load_fork(model,RUNS/run.parent,source_sha,run.jitter_calibration)
         rng.manual_seed(run.model.seed+43301)
     else:
         calibrate(model,images,train_ids,run.jitter_calibration)

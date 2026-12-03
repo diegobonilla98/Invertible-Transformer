@@ -14,6 +14,7 @@ from research.generative_flow.train import Run,train
 
 ROOT=Path(__file__).resolve().parent
 CONFIG=ModelConfig("mnist","gram",18,612,preprocessing="logit",pyramid=True)
+CIFAR_CONFIG=replace(CONFIG,dataset="cifar")
 UPDATES=5000
 MILESTONES=(100,500,1500,3000,5000)
 DEVICE="cuda"
@@ -73,8 +74,9 @@ def main():
     if VERIFY_ONLY:
         return
     images=source(CONFIG.dataset)
+    batch=48 if CONFIG.dataset=="mnist" else 24
     for config in (CONFIG,matched_control(CONFIG)):
-        train(Run(config,UPDATES,48,MILESTONES,jitter_calibration=True),images,device=DEVICE)
+        train(Run(config,UPDATES,batch,MILESTONES,jitter_calibration=True),images,device=DEVICE)
 
 
 if __name__=="__main__":

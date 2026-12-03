@@ -1,5 +1,6 @@
 import math
 from dataclasses import dataclass
+from functools import partial
 
 import torch
 from torch import nn
@@ -24,6 +25,8 @@ class ModelConfig:
     energy_scale: bool = False
     spatial_tokens: bool = False
     pyramid: bool = False
+    coarse_read_width: int = 0
+    coarse_read_local: bool = False
 
 
 def geometry(dataset):
@@ -44,8 +47,25 @@ def positions():
     return torch.cat((pair.sin(),pair.cos()),-1)
 
 
+class ContextRead(nn.Module):
+    def __init__(self,address_width,value_width,heads,width,local):
+        super().__init__()
+        self.heads=heads
+        self.local=local
+        self.values=nn.Linear(address_width,heads*width)
+        self.output=nn.Linear(heads*width,value_width)
+        nn.init.zeros_(self.output.weight)
+        nn.init.zeros_(self.output.bias)
+
+    def forward(self,statistics,weights):
+        features=self.values(statistics).tanh().unflatten(-1,(self.heads,-1)).transpose(1,2)
+        if weights is not None:
+            features=weights@features
+        return self.output(features.transpose(1,2).flatten(-2))
+
+
 class AttentionBlock(nn.Module):
-    def __init__(self,width,address,heads,kind,energy_scale=False,radix=16):
+    def __init__(self,width,address,heads,kind,energy_scale=False,radix=16,read_width=0,read_local=False):
         super().__init__()
         self.address=address
         self.chart=nn.Linear(width-address,address)
@@ -57,6 +77,7 @@ class AttentionBlock(nn.Module):
         nn.init.zeros_(self.location.bias)
         self.transport.strength.data.fill_(-2.2)
         self.energy_scale=nn.Parameter(torch.zeros(heads,4)) if energy_scale else None
+        self.context_read=ContextRead(address+4,width-address,heads,read_width,read_local) if read_width else None
 
     def head_logscale(self,statistic,context):
         token_energy=statistic.square().mean(-1).log1p()
@@ -77,9 +98,13 @@ class AttentionBlock(nn.Module):
             target=s
         else:
             target,s_ld=hyperbolic_stretch(s,motion)
-        location=self.location(torch.cat((s,pos),-1))
+        statistics=torch.cat((s,pos),-1)
+        location=self.location(statistics)
         route=torch.zeros_like(s) if static else (s.roll(1,dims=0) if mismatch else s)
         context=torch.cat((route,pos),-1)
+        if self.context_read is not None:
+            weights=None if self.context_read.local else next(self.transport.attention_tiles(context))[-1][:,0]
+            location=location+self.context_read(statistics,weights)
         payload_ld=0.
         if self.energy_scale is not None:
             head_scale=self.head_logscale(s,context)
@@ -132,6 +157,8 @@ class ImageGenerator(nn.Module):
     def __init__(self,config):
         super().__init__()
         self.config=config
+        if config.coarse_read_width and (not config.pyramid or config.arm=="coupling"):
+            raise ValueError("A coarse read requires a wavelet attention model.")
         self.side,self.channels,self.tile,address=geometry(config.dataset)
         self.width=self.tile**2*self.channels
         self.register_buffer("mean",torch.zeros(()) if config.pyramid else torch.zeros(16,self.width))
@@ -153,7 +180,8 @@ class ImageGenerator(nn.Module):
             grid=(7,7) if mnist else (4,4)
             coarse_grid=(7,1) if mnist else grid
             self.pyramid=WaveletAttention(self.side,self.channels,grid,coarse_grid,depths,config.heads,
-                                          self.pyramid_block,transpose=mnist)
+                                          self.pyramid_block,transpose=mnist,
+                                          coarse_factory=partial(self.pyramid_block,coarse=True))
             return
         basis_size=self.tile if config.spatial_tokens else self.side
         basis=dct_basis(basis_size).float()
@@ -182,10 +210,12 @@ class ImageGenerator(nn.Module):
         self.bias=nn.Parameter(torch.zeros(self.width))
         self.scale=nn.Parameter(torch.zeros(self.width))
 
-    def pyramid_block(self,width,address,heads,tokens):
+    def pyramid_block(self,width,address,heads,tokens,coarse=False):
         config=self.config
         kind="directional" if config.arm=="directional" else "gram"
-        block=AttentionBlock(width,address,heads,kind,config.energy_scale,radix=tokens)
+        read_width=config.coarse_read_width if coarse else 0
+        block=AttentionBlock(width,address,heads,kind,config.energy_scale,radix=tokens,
+                             read_width=read_width,read_local=config.coarse_read_local)
         if config.arm!="coupling":
             return block
         target=parameter_count(block)

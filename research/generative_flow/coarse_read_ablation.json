@@ -1,0 +1,37 @@
+{
+  "step": 500,
+  "sha256": "8d02c73e3fd63971ae91ac4c0c3425d6fd524a6be087ed48afc77e1268a65843",
+  "validation_count": 512,
+  "gaussian_count": 256,
+  "gaussian_seed": 942303,
+  "native_bpd": {
+    "mean": 1.9442016236462694,
+    "standard_error": 0.014511718633871188
+  },
+  "native_foreground": {
+    "mean": 0.6435727172555751,
+    "standard_error": 0.01374164803750667
+  },
+  "ablation": {
+    "position": {
+      "delta_bpd": {
+        "mean": 0.0014225258491933346,
+        "standard_error": 0.00011090411935281147
+      },
+      "delta_foreground": {
+        "mean": 0.015218488225566724,
+        "standard_error": 0.006217485261629562
+      }
+    },
+    "uniform": {
+      "delta_bpd": {
+        "mean": 0.0020788416732102633,
+        "standard_error": 0.00011607697271393406
+      },
+      "delta_foreground": {
+        "mean": -0.04843804020833507,
+        "standard_error": 0.007609158343933456
+      }
+    }
+  }
+}

@@ -66,7 +66,8 @@ def main():
                 fp64_prelogit_stage_logdet_cycle=float((stage_ild+stage_ld).abs().max()),
                 max_absolute_pixel_logit=float(logits.abs().max()),
                 smallest_pixel_distance_to_endpoint=float(torch.minimum(generated,256-generated).min()))
-    (ROOT/"pyramid_probe.json").write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
+    record="pyramid_probe.json" if STEP==3000 else f"pyramid_probe_{STEP}.json"
+    (ROOT/record).write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
     print(report,flush=True)
 
 

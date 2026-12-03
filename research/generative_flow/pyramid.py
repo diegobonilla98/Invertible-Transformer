@@ -98,7 +98,7 @@ class TokenStage(nn.Module):
 
 
 class WaveletAttention(nn.Module):
-    def __init__(self,side,channels,grid,coarse_grid,depths,heads,block_factory,transpose=False):
+    def __init__(self,side,channels,grid,coarse_grid,depths,heads,block_factory,transpose=False,coarse_factory=None):
         super().__init__()
         patch_area=(side//2//grid[0])*(side//2//grid[1])
         address=channels*patch_area
@@ -110,7 +110,8 @@ class WaveletAttention(nn.Module):
         coarse_width=channels*(side//4//coarse_grid[0])*(side//4//coarse_grid[1])
         width_residue=coarse_width%heads
         coarse_address=width_residue or heads
-        self.coarse=TokenStage(side//4,coarse_grid,channels,coarse_address,depths[2],heads,block_factory,generator,transpose)
+        self.coarse=TokenStage(side//4,coarse_grid,channels,coarse_address,depths[2],heads,
+                               coarse_factory or block_factory,generator,transpose)
         self.channels=channels
         self.latent_sizes=tuple(stage.tokens*(stage.width-stage.address) for stage in self.stages)+(self.coarse.tokens*self.coarse.width,)
 
