@@ -19,6 +19,7 @@ RECORD=ROOT/"milestones.json"
 CURVES=RUNS/"validation_curves.png"
 BASELINES=RUNS/"calibration"
 CHECK_SAMPLE_COUNT=512
+VISUAL_STAT_COUNT=256
 RUN_CALIBRATION=True
 DEVICE="cuda"
 
@@ -79,6 +80,25 @@ def value_cut(model,image):
                 count_above_005=float((torch.stack(raw)>.05).sum(1).float().median()))
 
 
+def image_statistics(raw):
+    pixels=raw.float().clamp(0,255)/255
+    flattened=pixels.permute(1,0,2,3).flatten(1)
+    color=torch.corrcoef(flattened) if flattened.size(0)>1 else None
+    return dict(rgb_correlation=color.tolist() if color is not None else None,
+                near_black_fraction=float((pixels<.02).float().mean()),
+                near_white_fraction=float((pixels>.98).float().mean()),
+                horizontal_rmse=float((pixels[...,1:]-pixels[...,:-1]).square().mean().sqrt()),
+                vertical_rmse=float((pixels[...,1:,:]-pixels[...,:-1,:]).square().mean().sqrt()))
+
+
+@torch.no_grad()
+def early_visual_stats(model,real):
+    latents=random_latents(VISUAL_STAT_COUNT,model,941842)
+    generated=torch.cat([model.decode(chunk)[0].cpu() for chunk in latents.split(16)])
+    return dict(seed=941842,count=VISUAL_STAT_COUNT,generated=image_statistics(generated),
+                real_validation=image_statistics(real[:VISUAL_STAT_COUNT]))
+
+
 @torch.no_grad()
 def independent_diagnostics(rows):
     result={}
@@ -103,7 +123,7 @@ def independent_diagnostics(rows):
                 seen[kind]=baseline(model,held,BASELINES/name)
             cut=value_cut(model,noise_like(held[:8],torch.Generator().manual_seed(1943),DEVICE))
             result[row["run"]]=dict(shared_calibration_bpd=seen[kind],calibration_samples=CHECK_SAMPLE_COUNT,
-                                    signed_value_cut=cut,update=current["step"])
+                                    signed_value_cut=cut,update=current["step"],visual_statistics=early_visual_stats(model,held))
     return result
 
 

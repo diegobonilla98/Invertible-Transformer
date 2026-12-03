@@ -14,8 +14,8 @@ from research.generative_flow.train import RUNS,evaluate,noise_like,restore_mode
 
 MODE="generate"
 CHECKPOINT=RUNS/"mnist_gram_d6_s612_copula"/"002000.pt"
-DOWNLOAD_URL=""
-EXPECTED_SHA256=""
+DOWNLOAD_URL="https://github.com/diegobonilla98/Invertible-Transformer/releases/download/generative-checkpoints-v1/mnist-gram-copula-2000.pt"
+EXPECTED_SHA256="d6e703fc812626eb363fa4799f87f59d157b7c4407992b21c6fc2f054ea21168"
 INPUT_IMAGES=()
 LATENT_FILE=RUNS/"interface"/"latents.pt"
 DESTINATION=RUNS/"interface"

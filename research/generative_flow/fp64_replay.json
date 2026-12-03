@@ -1,0 +1,82 @@
+[
+  {
+    "run": "cifar_coupling_d12_s612_logit_dct",
+    "step": 1000,
+    "pixel_roundtrip": 2.6574298317427747e-12,
+    "latent_roundtrip": 2.8266278206956486e-13,
+    "gaussian_examples": 16,
+    "gaussian_roundtrip_inside_domain": 16,
+    "input_ld_cycle": 3.637978807091713e-12,
+    "latent_ld_cycle": 5.4569682106375694e-12
+  },
+  {
+    "run": "cifar_directional_d12_s612_logit_dct",
+    "step": 1000,
+    "pixel_roundtrip": 3.922195901395753e-12,
+    "latent_roundtrip": 1.0458300891968975e-13,
+    "gaussian_examples": 16,
+    "gaussian_roundtrip_inside_domain": 16,
+    "input_ld_cycle": 7.275957614183426e-12,
+    "latent_ld_cycle": 4.547473508864641e-12
+  },
+  {
+    "run": "cifar_gram_d12_s612_logit_dct",
+    "step": 1000,
+    "pixel_roundtrip": 1.1169731806148775e-11,
+    "latent_roundtrip": 1.2056848575081602e-13,
+    "gaussian_examples": 16,
+    "gaussian_roundtrip_inside_domain": 16,
+    "input_ld_cycle": 9.094947017729282e-12,
+    "latent_ld_cycle": 4.547473508864641e-12
+  },
+  {
+    "run": "cifar_gram_d3_s612_logit_dct",
+    "step": 2500,
+    "pixel_roundtrip": 1.6058265828178264e-12,
+    "latent_roundtrip": 1.98507876802978e-13,
+    "gaussian_examples": 16,
+    "gaussian_roundtrip_inside_domain": 16,
+    "input_ld_cycle": 1.8189894035458565e-12,
+    "latent_ld_cycle": 3.637978807091713e-12
+  },
+  {
+    "run": "mnist_gram_d6_s612_copula",
+    "step": 2000,
+    "pixel_roundtrip": 1.268887217520387e-10,
+    "latent_roundtrip": 8.220758084986901e-05,
+    "gaussian_examples": 16,
+    "gaussian_roundtrip_inside_domain": 16,
+    "input_ld_cycle": 1.2732925824820995e-11,
+    "latent_ld_cycle": 0.0023381082540936404
+  },
+  {
+    "run": "mnist_gram_d6_s612_logit_dct",
+    "step": 1500,
+    "pixel_roundtrip": 2.0463630789890885e-12,
+    "latent_roundtrip": 4.606648396077162e-12,
+    "gaussian_examples": 16,
+    "gaussian_roundtrip_inside_domain": 16,
+    "input_ld_cycle": 1.8189894035458565e-12,
+    "latent_ld_cycle": 2.2396307031158358e-11
+  },
+  {
+    "run": "release",
+    "step": 2000,
+    "pixel_roundtrip": 1.268887217520387e-10,
+    "latent_roundtrip": 8.220758084986901e-05,
+    "gaussian_examples": 16,
+    "gaussian_roundtrip_inside_domain": 16,
+    "input_ld_cycle": 1.2732925824820995e-11,
+    "latent_ld_cycle": 0.0023381082540936404
+  },
+  {
+    "run": "release-verification",
+    "step": 2000,
+    "pixel_roundtrip": 1.268887217520387e-10,
+    "latent_roundtrip": 8.220758084986901e-05,
+    "gaussian_examples": 16,
+    "gaussian_roundtrip_inside_domain": 16,
+    "input_ld_cycle": 1.2732925824820995e-11,
+    "latent_ld_cycle": 0.0023381082540936404
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "seal": {
+    "dataset": "mnist",
+    "models": [
+      {
+        "run": "mnist_gram_d6_s612_copula",
+        "file": "002000.pt",
+        "sha256": "d6e703fc812626eb363fa4799f87f59d157b7c4407992b21c6fc2f054ea21168"
+      }
+    ],
+    "test_ids_sha256": "16b6607ee10bce61436dd3bd1b606be0f79a54b1c0a1d4b5e2fb7b2d706027c3",
+    "draws": 1,
+    "size": 2048
+  },
+  "test_source_sha256": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+  "results": [
+    {
+      "run": "mnist_gram_d6_s612_copula",
+      "weights": "002000.pt",
+      "scores": {
+        "validation_standard_error": 0.006719285622239113,
+        "samples": 2048,
+        "latent_mean": 0.0004507664998527616,
+        "latent_std": 0.9984703660011292,
+        "latent_excess_kurtosis": 0.07584738731384277,
+        "latent_coordinate_mean_rms": 0.04594043642282486,
+        "pixel_reconstruction_max": 0.0014838813319499877,
+        "latent_reconstruction_max": 6.318092346191406e-06,
+        "latent_reconstruction_relative": 8.162544986589637e-07,
+        "valid_inverse_roundtrips": 16,
+        "inverse_roundtrip_examples": 16,
+        "inverse_logdet_max": 0.00030517578125,
+        "forward_logdet_max": 0.0001220703125,
+        "fixed_mismatched_address_bpd": 0.0006304308772087097,
+        "test_bpd": 1.5120499947552637
+      }
+    }
+  ]
+}
