@@ -4,6 +4,8 @@ Status applies to the present candidate set. **Proven** means a stated mathemati
 
 The guarded monomial fibre proves direct joint radial–angular transport, exact logdet, and parallel noncausal signed conditioning at fixed model width and declared matching. Its compact recovered window gives a length-uniform single-layer bound for requirement 9. A nonconstant nonlocal recipient of the unguarded polynomial invariant alone is incompatible with a global Lipschitz guarantee. The construction adds a restricted expressivity family to requirement 7. Fresh two-station NOAA evidence supports a joint radial and angular density advantage over matched single-motion controls. Wider transfer, learned head specialization and deep reduced-precision stability remain open. [Proof](../proofs/derivations/monomial_fibre.md) · [Held and hardware evidence](monomial_noaa_results.md)
 
+The same signed mechanism has an independently audited geographic transfer as an exact correction of a frozen residual flow on three new California sites. Before-whitening placement loses to the same chart after calibration, and the isolated sign effect remains small. The corrected model and matched physical affine control are close at equal time. This narrows practical evidence for requirements 18 and 33–36 to a regional calibrated density benefit. [Placement trial](noaa_monomial_placement_results.md)
+
 | # | Requirement | Status and current evidence |
 |---:|---|---|
 | 1 | Global bijectivity for all admissible parameters | Proven for the seed, Cayley, fibre, angular and Lorentz actions, bounded spectral and moving Gram lifts, spline transports and their finite compositions. |

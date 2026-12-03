@@ -1,0 +1,154 @@
+{
+  "ambient_fp64": {
+    "interior": {
+      "closure": 3.0531133177191805e-16,
+      "logdet_closure": 6.279698983036042e-16,
+      "full_ad_error": 3.885780586188048e-16,
+      "jacobian_product": 3.63838646605303e-16,
+      "pair_energy": 8.881784197001252e-16,
+      "signed_features": 2.7755575615628914e-16,
+      "dense_attention_difference": 5.551115123125783e-17
+    },
+    "radial_seams": {
+      "closure": 2.220446049250313e-16,
+      "logdet_closure": 1.8735013540549517e-16,
+      "full_ad_error": 2.7755575615628914e-16,
+      "jacobian_product": 5.043003265429441e-16,
+      "pair_energy": 4.440892098500626e-16,
+      "signed_features": 3.3306690738754696e-16,
+      "dense_attention_difference": 5.551115123125783e-17
+    },
+    "phase_window": {
+      "closure": 1.1102230246251565e-16,
+      "logdet_closure": 2.7972416050126014e-17,
+      "full_ad_error": 5.342948306008566e-16,
+      "jacobian_product": 4.92607634205481e-16,
+      "pair_energy": 8.881784197001252e-16,
+      "signed_features": 2.220446049250313e-16,
+      "dense_attention_difference": 5.551115123125783e-17
+    },
+    "axes_and_origin": {
+      "closure": 0.0,
+      "logdet_closure": 0.0,
+      "full_ad_error": 1.3953697418643847e-18,
+      "jacobian_product": 3.832640324409444e-35,
+      "pair_energy": 0.0,
+      "signed_features": 0.0,
+      "dense_attention_difference": 2.7755575615628914e-17
+    }
+  },
+  "scaled_signed_intervention": {
+    "1.0": {
+      "query_specific_signed_remote_displacement": [
+        0.528439207579111,
+        0.29772421412553757
+      ],
+      "query_specific_displacement_ratio": 1.7749285496687575,
+      "pooled_signed_remote_displacement": [
+        0.4701950133271628,
+        0.6240614444302282
+      ],
+      "axis_control_difference": 0.0,
+      "standard_compactified_monomial_magnitude": [
+        0.3333333333333334,
+        0.9658944840468815,
+        0.9996773581435697
+      ],
+      "both_endpoint_radius_changes": [
+        [
+          0.03412634165746686,
+          0.03492750698672209
+        ],
+        [
+          0.018853176979391595,
+          0.019289422233240927
+        ]
+      ]
+    },
+    "100.0": {
+      "query_specific_signed_remote_displacement": [
+        1.4113422159057085,
+        0.47051155811745726
+      ],
+      "query_specific_displacement_ratio": 2.9995909591521337,
+      "pooled_signed_remote_displacement": [
+        1.4113067464826226,
+        1.4122981348959636
+      ],
+      "axis_control_difference": 0.0,
+      "standard_compactified_monomial_magnitude": [
+        0.999999999996,
+        0.999999999999964,
+        0.9999999999999997
+      ],
+      "both_endpoint_radius_changes": [
+        [
+          0.0827078349031467,
+          0.08273761418294612
+        ],
+        [
+          0.027569444524147002,
+          0.027578409732768705
+        ]
+      ]
+    },
+    "10000.0": {
+      "query_specific_signed_remote_displacement": [
+        1.4135523567167727,
+        0.4711847888603502
+      ],
+      "query_specific_displacement_ratio": 2.9999957344457515,
+      "pooled_signed_remote_displacement": [
+        1.413552353168107,
+        1.4135618676281758
+      ],
+      "axis_control_difference": 0.0,
+      "standard_compactified_monomial_magnitude": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "both_endpoint_radius_changes": [
+        [
+          0.08273134360024414,
+          0.08273164144156908
+        ],
+        [
+          0.02757711930462392,
+          0.027577208973525558
+        ]
+      ]
+    },
+    "1000000.0": {
+      "query_specific_signed_remote_displacement": [
+        1.413572924548839,
+        0.47119098142693844
+      ],
+      "query_specific_displacement_ratio": 2.9999999581231878,
+      "pooled_signed_remote_displacement": [
+        1.413572924548839,
+        1.4135730195209373
+      ],
+      "axis_control_difference": 0.0,
+      "standard_compactified_monomial_magnitude": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "both_endpoint_radius_changes": [
+        [
+          0.08273149188607931,
+          0.08273149491287768
+        ],
+        [
+          0.027577164117246866,
+          0.027577164117246866
+        ]
+      ]
+    }
+  },
+  "whitening_intervention": {
+    "prewhitening_vs_residual_order_difference": 1.3376365412550832,
+    "explicit_conjugation_difference": 2.498001805406602e-16
+  }
+}

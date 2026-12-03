@@ -879,8 +879,8 @@
       "invariants": ["weighted complex cubic of each ordered pair", "energy-window gate", "fixed paired subspace per layer"],
       "proof": "proofs/derivations/monomial_fibre.md",
       "evidence": "experiments/results/stage_e_monomial_noaa_v1/confirmation_corrected_fp64.json",
-      "related_evidence": ["experiments/results/monomial_production_audit.json", "experiments/results/monomial_noaa_scaling.json", "experiments/results/noaa_signed_phase_probe.json"],
-      "decision": "Promote the all-moving exact layer after paired improvements over the matched radial and angular controls on fresh two-station NOAA data. Remote sign contributes little post-whitening and the equal-time fused signed radial contrast remains uncertain."
+      "related_evidence": ["experiments/results/monomial_production_audit.json", "experiments/results/monomial_noaa_scaling.json", "experiments/results/noaa_signed_phase_probe.json", "experiments/results/stage_e_noaa_monomial_placement_v1/unseen_confirmation.json"],
+      "decision": "Retain the all-moving calibrated correction. It leads both single-motion controls on a later period at two sites, and the postchart correction leads the prechart correction on three new sites. The isolated signed remote effect is small and the equal-time affine contrast is unresolved."
     },
     {
       "id": "signed_polar_context",
@@ -903,6 +903,39 @@
       "proof": "proofs/derivations/signed_polar_tail.md",
       "evidence": "experiments/results/signed_polar_tail_checks.json",
       "decision": "Retain as a tail-sensitive conditional alternative. A nontrivial donor-dependent leading scale prevents a globally Lipschitz full sequence map."
+    },
+    {
+      "id": "signed_energy_phase_fibre",
+      "parent": "guarded_monomial_fibre",
+      "source": "src/candidates/signed_energy_phase_fibre.py",
+      "definition": "Move the split and phase of an ordered pair on a fixed energy and weighted phase fibre with log-energy routing",
+      "inverse": "Recover the pair total, weighted phase and support window, then invert the analytic scalar split and lifted phase maps",
+      "invariants": ["pair total energy", "weighted signed phase on the active chart", "total sequence energy across different matchings"],
+      "proof": "proofs/derivations/signed_energy_phase_fibre.md",
+      "evidence": "experiments/results/signed_energy_phase_fibre_checks.json",
+      "decision": "Retain as a tail-sensitive regional alternative. Log-energy routing preserves response differences under common large dilation when the compactified raw monomial modulus rounds to one. Overall energy preservation remains restrictive without different chart types."
+    },
+    {
+      "id": "coherent_mean_detail",
+      "parent": "guarded_monomial_fibre",
+      "source": "src/candidates/coherent_mean_detail.py",
+      "definition": "Transport the detail in a mean-detail pair chart with exact nonlinear signed mean reconstruction",
+      "inverse": "Recover the invariant q and conditioner, invert the smooth angular and rational detail-energy maps, and recover the physical mean",
+      "invariants": ["q = u h(E_v)", "exact pair equality", "direction of the pair mean", "fixed mean when beta is zero"],
+      "proof": "proofs/derivations/coherent_mean_detail.md",
+      "evidence": "experiments/results/noaa_coherent_development_v1/summary.json",
+      "decision": "The coherence-aware chart reverses the pre/post placement preference on reused NOAA development. The fixed-mean comparison leads its nonlinear-mean variant. Prospective transfer and a signed remote gain remain open."
+    },
+    {
+      "id": "windowed_coherent_phase",
+      "parent": "coherent_mean_detail",
+      "source": "experiments/coherent_phase_window_checks.py",
+      "definition": "Warp both pair energies using the signed phase of a mean after a recoverable energy-windowed detail shear",
+      "inverse": "Recover the cutoff and mean phase, invert both radial maps and their detail Möbius angle, then restore the mean phase",
+      "invariants": ["windowed mean phase", "pair equality", "recoverable mean-energy window"],
+      "proof": "proofs/derivations/coherent_phase_window.md",
+      "evidence": "experiments/results/coherent_phase_window_checks.json",
+      "decision": "Retain the independently tested prototype. It permits coherent mean scaling. Active mean phase support is needed for length-uniform cross-donor conditioning."
     },
     {
       "id": "arithmetic_head_average",

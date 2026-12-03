@@ -1,0 +1,2530 @@
+{
+  "placement_lock_sha256": "a56bc9797bf26b05af122e1e9082c706f22013e0db4e374aa59e4ed359c80391",
+  "evaluation_source_sha256_lf": "e1cbc799dc37eda98fa0dcad3dde0d00e661228ec2b41579a5c46655851f8169",
+  "archive": {
+    "archives": {
+      "46014h2022.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46014h2022.txt.gz",
+        "sha256": "aa5e17781417b5873b6c9ba6b472051bd6004f234f432f17caf901d5a5d69c16",
+        "gzip_bytes": 669827,
+        "rows": 52476,
+        "off_year_rows": 0,
+        "valid_wind_rows": 52435,
+        "discarded_wind_rows": 41,
+        "invalid_direction_rows": 41,
+        "variable_direction_rows": 0,
+        "invalid_speed_rows": 41,
+        "extra_exact_minute_rows": 0,
+        "extra_valid_hour_rows": 43685,
+        "expected_hours": 8760,
+        "selected_valid_hours": 8750,
+        "selected_minutes": {
+          "40": 9,
+          "50": 8741
+        },
+        "selected_calm_hours": 13
+      },
+      "46014h2023.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46014h2023.txt.gz",
+        "sha256": "bb063c2b57212d39e89a31725f5acf7b43552a82f2a1acc033ce2a74fc8d9c72",
+        "gzip_bytes": 722938,
+        "rows": 52471,
+        "off_year_rows": 0,
+        "valid_wind_rows": 52435,
+        "discarded_wind_rows": 36,
+        "invalid_direction_rows": 36,
+        "variable_direction_rows": 0,
+        "invalid_speed_rows": 36,
+        "extra_exact_minute_rows": 0,
+        "extra_valid_hour_rows": 43684,
+        "expected_hours": 8760,
+        "selected_valid_hours": 8751,
+        "selected_minutes": {
+          "10": 2,
+          "20": 2,
+          "30": 1,
+          "40": 2,
+          "50": 8744
+        },
+        "selected_calm_hours": 21
+      },
+      "46014h2024.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46014h2024.txt.gz",
+        "sha256": "05371a9eecc483a51a1ddf293ce5d399f462fc5b3be35cd750ac43da36f0278b",
+        "gzip_bytes": 750771,
+        "rows": 52703,
+        "off_year_rows": 0,
+        "valid_wind_rows": 52686,
+        "discarded_wind_rows": 17,
+        "invalid_direction_rows": 17,
+        "variable_direction_rows": 0,
+        "invalid_speed_rows": 17,
+        "extra_exact_minute_rows": 0,
+        "extra_valid_hour_rows": 43902,
+        "expected_hours": 8784,
+        "selected_valid_hours": 8784,
+        "selected_minutes": {
+          "40": 2,
+          "50": 8782
+        },
+        "selected_calm_hours": 12
+      },
+      "46014h2025.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46014h2025.txt.gz",
+        "sha256": "245e2fba858a59ee42933b7fc13c290e58f4dece07b975e36f2e05d550b09b30",
+        "gzip_bytes": 742101,
+        "rows": 52544,
+        "off_year_rows": 0,
+        "valid_wind_rows": 52519,
+        "discarded_wind_rows": 25,
+        "invalid_direction_rows": 25,
+        "variable_direction_rows": 0,
+        "invalid_speed_rows": 23,
+        "extra_exact_minute_rows": 0,
+        "extra_valid_hour_rows": 43759,
+        "expected_hours": 8760,
+        "selected_valid_hours": 8760,
+        "selected_minutes": {
+          "10": 1,
+          "40": 6,
+          "50": 8753
+        },
+        "selected_calm_hours": 0
+      },
+      "46028h2022.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46028h2022.txt.gz",
+        "sha256": "4f21445ab27f1ff5da484b7993e6792301f139ab50d2c3b0d1cbe10f5e5ddad4",
+        "gzip_bytes": 610793,
+        "rows": 52529,
+        "off_year_rows": 0,
+        "valid_wind_rows": 52489,
+        "discarded_wind_rows": 40,
+        "invalid_direction_rows": 40,
+        "variable_direction_rows": 0,
+        "invalid_speed_rows": 40,
+        "extra_exact_minute_rows": 0,
+        "extra_valid_hour_rows": 43732,
+        "expected_hours": 8760,
+        "selected_valid_hours": 8757,
+        "selected_minutes": {
+          "40": 7,
+          "50": 8750
+        },
+        "selected_calm_hours": 15
+      },
+      "46028h2023.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46028h2023.txt.gz",
+        "sha256": "9b1a993a8496fc211449070effeccb272651499af0c75861e3c4ef818600b1ad",
+        "gzip_bytes": 706675,
+        "rows": 52467,
+        "off_year_rows": 0,
+        "valid_wind_rows": 52436,
+        "discarded_wind_rows": 31,
+        "invalid_direction_rows": 31,
+        "variable_direction_rows": 0,
+        "invalid_speed_rows": 29,
+        "extra_exact_minute_rows": 0,
+        "extra_valid_hour_rows": 43685,
+        "expected_hours": 8760,
+        "selected_valid_hours": 8751,
+        "selected_minutes": {
+          "0": 1,
+          "10": 2,
+          "20": 2,
+          "40": 3,
+          "50": 8743
+        },
+        "selected_calm_hours": 6
+      },
+      "46028h2024.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46028h2024.txt.gz",
+        "sha256": "3906f5c6b46176134c03afc1d93cb5149c57e776660269912815e150f8cc4c3b",
+        "gzip_bytes": 680136,
+        "rows": 51546,
+        "off_year_rows": 0,
+        "valid_wind_rows": 49913,
+        "discarded_wind_rows": 1633,
+        "invalid_direction_rows": 1633,
+        "variable_direction_rows": 0,
+        "invalid_speed_rows": 1467,
+        "extra_exact_minute_rows": 0,
+        "extra_valid_hour_rows": 41557,
+        "expected_hours": 8784,
+        "selected_valid_hours": 8356,
+        "selected_minutes": {
+          "0": 9,
+          "10": 1,
+          "20": 4,
+          "30": 5,
+          "40": 13,
+          "50": 8324
+        },
+        "selected_calm_hours": 7
+      },
+      "46028h2025.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46028h2025.txt.gz",
+        "sha256": "abe7b79587319e6d9d90022dbc40802d77a62326e4ac70684c0c2d4440b52ee6",
+        "gzip_bytes": 609095,
+        "rows": 52513,
+        "off_year_rows": 0,
+        "valid_wind_rows": 52484,
+        "discarded_wind_rows": 29,
+        "invalid_direction_rows": 29,
+        "variable_direction_rows": 0,
+        "invalid_speed_rows": 28,
+        "extra_exact_minute_rows": 0,
+        "extra_valid_hour_rows": 43724,
+        "expected_hours": 8760,
+        "selected_valid_hours": 8760,
+        "selected_minutes": {
+          "0": 1,
+          "10": 1,
+          "40": 7,
+          "50": 8751
+        },
+        "selected_calm_hours": 15
+      },
+      "46011h2022.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46011h2022.txt.gz",
+        "sha256": "8eee27af0f1b3ab070309fc6f6d57d11a2bc24b5cbe6432fda71433f101b75e8",
+        "gzip_bytes": 581983,
+        "rows": 52465,
+        "off_year_rows": 0,
+        "valid_wind_rows": 52412,
+        "discarded_wind_rows": 53,
+        "invalid_direction_rows": 53,
+        "variable_direction_rows": 0,
+        "invalid_speed_rows": 27,
+        "extra_exact_minute_rows": 0,
+        "extra_valid_hour_rows": 43663,
+        "expected_hours": 8760,
+        "selected_valid_hours": 8749,
+        "selected_minutes": {
+          "30": 3,
+          "40": 5,
+          "50": 8741
+        },
+        "selected_calm_hours": 9
+      },
+      "46011h2023.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46011h2023.txt.gz",
+        "sha256": "ad838e5bb3318df6c516ae0b6a14ee3bd39cd7f81c8ea5ba1f49b4d10e7867f5",
+        "gzip_bytes": 595558,
+        "rows": 52525,
+        "off_year_rows": 0,
+        "valid_wind_rows": 52336,
+        "discarded_wind_rows": 189,
+        "invalid_direction_rows": 189,
+        "variable_direction_rows": 0,
+        "invalid_speed_rows": 43,
+        "extra_exact_minute_rows": 0,
+        "extra_valid_hour_rows": 43600,
+        "expected_hours": 8760,
+        "selected_valid_hours": 8736,
+        "selected_minutes": {
+          "0": 1,
+          "10": 2,
+          "20": 2,
+          "40": 10,
+          "50": 8721
+        },
+        "selected_calm_hours": 10
+      },
+      "46011h2024.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46011h2024.txt.gz",
+        "sha256": "bd677f6055f24bfd9108acb556a1d4798dec805efbbfb115730066eab40d9598",
+        "gzip_bytes": 578437,
+        "rows": 52701,
+        "off_year_rows": 0,
+        "valid_wind_rows": 51807,
+        "discarded_wind_rows": 894,
+        "invalid_direction_rows": 894,
+        "variable_direction_rows": 0,
+        "invalid_speed_rows": 740,
+        "extra_exact_minute_rows": 0,
+        "extra_valid_hour_rows": 43140,
+        "expected_hours": 8784,
+        "selected_valid_hours": 8667,
+        "selected_minutes": {
+          "0": 7,
+          "10": 4,
+          "20": 1,
+          "40": 6,
+          "50": 8649
+        },
+        "selected_calm_hours": 7
+      },
+      "46011h2025.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46011h2025.txt.gz",
+        "sha256": "8704576af80d55950fd5b0501e77117592b8de2246bfd3e481904630af109532",
+        "gzip_bytes": 655861,
+        "rows": 52502,
+        "off_year_rows": 0,
+        "valid_wind_rows": 52466,
+        "discarded_wind_rows": 36,
+        "invalid_direction_rows": 36,
+        "variable_direction_rows": 0,
+        "invalid_speed_rows": 36,
+        "extra_exact_minute_rows": 0,
+        "extra_valid_hour_rows": 43711,
+        "expected_hours": 8760,
+        "selected_valid_hours": 8755,
+        "selected_minutes": {
+          "10": 3,
+          "30": 1,
+          "40": 3,
+          "50": 8748
+        },
+        "selected_calm_hours": 4
+      }
+    },
+    "coverage": {
+      "46014": {
+        "selected_valid_hours": 35045,
+        "grid_windows": 273,
+        "complete_windows": 268,
+        "complete_by_month": {
+          "2022-01": 6,
+          "2022-02": 5,
+          "2022-03": 5,
+          "2022-04": 5,
+          "2022-05": 6,
+          "2022-06": 5,
+          "2022-07": 5,
+          "2022-08": 6,
+          "2022-09": 6,
+          "2022-10": 5,
+          "2022-11": 6,
+          "2022-12": 6,
+          "2023-01": 6,
+          "2023-02": 5,
+          "2023-03": 6,
+          "2023-04": 5,
+          "2023-05": 5,
+          "2023-06": 6,
+          "2023-07": 6,
+          "2023-08": 4,
+          "2023-09": 6,
+          "2023-10": 6,
+          "2023-11": 5,
+          "2023-12": 6,
+          "2024-01": 6,
+          "2024-02": 6,
+          "2024-03": 5,
+          "2024-04": 6,
+          "2024-05": 6,
+          "2024-06": 5,
+          "2024-07": 6,
+          "2024-08": 6,
+          "2024-09": 6,
+          "2024-10": 5,
+          "2024-11": 6,
+          "2024-12": 6,
+          "2025-01": 6,
+          "2025-02": 5,
+          "2025-03": 6,
+          "2025-04": 5,
+          "2025-05": 6,
+          "2025-06": 6,
+          "2025-07": 6,
+          "2025-08": 5,
+          "2025-09": 6,
+          "2025-10": 6,
+          "2025-11": 6,
+          "2025-12": 4
+        }
+      },
+      "46028": {
+        "selected_valid_hours": 34624,
+        "grid_windows": 273,
+        "complete_windows": 262,
+        "complete_by_month": {
+          "2022-01": 6,
+          "2022-02": 5,
+          "2022-03": 5,
+          "2022-04": 6,
+          "2022-05": 6,
+          "2022-06": 4,
+          "2022-07": 5,
+          "2022-08": 6,
+          "2022-09": 6,
+          "2022-10": 5,
+          "2022-11": 6,
+          "2022-12": 6,
+          "2023-01": 6,
+          "2023-02": 5,
+          "2023-03": 6,
+          "2023-04": 5,
+          "2023-05": 4,
+          "2023-06": 6,
+          "2023-07": 6,
+          "2023-08": 4,
+          "2023-09": 6,
+          "2023-10": 6,
+          "2023-11": 5,
+          "2023-12": 6,
+          "2024-01": 6,
+          "2024-02": 6,
+          "2024-03": 5,
+          "2024-04": 6,
+          "2024-05": 6,
+          "2024-06": 5,
+          "2024-07": 6,
+          "2024-08": 6,
+          "2024-09": 5,
+          "2024-10": 5,
+          "2024-11": 2,
+          "2024-12": 6,
+          "2025-01": 6,
+          "2025-02": 5,
+          "2025-03": 6,
+          "2025-04": 5,
+          "2025-05": 6,
+          "2025-06": 6,
+          "2025-07": 6,
+          "2025-08": 5,
+          "2025-09": 6,
+          "2025-10": 6,
+          "2025-11": 6,
+          "2025-12": 4
+        }
+      },
+      "46011": {
+        "selected_valid_hours": 34907,
+        "grid_windows": 273,
+        "complete_windows": 261,
+        "complete_by_month": {
+          "2022-01": 6,
+          "2022-02": 5,
+          "2022-03": 5,
+          "2022-04": 6,
+          "2022-05": 6,
+          "2022-06": 4,
+          "2022-07": 6,
+          "2022-08": 5,
+          "2022-09": 6,
+          "2022-10": 5,
+          "2022-11": 6,
+          "2022-12": 6,
+          "2023-01": 6,
+          "2023-02": 5,
+          "2023-03": 6,
+          "2023-04": 5,
+          "2023-05": 5,
+          "2023-06": 6,
+          "2023-07": 6,
+          "2023-08": 4,
+          "2023-09": 6,
+          "2023-10": 6,
+          "2023-11": 5,
+          "2023-12": 6,
+          "2024-01": 6,
+          "2024-02": 6,
+          "2024-03": 5,
+          "2024-04": 6,
+          "2024-05": 6,
+          "2024-06": 5,
+          "2024-07": 6,
+          "2024-08": 5,
+          "2024-09": 2,
+          "2024-10": 5,
+          "2024-11": 6,
+          "2024-12": 5,
+          "2025-01": 6,
+          "2025-02": 5,
+          "2025-03": 6,
+          "2025-04": 5,
+          "2025-05": 5,
+          "2025-06": 6,
+          "2025-07": 6,
+          "2025-08": 5,
+          "2025-09": 6,
+          "2025-10": 6,
+          "2025-11": 6,
+          "2025-12": 4
+        }
+      }
+    },
+    "years": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "stations": [
+      "46014",
+      "46028",
+      "46011"
+    ],
+    "total_windows": 791,
+    "first_utc": "2022-01-01T08",
+    "last_utc": "2025-12-22T00",
+    "prospective_metadata_sha256_lf": "57ed9e7f1e44fe3a7539785a0ca561207818521ae3ec6cf3808e5d9dddefca2f"
+  },
+  "seed_order": [
+    6411,
+    6421,
+    6439
+  ],
+  "score_archive_sha256": "0211ce8ed6fe59f30202ee5c6aae9db3ac63345882d73f8f9fb254f63c2bc550",
+  "jitter_seed": 58109,
+  "raw_windows_sha256_le_f32": "993b32c1026cb16ed0a326bd2afc741f9475f34f28272b71ca6859231af53ac1",
+  "jittered_windows_sha256_le_f32": "2924192fe302a0fcc35d01c8a2945650eabf191c6a0df56a4093b3f2407b4411",
+  "checkpoint_audits": {
+    "updates/pre_signed/6411": {
+      "mean_nll_nats_per_coord": 1.458236573868413,
+      "state_error_max_m_s": 1.687538997430238e-14,
+      "latent_error_max": 1.8318679906315083e-14,
+      "logdet_closure_max": 1.1546319456101628e-13
+    },
+    "updates/pre_signed/6421": {
+      "mean_nll_nats_per_coord": 1.4585475101724938,
+      "state_error_max_m_s": 2.1316282072803006e-14,
+      "latent_error_max": 1.765254609153999e-14,
+      "logdet_closure_max": 1.0480505352461478e-13
+    },
+    "updates/pre_signed/6439": {
+      "mean_nll_nats_per_coord": 1.4590073956416623,
+      "state_error_max_m_s": 1.9984014443252818e-14,
+      "latent_error_max": 1.3766765505351941e-14,
+      "logdet_closure_max": 9.237055564881302e-14
+    },
+    "updates/pre_axis/6411": {
+      "mean_nll_nats_per_coord": 1.4581176655583494,
+      "state_error_max_m_s": 2.220446049250313e-14,
+      "latent_error_max": 1.3988810110276972e-14,
+      "logdet_closure_max": 7.105427357601002e-14
+    },
+    "updates/pre_axis/6421": {
+      "mean_nll_nats_per_coord": 1.4584967539970062,
+      "state_error_max_m_s": 2.2842838731662596e-14,
+      "latent_error_max": 1.9914625504213745e-14,
+      "logdet_closure_max": 1.021405182655144e-13
+    },
+    "updates/pre_axis/6439": {
+      "mean_nll_nats_per_coord": 1.458875233121103,
+      "state_error_max_m_s": 2.6201263381153694e-14,
+      "latent_error_max": 1.404432126150823e-14,
+      "logdet_closure_max": 8.526512829121202e-14
+    },
+    "updates/post_signed/6411": {
+      "mean_nll_nats_per_coord": 1.4567993708451241,
+      "state_error_max_m_s": 1.9539925233402755e-14,
+      "latent_error_max": 1.4988010832439613e-14,
+      "logdet_closure_max": 8.881784197001252e-14
+    },
+    "updates/post_signed/6421": {
+      "mean_nll_nats_per_coord": 1.4570634247747531,
+      "state_error_max_m_s": 1.9984014443252818e-14,
+      "latent_error_max": 1.84297022087776e-14,
+      "logdet_closure_max": 8.348877145181177e-14
+    },
+    "updates/post_signed/6439": {
+      "mean_nll_nats_per_coord": 1.4571094088506091,
+      "state_error_max_m_s": 2.4868995751603507e-14,
+      "latent_error_max": 1.1546319456101628e-14,
+      "logdet_closure_max": 9.769962616701378e-14
+    },
+    "updates/post_axis/6411": {
+      "mean_nll_nats_per_coord": 1.456875317940299,
+      "state_error_max_m_s": 2.1316282072803006e-14,
+      "latent_error_max": 1.1546319456101628e-14,
+      "logdet_closure_max": 5.684341886080802e-14
+    },
+    "updates/post_axis/6421": {
+      "mean_nll_nats_per_coord": 1.4571044115694538,
+      "state_error_max_m_s": 1.9539925233402755e-14,
+      "latent_error_max": 1.4210854715202004e-14,
+      "logdet_closure_max": 8.526512829121202e-14
+    },
+    "updates/post_axis/6439": {
+      "mean_nll_nats_per_coord": 1.4571782206999655,
+      "state_error_max_m_s": 1.8207657603852567e-14,
+      "latent_error_max": 1.4210854715202004e-14,
+      "logdet_closure_max": 5.684341886080802e-14
+    },
+    "updates/pre_affine/6411": {
+      "mean_nll_nats_per_coord": 1.4583851685751805,
+      "state_error_max_m_s": 2.3092638912203256e-14,
+      "latent_error_max": 1.3156142841808105e-14,
+      "logdet_closure_max": 6.927791673660977e-14
+    },
+    "updates/pre_affine/6421": {
+      "mean_nll_nats_per_coord": 1.4583427198979761,
+      "state_error_max_m_s": 1.7763568394002505e-14,
+      "latent_error_max": 1.0547118733938987e-14,
+      "logdet_closure_max": 6.572520305780927e-14
+    },
+    "updates/pre_affine/6439": {
+      "mean_nll_nats_per_coord": 1.4579089700676633,
+      "state_error_max_m_s": 2.842170943040401e-14,
+      "latent_error_max": 1.4890866317784912e-14,
+      "logdet_closure_max": 6.394884621840902e-14
+    },
+    "updates/pre_radial/6411": {
+      "mean_nll_nats_per_coord": 1.4582398493021727,
+      "state_error_max_m_s": 1.5987211554602254e-14,
+      "latent_error_max": 1.509903313490213e-14,
+      "logdet_closure_max": 7.460698725481052e-14
+    },
+    "updates/pre_radial/6421": {
+      "mean_nll_nats_per_coord": 1.458540371316074,
+      "state_error_max_m_s": 1.9984014443252818e-14,
+      "latent_error_max": 1.1324274851176597e-14,
+      "logdet_closure_max": 7.194245199571014e-14
+    },
+    "updates/pre_radial/6439": {
+      "mean_nll_nats_per_coord": 1.4590598420155987,
+      "state_error_max_m_s": 2.220446049250313e-14,
+      "latent_error_max": 1.4099832412739488e-14,
+      "logdet_closure_max": 6.750155989720952e-14
+    },
+    "updates/pre_local/6411": {
+      "mean_nll_nats_per_coord": 1.4583836667959937,
+      "state_error_max_m_s": 2.1316282072803006e-14,
+      "latent_error_max": 1.2989609388114332e-14,
+      "logdet_closure_max": 9.592326932761353e-14
+    },
+    "updates/pre_local/6421": {
+      "mean_nll_nats_per_coord": 1.4588200161459532,
+      "state_error_max_m_s": 1.8318679906315083e-14,
+      "latent_error_max": 1.3766765505351941e-14,
+      "logdet_closure_max": 1.2079226507921703e-13
+    },
+    "updates/pre_local/6439": {
+      "mean_nll_nats_per_coord": 1.459221694121154,
+      "state_error_max_m_s": 2.2426505097428162e-14,
+      "latent_error_max": 1.341982081015658e-14,
+      "logdet_closure_max": 1.1723955140041653e-13
+    },
+    "updates/frozen/6411": {
+      "mean_nll_nats_per_coord": 1.458215954751317,
+      "state_error_max_m_s": 1.4876988529977098e-14,
+      "latent_error_max": 9.769962616701378e-15,
+      "logdet_closure_max": 6.039613253960852e-14
+    },
+    "updates/frozen/6421": {
+      "mean_nll_nats_per_coord": 1.4586195008345564,
+      "state_error_max_m_s": 2.6645352591003757e-14,
+      "latent_error_max": 8.881784197001252e-15,
+      "logdet_closure_max": 7.105427357601002e-14
+    },
+    "updates/frozen/6439": {
+      "mean_nll_nats_per_coord": 1.459062410300551,
+      "state_error_max_m_s": 2.4868995751603507e-14,
+      "latent_error_max": 1.021405182655144e-14,
+      "logdet_closure_max": 7.460698725481052e-14
+    },
+    "wall_time/pre_signed/6411": {
+      "mean_nll_nats_per_coord": 1.458182212413884,
+      "state_error_max_m_s": 2.4868995751603507e-14,
+      "latent_error_max": 1.7319479184152442e-14,
+      "logdet_closure_max": 8.526512829121202e-14
+    },
+    "wall_time/pre_signed/6421": {
+      "mean_nll_nats_per_coord": 1.4585325741205732,
+      "state_error_max_m_s": 2.3092638912203256e-14,
+      "latent_error_max": 1.2656542480726785e-14,
+      "logdet_closure_max": 8.526512829121202e-14
+    },
+    "wall_time/pre_signed/6439": {
+      "mean_nll_nats_per_coord": 1.4590106258442017,
+      "state_error_max_m_s": 2.220446049250313e-14,
+      "latent_error_max": 1.687538997430238e-14,
+      "logdet_closure_max": 8.881784197001252e-14
+    },
+    "wall_time/pre_axis/6411": {
+      "mean_nll_nats_per_coord": 1.4580678848523465,
+      "state_error_max_m_s": 1.6431300764452317e-14,
+      "latent_error_max": 1.554312234475219e-14,
+      "logdet_closure_max": 1.0302869668521453e-13
+    },
+    "wall_time/pre_axis/6421": {
+      "mean_nll_nats_per_coord": 1.4585836745892438,
+      "state_error_max_m_s": 2.042810365310288e-14,
+      "latent_error_max": 1.2295719997723609e-14,
+      "logdet_closure_max": 7.105427357601002e-14
+    },
+    "wall_time/pre_axis/6439": {
+      "mean_nll_nats_per_coord": 1.4589851773714817,
+      "state_error_max_m_s": 1.9539925233402755e-14,
+      "latent_error_max": 1.3100631690576847e-14,
+      "logdet_closure_max": 6.927791673660977e-14
+    },
+    "wall_time/post_signed/6411": {
+      "mean_nll_nats_per_coord": 1.456533991432739,
+      "state_error_max_m_s": 2.1094237467877974e-14,
+      "latent_error_max": 1.6542323066914832e-14,
+      "logdet_closure_max": 6.927791673660977e-14
+    },
+    "wall_time/post_signed/6421": {
+      "mean_nll_nats_per_coord": 1.4566488254809693,
+      "state_error_max_m_s": 1.7763568394002505e-14,
+      "latent_error_max": 1.2934098236883074e-14,
+      "logdet_closure_max": 7.815970093361102e-14
+    },
+    "wall_time/post_signed/6439": {
+      "mean_nll_nats_per_coord": 1.4570126101684497,
+      "state_error_max_m_s": 2.4868995751603507e-14,
+      "latent_error_max": 1.2101430968414206e-14,
+      "logdet_closure_max": 8.881784197001252e-14
+    },
+    "wall_time/post_axis/6411": {
+      "mean_nll_nats_per_coord": 1.4566271763999923,
+      "state_error_max_m_s": 2.398081733190338e-14,
+      "latent_error_max": 1.890154699424329e-14,
+      "logdet_closure_max": 8.526512829121202e-14
+    },
+    "wall_time/post_axis/6421": {
+      "mean_nll_nats_per_coord": 1.4567558642558645,
+      "state_error_max_m_s": 1.9539925233402755e-14,
+      "latent_error_max": 1.554312234475219e-14,
+      "logdet_closure_max": 4.973799150320701e-14
+    },
+    "wall_time/post_axis/6439": {
+      "mean_nll_nats_per_coord": 1.4570762684497132,
+      "state_error_max_m_s": 2.1316282072803006e-14,
+      "latent_error_max": 1.494637746901617e-14,
+      "logdet_closure_max": 8.171241461241152e-14
+    },
+    "wall_time/pre_affine/6411": {
+      "mean_nll_nats_per_coord": 1.457596573811281,
+      "state_error_max_m_s": 3.197442310920451e-14,
+      "latent_error_max": 1.2878587085651816e-14,
+      "logdet_closure_max": 8.171241461241152e-14
+    },
+    "wall_time/pre_affine/6421": {
+      "mean_nll_nats_per_coord": 1.4570517189569536,
+      "state_error_max_m_s": 2.353672812205332e-14,
+      "latent_error_max": 1.532107773982716e-14,
+      "logdet_closure_max": 9.325873406851315e-14
+    },
+    "wall_time/pre_affine/6439": {
+      "mean_nll_nats_per_coord": 1.4556543416250327,
+      "state_error_max_m_s": 2.881028748902281e-14,
+      "latent_error_max": 1.199040866595169e-14,
+      "logdet_closure_max": 1.1368683772161603e-13
+    },
+    "wall_time/pre_radial/6411": {
+      "mean_nll_nats_per_coord": 1.4583122431467928,
+      "state_error_max_m_s": 1.5987211554602254e-14,
+      "latent_error_max": 1.2434497875801753e-14,
+      "logdet_closure_max": 7.105427357601002e-14
+    },
+    "wall_time/pre_radial/6421": {
+      "mean_nll_nats_per_coord": 1.458537673592822,
+      "state_error_max_m_s": 2.353672812205332e-14,
+      "latent_error_max": 1.3100631690576847e-14,
+      "logdet_closure_max": 7.460698725481052e-14
+    },
+    "wall_time/pre_radial/6439": {
+      "mean_nll_nats_per_coord": 1.458973586479539,
+      "state_error_max_m_s": 2.375877272697835e-14,
+      "latent_error_max": 9.658940314238862e-15,
+      "logdet_closure_max": 9.237055564881302e-14
+    },
+    "wall_time/pre_local/6411": {
+      "mean_nll_nats_per_coord": 1.4586186429057224,
+      "state_error_max_m_s": 2.1312812625851052e-14,
+      "latent_error_max": 1.532107773982716e-14,
+      "logdet_closure_max": 7.105427357601002e-14
+    },
+    "wall_time/pre_local/6421": {
+      "mean_nll_nats_per_coord": 1.4587557345380018,
+      "state_error_max_m_s": 2.042810365310288e-14,
+      "latent_error_max": 1.3766765505351941e-14,
+      "logdet_closure_max": 7.460698725481052e-14
+    },
+    "wall_time/pre_local/6439": {
+      "mean_nll_nats_per_coord": 1.4591440648097813,
+      "state_error_max_m_s": 2.4424906541753444e-14,
+      "latent_error_max": 1.3766765505351941e-14,
+      "logdet_closure_max": 6.039613253960852e-14
+    },
+    "wall_time/frozen/6411": {
+      "mean_nll_nats_per_coord": 1.458215954751317,
+      "state_error_max_m_s": 1.4876988529977098e-14,
+      "latent_error_max": 9.769962616701378e-15,
+      "logdet_closure_max": 6.039613253960852e-14
+    },
+    "wall_time/frozen/6421": {
+      "mean_nll_nats_per_coord": 1.4586195008345564,
+      "state_error_max_m_s": 2.6645352591003757e-14,
+      "latent_error_max": 8.881784197001252e-15,
+      "logdet_closure_max": 7.105427357601002e-14
+    },
+    "wall_time/frozen/6439": {
+      "mean_nll_nats_per_coord": 1.459062410300551,
+      "state_error_max_m_s": 2.4868995751603507e-14,
+      "latent_error_max": 1.021405182655144e-14,
+      "logdet_closure_max": 7.460698725481052e-14
+    }
+  },
+  "adjudication": {
+    "month_counts": {
+      "2022-01": 18,
+      "2022-02": 15,
+      "2022-03": 15,
+      "2022-04": 17,
+      "2022-05": 18,
+      "2022-06": 13,
+      "2022-07": 16,
+      "2022-08": 17,
+      "2022-09": 18,
+      "2022-10": 15,
+      "2022-11": 18,
+      "2022-12": 18,
+      "2023-01": 18,
+      "2023-02": 15,
+      "2023-03": 18,
+      "2023-04": 15,
+      "2023-05": 14,
+      "2023-06": 18,
+      "2023-07": 18,
+      "2023-08": 12,
+      "2023-09": 18,
+      "2023-10": 18,
+      "2023-11": 15,
+      "2023-12": 18,
+      "2024-01": 18,
+      "2024-02": 18,
+      "2024-03": 15,
+      "2024-04": 18,
+      "2024-05": 18,
+      "2024-06": 15,
+      "2024-07": 18,
+      "2024-08": 17,
+      "2024-09": 13,
+      "2024-10": 15,
+      "2024-11": 14,
+      "2024-12": 17,
+      "2025-01": 18,
+      "2025-02": 15,
+      "2025-03": 18,
+      "2025-04": 15,
+      "2025-05": 17,
+      "2025-06": 18,
+      "2025-07": 18,
+      "2025-08": 15,
+      "2025-09": 18,
+      "2025-10": 18,
+      "2025-11": 18,
+      "2025-12": 12
+    },
+    "station_counts": {
+      "46014": 268,
+      "46028": 262,
+      "46011": 261
+    },
+    "year_counts": {
+      "2022": 198,
+      "2023": 197,
+      "2024": 196,
+      "2025": 200
+    },
+    "common_time_windows": 756,
+    "updates": {
+      "nll": {
+        "pre_signed": 1.4585971598941898,
+        "pre_axis": 1.458496550892153,
+        "post_signed": 1.4569907348234954,
+        "post_axis": 1.4570526500699061,
+        "pre_affine": 1.4582122861802733,
+        "pre_radial": 1.4586133542112818,
+        "pre_local": 1.4588084590210337,
+        "frozen": 1.4586326219621415
+      },
+      "paired": {
+        "pre_signed_minus_pre_axis": {
+          "candidate_minus_reference": 0.00010060900203672476,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            -0.0005364557345153287,
+            0.0013787565605449803,
+            -8.844048215950195e-05,
+            -0.009072591813350739,
+            0.0037965773062105246,
+            0.004318982503932034,
+            0.008706392644028949,
+            0.004192534982787377,
+            0.0005021269224332325,
+            0.0021394097359439535,
+            0.004864533163585483,
+            0.0011724552027705393,
+            -0.006545301573910756,
+            0.008760044700988123,
+            0.000661483400914431,
+            -0.008758378334119188,
+            0.0054694439224625135,
+            0.00866812588329724,
+            0.014858124419327434,
+            0.004580495629698644,
+            0.0010874097463078325,
+            -0.00013110074856026444,
+            0.00300770871158762,
+            0.0031996515867511732,
+            0.0019654847096153283,
+            0.0008049452739782303,
+            0.004007796902259164,
+            0.0011835976542502458,
+            -0.003805101974925229,
+            -0.004218017762843251,
+            0.000704294995184096,
+            0.008074844883663834,
+            0.0014951565805090272,
+            0.005089653524184445,
+            -9.84913866208803e-05,
+            0.005357360304912406,
+            0.004266458120326,
+            -0.002670800868561418,
+            -0.00038145319225146856,
+            0.000692076530962149,
+            0.009213006830276482,
+            -0.001701923331967059,
+            -0.005685956972322881,
+            -0.003041366357396269,
+            0.0028717166118723547,
+            0.0024425411951016773,
+            5.88321597969621e-05,
+            -0.0032749221559109642
+          ],
+          "one_sided_95_upper": 0.00016594963740648705,
+          "two_sided_95": [
+            2.1082790802931367e-05,
+            0.00017982964552035587
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": 0.0002742776931464476,
+            "46028": 0.00012344151553054212,
+            "46011": -0.00010063746444904484
+          },
+          "by_year": {
+            "2022": 0.0001079509141020783,
+            "2023": 0.00017694267687687717,
+            "2024": 0.00010490573318452764,
+            "2025": 1.3941042849627827e-05
+          },
+          "circular_block_intervals": {
+            "2": [
+              1.565035841211515e-05,
+              0.00018748238273699633
+            ],
+            "3": [
+              2.2435220647643797e-05,
+              0.00018872171862851852
+            ]
+          },
+          "equal_site_mean": 9.90272480759816e-05,
+          "equal_site_interval": [
+            1.996633556088557e-05,
+            0.00017780523193686347
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": 0.00010491362091049701,
+          "without_station": {
+            "46014": 1.1616250187000642e-05,
+            "46028": 8.93006494178587e-05,
+            "46011": 0.0001997133940231132
+          }
+        },
+        "pre_signed_minus_post_signed": {
+          "candidate_minus_reference": 0.0016064250706942667,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            0.019936695249574532,
+            -0.02253875872043909,
+            0.016622457763912912,
+            0.05383864335936206,
+            0.04937975084010371,
+            0.039270358384021264,
+            -0.007629034358642484,
+            0.002261950520785927,
+            0.018428907246061277,
+            -0.009820136384085965,
+            0.04039013957315385,
+            0.08786869595770042,
+            0.08054282953391545,
+            0.0010079439166219561,
+            0.13596210787595986,
+            0.06714160662065094,
+            0.0077058747504732406,
+            0.0027332818096890144,
+            -0.04229396567010546,
+            0.004988596353624697,
+            0.010816966320165822,
+            0.046507049122380684,
+            0.04813006302219058,
+            0.035916464687733685,
+            0.058841045486373034,
+            0.038666459330572556,
+            0.054199008232892254,
+            0.06456291999191355,
+            0.02862571996678054,
+            -0.0020018570794777535,
+            0.003115653301700494,
+            0.007523619190212605,
+            -0.007446777974863705,
+            -0.03194762953790198,
+            0.04570684329937058,
+            0.06251584309978298,
+            0.033086629306725124,
+            0.04206237697840853,
+            0.042573167979471194,
+            0.0037884147308964167,
+            -0.011624114809470676,
+            0.0043460136354160905,
+            -0.027851723093361258,
+            0.04782894600787113,
+            0.026596306484156784,
+            0.03908567945392183,
+            0.06411986301393036,
+            -0.002858663850964449
+          ],
+          "one_sided_95_upper": 0.002091768831448281,
+          "two_sided_95": [
+            0.0010439910062303962,
+            0.0021809559741322797
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": 0.002190805673169013,
+            "46028": 0.0008490562780043671,
+            "46011": 0.0017666420140717454
+          },
+          "by_year": {
+            "2022": 0.0014545942900581234,
+            "2023": 0.0020261868951436572,
+            "2024": 0.0016446982005477303,
+            "2025": 0.0013057644791850053
+          },
+          "circular_block_intervals": {
+            "2": [
+              0.0009561106595174982,
+              0.0022738441223989336
+            ],
+            "3": [
+              0.0009097237825176877,
+              0.002292363997715339
+            ]
+          },
+          "equal_site_mean": 0.0016021679884150417,
+          "equal_site_interval": [
+            0.0010412149682566252,
+            0.002178871901892671
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": 0.0015901654681388048,
+          "without_station": {
+            "46014": 0.0013069719130207834,
+            "46028": 0.0019815302194367127,
+            "46011": 0.0015275257834838482
+          }
+        },
+        "pre_signed_minus_post_axis": {
+          "candidate_minus_reference": 0.001544509824283722,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            0.01930811226404794,
+            -0.023551330240775492,
+            0.016299071287009248,
+            0.05375475977916899,
+            0.04725217996137787,
+            0.039478129112082705,
+            -0.008601480923871918,
+            0.002103108067714521,
+            0.017551404110554225,
+            -0.009074248318531097,
+            0.03588522003201522,
+            0.08570092460922396,
+            0.07879725846754759,
+            0.000952198964278006,
+            0.13291623800752972,
+            0.06362104083350228,
+            0.008823218186670534,
+            0.004290890870986441,
+            -0.04511715116712722,
+            0.0028856471804188377,
+            0.010708999518709295,
+            0.04635448251722529,
+            0.045791525751151196,
+            0.036616170776490486,
+            0.05614032733712748,
+            0.037688010779028724,
+            0.05093684898626272,
+            0.06170666327560337,
+            0.02797204657302932,
+            -0.0029134029804378514,
+            0.0009336971429267926,
+            0.005868712233846107,
+            -0.007910894768309307,
+            -0.03396335718865884,
+            0.042809257092145225,
+            0.06514415963197484,
+            0.034688284860385554,
+            0.04245853362545571,
+            0.04008157967657966,
+            0.0031977293228668824,
+            -0.013013876938548385,
+            0.0011403590458567425,
+            -0.029192057311405728,
+            0.047587759781146044,
+            0.02680338050079034,
+            0.03818833291813828,
+            0.06426525066890632,
+            -0.0016564429036847184
+          ],
+          "one_sided_95_upper": 0.0020255711742801622,
+          "two_sided_95": [
+            0.0009852809282168127,
+            0.0021139946628874217
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": 0.002098287038564932,
+            "46028": 0.0007679597484205088,
+            "46011": 0.0017554057110607236
+          },
+          "by_year": {
+            "2022": 0.0013944739885859403,
+            "2023": 0.001962642233032398,
+            "2024": 0.001553122796502748,
+            "2025": 0.0012727441662324335
+          },
+          "circular_block_intervals": {
+            "2": [
+              0.0008966526433491595,
+              0.0022063838783333354
+            ],
+            "3": [
+              0.0008460122522200345,
+              0.002227262408400524
+            ]
+          },
+          "equal_site_mean": 0.0015405508326820545,
+          "equal_site_interval": [
+            0.0009807966122548741,
+            0.002109925037155553
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": 0.0015281643824321743,
+          "without_station": {
+            "46014": 0.0012607387087438281,
+            "46028": 0.0019291149658265607,
+            "46011": 0.001440653547965236
+          }
+        },
+        "pre_signed_minus_pre_affine": {
+          "candidate_minus_reference": 0.0003848737139163363,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            -0.0002207309270920721,
+            0.0009260700784725628,
+            0.013820778815755386,
+            0.03890027598792778,
+            0.07074500833223407,
+            0.018805875828116436,
+            -0.03489356174061253,
+            -0.0061361817144131026,
+            -0.023405823897783895,
+            -0.03984694122417398,
+            -0.002255186551189059,
+            0.02656203329628193,
+            0.06481910697945037,
+            -0.0024137503788141945,
+            0.04471824042908423,
+            -0.0019951556523811753,
+            -0.027428477067278578,
+            -0.005714713628423462,
+            -0.008608671593501205,
+            0.009706303562966312,
+            0.006492993309185735,
+            -0.008197517403442767,
+            -0.012387887185563162,
+            0.04433268278837765,
+            0.03560428730695531,
+            0.02081693076991753,
+            -0.0028188991247712902,
+            0.02065640447571404,
+            0.0009728630945566863,
+            0.018199246433017846,
+            -0.010872402938028936,
+            0.013781431068727423,
+            -0.018906149008411255,
+            -0.020081954436059535,
+            0.01783785690296158,
+            -0.0014159534726962963,
+            -0.0332140572090196,
+            0.010914086109192311,
+            -0.004304292138533006,
+            0.013240443040465122,
+            0.04706602001551552,
+            0.036636156186886315,
+            0.005003351442776305,
+            0.003433211375248657,
+            0.02401551975368843,
+            0.004956711936168201,
+            -0.03537801523716411,
+            -0.008032459082468524
+          ],
+          "one_sided_95_upper": 0.0007399512747661384,
+          "two_sided_95": [
+            -3.303985534204512e-05,
+            0.0008072450319459273
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": 0.001045145637046073,
+            "46028": 0.0004365696840147298,
+            "46011": -0.00034500069054553534
+          },
+          "by_year": {
+            "2022": 0.0003181899812299168,
+            "2023": 0.000524483016038882,
+            "2024": 0.00037639622995858725,
+            "2025": 0.0003216833809637781
+          },
+          "circular_block_intervals": {
+            "2": [
+              -8.667095184634722e-05,
+              0.0008705589752259343
+            ],
+            "3": [
+              -8.908206480569358e-05,
+              0.0008853277508746946
+            ]
+          },
+          "equal_site_mean": 0.00037890487683842246,
+          "equal_site_interval": [
+            -3.90951377137866e-05,
+            0.0008031092099706862
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": 0.00031100469619178345,
+          "without_station": {
+            "46014": 4.6531695945457905e-05,
+            "46028": 0.0003592700387447312,
+            "46011": 0.0007443024300758617
+          }
+        },
+        "pre_signed_minus_pre_radial": {
+          "candidate_minus_reference": -1.619431709208864e-05,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            -0.0025643688976995094,
+            0.0018529375688971506,
+            -0.005227521147810998,
+            -0.007112184265894328,
+            0.002322164751249023,
+            0.0012956094256677542,
+            -0.0017841563494458423,
+            -0.00022124411776891506,
+            -0.0005366645279711868,
+            -0.006268535381870555,
+            -0.0020944965261553428,
+            0.01388481742376202,
+            0.003921646039134918,
+            -0.007364889684205123,
+            0.04191691150661758,
+            0.01022553718536301,
+            -0.004833184754328146,
+            -0.003385882847236621,
+            -0.01447853881652783,
+            -0.002382239976435052,
+            -0.0036619435704055014,
+            -0.00025916291843230965,
+            -0.005672300387018492,
+            -0.004546769813058571,
+            0.0032901184495557345,
+            0.00019234443670224088,
+            -0.0005224896995550399,
+            0.009909953635105717,
+            0.002026054328270188,
+            -0.00023251919274747124,
+            0.007369464746965981,
+            -0.0024933573009846555,
+            -0.00603541422207754,
+            -0.019232651391056788,
+            -0.004190231031605096,
+            0.010324338073403494,
+            0.002964698182415626,
+            -0.007617933340053895,
+            -0.01365400306233644,
+            0.0008288868024368679,
+            -0.00576265044838653,
+            -0.0019525725900102486,
+            0.006277196845432709,
+            0.009664180003497114,
+            0.003898532855726611,
+            -0.0023386336994091206,
+            -0.0002635938904733681,
+            -0.00828496322908534
+          ],
+          "one_sided_95_upper": 0.00012042330562540683,
+          "two_sided_95": [
+            -0.00015900228921108482,
+            0.00015018844169930126
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": -0.00027306600660273505,
+            "46028": 0.00011476376151073564,
+            "46011": 0.00011610681775432235
+          },
+          "by_year": {
+            "2022": -3.259415174262995e-05,
+            "2023": 4.811767494146124e-05,
+            "2024": 2.0694430202896224e-06,
+            "2025": -8.120427785123008e-05
+          },
+          "circular_block_intervals": {
+            "2": [
+              -0.0001708568227641465,
+              0.00015413107826495965
+            ],
+            "3": [
+              -0.0001720283200650983,
+              0.00015066143747787759
+            ]
+          },
+          "equal_site_mean": -1.4065142445892352e-05,
+          "equal_site_interval": [
+            -0.00015705418031769904,
+            0.00015255370883362058
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": -7.130584941994713e-06,
+          "without_station": {
+            "46014": 0.0001154340056399443,
+            "46028": -8.105446188214528e-05,
+            "46011": -8.134638538437783e-05
+          }
+        },
+        "pre_signed_minus_pre_local": {
+          "candidate_minus_reference": -0.00021129912684392406,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            -0.0012233420483647173,
+            -0.007542778114288273,
+            -0.003897555050482504,
+            -0.00023280208936626856,
+            0.0010894754747492463,
+            -0.011241932575615676,
+            -0.007128352597602916,
+            -0.0037739666116495263,
+            -0.003384491901406328,
+            -0.007840774841703091,
+            -0.0004409755977308194,
+            0.0001739705302283845,
+            -0.0037119680005532896,
+            0.0010002983723493841,
+            0.008539841516076896,
+            -0.01838477955826967,
+            -0.0046917592227593286,
+            -0.00321580596667026,
+            -0.008681652947290286,
+            -0.004003561010132328,
+            0.0012442257605509432,
+            0.00032050321382293134,
+            -0.0017439282735827177,
+            0.00019346567654787705,
+            -0.004905578644766484,
+            -0.0011678349943697874,
+            0.0005701559073112428,
+            -0.023840882850549194,
+            0.0015507647639050326,
+            -0.015419367613266122,
+            -0.001276704750734492,
+            -0.007291748105922258,
+            -0.002082418900506644,
+            -0.004102482196961743,
+            -0.0030061465830049094,
+            0.00554054929918002,
+            -0.0017491021024551578,
+            -0.004771850651148046,
+            -0.0027259470272542607,
+            -0.008402651858145038,
+            -0.014682293730949203,
+            0.005703148451637219,
+            0.0008894896082047854,
+            -0.0004585850664757807,
+            -0.0008803345350245628,
+            -0.002541646407835385,
+            -0.0017295308948108712,
+            -0.001777964586459957
+          ],
+          "one_sided_95_upper": -0.00012835650116590076,
+          "two_sided_95": [
+            -0.00031689293588275914,
+            -0.00011591707602402221
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": -0.00032958470323290193,
+            "46028": -0.00020946419125951137,
+            "46011": -9.168310634917332e-05
+          },
+          "by_year": {
+            "2022": -0.00022951275466279034,
+            "2023": -0.00016819858091324797,
+            "2024": -0.0002828147687228844,
+            "2025": -0.0001656363440035813
+          },
+          "circular_block_intervals": {
+            "2": [
+              -0.0003057200150526618,
+              -0.0001225826520150362
+            ],
+            "3": [
+              -0.00030403768307413946,
+              -0.00012565951258746778
+            ]
+          },
+          "equal_site_mean": -0.00021024400028052888,
+          "equal_site_interval": [
+            -0.00031539830125411724,
+            -0.00011489117621121381
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": -0.00021413582217377902,
+          "without_station": {
+            "46014": -0.0001506862502239507,
+            "46028": -0.0002122079229178676,
+            "46011": -0.0002702043746724711
+          }
+        },
+        "pre_signed_minus_frozen": {
+          "candidate_minus_reference": -3.5462067951778434e-05,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            -0.0010088887703594285,
+            -0.0006388129785728225,
+            -0.007276821621110319,
+            0.001988379438713883,
+            0.006995647345758638,
+            0.0003333558353972865,
+            -0.0010868318997703241,
+            -0.008563353128153373,
+            -0.0006166461669376844,
+            -0.00619703964302909,
+            -0.000845127644831356,
+            0.009218271494528585,
+            0.008222137858359346,
+            -0.011074234079882617,
+            0.04149420278975269,
+            0.014681097980822067,
+            -0.00391522607007766,
+            -0.004828106932508458,
+            -0.024479292966465005,
+            0.00044651843833687366,
+            0.0029870976532344606,
+            0.0008528456703111864,
+            -0.009697343723404694,
+            -0.003229757867289962,
+            5.323484822561397e-05,
+            0.00037624563905036545,
+            -0.0030918028925426277,
+            0.007094711984447111,
+            -0.0011696884739333946,
+            -0.005329666693129065,
+            0.0053047669786341345,
+            -4.447159602372075e-05,
+            -0.007058971411150861,
+            -0.017190280641790068,
+            -0.002728964242123766,
+            0.00952021884771348,
+            0.0036744348107839997,
+            -0.008984245348129472,
+            -0.014070618660640521,
+            -1.2552979771207617e-06,
+            -0.003094837728613964,
+            -0.0036849417859901035,
+            0.01056137587611583,
+            0.008490472788171832,
+            0.005453590070355618,
+            -0.0037660655558697798,
+            -0.00048733321139171615,
+            -0.011638475066870768
+          ],
+          "one_sided_95_upper": 0.00010708905607069506,
+          "two_sided_95": [
+            -0.00019131498709232047,
+            0.00013831909901820672
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": -0.0003467473507378323,
+            "46028": 0.00010834881458086232,
+            "46011": 0.00013980998018274477
+          },
+          "by_year": {
+            "2022": -3.8878119890737396e-05,
+            "2023": 5.817227792481333e-05,
+            "2024": -7.277891659501427e-05,
+            "2025": -8.773949555028082e-05
+          },
+          "circular_block_intervals": {
+            "2": [
+              -0.00020094957418018882,
+              0.00014486058028756308
+            ],
+            "3": [
+              -0.00020071153894049782,
+              0.00014483282142772725
+            ]
+          },
+          "equal_site_mean": -3.28628519914084e-05,
+          "equal_site_interval": [
+            -0.000188689242917938,
+            0.0001403198251960013
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": -3.378638127762713e-05,
+          "without_station": {
+            "46014": 0.00012404931978562584,
+            "46028": -0.00010668787366737745,
+            "46011": -0.00012177528410859081
+          }
+        },
+        "post_signed_minus_post_axis": {
+          "candidate_minus_reference": -6.191524641054512e-05,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            -0.0006285829855265934,
+            -0.0010125715203364027,
+            -0.0003233864769036643,
+            -8.388358019306708e-05,
+            -0.0021275708787258374,
+            0.00020777072806144048,
+            -0.0009724465652294345,
+            -0.0001588424530714061,
+            -0.0008775031355070517,
+            0.0007458880655548672,
+            -0.00450491954113863,
+            -0.002167771348476455,
+            -0.001745571066367857,
+            -5.574495234395016e-05,
+            -0.00304586986843014,
+            -0.003520565787148655,
+            0.0011173434361972934,
+            0.001557609061297427,
+            -0.002823185497021763,
+            -0.002102949173205859,
+            -0.00010796680145652715,
+            -0.0001525666051553909,
+            -0.002338537271039387,
+            0.0006997060887568018,
+            -0.002700718149245551,
+            -0.0009784485515438313,
+            -0.003262159246629537,
+            -0.0028562567163101793,
+            -0.0006536733937512196,
+            -0.0009115459009600979,
+            -0.0021819561587737013,
+            -0.0016549069563664975,
+            -0.0004641167934456014,
+            -0.00201572765075686,
+            -0.0028975862072253555,
+            0.0026283165321918656,
+            0.0016016555536604304,
+            0.00039615664704717446,
+            -0.002491588302891534,
+            -0.0005906854080295343,
+            -0.0013897621290777096,
+            -0.003205654589559348,
+            -0.00134033421804447,
+            -0.0002411862267250875,
+            0.00020707401663355718,
+            -0.0008973465357835497,
+            0.00014538765497595918,
+            0.0012022209472797307
+          ],
+          "one_sided_95_upper": -3.976871725996051e-05,
+          "two_sided_95": [
+            -8.716480603101489e-05,
+            -3.5228473927581216e-05
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": -9.251863460408071e-05,
+            "46028": -8.109652958385829e-05,
+            "46011": -1.1236303011021802e-05
+          },
+          "by_year": {
+            "2022": -6.0120301472183e-05,
+            "2023": -6.354466211125891e-05,
+            "2024": -9.157540404498248e-05,
+            "2025": -3.30203129525719e-05
+          },
+          "circular_block_intervals": {
+            "2": [
+              -8.870830597465371e-05,
+              -3.48158610263981e-05
+            ],
+            "3": [
+              -8.580831779119417e-05,
+              -3.574360882422365e-05
+            ]
+          },
+          "equal_site_mean": -6.161715573298693e-05,
+          "equal_site_interval": [
+            -8.689186545155212e-05,
+            -3.483227721401578e-05
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": -6.200108570663015e-05,
+          "without_station": {
+            "46014": -4.6233204276955183e-05,
+            "46028": -5.241525361015183e-05,
+            "46011": -8.687223551861227e-05
+          }
+        },
+        "factorial_interaction": {
+          "candidate_minus_reference": 0.00016252424844726988,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            9.212725101126473e-05,
+            0.002391328080881383,
+            0.00023494599474416233,
+            -0.008988708233157672,
+            0.005924148184936362,
+            0.0041112117758705935,
+            0.009678839209258383,
+            0.004351377435858783,
+            0.0013796300579402843,
+            0.0013935216703890863,
+            0.009369452704724113,
+            0.003340226551246994,
+            -0.004799730507542899,
+            0.008815789653332073,
+            0.003707353269344571,
+            -0.005237812546970533,
+            0.00435210048626522,
+            0.007110516821999813,
+            0.017681309916349197,
+            0.0066834448029045035,
+            0.0011953765477643596,
+            2.1465856595126453e-05,
+            0.005346245982627007,
+            0.0024999454979943714,
+            0.0046662028588608795,
+            0.0017833938255220616,
+            0.007269956148888701,
+            0.004039854370560425,
+            -0.0031514285811740095,
+            -0.0033064718618831535,
+            0.0028862511539577973,
+            0.009729751840030332,
+            0.0019592733739546286,
+            0.007105381174941305,
+            0.0027990948206044752,
+            0.0027290437727205408,
+            0.0026648025666655695,
+            -0.0030669575156085926,
+            0.0021101351106400656,
+            0.0012827619389916833,
+            0.010602768959354192,
+            0.001503731257592289,
+            -0.004345622754278411,
+            -0.0028001801306711815,
+            0.0026646425952387975,
+            0.003339887730885227,
+            -8.655549517899708e-05,
+            -0.004477143103190695
+          ],
+          "one_sided_95_upper": 0.00023084704945517052,
+          "two_sided_95": [
+            8.134547848220685e-05,
+            0.00024618750004675485
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": 0.0003667963277505283,
+            "46028": 0.00020453804511440043,
+            "46011": -8.940116143802304e-05
+          },
+          "by_year": {
+            "2022": 0.0001680712155742613,
+            "2023": 0.0002404873389881361,
+            "2024": 0.00019648113722951012,
+            "2025": 4.6961355802199735e-05
+          },
+          "circular_block_intervals": {
+            "2": [
+              7.626696941274865e-05,
+              0.0002531027812365156
+            ],
+            "3": [
+              7.999235418915845e-05,
+              0.000251385097904647
+            ]
+          },
+          "equal_site_mean": 0.0001606444038089686,
+          "equal_site_interval": [
+            8.008904248337296e-05,
+            0.00024365461143358767
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": 0.00016691470661712716,
+          "without_station": {
+            "46014": 5.784945446395583e-05,
+            "46028": 0.00014171590302801052,
+            "46011": 0.00028658562954172545
+          }
+        }
+      }
+    },
+    "wall_time": {
+      "nll": {
+        "pre_signed": 1.458575137459553,
+        "pre_axis": 1.4585455789376904,
+        "post_signed": 1.4567318090273857,
+        "post_axis": 1.4568197697018566,
+        "pre_affine": 1.4567675447977557,
+        "pre_radial": 1.4586078344063844,
+        "pre_local": 1.4588394807511684,
+        "frozen": 1.4586326219621415
+      },
+      "paired": {
+        "pre_signed_minus_pre_axis": {
+          "candidate_minus_reference": 2.955852186237791e-05,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            -0.0038449830739757385,
+            -0.0040016472462027775,
+            4.473775550328796e-05,
+            -0.0030771536519840215,
+            0.00800765137441295,
+            2.3660505973577273e-05,
+            0.006078858468745008,
+            0.00395315987898659,
+            -0.003473957339786171,
+            0.0004822014629490834,
+            0.002933009742283499,
+            0.0015033121698277974,
+            -0.005743663829348655,
+            0.009625973817873223,
+            0.006148646487587728,
+            -0.009098256354939549,
+            0.004679184011235682,
+            0.007054317855522241,
+            0.018148893767460983,
+            0.007387127039999664,
+            0.0014151027481514866,
+            -0.0016218255599078635,
+            0.002184763741432061,
+            0.0017858672807338216,
+            -0.0018982536483174162,
+            0.0005287414649164379,
+            0.003040045040912709,
+            -0.0006613491071483235,
+            -0.007012766121963887,
+            -0.012386356730667902,
+            0.002271788890807702,
+            0.0030865018858090565,
+            0.0010996286711828507,
+            0.004486481607840265,
+            -0.0018767785424544936,
+            0.006980022485870707,
+            -0.00042138943033909193,
+            -0.003084411602872983,
+            -0.0028084816866775775,
+            -0.0025082667237230627,
+            0.003016937544666698,
+            -0.0054636355144361826,
+            -0.006945611817301023,
+            -0.00506073213286129,
+            0.005084778970862569,
+            0.0014776197662724755,
+            -0.000906765766501394,
+            -0.007251937763269822
+          ],
+          "one_sided_95_upper": 0.00010835155818806911,
+          "two_sided_95": [
+            -6.265937766897541e-05,
+            0.00012489466337892066
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": 0.00017492766073030845,
+            "46028": 7.37617236374693e-05,
+            "46011": -0.00016408196887202563
+          },
+          "by_year": {
+            "2022": 4.3580050741076176e-05,
+            "2023": 0.00021302604571472498,
+            "2024": -1.1950480118430074e-05,
+            "2025": -0.00012435948078090342
+          },
+          "circular_block_intervals": {
+            "2": [
+              -6.93581884724476e-05,
+              0.0001356231145402219
+            ],
+            "3": [
+              -7.354577059741155e-05,
+              0.0001424765958037124
+            ]
+          },
+          "equal_site_mean": 2.820247183191737e-05,
+          "equal_site_interval": [
+            -6.35281987523705e-05,
+            0.0001238338196421664
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": 3.0098059397396034e-05,
+          "without_station": {
+            "46014": -4.4932738590022444e-05,
+            "46028": 7.665820794185201e-06,
+            "46011": 0.00012491732956365967
+          }
+        },
+        "pre_signed_minus_post_signed": {
+          "candidate_minus_reference": 0.0018433284321671222,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            0.01711618310432783,
+            -0.02651053186396579,
+            0.02165509014256517,
+            0.06946456203977913,
+            0.06329436045227665,
+            0.04060923717266052,
+            -0.0117991804356401,
+            0.004342356234820599,
+            0.01840962888527886,
+            -0.0089388454929058,
+            0.04888320921767053,
+            0.09081645177113895,
+            0.08770414216195221,
+            0.004749365451277354,
+            0.15216023778056442,
+            0.08102220751356048,
+            0.008198797359092014,
+            -0.0037874380346760717,
+            -0.04290428722017314,
+            0.011699721161888332,
+            0.014169742304290356,
+            0.055420255031153554,
+            0.05666740546375704,
+            0.03795006333681461,
+            0.06444208999733836,
+            0.03992706887655895,
+            0.06536157448804802,
+            0.06957288565848607,
+            0.03680698773586921,
+            -0.004115362564943936,
+            0.0064617443524845886,
+            0.005804032281056193,
+            -0.007896465517395646,
+            -0.03067801509384971,
+            0.05570340034600996,
+            0.06883926782006511,
+            0.030145318575538704,
+            0.045305596276361104,
+            0.04283047515944172,
+            0.0038146525684343846,
+            -0.01532400550691193,
+            0.014266817043209645,
+            -0.025023529725500815,
+            0.054091633537926676,
+            0.03215520360382218,
+            0.04849296288263294,
+            0.06918428235698038,
+            -0.0024885588449761187
+          ],
+          "one_sided_95_upper": 0.0023822508676937058,
+          "two_sided_95": [
+            0.0012258293248034863,
+            0.0024799903540980895
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": 0.002482395626390411,
+            "46028": 0.0010263120927250541,
+            "46011": 0.0020072681750099596
+          },
+          "by_year": {
+            "2022": 0.0016532450567071039,
+            "2023": 0.002350508691926402,
+            "2024": 0.0018889245325496285,
+            "2025": 0.0014872542396347943
+          },
+          "circular_block_intervals": {
+            "2": [
+              0.0011169168633308863,
+              0.0025865258938229017
+            ],
+            "3": [
+              0.0010705511995464177,
+              0.002606612130954688
+            ]
+          },
+          "equal_site_mean": 0.0018386586313751414,
+          "equal_site_interval": [
+            0.0012215893716167282,
+            0.0024740792832297917
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": 0.0018198526663484522,
+          "without_station": {
+            "46014": 0.0015158523173452458,
+            "46028": 0.002247975466068487,
+            "46011": 0.0017625958418237629
+          }
+        },
+        "pre_signed_minus_post_axis": {
+          "candidate_minus_reference": 0.00175536775769644,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            0.01853635701617229,
+            -0.026545627876849442,
+            0.018438274859623682,
+            0.07111952323238269,
+            0.060327420242033414,
+            0.0411610219350258,
+            -0.013504710384236507,
+            0.004456617586356293,
+            0.01584807595178872,
+            -0.007714250684380364,
+            0.041179068259125096,
+            0.08680952882357063,
+            0.08937881143939208,
+            0.005273729270278249,
+            0.14467020901496208,
+            0.07663224636431365,
+            0.0117231876359698,
+            -0.00023871386203055955,
+            -0.04671773704767501,
+            0.0075261694764250375,
+            0.014658171091792349,
+            0.05626079274905105,
+            0.05358767269576936,
+            0.040350971898536425,
+            0.057834058994600035,
+            0.03841047397547315,
+            0.059186592659173254,
+            0.06373088718621012,
+            0.037485183924703236,
+            -0.004295152611047959,
+            0.001559539889089745,
+            0.0036255448985902383,
+            -0.00988807709498385,
+            -0.03453619764137117,
+            0.05089495072759087,
+            0.07290691556290474,
+            0.03532037808371924,
+            0.045354505378080834,
+            0.03906945148042684,
+            0.0006022046912972367,
+            -0.01538039945935954,
+            0.008821760494433617,
+            -0.027208133788414024,
+            0.05408459886533423,
+            0.030958064092144078,
+            0.04591266961328566,
+            0.07033930705615798,
+            0.0004899596724485811
+          ],
+          "one_sided_95_upper": 0.0022849870447022337,
+          "two_sided_95": [
+            0.0011428245126719528,
+            0.0023823087664942635
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": 0.0023401864169743675,
+            "46028": 0.0008755288961123073,
+            "46011": 0.0020380741984955134
+          },
+          "by_year": {
+            "2022": 0.001566218681619254,
+            "2023": 0.002300027973232409,
+            "2024": 0.0017189526554639409,
+            "2025": 0.0014418218308977738
+          },
+          "circular_block_intervals": {
+            "2": [
+              0.0010364478240278475,
+              0.0024876275352089684
+            ],
+            "3": [
+              0.000985638927542881,
+              0.002510532047125079
+            ]
+          },
+          "equal_site_mean": 0.001751263170527396,
+          "equal_site_interval": [
+            0.001137798914433429,
+            0.002377022954076953
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": 0.0017318202141657863,
+          "without_station": {
+            "46014": 0.0014556901273207524,
+            "46028": 0.0021911291598420784,
+            "46011": 0.001616148170812368
+          }
+        },
+        "pre_signed_minus_pre_affine": {
+          "candidate_minus_reference": 0.0018075926617973188,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            -0.0068281061738550974,
+            -0.03028950779309625,
+            0.08267755487989437,
+            0.09786181640589753,
+            0.15147730355927114,
+            0.025935308545225855,
+            -0.04178986303422638,
+            0.02605801107456529,
+            0.012366334489275932,
+            -0.0334023499963898,
+            0.04354092603206561,
+            0.07443741788396285,
+            0.050121328611491656,
+            0.0650261822037057,
+            0.1038226474481947,
+            0.021933120253554872,
+            -0.040272389143705345,
+            -0.005588899117299206,
+            0.010788205404643758,
+            -0.008899087530719552,
+            0.02882162717442549,
+            -0.012117074478468659,
+            0.05631496819719861,
+            0.14001187788753633,
+            0.09403308606438476,
+            0.033816229257013664,
+            0.018535540226390257,
+            0.06281770761304029,
+            -0.0032767310199470767,
+            0.03828869665743273,
+            -0.028198933537923576,
+            0.019037988125852445,
+            -0.05810938771383589,
+            0.01191993427502358,
+            0.06848836556726856,
+            -0.030878012422488332,
+            -0.033703218991764095,
+            0.05777830984637711,
+            0.04725592227260145,
+            0.031062084622162756,
+            0.06444941633725465,
+            0.07422062124361706,
+            -0.012463052717967216,
+            0.023008434573626557,
+            0.016533183792977857,
+            0.07861323499924322,
+            0.001872102496808914,
+            0.04269692113138013
+          ],
+          "one_sided_95_upper": 0.002467268707534929,
+          "two_sided_95": [
+            0.0010176074493342597,
+            0.002594746257189842
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": 0.004424981990297802,
+            "46028": 0.0008766287581011634,
+            "46011": 5.453596727725476e-05
+          },
+          "by_year": {
+            "2022": 0.0020305295246090455,
+            "2023": 0.0020810279538607023,
+            "2024": 0.0011554820565929155,
+            "2025": 0.001956619798031592
+          },
+          "circular_block_intervals": {
+            "2": [
+              0.0009465275696558867,
+              0.002702065228417202
+            ],
+            "3": [
+              0.0009636144235491821,
+              0.0027213490998830325
+            ]
+          },
+          "equal_site_mean": 0.0017853822385587399,
+          "equal_site_interval": [
+            0.0009813800757607965,
+            0.0025776747146924843
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": 0.001764831265579626,
+          "without_station": {
+            "46014": 0.00046636830225978647,
+            "46028": 0.0022686749732687608,
+            "46011": 0.0026708903924949354
+          }
+        },
+        "pre_signed_minus_pre_radial": {
+          "candidate_minus_reference": -3.269694683143106e-05,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            -0.0037872918568193636,
+            -0.0007917722108230496,
+            -0.0024141583881165385,
+            -0.00011599274292062312,
+            0.00475915461026255,
+            -0.0018310457789900703,
+            -0.008253528249847708,
+            -0.0017499489512209365,
+            -0.0028028903947934225,
+            -0.009234932390816075,
+            -0.0032678913646531083,
+            0.015250274066933578,
+            0.006801489085700885,
+            -0.008080124628598417,
+            0.0529152218575919,
+            0.014144097460619287,
+            -0.009073229613999256,
+            -0.006824289408690509,
+            -0.0221734969252374,
+            0.0005969034967987508,
+            -0.0025991955803310596,
+            -0.001060629250359657,
+            -0.004695207389337819,
+            -0.005050706563247909,
+            0.0004107467401988085,
+            0.00046420462394003437,
+            0.0002622572532020584,
+            0.007535798740621491,
+            0.0013062928097560267,
+            -0.006780394736629836,
+            0.008887210284975078,
+            -0.007615990671716144,
+            -0.007290211260312152,
+            -0.020972486104630317,
+            -0.0025524835168557747,
+            0.01390231301756839,
+            0.0016343960014322256,
+            -0.007462478313443377,
+            -0.015003969671540718,
+            -0.001907885289877509,
+            -0.010423919560878847,
+            -0.00034930217980022604,
+            0.010102793355450723,
+            0.010580320757524131,
+            0.004744568226939361,
+            0.0014578132107925246,
+            0.0010286454181047677,
+            -0.008482332967586714
+          ],
+          "one_sided_95_upper": 0.00013667327023981094,
+          "two_sided_95": [
+            -0.0002093953194338041,
+            0.00017220890584216286
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": -0.0003797611020149297,
+            "46028": 0.0001280958839869242,
+            "46011": 0.00016226654709488523
+          },
+          "by_year": {
+            "2022": -7.191931137275135e-05,
+            "2023": 7.563874386248118e-05,
+            "2024": -6.348338173409354e-05,
+            "2025": -7.040675506441829e-05
+          },
+          "circular_block_intervals": {
+            "2": [
+              -0.00022215593889429752,
+              0.00018386432529974377
+            ],
+            "3": [
+              -0.00022741792876507043,
+              0.00018273711256167226
+            ]
+          },
+          "equal_site_mean": -2.979955697770676e-05,
+          "equal_site_interval": [
+            -0.0002058632989123752,
+            0.0001751070811617837
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": -2.874470191961738e-05,
+          "without_station": {
+            "46014": 0.000145148547602943,
+            "46028": -0.00011233347173579605,
+            "46011": -0.0001287072711989189
+          }
+        },
+        "pre_signed_minus_pre_local": {
+          "candidate_minus_reference": -0.00026434329161543086,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            -0.00213124450149782,
+            -0.01328586964158407,
+            -0.0023406908632830348,
+            0.0069241595869755646,
+            0.005663706473038488,
+            -0.013718818471443184,
+            -0.011832384646087934,
+            -0.004661706813536282,
+            -0.00591289238655146,
+            -0.010854247097824565,
+            -0.002846140009246323,
+            0.0002495646123068518,
+            -0.0007083525789433054,
+            0.00032829973277315183,
+            0.0159745683660093,
+            -0.014183371093875241,
+            -0.004480213151580648,
+            -0.008761171870789397,
+            -0.010321022269634827,
+            -0.0004924797959504623,
+            0.005089914992655542,
+            -0.001567027934840537,
+            -0.0034912170826737476,
+            -0.0018517780172855325,
+            -0.009883390430963424,
+            -0.0015423172494763993,
+            -0.0005325316825983695,
+            -0.02785491832746878,
+            0.0012318060351552695,
+            -0.02475447454152202,
+            0.00026253906592188514,
+            -0.011758962550531882,
+            -0.002005319493444624,
+            -0.0045399065066786815,
+            -0.00417738226285902,
+            0.005445573410274296,
+            -0.006557821337145331,
+            -0.006403178659506237,
+            -0.004421833632008765,
+            -0.012909820689299245,
+            -0.022697574311593582,
+            0.0074168763339674815,
+            0.002157223478723047,
+            0.0011919783387031035,
+            0.00034063250429716696,
+            -0.001915479433477696,
+            -0.0027484398390573705,
+            -0.0032284074243471572
+          ],
+          "one_sided_95_upper": -0.00014797504170105163,
+          "two_sided_95": [
+            -0.0004090134822689328,
+            -0.00013070132264283188
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": -0.0004713707518119841,
+            "46028": -0.00020507501279569778,
+            "46011": -0.00011125873114835726
+          },
+          "by_year": {
+            "2022": -0.00027649779676128163,
+            "2023": -0.00012418198326972439,
+            "2024": -0.000408720839460162,
+            "2025": -0.0002488792233537229
+          },
+          "circular_block_intervals": {
+            "2": [
+              -0.0004002233340523481,
+              -0.00013189872382373793
+            ],
+            "3": [
+              -0.00039973810489138883,
+              -0.00013457416853444878
+            ]
+          },
+          "equal_site_mean": -0.00026256816525201305,
+          "equal_site_interval": [
+            -0.00040596994685142203,
+            -0.00012964077503544398
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": -0.0002704428010296809,
+          "without_station": {
+            "46014": -0.0001582565624898548,
+            "46028": -0.0002936973351896654,
+            "46011": -0.00033973021667563127
+          }
+        },
+        "pre_signed_minus_frozen": {
+          "candidate_minus_reference": -5.748450258847047e-05,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            -0.0020962004651579047,
+            -0.004906352455899876,
+            -0.007374220872061521,
+            0.008790539905047412,
+            0.011878263000702827,
+            -0.005274132334256887,
+            -0.006082514751578172,
+            -0.0106342585118121,
+            -0.0026064505954062067,
+            -0.007727048416975801,
+            -0.0004884700155829425,
+            0.009987237681278183,
+            0.010007773291145883,
+            -0.012374239480315907,
+            0.0503300968911371,
+            0.017424819619274112,
+            -0.0036739760243520436,
+            -0.006723582885677537,
+            -0.028971037049389303,
+            0.00206690719952185,
+            0.004671465990039536,
+            0.0005277457757228987,
+            -0.011295992836829027,
+            -0.003802950671742966,
+            -0.0015844550045962524,
+            0.0003740592719654323,
+            -0.002325763073278031,
+            0.0010001964331975977,
+            -0.0003702897721336029,
+            -0.012073833391459177,
+            0.004863234902834801,
+            -0.003268359029801049,
+            -0.008362712995713562,
+            -0.019151766181073393,
+            -0.005050637991275808,
+            0.013661691862417946,
+            0.0026424373520166355,
+            -0.007860901852016156,
+            -0.017313346362787918,
+            -0.0019624922437349035,
+            -0.007408443173249957,
+            0.00043110245491284616,
+            0.013301486226605208,
+            0.01011634992941568,
+            0.005360950702159917,
+            -0.0009053803037584185,
+            -8.630653477048611e-05,
+            -0.011150484760189094
+          ],
+          "one_sided_95_upper": 0.0001147816238660988,
+          "two_sided_95": [
+            -0.000248129806811756,
+            0.00015044812247160116
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": -0.000494186243907928,
+            "46028": 0.00012669999868686755,
+            "46011": 0.0002060393569497519
+          },
+          "by_year": {
+            "2022": -8.35030698570858e-05,
+            "2023": 9.231994831743449e-05,
+            "2024": -0.00016473793351487294,
+            "2025": -7.417514282698323e-05
+          },
+          "circular_block_intervals": {
+            "2": [
+              -0.0002626062840261164,
+              0.00016851181153950117
+            ],
+            "3": [
+              -0.0002584166851623641,
+              0.00016833569515100147
+            ]
+          },
+          "equal_site_mean": -5.381562942376951e-05,
+          "equal_site_interval": [
+            -0.00024291658210628942,
+            0.0001534184976500653
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": -5.8023267286311624e-05,
+          "without_station": {
+            "46014": 0.0001662938275714045,
+            "46028": -0.0001487063160745547,
+            "46011": -0.00018725757304031206
+          }
+        },
+        "post_signed_minus_post_axis": {
+          "candidate_minus_reference": -8.796067447068243e-05,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            0.0014201739118444578,
+            -3.509601288365083e-05,
+            -0.0032168152829414876,
+            0.0016549611926035546,
+            -0.0029669402102432407,
+            0.0005517847623652816,
+            -0.001705529948596407,
+            0.00011426135153569383,
+            -0.002561552933490141,
+            0.0012245948085254366,
+            -0.007704140958545436,
+            -0.0040069229475683255,
+            0.0016746692774398664,
+            0.0005243638190008948,
+            -0.007490028765602341,
+            -0.004389961149246835,
+            0.003524390276877787,
+            0.003548724172645512,
+            -0.003813449827501869,
+            -0.004173551685463295,
+            0.0004884287875019933,
+            0.0008405377178974938,
+            -0.003079732767987675,
+            0.002400908561721815,
+            -0.006608031002738324,
+            -0.0015165949010857993,
+            -0.00617498182887477,
+            -0.0058419984722759555,
+            0.0006781961888340238,
+            -0.0001797900461040225,
+            -0.004902204463394844,
+            -0.0021784873824659545,
+            -0.0019916115775882037,
+            -0.0038581825475214604,
+            -0.004808449618419086,
+            0.004067647742839631,
+            0.005175059508180535,
+            4.890910171972962e-05,
+            -0.0037610236790148743,
+            -0.003212447877137148,
+            -5.63939524476087e-05,
+            -0.005445056548776028,
+            -0.002184604062913209,
+            -7.034672592443059e-06,
+            -0.0011971395116781025,
+            -0.002580293269347278,
+            0.0011550246991776092,
+            0.0029785185174246998
+          ],
+          "one_sided_95_upper": -4.156645338162036e-05,
+          "two_sided_95": [
+            -0.00014042501244233382,
+            -3.321264301976005e-05
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": -0.00014220920941604347,
+            "46028": -0.00015078319661274682,
+            "46011": 3.080602348555373e-05
+          },
+          "by_year": {
+            "2022": -8.702637508784982e-05,
+            "2023": -5.0480718693993164e-05,
+            "2024": -0.00016997187708568757,
+            "2025": -4.543240873702059e-05
+          },
+          "circular_block_intervals": {
+            "2": [
+              -0.00014283665700781997,
+              -3.37247483056418e-05
+            ],
+            "3": [
+              -0.0001360872228279547,
+              -3.5466244663523906e-05
+            ]
+          },
+          "equal_site_mean": -8.739546084774552e-05,
+          "equal_site_interval": [
+            -0.00014009687322960558,
+            -3.2500319571326206e-05
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": -8.803245218266603e-05,
+          "without_station": {
+            "46014": -6.016219002449359e-05,
+            "46028": -5.684630622640857e-05,
+            "46011": -0.00014644767101139496
+          }
+        },
+        "factorial_interaction": {
+          "candidate_minus_reference": 0.00011751919633306033,
+          "occupied_months": 48,
+          "monthly_difference_sums": [
+            -0.005265156985820196,
+            -0.003966551233319127,
+            0.0032615530384447755,
+            -0.004732114844587576,
+            0.01097459158465619,
+            -0.0005281242563917043,
+            0.007784388417341415,
+            0.0038388985274508958,
+            -0.0009124044062960301,
+            -0.0007423933455763532,
+            0.010637150700828935,
+            0.005510235117396123,
+            -0.007418333106788522,
+            0.009101609998872329,
+            0.013638675253190069,
+            -0.004708295205692714,
+            0.0011547937343578951,
+            0.0035055936828767287,
+            0.021962343594962852,
+            0.011560678725462958,
+            0.0009266739606494934,
+            -0.0024623632778053572,
+            0.005264496509419736,
+            -0.0006150412809879935,
+            0.004709777354420908,
+            0.0020453363660022372,
+            0.00921502686978748,
+            0.005180649365127632,
+            -0.007690962310797911,
+            -0.01220656668456388,
+            0.007173993354202546,
+            0.005264989268275011,
+            0.0030912402487710544,
+            0.008344664155361725,
+            0.0029316710759645925,
+            0.0029123747430310765,
+            -0.005596448938519627,
+            -0.0031333207045927125,
+            0.0009525419923372969,
+            0.0007041811534140852,
+            0.0030733314971143066,
+            -1.8578965660154267e-05,
+            -0.004761007754387814,
+            -0.005053697460268847,
+            0.0062819184825406715,
+            0.0040579130356197535,
+            -0.002061790465679003,
+            -0.010230456280694522
+          ],
+          "one_sided_95_upper": 0.00021303432688095315,
+          "two_sided_95": [
+            6.180302326524621e-06,
+            0.00023045287931443804
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46014": 0.0003171368701463519,
+            "46028": 0.00022454492025021611,
+            "46011": -0.00019488799235757936
+          },
+          "by_year": {
+            "2022": 0.00013060642582892598,
+            "2023": 0.0002635067644087181,
+            "2024": 0.0001580213969672575,
+            "2025": -7.892707204388283e-05
+          },
+          "circular_block_intervals": {
+            "2": [
+              1.2562754388737812e-06,
+              0.00024073087309222792
+            ],
+            "3": [
+              -4.4097222971539084e-07,
+              0.0002377735718035103
+            ]
+          },
+          "equal_site_mean": 0.0001155979326796629,
+          "equal_site_interval": [
+            4.512598767790387e-06,
+            0.00022861938431930864
+          ],
+          "equal_site_bootstrap_draws": 10000,
+          "common_time_mean": 0.00011813051158006207,
+          "without_station": {
+            "46014": 1.5229451434471142e-05,
+            "46028": 6.451212702059377e-05,
+            "46011": 0.0002713650005750546
+          }
+        }
+      }
+    },
+    "prechart_joint_advantage": false
+  }
+}

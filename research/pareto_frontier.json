@@ -420,6 +420,12 @@
       "limit": "Reciprocal cubic fibres require recoverable bounded donor support for global conditioning. The joint signed map leads the matched single-motion controls. Equal-time advantage over fused signed radial and strong remote sign advantage remain open."
     },
     {
+      "objective": "Transport temporal detail while respecting the coherent wind manifold",
+      "candidate": "coherent_mean_detail",
+      "evidence": "experiments/results/noaa_coherent_development_v1/placement_by_geometry.json",
+      "limit": "The prechart mean–detail model leads its postchart match on reused development. The signed and nonlinear mean paths have no positive attribution in matched comparisons. Prospective evaluation remains open."
+    },
+    {
       "objective": "Conditional anisotropic Cartesian tails with explicit inverse",
       "candidate": "signed_polar_tail",
       "evidence": "experiments/results/signed_polar_tail_checks.json",
