@@ -38,6 +38,12 @@ SEED=550702
 COUNT=64
 ```
 
+## Matched 4,000-update endpoint
+
+On 1,024 held development images, content scored 4.82062 bpd and position-only scored 4.82094 bpd. The paired advantage was 0.00031 bpd with image-level standard error 0.00004. Switching the added factor to position-only in the fitted content model cost 0.00141 bpd on the first 512 held images. On 512 paired Gaussian draws, boundary-jump RMS values were 0.21156 and 0.21178. Both controls produce visibly similar colored textures and coarse blotches from fixed and independent Gaussian seeds. The full 50,000-draw FID and KID evaluation is in progress. [Matched likelihood](coarse_joint_evaluation.json) · [Frozen endpoint routing](coarse_joint_context_4000.json)
+
+The released position-only checkpoint has SHA-256 `d41ef379ae9d6c6b0d58a348d5603726e2eb58ef3f9e7887c7be24221f5d3e7c`. A fresh download reproduced the fixed grid byte for byte with the same CPU settings as the content checkpoint. The fixed grid SHA-256 is `9f27a139f04b47a4774b1488456da4e5f02eded4d6be40ff855aa099262e370a`. The independent training-time grid used seed `574100`. [Checkpoint](https://github.com/diegobonilla98/Invertible-Transformer/releases/download/generative-checkpoints-v1/cifar-wavelet-joint-position-plus4000.pt) · [Fixed Gaussian grid](https://github.com/diegobonilla98/Invertible-Transformer/releases/download/generative-checkpoints-v1/cifar-wavelet-joint-position-plus4000-gaussian-grid.png) · [Independent Gaussian grid](https://github.com/diegobonilla98/Invertible-Transformer/releases/download/generative-checkpoints-v1/cifar-wavelet-joint-position-plus4000-gaussian-independent.png)
+
 ## Residual dependence across wavelet bands
 
 We encoded the same 1,024 held development images with the calibrated parent and the 4,000-update content checkpoint. Within-band cross-token coordinate correlation RMS was 0.038–0.042 in the trained checkpoint, compared with about 0.031 on 1,024 independent Gaussian latents. Cross-token energy-correlation RMS was much higher at 0.546, 0.441 and 0.376 for fine, middle and coarse respectively, versus 0.545, 0.440 and 0.378 in the calibrated parent and 0.029–0.032 under Gaussian sampling.
