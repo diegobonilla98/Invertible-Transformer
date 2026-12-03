@@ -1,0 +1,60 @@
+{
+  "identity": {
+    "6411": {
+      "pre_joint": 4.440892098500626e-16,
+      "post_joint": 4.440892098500626e-16,
+      "pre_axis": 4.440892098500626e-16,
+      "post_axis": 4.440892098500626e-16,
+      "pre_fixed_mean": 4.440892098500626e-16,
+      "pre_detail_only": 4.440892098500626e-16,
+      "post_detail_only": 4.440892098500626e-16,
+      "pre_detail_local": 4.440892098500626e-16,
+      "pre_window_phase": 4.440892098500626e-16,
+      "post_monomial": 4.440892098500626e-16,
+      "pre_affine": 4.440892098500626e-16
+    },
+    "6421": {
+      "pre_joint": 6.661338147750939e-16,
+      "post_joint": 4.440892098500626e-16,
+      "pre_axis": 6.661338147750939e-16,
+      "post_axis": 4.440892098500626e-16,
+      "pre_fixed_mean": 6.661338147750939e-16,
+      "pre_detail_only": 6.661338147750939e-16,
+      "post_detail_only": 4.440892098500626e-16,
+      "pre_detail_local": 6.661338147750939e-16,
+      "pre_window_phase": 6.661338147750939e-16,
+      "post_monomial": 4.440892098500626e-16,
+      "pre_affine": 6.661338147750939e-16
+    },
+    "6439": {
+      "pre_joint": 6.661338147750939e-16,
+      "post_joint": 4.440892098500626e-16,
+      "pre_axis": 6.661338147750939e-16,
+      "post_axis": 4.440892098500626e-16,
+      "pre_fixed_mean": 6.661338147750939e-16,
+      "pre_detail_only": 6.661338147750939e-16,
+      "post_detail_only": 4.440892098500626e-16,
+      "pre_detail_local": 6.661338147750939e-16,
+      "pre_window_phase": 6.661338147750939e-16,
+      "post_monomial": 4.440892098500626e-16,
+      "pre_affine": 6.661338147750939e-16
+    }
+  },
+  "capture": {
+    "pre_detail_only": {
+      "loss_max_gap": 0.0,
+      "latent_max_gap": 0.0,
+      "logdet_max_gap": 0.0
+    },
+    "post_detail_only": {
+      "loss_max_gap": 0.0,
+      "latent_max_gap": 0.0,
+      "logdet_max_gap": 0.0
+    },
+    "pre_window_phase": {
+      "loss_max_gap": 0.0,
+      "latent_max_gap": 0.0,
+      "logdet_max_gap": 0.0
+    }
+  }
+}
