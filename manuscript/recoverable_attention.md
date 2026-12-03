@@ -751,6 +751,18 @@ With a fixed matching, the angular dynamics has a restrictive exact form. Under 
 
 ![Held zebrafish contrasts of the narrow and wide raw phase maps with their controls. Bootstrap intervals preserve whole trials.](../experiments/plots/zebrafish_motion.pdf)
 
+## 4.28 A second harmonic breaks the fixed-angle-family limit
+
+The circular hybrid composes the signed Möbius angle with the lift of a second Möbius action on \(e^{2i\theta}\). The original quotient stays angle-independent and the inverse reverses the two angular actions before recovering radius. Under conditionally uniform input detail angle, the output angular density is an equal mixture of Poisson kernels with centers \(M_c(\sqrt b)\) and \(M_c(-\sqrt b)\). In particular
+\[
+m_2-m_1^2=\frac{(1-|c|^2)^2b}{(1-\bar c^2 b)^2}.
+\]
+There are still two independent signed first-moment directions at \(c=0\). For the elliptical Gaussian witness and its fixed quotient density, the guarded family reduces conditional angular KL from 0.21007 to 0.13463 nats per detail. The independent small ambient FP64 checks match the full Cartesian logdet to \(1.4\cdot10^{-15}\). [Derivation and numerical checks](../proofs/derivations/coherent_phase_hybrid.md)
+
+The guarded first and second phases have radial amplitudes \(g_1(r)=r/(1+r^2)\) and \(g_2(r)=r^2/(1+r^2)^{3/2}\). Two zero-mode Lie brackets yield their squared amplitudes, whose ratio separates any compact annulus away from zero. The resulting radial polynomial algebra and angular commutators approximate every smooth orientation-preserving, radius-preserving one-plane map on that annulus in \(C^s\) for any finite \(s\). Exact finite layers implement all approximation steps. This allows unbounded depth and can use constant planar controls with the receiver mean fixed. The same proof gives a necessary depth growing with inverse radius near zero and radius near infinity to approximate a fixed nonzero rotation in this pure angular subfamily. The eight-map third-harmonic commutator gives an executable witness. [Annular proof, precedents and checked commutator](../proofs/derivations/harmonic_annulus_closure.md)
+
+On the existing zebrafish development split, the 2,176-parameter circular hybrid improves by \(0.02188\) nats per velocity over original phase at exactly the same parameter count and step budget, with interval \([0.02067,0.02308]\). Turning off the second-harmonic action at fixed weights increases loss by \(0.02204\). Raw temporal still leads by \(0.05467\), with interval \([0.03763,0.07173]\). A 48-window development probe finds a temporal advantage of \(0.11732\) nats per conditional detail angle and larger penalties for permuting intact pairs within a window. The revised hybrid has development evidence. Its independent held density comparison remains open. [Matched fits, interventions and exploratory conditional probe](../research/coherent_phase_hybrid_results.md)
+
 # 5. Sparse long-context transfer
 
 On an independent sparse-energy teacher, a weighted paired-rotation model trained at 16 tokens had receiver error 0.0164 at 512 tokens. An equal-size uniform model with the same recipient damping reached 0.6678. Replacing only the weighted fit's source masses with uniform masses reduced its content-intervention response RMS from 0.212 to 0.0038, with teacher RMS 0.216. Under added fixed per-slot noise at length 512, weighted receiver error rose to 0.0353. This tests a supplied graph with three active pairs and a known energy-sparsity structure.

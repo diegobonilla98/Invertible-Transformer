@@ -1,0 +1,250 @@
+{
+  "dtype": "float64",
+  "radii": [
+    0.15,
+    0.5,
+    1.0,
+    1.8,
+    4.0,
+    8.0
+  ],
+  "angles_per_radius": 129,
+  "word_in_application_order": [
+    [
+      "first_sine",
+      1
+    ],
+    [
+      "second_sine",
+      1
+    ],
+    [
+      "first_sine",
+      -1
+    ],
+    [
+      "second_sine",
+      -1
+    ],
+    [
+      "second_cosine",
+      1
+    ],
+    [
+      "first_cosine",
+      1
+    ],
+    [
+      "second_cosine",
+      -1
+    ],
+    [
+      "first_cosine",
+      -1
+    ]
+  ],
+  "target_angle_per_step_squared": "a(r) b(r) sin(3 theta)",
+  "target_logdet_per_step_squared": "3 a(r) b(r) cos(3 theta)",
+  "results": [
+    {
+      "step": 0.08,
+      "maximum_scaled_angle_error": 0.02151189212583874,
+      "maximum_scaled_logdet_error": 0.030784328873557615,
+      "maximum_scaled_angle_error_by_radius": [
+        6.44739901777157e-05,
+        0.005277143237671119,
+        0.02151189212583874,
+        0.018924502489383575,
+        0.003892342857257444,
+        0.000582417422818741
+      ],
+      "maximum_scaled_logdet_error_by_radius": [
+        0.00011490575776034405,
+        0.008567882868184183,
+        0.030784328873557615,
+        0.026243779266687667,
+        0.005425167105453536,
+        0.0008185056671913202
+      ],
+      "maximum_radius_error": 1.7763568394002505e-15,
+      "maximum_forward_first_closure_error": 8.881784197001252e-16,
+      "maximum_inverse_first_closure_error": 8.881784197001252e-16,
+      "maximum_logdet_cancellation_error": 1.249000902703301e-16
+    },
+    {
+      "step": 0.04,
+      "maximum_scaled_angle_error": 0.010884909849873281,
+      "maximum_scaled_logdet_error": 0.015787338489128583,
+      "maximum_scaled_angle_error_by_radius": [
+        3.2235199064236834e-05,
+        0.0026618887083702317,
+        0.010884909849873281,
+        0.009558945009740884,
+        0.0019569246180186108,
+        0.00029203721128464536
+      ],
+      "maximum_scaled_logdet_error_by_radius": [
+        5.7472526603446e-05,
+        0.004277919628333363,
+        0.015787338489128583,
+        0.01352835029360866,
+        0.0027589755986084166,
+        0.0004128584036159743
+      ],
+      "maximum_radius_error": 1.7763568394002505e-15,
+      "maximum_forward_first_closure_error": 8.881784197001252e-16,
+      "maximum_inverse_first_closure_error": 8.881784197001252e-16,
+      "maximum_logdet_cancellation_error": 5.074066167232161e-17
+    },
+    {
+      "step": 0.02,
+      "maximum_scaled_angle_error": 0.005473806475722022,
+      "maximum_scaled_logdet_error": 0.008022591037217058,
+      "maximum_scaled_angle_error_by_radius": [
+        1.61171983433687e-05,
+        0.0013366502856105179,
+        0.005473806475722022,
+        0.004803107789064443,
+        0.000981118952304674,
+        0.0001462244596138855
+      ],
+      "maximum_scaled_logdet_error_by_radius": [
+        2.874103927228257e-05,
+        0.002137392903763285,
+        0.008022591037217058,
+        0.006864640921503684,
+        0.0013910143889332427,
+        0.00020732779556176077
+      ],
+      "maximum_radius_error": 1.7763568394002505e-15,
+      "maximum_forward_first_closure_error": 8.881784197001252e-16,
+      "maximum_inverse_first_closure_error": 8.881784197001252e-16,
+      "maximum_logdet_cancellation_error": 2.6020852139652106e-17
+    },
+    {
+      "step": 0.01,
+      "maximum_scaled_angle_error": 0.0027446279403945256,
+      "maximum_scaled_logdet_error": 0.00404334645776544,
+      "maximum_scaled_angle_error_by_radius": [
+        8.058504861840779e-06,
+        0.0006697360084329772,
+        0.0027446279403945256,
+        0.0024073943572171033,
+        0.0004912196404755799,
+        7.31635329993775e-05
+      ],
+      "maximum_scaled_logdet_error_by_radius": [
+        1.4371696709668692e-05,
+        0.0010682975952341772,
+        0.00404334645776544,
+        0.0034573054922069635,
+        0.0006983803818767023,
+        0.00010388820590542282
+      ],
+      "maximum_radius_error": 1.7763568394002505e-15,
+      "maximum_forward_first_closure_error": 8.881784197001252e-16,
+      "maximum_inverse_first_closure_error": 8.881784197001252e-16,
+      "maximum_logdet_cancellation_error": 1.2793585635328952e-17
+    },
+    {
+      "step": 0.005,
+      "maximum_scaled_angle_error": 0.0013742308712022117,
+      "maximum_scaled_logdet_error": 0.0020296642303342938,
+      "maximum_scaled_angle_error_by_radius": [
+        4.029229491696329e-06,
+        0.00033521875009283504,
+        0.0013742308712022117,
+        0.0012051486769527192,
+        0.0002457743558223653,
+        3.6594568476161146e-05
+      ],
+      "maximum_scaled_logdet_error_by_radius": [
+        7.186140514474793e-06,
+        0.000534048227043199,
+        0.0020296642303342938,
+        0.0017348832239995893,
+        0.00034990745669086915,
+        5.200013795070117e-05
+      ],
+      "maximum_radius_error": 1.7763568394002505e-15,
+      "maximum_forward_first_closure_error": 1.7763568394002505e-15,
+      "maximum_inverse_first_closure_error": 8.881784197001252e-16,
+      "maximum_logdet_cancellation_error": 7.318364664277155e-18
+    },
+    {
+      "step": 0.0025,
+      "maximum_scaled_angle_error": 0.0006875928825108568,
+      "maximum_scaled_logdet_error": 0.0010168271877307733,
+      "maximum_scaled_angle_error_by_radius": [
+        2.014608190123668e-06,
+        0.0001676968293129813,
+        0.0006875928825108568,
+        0.0006029361364855573,
+        0.00012292825586315143,
+        1.830048667117879e-05
+      ],
+      "maximum_scaled_logdet_error_by_radius": [
+        3.5931430155578155e-06,
+        0.00026699886601580514,
+        0.0010168271877307733,
+        0.0008689972956419378,
+        0.00017513291764823663,
+        2.601413859616708e-05
+      ],
+      "maximum_radius_error": 1.7763568394002505e-15,
+      "maximum_forward_first_closure_error": 8.881784197001252e-16,
+      "maximum_inverse_first_closure_error": 8.881784197001252e-16,
+      "maximum_logdet_cancellation_error": 2.8189256484623115e-18
+    },
+    {
+      "step": 0.00125,
+      "maximum_scaled_angle_error": 0.00034391560920398953,
+      "maximum_scaled_logdet_error": 0.0005089120297082084,
+      "maximum_scaled_angle_error_by_radius": [
+        1.0073074658105419e-06,
+        8.387026584458224e-05,
+        0.00034391560920398953,
+        0.0003015583385962625,
+        6.147436499816597e-05,
+        9.151032143832512e-06
+      ],
+      "maximum_scaled_logdet_error_by_radius": [
+        1.7965896624253137e-06,
+        0.00013349310819538163,
+        0.0005089120297082084,
+        0.0004348873290222488,
+        8.761124010401439e-05,
+        1.301073462625646e-05
+      ],
+      "maximum_radius_error": 1.7763568394002505e-15,
+      "maximum_forward_first_closure_error": 4.440892098500626e-16,
+      "maximum_inverse_first_closure_error": 8.881784197001252e-16,
+      "maximum_logdet_cancellation_error": 1.5178830414797062e-18
+    },
+    {
+      "step": 0.000625,
+      "maximum_scaled_angle_error": 0.00017198750189750117,
+      "maximum_scaled_logdet_error": 0.00025458058227806335,
+      "maximum_scaled_angle_error_by_radius": [
+        5.036517067364874e-07,
+        4.194039293750444e-05,
+        0.00017198750189750117,
+        0.00015080200388275025,
+        3.073980343572605e-05,
+        4.575954049683591e-06
+      ],
+      "maximum_scaled_logdet_error_by_radius": [
+        8.982993834586069e-07,
+        6.674497103903443e-05,
+        0.00025458058227806335,
+        0.0002175408055349881,
+        4.3816813546572464e-05,
+        6.506283464546847e-06
+      ],
+      "maximum_radius_error": 1.7763568394002505e-15,
+      "maximum_forward_first_closure_error": 4.440892098500626e-16,
+      "maximum_inverse_first_closure_error": 4.440892098500626e-16,
+      "maximum_logdet_cancellation_error": 1.009663273127126e-18
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "source_sha256": "4d5289f15283a8a475c61c835c371113aa85f7060df1f871b95f539feffca3ef",
+  "runner_sha256": "4d360c0b60b615c2cc70640eec02b213b34f388cb2df8bd36c7cfc2d26411e6e",
+  "primary_lock_sha256": "09a8a90993357616633821770d3cee60aca5f8b456d6360583dd1002c1b8dce3",
+  "capacity_lock_sha256": "86d9bd747bf8b3f1611e733955db0ffa91ad9632667131486c9810f4f025e30f",
+  "arms": {
+    "pre_circular_tied": [
+      "circular",
+      false,
+      22
+    ],
+    "pre_circular_independent": [
+      "circular",
+      true,
+      21
+    ],
+    "pre_radial_tied": [
+      "radial",
+      false,
+      22
+    ],
+    "pre_radial_independent": [
+      "radial",
+      true,
+      21
+    ]
+  },
+  "scope": "train and development only"
+}

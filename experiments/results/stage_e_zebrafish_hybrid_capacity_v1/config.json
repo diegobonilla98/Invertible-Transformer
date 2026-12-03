@@ -1,0 +1,31 @@
+{
+  "pinned_commit": "e84dbdb",
+  "hybrid_source_sha256": "4d5289f15283a8a475c61c835c371113aa85f7060df1f871b95f539feffca3ef",
+  "archived_experiment_config_sha256": "5ec09e6039b749317ca754ed7cfc99e18d0190af882cab6eba4fcd8560392c49",
+  "primary_lock_sha256": "09a8a90993357616633821770d3cee60aca5f8b456d6360583dd1002c1b8dce3",
+  "capacity_lock_sha256": "86d9bd747bf8b3f1611e733955db0ffa91ad9632667131486c9810f4f025e30f",
+  "seeds": [
+    4511,
+    4517,
+    4523
+  ],
+  "updates": 600,
+  "arms": {
+    "pre_circular_independent_width20": [
+      "circular",
+      20,
+      2176
+    ],
+    "pre_radial_independent_width20": [
+      "radial",
+      20,
+      2176
+    ],
+    "pre_phase_width23": [
+      "phase",
+      23,
+      2272
+    ]
+  },
+  "runner_sha256": "0df82cc173ca1536d7512f4f15d1be78840fea47d6e17c8b0949728cd8e1114d"
+}

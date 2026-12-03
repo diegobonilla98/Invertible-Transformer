@@ -951,6 +951,18 @@
       "decision": "Escapes the fixed-matching conditional Poisson restriction. Raw replacement loses on development in both capacities. Preserve the proven mechanism as a candidate component."
     },
     {
+      "id": "coherent_phase_hybrid",
+      "parent": "windowed_coherent_phase",
+      "source": "src/candidates/coherent_phase_hybrid.py",
+      "definition": "Compose the original detail radius and signed Möbius map with a second-harmonic circle lift or an opposed Cartesian-energy warp in the same recoverable mean-phase chart",
+      "inverse": "Recover the quotient mean signature, invert the original signed angle, the anisotropic stage and the scalar radius map, then restore the mean",
+      "invariants": ["recoverable window weights", "exact pair equality", "angle-independent radial quotient in the circular variant"],
+      "proof": "proofs/derivations/coherent_phase_hybrid.md",
+      "evidence": "experiments/results/stage_e_zebrafish_hybrid_capacity_v1/summary.json",
+      "related_evidence": ["experiments/results/coherent_phase_hybrid_checks.json", "experiments/results/harmonic_annulus_closure_checks_v1.json", "experiments/results/stage_e_zebrafish_hybrid_v1/summary.json"],
+      "decision": "Retain the circular independent readout. It escapes the fixed-matching Poisson obstruction and improves over equal-parameter phase on development. The temporal baseline still leads. Annular angular closure allows unbounded depth."
+    },
+    {
       "id": "temporal_bivariate",
       "source": "src/baselines/temporal_bivariate.py",
       "definition": "Alternate an explicit bipartite temporal conditioner with receiver rotations and independently invertible scalar splines",

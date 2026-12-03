@@ -1,0 +1,72 @@
+{
+  "standalone": {
+    "circular": {
+      "independent_reference_error": 3.552713678800501e-15,
+      "standalone_logdet_error": 2.220446049250313e-16
+    },
+    "radial": {
+      "independent_reference_error": 3.552713678800501e-15,
+      "standalone_logdet_error": 1.6653345369377348e-16
+    }
+  },
+  "ambient": {
+    "circular,independent=False": {
+      "closure": 4.440892098500626e-16,
+      "logdet_closure": 3.219646771412954e-15,
+      "full_ad_error": 8.881784197001252e-16,
+      "jacobian_product": 1.256562576711383e-14,
+      "trainable_scalars": 368
+    },
+    "circular,independent=True": {
+      "closure": 3.3306690738754696e-16,
+      "logdet_closure": 4.996003610813204e-16,
+      "full_ad_error": 8.881784197001252e-16,
+      "jacobian_product": 5.3862783515906614e-15,
+      "trainable_scalars": 412
+    },
+    "radial,independent=False": {
+      "closure": 6.661338147750939e-16,
+      "logdet_closure": 3.6637359812630166e-15,
+      "full_ad_error": 1.3322676295501878e-15,
+      "jacobian_product": 2.0569818055907215e-14,
+      "trainable_scalars": 368
+    },
+    "radial,independent=True": {
+      "closure": 2.220446049250313e-16,
+      "logdet_closure": 9.43689570931383e-16,
+      "full_ad_error": 6.106226635438361e-16,
+      "jacobian_product": 8.880162735277653e-15,
+      "trainable_scalars": 412
+    }
+  },
+  "circle_density": {
+    "with_dipole": {
+      "mixture_log_density_discrepancy": 1.4432899320127035e-15,
+      "moment_discrepancy": 1.1102230246251565e-16,
+      "first_moment_norm": 0.4364120937029939,
+      "moment_gap_norm": 0.11135092440641418
+    },
+    "no_dipole": {
+      "mixture_log_density_discrepancy": 6.106226635438361e-16,
+      "moment_discrepancy": 3.964327089526501e-17,
+      "first_moment_norm": 3.2959746043559335e-17,
+      "moment_gap_norm": 0.1648375316009956
+    }
+  },
+  "elliptical_conditional_quadrature": {
+    "pre_guard_even_center": 0.4,
+    "previous_best_conditional_kl": 0.21007161210976924,
+    "admissible_hybrid_conditional_kl": 0.13462865616447794,
+    "conditional_gain_nats_per_detail": 0.07544295594529131,
+    "quadrature_error_estimate": 1.620321822237418e-10
+  },
+  "legacy_and_parameters": {
+    "legacy_exact_state_and_logdet": true,
+    "finite_difference_parameter_error": {
+      "circular,1": 9.028999770066548e-11,
+      "circular,-1": 1.032485208440903e-11,
+      "radial,1": 1.6670886893166426e-11,
+      "radial,-1": 2.648570252006266e-11
+    }
+  }
+}
