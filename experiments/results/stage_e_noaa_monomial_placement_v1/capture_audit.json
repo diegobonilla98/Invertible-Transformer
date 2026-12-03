@@ -1,0 +1,37 @@
+{
+  "pre_signed": {
+    "optimizer_loss_max": 0.0,
+    "latent_max": 0.0,
+    "logdet_max": 0.0
+  },
+  "pre_axis": {
+    "optimizer_loss_max": 0.0,
+    "latent_max": 0.0,
+    "logdet_max": 0.0
+  },
+  "post_signed": {
+    "optimizer_loss_max": 0.0,
+    "latent_max": 0.0,
+    "logdet_max": 0.0
+  },
+  "post_axis": {
+    "optimizer_loss_max": 0.0,
+    "latent_max": 0.0,
+    "logdet_max": 0.0
+  },
+  "pre_affine": {
+    "optimizer_loss_max": 0.0,
+    "latent_max": 0.0,
+    "logdet_max": 0.0
+  },
+  "pre_radial": {
+    "optimizer_loss_max": 0.0,
+    "latent_max": 0.0,
+    "logdet_max": 0.0
+  },
+  "pre_local": {
+    "optimizer_loss_max": 0.0,
+    "latent_max": 0.0,
+    "logdet_max": 0.0
+  }
+}
