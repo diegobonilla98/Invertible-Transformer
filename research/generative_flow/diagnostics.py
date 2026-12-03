@@ -1,0 +1,142 @@
+import json
+from pathlib import Path
+
+import matplotlib
+import torch
+
+matplotlib.use("Agg")
+from matplotlib import pyplot as plt
+
+from research.generative_flow.data import partitions,source
+from research.generative_flow.interface import ENDPOINT_CORRECTION_BPD
+from research.generative_flow.model import bits_per_dimension
+from research.generative_flow.samples import grid,random_latents
+from research.generative_flow.train import RUNS,noise_like,restore_model
+
+
+ROOT=Path(__file__).resolve().parent
+RECORD=ROOT/"milestones.json"
+CURVES=RUNS/"validation_curves.png"
+BASELINES=RUNS/"calibration"
+CHECK_SAMPLE_COUNT=512
+RUN_CALIBRATION=True
+DEVICE="cuda"
+
+
+def publishable_metrics():
+    rows=[]
+    for path in sorted(RUNS.glob("*/metrics.json")):
+        if path.parent.name=="mnist_gram_d6_s612":
+            continue
+        history=json.loads(path.read_text(encoding="utf-8"))
+        for row in history:
+            for name in ("training_bpd","validation_bpd"):
+                if name in row:
+                    row[name]+=ENDPOINT_CORRECTION_BPD
+        rows.append(dict(run=path.parent.name,history=history))
+    return rows
+
+
+@torch.no_grad()
+def baseline(model,images,path):
+    rng=torch.Generator().manual_seed(486191)
+    scores=[]
+    for pixels in images[:CHECK_SAMPLE_COUNT].split(32):
+        x=noise_like(pixels,rng,model.mean.device)
+        z,ld=model.preprocess(x)
+        scores.append(bits_per_dimension(z,ld).cpu())
+    latent=random_latents(64,model,550702)
+    prior=torch.cat([model.unpreprocess(z)[0] for z in latent.split(16)])
+    grid(prior,path)
+    return float(torch.cat(scores).mean())+ENDPOINT_CORRECTION_BPD
+
+
+@torch.no_grad()
+def value_cut(model,image):
+    x,_=model.preprocess(image)
+    x=x[...,model.permutation[0]]
+    block=model.blocks[0]
+    if not hasattr(block,"transport"):
+        return None
+    raw,value=x.split((block.address,x.size(-1)-block.address),-1)
+    statistic=raw+.3*block.chart(value).tanh()
+    if model.config.arm=="static":
+        statistic=torch.zeros_like(statistic)
+    context=torch.cat((statistic,model.pos.expand(len(x),-1,-1)),-1)
+    width=value.size(-1)
+    basis=torch.zeros(width,16,width,device=x.device,dtype=x.dtype)
+    basis[:,15]=torch.eye(width,device=x.device,dtype=x.dtype)
+    operators=[]
+    for s in context.split(1):
+        response=torch.cat([block.transport(s.expand(len(batch),-1,-1),batch)[0][:,:8] for batch in basis.split(24)])
+        operators.append(response.flatten(1))
+    raw=[]
+    changed=[]
+    for a,b in zip(operators,operators[-1:]+operators[:-1]):
+        raw.append(torch.linalg.svdvals(a))
+        changed.append(torch.linalg.svdvals(a-b))
+    return dict(raw_median=float(torch.stack(raw)[:,0].median()),difference_median=float(torch.stack(changed)[:,0].median()),
+                count_above_005=float((torch.stack(raw)>.05).sum(1).float().median()))
+
+
+@torch.no_grad()
+def independent_diagnostics(rows):
+    result={}
+    BASELINES.mkdir(parents=True,exist_ok=True)
+    for dataset in ("mnist","cifar"):
+        relevant=[row for row in rows if row["run"].startswith(dataset+"_")]
+        if not relevant:
+            continue
+        images,_=source(dataset)
+        held=images[partitions(dataset)["validation"]]
+        seen={}
+        for row in relevant:
+            milestones=[r for r in row["history"] if "validation_bpd" in r]
+            if not milestones:
+                continue
+            current=milestones[-1]
+            model_path=RUNS/row["run"]/f"{current['step']:06d}.pt"
+            model,_=restore_model(model_path,DEVICE)
+            kind=model.config.preprocessing
+            if kind not in seen:
+                name=f"{dataset}_{kind}_fixed.png"
+                seen[kind]=baseline(model,held,BASELINES/name)
+            cut=value_cut(model,noise_like(held[:8],torch.Generator().manual_seed(1943),DEVICE))
+            result[row["run"]]=dict(shared_calibration_bpd=seen[kind],calibration_samples=CHECK_SAMPLE_COUNT,
+                                    signed_value_cut=cut,update=current["step"])
+    return result
+
+
+def plots(rows):
+    figure,panels=plt.subplots(1,2,figsize=(11,4.2),layout="constrained")
+    for dataset,axis in zip(("mnist","cifar"),panels):
+        for entry in rows:
+            if not entry["run"].startswith(dataset+"_"):
+                continue
+            values=[r for r in entry["history"] if "validation_bpd" in r]
+            if values:
+                line=axis.plot([r["step"] for r in values],[r["validation_bpd"] for r in values],
+                               marker="o",label=entry["run"].removeprefix(dataset+"_"))[0]
+                train=[r for r in entry["history"] if "training_bpd" in r]
+                axis.plot([r["step"] for r in train],[r["training_bpd"] for r in train],color=line.get_color(),lw=.8,alpha=.3)
+        axis.set(xlabel="Optimizer updates",ylabel="Bits per dimension",title=dataset.upper())
+        axis.grid(alpha=.22)
+        if axis.get_legend_handles_labels()[0]:
+            axis.legend(fontsize=7)
+    figure.savefig(CURVES,dpi=160)
+    plt.close(figure)
+
+
+def main():
+    torch.set_num_threads(2)
+    torch.set_float32_matmul_precision("highest")
+    rows=publishable_metrics()
+    plots(rows)
+    validation=independent_diagnostics(rows) if RUN_CALIBRATION else {}
+    RECORD.write_text(json.dumps(dict(dequantization_endpoint_correction_bpd=ENDPOINT_CORRECTION_BPD,
+                runs=rows,diagnostics=validation),indent=2,allow_nan=False),encoding="utf-8")
+    print([(row["run"],[(r["step"],round(r["validation_bpd"],5)) for r in row["history"] if "validation_bpd" in r]) for row in rows])
+
+
+if __name__=="__main__":
+    main()

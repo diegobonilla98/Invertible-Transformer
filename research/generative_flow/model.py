@@ -1,0 +1,248 @@
+import math
+from dataclasses import dataclass
+
+import torch
+from torch import nn
+from torch.nn.functional import scaled_dot_product_attention
+
+from src.architectures.spline_transport import SplineTransport
+from src.candidates.directional_tiles import DirectionalTiles
+from src.candidates.headwise_tiles import HeadwiseTiles
+from src.candidates.stable_slot_transport import hyperbolic_stretch
+
+
+@dataclass(frozen=True)
+class ModelConfig:
+    dataset: str
+    arm: str
+    depth: int
+    seed: int
+    heads: int = 3
+    spline_every: int = 3
+    preprocessing: str = "linear_dct"
+
+
+def geometry(dataset):
+    return (28,1,7,13) if dataset=="mnist" else (32,3,8,48)
+
+
+def dct_basis(size):
+    k=torch.arange(size,dtype=torch.float64)[:,None]
+    n=torch.arange(size,dtype=torch.float64)[None,:]
+    basis=(math.pi/size*k*(n+.5)).cos()*math.sqrt(2/size)
+    basis[0]/=math.sqrt(2)
+    return basis
+
+
+def positions():
+    axis=math.pi*torch.arange(4,dtype=torch.float64)/2
+    pair=torch.cartesian_prod(axis,axis)
+    return torch.cat((pair.sin(),pair.cos()),-1)
+
+
+class AttentionBlock(nn.Module):
+    def __init__(self,width,address,heads,kind):
+        super().__init__()
+        self.address=address
+        self.chart=nn.Linear(width-address,address)
+        self.location=nn.Linear(address+4,width-address)
+        self.motion=nn.Parameter(torch.zeros(address))
+        operator=DirectionalTiles if kind=="directional" else HeadwiseTiles
+        self.transport=operator(address+4,width-address,heads=heads,radix=16)
+        nn.init.normal_(self.location.weight,std=.006)
+        nn.init.zeros_(self.location.bias)
+        self.transport.strength.data.fill_(-2.2)
+
+    def forward(self,x,pos,inverse,mismatch=False,static=False):
+        raw,value=x.split((self.address,x.size(-1)-self.address),-1)
+        s=raw+.3*self.chart(value).tanh()
+        motion=.20*self.motion.tanh()
+        if inverse:
+            s,s_ld=hyperbolic_stretch(s,-motion)
+            target=s
+        else:
+            target,s_ld=hyperbolic_stretch(s,motion)
+        location=self.location(torch.cat((s,pos),-1))
+        route=torch.zeros_like(s) if static else (s.roll(1,dims=0) if mismatch else s)
+        if inverse:
+            value=value-location
+        value,v_ld=self.transport(torch.cat((route,pos),-1),value,inverse)
+        if not inverse:
+            value=value+location
+        raw=target-.3*self.chart(value).tanh()
+        return torch.cat((raw,value),-1),s_ld.sum((1,2))+v_ld
+
+
+class CouplingBlock(nn.Module):
+    def __init__(self,width,hidden):
+        super().__init__()
+        self.fixed=width//2
+        active=width-self.fixed
+        self.qkv=nn.Linear(self.fixed+4,3*hidden)
+        self.hidden=nn.Linear(self.fixed+4+hidden,hidden)
+        self.output=nn.Linear(hidden,2*active)
+        nn.init.normal_(self.output.weight,std=.012)
+        nn.init.zeros_(self.output.bias)
+
+    def forward(self,x,pos,inverse,mismatch=False,static=False):
+        fixed,active=x.split((self.fixed,x.size(-1)-self.fixed),-1)
+        context=torch.cat((fixed,pos),-1)
+        q,k,v=self.qkv(context).chunk(3,-1)
+        read=scaled_dot_product_attention(q[:,None],k[:,None],v[:,None])[:,0]
+        shift,stretch=self.output(self.hidden(torch.cat((context,read),-1)).tanh()).chunk(2,-1)
+        scale=.7*stretch.tanh()
+        if inverse:
+            active=(active-shift)*(-scale).exp()
+        else:
+            active=active*scale.exp()+shift
+        return torch.cat((fixed,active),-1),(-1 if inverse else 1)*scale.sum((1,2))
+
+
+def parameter_count(model):
+    return sum(parameter.numel() for parameter in model.parameters())
+
+
+class ImageGenerator(nn.Module):
+    def __init__(self,config):
+        super().__init__()
+        self.config=config
+        self.side,self.channels,self.tile,address=geometry(config.dataset)
+        self.width=self.tile**2*self.channels
+        basis=dct_basis(self.side).float()
+        self.register_buffer("dct",basis)
+        self.register_buffer("dct_inverse",torch.linalg.inv(basis.double()).float())
+        self.register_buffer("frequency_ld",(2*self.side*self.channels*torch.linalg.slogdet(basis.double()).logabsdet).float())
+        self.register_buffer("pos",positions().float())
+        self.register_buffer("mean",torch.zeros(16,self.width))
+        self.register_buffer("std",torch.ones(16,self.width))
+        if config.preprocessing=="copula":
+            dimensions=self.side**2*self.channels
+            cdf=torch.linspace(0,1,257,dtype=torch.float64).expand(dimensions,-1).clone()
+            self.register_buffer("cdf",cdf)
+            self.register_buffer("gaussian_center",torch.zeros(dimensions))
+            self.register_buffer("whiten",torch.eye(dimensions))
+            self.register_buffer("color",torch.eye(dimensions))
+            self.register_buffer("copula_ld",torch.tensor(0.))
+        rng=torch.Generator().manual_seed(88736)
+        order=torch.stack([torch.randperm(self.width,generator=rng) for _ in range(config.depth)])
+        self.register_buffer("permutation",order)
+        self.register_buffer("reverse_permutation",order.argsort(-1))
+        target=parameter_count(AttentionBlock(self.width,address,config.heads,"gram"))
+        hidden=min(range(4,90),key=lambda h:abs(parameter_count(CouplingBlock(self.width,h))-target))
+        self.blocks=nn.ModuleList()
+        for index in range(config.depth):
+            if config.arm=="coupling":
+                block=CouplingBlock(self.width,hidden)
+            else:
+                kind="directional" if config.arm=="directional" or (config.arm=="hybrid" and index%2) else "gram"
+                block=AttentionBlock(self.width,address,config.heads,kind)
+            self.blocks.append(block)
+        self.splines=nn.ModuleDict({str(i):SplineTransport(self.width,bins=6,bound=7.)
+            for i in range(config.depth) if (i+1)%config.spline_every==0 or i==config.depth-1})
+        self.bias=nn.Parameter(torch.zeros(self.width))
+        self.scale=nn.Parameter(torch.zeros(self.width))
+
+    def pixels_to_coefficients(self,pixels):
+        coefficients=self.dct@pixels@self.dct.mT
+        shape=(-1,self.channels,4,self.tile,4,self.tile)
+        return coefficients.reshape(shape).permute(0,2,4,1,3,5).reshape(-1,16,self.width)
+
+    def coefficients_to_pixels(self,coefficients):
+        shape=(-1,4,4,self.channels,self.tile,self.tile)
+        x=coefficients.reshape(shape).permute(0,3,1,4,2,5).reshape(-1,self.channels,self.side,self.side)
+        return self.dct_inverse@x@self.dct_inverse.mT
+
+    def encode(self,pixels,mismatch=False):
+        x,pre_ld=self.preprocess(pixels)
+        z,ld=self.transform(x,mismatch=mismatch)
+        return z,ld+pre_ld
+
+    def preprocess(self,pixels):
+        prepared,pre_ld=self.pixel_chart(pixels)
+        x=(self.pixels_to_coefficients(prepared)-self.mean)/self.std
+        return x,-self.std.log().sum()+self.frequency_ld+pre_ld
+
+    def decode(self,z):
+        x,ld=self.transform(z,inverse=True)
+        pixels,pre_ld=self.unpreprocess(x)
+        return pixels,ld+pre_ld
+
+    def unpreprocess(self,x):
+        ld=x.new_zeros(len(x))
+        state=self.coefficients_to_pixels(x*self.std+self.mean)
+        if self.config.preprocessing=="copula":
+            rank=(state.flatten(1)@self.color.mT+self.gaussian_center).double()
+            distance=(.5*torch.special.erfc(rank.abs()/math.sqrt(2))).mT.contiguous()
+            upper=rank.mT>0
+            survival=(1-self.cdf.flip(-1)).contiguous()
+            lower_index=torch.searchsorted(self.cdf,distance,right=True).sub(1).clamp(0,255)
+            upper_index=torch.searchsorted(survival,distance,right=True).sub(1).clamp(0,255)
+            left=torch.where(upper,255-upper_index,lower_index)
+            lower=self.cdf.gather(1,left)
+            higher=self.cdf.gather(1,left+1)
+            mass=higher-lower
+            from_low=(distance-lower)/mass
+            from_high=(distance-(1-higher))/mass
+            pixels=torch.where(upper,left+1-from_high,left+from_low).mT.reshape_as(state)
+            ld=ld-self.copula_ld+(-.5*rank.square()-.5*math.log(2*math.pi)-mass.mT.log()).sum(-1).to(ld)
+        elif self.config.preprocessing=="logit_dct":
+            pixels=256*state.double().sigmoid()
+            slope=math.log(256)-torch.nn.functional.softplus(state)-torch.nn.functional.softplus(-state)
+            ld=ld+slope.flatten(1).sum(-1)
+        else:
+            pixels=state
+        return pixels,ld+self.std.log().sum()-self.frequency_ld
+
+    def pixel_chart(self,pixels):
+        if self.config.preprocessing=="copula":
+            normal,det=self.fit_gaussian_rank(pixels)
+            return ((normal-self.gaussian_center)@self.whiten.mT).reshape_as(pixels),det+self.copula_ld
+        if self.config.preprocessing=="linear_dct":
+            return pixels,pixels.new_zeros(len(pixels))
+        p=pixels.double()/256
+        logp=p.log()
+        logq=torch.log1p(-p)
+        return (logp-logq).to(self.mean),(-math.log(256)-logp-logq).flatten(1).sum(-1).to(self.mean)
+
+    def fit_gaussian_rank(self,pixels):
+        flat=pixels.flatten(1).mT.contiguous().double()
+        left=flat.long().clamp(0,255)
+        lower=self.cdf.gather(1,left)
+        upper=self.cdf.gather(1,left+1)
+        mass=upper-lower
+        fraction=flat-left
+        p=lower+fraction*mass
+        q=(1-upper)+(1-fraction)*mass
+        normal=torch.where(p<.5,torch.special.ndtri(p),-torch.special.ndtri(q)).mT
+        determinant=(mass.mT.log()+.5*(normal.square()+math.log(2*math.pi))).sum(-1)
+        return normal.to(self.mean),determinant.to(self.mean)
+
+    def transform(self,x,inverse=False,mismatch=False):
+        features=1.2*self.scale.tanh()
+        pos=self.pos.expand(len(x),-1,-1)
+        total=x.new_zeros(len(x))+16*features.sum()
+        if inverse:
+            x=(x-self.bias)*(-features).exp()
+            total=-total
+        indices=list(range(len(self.blocks)))
+        for index in reversed(indices) if inverse else indices:
+            key=str(index)
+            if inverse and key in self.splines:
+                x,ld=self.splines[key].inverse(x)
+                total=total+ld
+            if not inverse:
+                x=x[...,self.permutation[index]]
+            x,ld=self.blocks[index](x,pos,inverse,mismatch,self.config.arm=="static")
+            total=total+ld
+            if inverse:
+                x=x[...,self.reverse_permutation[index]]
+            elif key in self.splines:
+                x,ld=self.splines[key](x)
+                total=total+ld
+        if not inverse:
+            x=x*features.exp()+self.bias
+        return x,total
+
+
+def bits_per_dimension(z,logdet):
+    return (.5*(z.square().mean((1,2))+math.log(2*math.pi))-logdet/(z.size(1)*z.size(2)))/math.log(2)
