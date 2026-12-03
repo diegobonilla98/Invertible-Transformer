@@ -1,0 +1,5 @@
+# Later matched-update test of the Euclidean companion action
+
+The three seeded Euclidean-ball fits improve the original aligned chart at 600 updates. The chart without that action scores better at ten synchronized optimizer seconds, after approximately 2,312 updates against 2,005 angular updates. To separate optimizer horizon from time cost, refit from identical initialization and sample-order seeds to 2,320 updates in all arms. Retain the Euclidean angular action, the equal-size rotation control, the scalar-only aligned anchor and dense coupling. Match the preceding split, dequantization, feature shell, optimizer, batch size and hardware.
+
+The primary comparison is angular minus scalar-only anchor. The descriptive secondary comparisons are angular minus rotation, angular minus dense coupling, and optimizer timings with actual updates. A mean gain with all three paired seeds in the same direction supports optimizing the angular path for further GPU evaluation. Loss of the gain at this horizon shifts priority to alternatives with larger conditioning or transport capacity. This is a follow-up on the same development split. The official archive remains sealed.
