@@ -1,0 +1,197 @@
+{
+  "scope": "synthetic input clusters with a planted frame among fixed training candidates",
+  "design_clusters": 4096,
+  "calibration_clusters": 8192,
+  "held_clusters": 8192,
+  "companions_per_cluster": 7,
+  "directional_alpha_cap": 0.55,
+  "calibration_one_sided_family_error": 0.025,
+  "synthetic_positive_control": {
+    "selected_fixed_rotation": 3,
+    "selection_training_fisher_merit": 0.06494292680680759,
+    "candidate_merits": [
+      0.0007580711243605729,
+      0.002946682766357612,
+      0.0008493721735600236,
+      0.06494292680680759,
+      0.0026146105895993115,
+      0.0006548953985490024,
+      0.0016023291237930743,
+      0.004223563967816205
+    ],
+    "design_mean_score": 0.12071884840062422,
+    "calibration_mean_score": 0.12051459646976126,
+    "calibration_score_lower": 0.11285930739031286,
+    "calibration_hoeffding_score_lower": 0.08453550291752356,
+    "calibration_quadratic_penalty": 0.04701226403726369,
+    "calibration_penalty_upper": 0.04894319741306644,
+    "calibration_hoeffding_penalty_upper": 0.05690651476412906,
+    "calibration_cluster_score_variance": 0.01615952130924377,
+    "mean_conditional_null_fisher_component": 0.7571478770321005,
+    "locked_step": 0.37916666666666665,
+    "calibration_population_log_gain_lower": 0.027127983107086116,
+    "calibration_exact_log_gain": 0.03891620229038545,
+    "held_exact_log_gain": 0.03774929217876565,
+    "held_cluster_standard_error": 0.0005322915515080466,
+    "held_production_initializer_ratio_max_abs_error": 5.412337245047638e-16,
+    "held_mean_lower_from_calibration_and_held_concentration": 0.014424939991040593,
+    "selected_rotation_matrix": [
+      [
+        -0.8660895502123293,
+        0.3831292794119736,
+        0.30494639829555076,
+        -0.10054123749407123
+      ],
+      [
+        0.08611832835634185,
+        -0.5146655078138065,
+        0.7704975332185207,
+        -0.3661100925842402
+      ],
+      [
+        -0.4884899804458381,
+        -0.76653799376547,
+        -0.34926889848237896,
+        0.22761432220082053
+      ],
+      [
+        -0.062048880232767334,
+        -0.027402088205590553,
+        -0.43743854656814574,
+        -0.8966864446394742
+      ]
+    ],
+    "raw_initializer_by_context": [
+      [
+        0.23571686672791603,
+        -0.1579793416837932,
+        -0.2134084133552578,
+        0.20827810319389692
+      ],
+      [
+        -0.1883317539759788,
+        0.22720107112120563,
+        0.23172792987753357,
+        -0.19257781660321976
+      ]
+    ],
+    "shifted_held_log_gain_same_locked_step": -0.007746068581216984
+  },
+  "phase_null_control": {
+    "selected_fixed_rotation": 0,
+    "selection_training_fisher_merit": 0.00024622060661467804,
+    "candidate_merits": [
+      0.00024622060661467804,
+      0.0001351513694856592,
+      0.00021200869215403875,
+      0.0001548343048612954,
+      8.085929823089833e-05,
+      0.00013684836739054118,
+      0.00012547622007394037,
+      6.691880776409122e-05
+    ],
+    "design_mean_score": 0.006093087427932074,
+    "calibration_mean_score": 0.0007299067172755413,
+    "calibration_score_lower": -0.006087654943051607,
+    "calibration_hoeffding_score_lower": -0.035249186834962164,
+    "calibration_quadratic_penalty": 0.03803257255208897,
+    "calibration_penalty_upper": 0.040034530062197454,
+    "calibration_hoeffding_penalty_upper": 0.04792682327895434,
+    "calibration_cluster_score_variance": 0.010675267502222212,
+    "mean_conditional_null_fisher_component": 0.7548065855085271,
+    "locked_step": 0.0,
+    "calibration_population_log_gain_lower": -0.0,
+    "calibration_exact_log_gain": 0.0,
+    "held_exact_log_gain": 0.0,
+    "held_cluster_standard_error": 0.0,
+    "held_production_initializer_ratio_max_abs_error": 0.0,
+    "held_mean_lower_from_calibration_and_held_concentration": -0.0,
+    "selected_rotation_matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "raw_initializer_by_context": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "noncentral_gaussian_endpoint_control": {
+    "draws": 65536,
+    "logdet_only_first_derivative": 0.09429530884517479,
+    "correct_full_likelihood_first_derivative": -0.0029860950847568654,
+    "full_first_derivative_standard_error": 0.0024458073858746056,
+    "trial_step": 0.2,
+    "logdet_only_finite_gain": 0.01267633381461285,
+    "correct_full_likelihood_finite_gain": -0.008426341000582694
+  },
+  "first_order_geometry_comparison": {
+    "interference": {
+      "independent_zero_score_formula_error": 3.608224830031759e-16,
+      "characters": [
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    "independent": {
+      "independent_zero_score_formula_error": 4.440892098500626e-16,
+      "characters": [
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    }
+  },
+  "exact_guarded_teacher_alternative_controls": {
+    "radial_quadrature_nodes_per_plane": 68,
+    "angular_quadrature_nodes_per_character": 64,
+    "exact_angular_oracle_gain_quadrature": 0.07179657201957362,
+    "linear_gaussian_or_uniform_gate_radius_only_gain": 0.0,
+    "gaussian_plane1_to_plane2_coupling_gain": 0.0,
+    "gaussian_plane2_to_plane1_coupling_gain_quadrature": 0.009351178979921116,
+    "arbitrary_phase_aware_radial_only_gain_upper_quadrature": 0.019494870173252105,
+    "arbitrary_phase_aware_radial_only_residual_floor_quadrature": 0.05230170184632152
+  }
+}

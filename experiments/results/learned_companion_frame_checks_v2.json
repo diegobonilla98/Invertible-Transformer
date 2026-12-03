@@ -1,0 +1,177 @@
+{
+  "seed": 64192,
+  "identity_frame_parity": {
+    "BallCompanionTransport": [
+      {
+        "inverse": false,
+        "state": 0.0,
+        "logdet": 0.0
+      },
+      {
+        "inverse": true,
+        "state": 0.0,
+        "logdet": 0.0
+      }
+    ],
+    "CompanionCharacterTransport": [
+      {
+        "inverse": false,
+        "state": 0.0,
+        "logdet": 0.0
+      },
+      {
+        "inverse": true,
+        "state": 0.0,
+        "logdet": 0.0
+      }
+    ]
+  },
+  "basis": {
+    "minimum_spin_tangent_singular_value": 2.0,
+    "orthogonality_error": 3.3306690738754696e-16,
+    "frame_determinant": 0.9999999999999996,
+    "adaptive_chart_determinant": 0.9999999999999996,
+    "adaptive_chart_roundtrip": 1.394183476416994e-16
+  },
+  "cutoff_counterexample": {
+    "input": [
+      0.999999,
+      0.01769685849839,
+      -0.02245921987119537,
+      -0.27992915954319453
+    ],
+    "unguarded_output": [
+      1.0156231712480042,
+      0.017139894914203896,
+      -0.03806354271358281,
+      -0.21434293658542258
+    ],
+    "guarded_output": [
+      0.999999,
+      0.01769685849839,
+      -0.02245921987119537,
+      -0.27992915954319453
+    ],
+    "unguarded_logdet": -0.0811317978646107,
+    "count_cube_crossings": 951
+  },
+  "invariant_torus_guard": {
+    "sphere_motion": 0.0,
+    "torus_motion": 0.024139395575699885,
+    "gates": [
+      [
+        1.0,
+        1.2325355683680989e-05
+      ]
+    ],
+    "roundtrip": 0.0,
+    "logdet_closure": 0.0,
+    "autograd_logdet_error": 2.914335439641036e-16
+  },
+  "external_basis": {
+    "initial_rotation_error": 1.1102230246251565e-16,
+    "all_fixed_parameters_frozen": true,
+    "learnable_spin_parameters": true,
+    "basis_in_state_dict": true
+  },
+  "full_layers": {
+    "ball_chart": {
+      "state_roundtrip": 4.1381762895132203e-17,
+      "independent_output_roundtrip": 3.597952902332022e-17,
+      "logdet_closure": 0.0,
+      "forward_logdet_error": 3.3306690738754696e-16,
+      "inverse_logdet_error": 5.551115123125783e-17,
+      "inverse_jacobian_product_error": 1.22974684322687e-16,
+      "spin_gradient_norm": 0.4032024832927951,
+      "spin_gradient_fd_error": 1.686095152386713e-10,
+      "jacobian_sign_errors": [
+        0.0,
+        0.0
+      ]
+    },
+    "character_chart": {
+      "state_roundtrip": 8.32791913760647e-17,
+      "independent_output_roundtrip": 1.323946475229746e-17,
+      "logdet_closure": 5.551115123125783e-17,
+      "forward_logdet_error": 1.6653345369377348e-16,
+      "inverse_logdet_error": 4.440892098500626e-16,
+      "inverse_jacobian_product_error": 1.5592140681734136e-16,
+      "spin_gradient_norm": 0.6915257888149423,
+      "spin_gradient_fd_error": 1.8340456930943105e-10,
+      "jacobian_sign_errors": [
+        0.0,
+        0.0
+      ]
+    },
+    "character_angular": {
+      "state_roundtrip": 3.758685272478764e-17,
+      "independent_output_roundtrip": 2.8962383467821566e-17,
+      "logdet_closure": 1.1102230246251565e-16,
+      "forward_logdet_error": 1.4988010832439613e-15,
+      "inverse_logdet_error": 1.1102230246251565e-16,
+      "inverse_jacobian_product_error": 1.693774299149058e-16,
+      "spin_gradient_norm": 0.29083717008727383,
+      "spin_gradient_fd_error": 7.044732158734135e-11,
+      "jacobian_sign_errors": [
+        0.0,
+        0.0
+      ]
+    },
+    "character_radial": {
+      "state_roundtrip": 3.979970512184443e-17,
+      "independent_output_roundtrip": 6.168888560022197e-17,
+      "logdet_closure": 5.551115123125783e-17,
+      "forward_logdet_error": 3.885780586188048e-16,
+      "inverse_logdet_error": 7.771561172376096e-16,
+      "inverse_jacobian_product_error": 1.5227482647891688e-16,
+      "spin_gradient_norm": 0.14133690629434423,
+      "spin_gradient_fd_error": 1.7991063500089055e-10,
+      "jacobian_sign_errors": [
+        0.0,
+        0.0
+      ]
+    },
+    "character_torus": {
+      "state_roundtrip": 5.2344249736664526e-17,
+      "independent_output_roundtrip": 2.5748800138957438e-17,
+      "logdet_closure": 1.3877787807814457e-17,
+      "forward_logdet_error": 2.7755575615628914e-17,
+      "inverse_logdet_error": 9.853229343548264e-16,
+      "inverse_jacobian_product_error": 2.1258403134591006e-16,
+      "spin_gradient_norm": 0.12696524635939926,
+      "spin_gradient_fd_error": 2.8464258727822767e-11,
+      "jacobian_sign_errors": [
+        0.0,
+        0.0
+      ]
+    },
+    "ball_radial": {
+      "state_roundtrip": 4.6266217431147056e-17,
+      "independent_output_roundtrip": 6.731825740496072e-17,
+      "logdet_closure": 0.0,
+      "forward_logdet_error": 6.661338147750939e-16,
+      "inverse_logdet_error": 5.551115123125783e-17,
+      "inverse_jacobian_product_error": 1.1097198939565782e-16,
+      "spin_gradient_norm": 0.9560453026381017,
+      "spin_gradient_fd_error": 2.795340625638687e-10,
+      "jacobian_sign_errors": [
+        0.0,
+        0.0
+      ]
+    },
+    "mixed_harmonic_chart": {
+      "state_roundtrip": 3.758685272478764e-17,
+      "independent_output_roundtrip": 4.385527488497683e-17,
+      "logdet_closure": 5.551115123125783e-17,
+      "forward_logdet_error": 5.551115123125783e-16,
+      "inverse_logdet_error": 2.7755575615628914e-16,
+      "inverse_jacobian_product_error": 2.227543015537877e-16,
+      "spin_gradient_norm": 0.47035048137962443,
+      "spin_gradient_fd_error": 1.8542750668260055e-11,
+      "jacobian_sign_errors": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

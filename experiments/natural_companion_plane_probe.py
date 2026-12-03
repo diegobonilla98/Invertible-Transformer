@@ -229,10 +229,20 @@ def main():
               "seeds": SEEDS, "arms": ARMS, "calibration": CALIBRATION, "optimization": OPTIMIZATION,
               "data_seed": DATA_SEED, "training_noise_seed": NOISE_SEED, "development_noise_seed": DEVELOPMENT_NOISE,
               "steps": STEPS, "batch": BATCH_SIZE, "gpu": torch.cuda.get_device_name()}
-    study.write(OUTPUT / "config.json", config)
+    config = json.loads(json.dumps(config))
+    config_path = OUTPUT / "config.json"
+    if config_path.exists():
+        if json.loads(config_path.read_bytes()) != config:
+            raise ValueError("the existing terminal study uses a different registered design")
+    else:
+        study.write(config_path, config)
     for seed in SEEDS:
         destination = OUTPUT / f"seed_{seed}.json"
         if destination.exists():
+            saved = json.loads(destination.read_bytes())
+            checkpoint = source.OUTPUT / f"wall_time_anchor_full_{seed}.pt"
+            if hashlib.sha256(checkpoint.read_bytes()).hexdigest() != saved["scalar_checkpoint_sha256"]:
+                raise ValueError(f"source checkpoint changed at {checkpoint}")
             continue
         model, mean, scale, checksum = load_anchor(seed)
         fit_data = extract(model, training, mean, scale, NOISE_SEED)

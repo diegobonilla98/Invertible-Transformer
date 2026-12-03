@@ -1,3 +1,4 @@
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -13,6 +14,7 @@ from src.candidates.calibrated_terminal_character import CalibratedCompanionRead
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "experiments" / "results" / "natural_companion_plane_line_search_v1"
+PROTOCOL = ROOT / "research" / "natural_companion_plane_line_protocol.md"
 COARSE = (0, 0.125, 0.25, 0.5, 0.75, 1, 1.5)
 TANGENT = (0, 0.00625, 0.0125, 0.025, 0.05, 0.1, 0.2, 0.4)
 CLUSTER_BATCH = 192
@@ -21,6 +23,27 @@ NORMALIZATION = study.DIMENSION * math.log(2)
 
 def slices(data):
     return torch.arange(len(data.values), device=prior.DEVICE).split(CLUSTER_BATCH)
+
+
+def normalized_digest(path):
+    payload = path.read_bytes()
+    if path.suffix in (".json", ".md"):
+        payload = payload.replace(bytes((13, 10)), bytes((10,)))
+    return hashlib.sha256(payload).hexdigest()
+
+
+def register(split):
+    dependencies = [prior.OUTPUT / f"seed_{seed}.json" for seed in prior.SEEDS]
+    dependencies.extend(prior.OUTPUT / f"{seed}_{arm}.pt" for seed in prior.SEEDS for arm in prior.ARMS)
+    config = {"protocol_sha256": normalized_digest(PROTOCOL), "split_sha256": split,
+              "steps_adam": list(COARSE), "steps_tangent": list(TANGENT),
+              "input_sha256": {path.name: normalized_digest(path) for path in dependencies}}
+    path = OUTPUT / "config.json"
+    if path.exists():
+        if json.loads(path.read_bytes()) != config:
+            raise ValueError("the existing line calibration uses different archived weights or settings")
+    else:
+        study.write(path, config)
 
 
 def identity_direction(reader, data):
@@ -60,6 +83,7 @@ def main():
     train_order = torch.randperm(len(training), generator=torch.Generator().manual_seed(prior.DATA_SEED))
     training = training[train_order[:prior.CALIBRATION + prior.OPTIMIZATION].to(prior.DEVICE)]
     OUTPUT.mkdir(parents=True, exist_ok=True)
+    register(digest)
     grouped = []
     for seed in prior.SEEDS:
         destination = OUTPUT / f"seed_{seed}.json"

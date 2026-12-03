@@ -1,0 +1,195 @@
+{
+  "selected_pair_backend": "fused",
+  "checks": [
+    {
+      "arm": "adaptive_sphere",
+      "inverse": false,
+      "state": 7.023637912923185e-07,
+      "logdet": 5.786750713434029e-07,
+      "input_vjp": 2.1908037234571463e-08,
+      "parameter_vjp": 1.396309693112074e-07
+    },
+    {
+      "arm": "adaptive_sphere",
+      "inverse": true,
+      "state": 6.587718655769684e-07,
+      "logdet": 7.720319386524893e-08,
+      "input_vjp": 1.1338520172456908e-07,
+      "parameter_vjp": 5.819353306905711e-07
+    },
+    {
+      "arm": "adaptive_torus",
+      "inverse": false,
+      "state": 6.385042654479323e-07,
+      "logdet": 7.023867805188812e-07,
+      "input_vjp": 9.068825034449428e-09,
+      "parameter_vjp": 2.0163396096608476e-07
+    },
+    {
+      "arm": "adaptive_torus",
+      "inverse": true,
+      "state": 7.202491273202844e-07,
+      "logdet": 1.3374280029070335e-07,
+      "input_vjp": 7.245096794493175e-07,
+      "parameter_vjp": 7.813030751270529e-07
+    },
+    {
+      "arm": "spectral_torus",
+      "inverse": false,
+      "state": 7.134282414849961e-07,
+      "logdet": 8.205569201873003e-07,
+      "input_vjp": 1.7424735086978095e-08,
+      "parameter_vjp": 1.355243142647574e-07
+    },
+    {
+      "arm": "spectral_torus",
+      "inverse": true,
+      "state": 8.684906928378385e-07,
+      "logdet": 0.0,
+      "input_vjp": 7.696945875035738e-07,
+      "parameter_vjp": 2.254052022066442e-06
+    },
+    {
+      "arm": "permuted_torus",
+      "inverse": false,
+      "state": 9.540265719423657e-07,
+      "logdet": 1.0492061968216396e-06,
+      "input_vjp": 1.278736903729229e-08,
+      "parameter_vjp": 1.5184287906246132e-07
+    },
+    {
+      "arm": "permuted_torus",
+      "inverse": true,
+      "state": 9.164719261737215e-07,
+      "logdet": 0.0,
+      "input_vjp": 1.126181578061548e-06,
+      "parameter_vjp": 4.232470456646067e-06
+    },
+    {
+      "arm": "independent_torus",
+      "inverse": false,
+      "state": 7.015076539433179e-07,
+      "logdet": 7.385374373858729e-07,
+      "input_vjp": 1.2791729063883487e-08,
+      "parameter_vjp": 1.5153475919459882e-07
+    },
+    {
+      "arm": "independent_torus",
+      "inverse": true,
+      "state": 1.3914470255941374e-06,
+      "logdet": 1.27331017097245e-07,
+      "input_vjp": 6.49808755532701e-08,
+      "parameter_vjp": 5.385068634168398e-07
+    }
+  ],
+  "warm_start_continuity": [
+    {
+      "seed": 31903,
+      "arm": "fixed_torus",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31903,
+      "arm": "adaptive_sphere",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31903,
+      "arm": "adaptive_torus",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31903,
+      "arm": "spectral_torus",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31903,
+      "arm": "permuted_torus",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31903,
+      "arm": "independent_torus",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31907,
+      "arm": "fixed_torus",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31907,
+      "arm": "adaptive_sphere",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31907,
+      "arm": "adaptive_torus",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31907,
+      "arm": "spectral_torus",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31907,
+      "arm": "permuted_torus",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31907,
+      "arm": "independent_torus",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31919,
+      "arm": "fixed_torus",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31919,
+      "arm": "adaptive_sphere",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31919,
+      "arm": "adaptive_torus",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31919,
+      "arm": "spectral_torus",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31919,
+      "arm": "permuted_torus",
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "seed": 31919,
+      "arm": "independent_torus",
+      "state": 0.0,
+      "logdet": 0.0
+    }
+  ]
+}

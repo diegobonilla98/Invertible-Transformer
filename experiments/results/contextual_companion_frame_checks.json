@@ -1,0 +1,70 @@
+{
+  "seed": 77186,
+  "warm_start_parity": [
+    {
+      "direction": 1,
+      "state": 0.0,
+      "logdet": 0.0
+    },
+    {
+      "direction": -1,
+      "state": 0.0,
+      "logdet": 0.0
+    }
+  ],
+  "frame_only_intervention": {
+    "recipient_input_coordinates_change": 0.0,
+    "recipient_signature_change": 0.0,
+    "recipient_center_change": 0.0,
+    "scalar_table_max": 0.0,
+    "frame_change_frobenius": 0.169438343078066,
+    "recipient_output_change_l2": 0.0008658712190744728,
+    "nonlocal_output_jacobian_block_norm": 0.000805793327458355,
+    "output_signature_recovery_error": 1.1102230246251565e-16,
+    "output_parameter_recovery_error": 0.0,
+    "inverse_relative_error": 1.5123465856445717e-17,
+    "logdet_closure": 8.326672684688674e-17
+  },
+  "full_jacobians": {
+    "mixed_character": {
+      "forward_relative_error": 3.38170977104097e-17,
+      "independent_output_relative_error": 2.5514629134496114e-17,
+      "forward_logdet_error": 5.273559366969494e-16,
+      "inverse_logdet_error": 5.967448757360216e-16,
+      "logdet_closure": 1.1102230246251565e-16,
+      "jacobian_composition_error": 2.0183593870094006e-16,
+      "frame_readout_gradient_norm": 0.12617638983779067,
+      "frame_readout_vjp_error": 2.599511335354965e-10
+    },
+    "independent_character": {
+      "forward_relative_error": 1.9129839288863015e-17,
+      "independent_output_relative_error": 5.33506135048517e-17,
+      "forward_logdet_error": 5.551115123125783e-17,
+      "inverse_logdet_error": 4.440892098500626e-16,
+      "logdet_closure": 2.42861286636753e-16,
+      "jacobian_composition_error": 1.442431725223005e-16,
+      "frame_readout_gradient_norm": 0.21601075628480867,
+      "frame_readout_vjp_error": 1.3470687065808562e-10
+    },
+    "mixed_harmonic": {
+      "forward_relative_error": 3.0246931712891434e-17,
+      "independent_output_relative_error": 2.657505008668237e-17,
+      "forward_logdet_error": 6.539907504432563e-16,
+      "inverse_logdet_error": 3.86843335142828e-16,
+      "logdet_closure": 0.0,
+      "jacobian_composition_error": 1.325650597713385e-16,
+      "frame_readout_gradient_norm": 0.004175341905629443,
+      "frame_readout_vjp_error": 2.639314604135955e-10
+    },
+    "two_bands": {
+      "forward_relative_error": 2.138781053953679e-17,
+      "independent_output_relative_error": 2.2795991379119085e-17,
+      "forward_logdet_error": 4.163336342344337e-16,
+      "inverse_logdet_error": 3.0531133177191805e-16,
+      "logdet_closure": 0.0,
+      "jacobian_composition_error": 2.3164552982050904e-16,
+      "frame_readout_gradient_norm": 0.04529526173254066,
+      "frame_readout_vjp_error": 1.7594925950242812e-11
+    }
+  }
+}

@@ -812,6 +812,30 @@
       "decision": "Retain as a same-map speed improvement. Likelihood differences from independent training have mixed signs, while frozen checkpoint scoring agrees numerically."
     },
     {
+      "id": "learned_companion_torus",
+      "parent": "companion_character_transport",
+      "source": "src/candidates/learned_companion_frame.py",
+      "definition": "Learn a two-plane angular basis via two unit quaternions. Use either a spherical guard or an exact full-torus support test in the old companion cube.",
+      "inverse": "Recover the frame and phase radii at the output, use the negative angular centers and invert the old scalar transport.",
+      "invariants": ["recoverable scalar signature", "two companion radii in the angular basis", "full torus support state"],
+      "proof": "proofs/derivations/learned_companion_frame.md",
+      "evidence": "experiments/results/learned_companion_frame_checks_v2.json",
+      "related_evidence": ["experiments/results/stage_d_adaptive_companion_planes_v1/summary.json"],
+      "decision": "Retain the larger certified support and trainable geometry. The tested torus geometry uses its extra reachable region weakly on images."
+    },
+    {
+      "id": "contextual_companion_frames",
+      "parent": "learned_companion_torus",
+      "source": "src/candidates/contextual_companion_frame.py",
+      "definition": "Predict a bounded pair-specific quaternion chart from the same invariant-conditioned readout as the scalar tables and mixed angular centers.",
+      "inverse": "Recompute matching contextual frame, centers and torus guard from output descriptors and undo the angle stage before the scalar stage.",
+      "invariants": ["recoverable scalar signature", "two companion radii in the same context-conditioned angular chart"],
+      "proof": "proofs/derivations/contextual_companion_frame.md",
+      "evidence": "experiments/results/contextual_companion_frame_checks.json",
+      "related_evidence": ["experiments/results/moving_companion_planes_checks.json", "experiments/results/stage_d_contextual_companion_planes_v1/summary.json"],
+      "decision": "Retain the remote-frame-only mechanism and fixed-chart likelihood obstruction. Current dynamic frame cost and natural likelihood trail the smaller static comparator at equal time."
+    },
+    {
       "id": "arithmetic_head_average",
       "parent": "exponential_seed",
       "source": "experiments/discovery.py",

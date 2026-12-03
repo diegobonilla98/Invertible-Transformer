@@ -251,6 +251,17 @@ $env:PYTHONUTF8 = '1'
 & $python -m experiments.stage_d_fused_companion_characters
 & $python -m experiments.fused_companion_checkpoint_audit
 & $python -m experiments.plot_companion_characters
+& $python -m experiments.natural_plane_independent_checks
+& $python -m experiments.natural_companion_plane_probe
+& $python -m experiments.natural_companion_plane_line_search
+& $python -m experiments.mixed_score_screen_audit
+& $python -m experiments.learned_companion_frame_checks
+& $python -m experiments.stage_d_adaptive_companion_planes
+& $python -m experiments.adaptive_companion_plane_diagnostics
+& $python -m experiments.contextual_companion_frame_checks
+& $python -m experiments.moving_companion_planes_checks
+& $python -m experiments.stage_d_contextual_companion_planes
+& $python -m experiments.plot_adaptive_companion_planes
 & $python -m experiments.cross_site_naps_screen
 & $python -m experiments.cross_site_naps_fit
 & $python -m experiments.cross_site_naps_confirmation_checks

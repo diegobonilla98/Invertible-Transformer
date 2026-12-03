@@ -396,6 +396,12 @@
       "limit": "Near-anchor update throughput on the tested GPU. Same-weight likelihood agrees, while refitted quality at the wall-time cutoff varies."
     },
     {
+      "objective": "Recoverable receiver-specific angular frames with a strict fixed-chart separation",
+      "candidate": "contextual_companion_frames",
+      "evidence": "experiments/results/moving_companion_planes_checks.json",
+      "limit": "Strong synthetic conditional advantage. Matched-image contextual frame leads the equal-count center control at fixed updates and trails both controls at equal time."
+    },
+    {
       "objective": "Four-channel physical likelihood at independent unseen sites",
       "candidate": "compact_pair_radial",
       "evidence": "experiments/results/cross_site_naps_development_v1/confirmation_fp64.json",
