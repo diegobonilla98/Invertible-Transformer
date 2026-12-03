@@ -1,5 +1,7 @@
 # Lean verification
 
+[MonomialWeights.lean](MonomialWeights.lean) checks the integer-exponent weight kernel for the signed reciprocal pair action, the minimum degree of three, and a cubic invariant witness. Lean 4.3.0 compiled the file. The kernel and degree proofs use propositional extensionality, and the witness has no axioms. The polynomial-ring interpretation, ambient determinant and tail obstruction have conventional proofs. [Monomial fibre proof](../derivations/monomial_fibre.md)
+
 [RecoverableAction.lean](RecoverableAction.lean) checks the set-theoretic part of [Theorem R1](../derivations/recoverable_actions.md). It proves an explicit fibre preimage formula, both inverse identities, and the equivalence between bijectivity of the transport and bijectivity of the induced map on the image of its statistic. It works with abstract invertible actions and equivariance. The proof uses the Lean core library.
 
 Run from the repository root with the Lean executable from the [official Lean 4.3.0 release](https://github.com/leanprover/lean4/releases/tag/v4.3.0).

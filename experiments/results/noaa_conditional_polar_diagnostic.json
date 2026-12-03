@@ -1,0 +1,5590 @@
+{
+  "device": "cpu",
+  "splits": {
+    "fit": [
+      2012,
+      2018
+    ],
+    "held": [
+      2018,
+      2020
+    ]
+  },
+  "archive_files": {
+    "46013h2012.txt.gz": "edeca8b83060189145c7cdbcbebe24b491f2088910e47ddda9a4ce8cb114aa53",
+    "46013h2013.txt.gz": "db3436273f6131425853f0c99afb83b2014efbff1ad7a5a68315005faa0a095f",
+    "46013h2014.txt.gz": "5ddab73dc7cb042eb84e8ee4fe0b704c6816b732987da68daa8494a3e6137940",
+    "46013h2015.txt.gz": "4204f86150d2d5636d829598694c90b5d3ee663a03ebce7a0cbd594e251c5654",
+    "46013h2016.txt.gz": "630df275a44c25abe66b23b92950e2366c93c5df598f2b9a6c107f8a7eebf5a7",
+    "46013h2017.txt.gz": "e6c20856c05cd05d93e2788519f3c5679c73b7e03a1e053e357755066e134085",
+    "46013h2018.txt.gz": "c35e29f346adf59db6d6c1d20a52c2b3938fb73a117bfbf048841709a650175b",
+    "46013h2019.txt.gz": "a454e2d1c31deb0f0d325449449848ed64959d0c4b471ca66dd7e555c945c7bd",
+    "46026h2012.txt.gz": "dd14442b76f8fd11ac66c2045f7bd34dff0e01564138fffce58e7ebe065490ef",
+    "46026h2013.txt.gz": "767897ebaa36390aed64a952267b5babd0f482cdfcd1801fc783ed800544aec3",
+    "46026h2014.txt.gz": "b54ad7e9073b109b1e460b2f10d371a270066ea801bb0d41ff21a621d99b1132",
+    "46026h2015.txt.gz": "18fbf5166aec3a3349b977be7d87044deb7f1aa017251ed593e9ff38270ed394",
+    "46026h2016.txt.gz": "ceaba9e6aef3bdaf756180c398c673f892c7c00cfaea830ac90c408956f2f88c",
+    "46026h2017.txt.gz": "b2f225eefd28ee0426001a73fa593c85bf9b0062d14e55a15e2c13149e812659",
+    "46026h2018.txt.gz": "5026e7b43b3ef901988f08260a52794bf0f53fc38ce317ace38b0b057660c906",
+    "46026h2019.txt.gz": "8c0ba5644f8d5f4a3e7861dabb16ce66bb8f0e7cca3ee4c1b37aadd4fcdf3c44",
+    "46042h2012.txt.gz": "efbe12e73455045cf0b6c79ff4d8770bb9a82203918fdff847ffb31064d3d490",
+    "46042h2013.txt.gz": "8aa3692939f7e415aeb652faa32d728d949b2783f890fdf71c6db1d11b1fec2b",
+    "46042h2014.txt.gz": "b3a837ca7a8d5e827220548a6260168d00c24d5ac9feb887e17eceed4fdf93e8",
+    "46042h2015.txt.gz": "09d2424f3a6f0b230af1a48510a6080e255955467d2477ebebf74a6ec0a8a78d",
+    "46042h2016.txt.gz": "95bd7f3d69f8d7af6324b0a55616fc9c6ac6cd33f858e17a679c31756f0897f5",
+    "46042h2017.txt.gz": "a85bbc0b20cd9e27a6245cd934412b97ab08f97078f144880d81a9db343984d7",
+    "46042h2018.txt.gz": "e8ed4fd2d43a94ffc0889d32298dfac92e599054a89bb2a40d98e44b893ff714",
+    "46042h2019.txt.gz": "87af08c79921f3e54fda5c2591a2fbabf0faced5ebd41eeb8c3eb6f246595cbd"
+  },
+  "counts": {
+    "fit": 653,
+    "held": 327
+  },
+  "paired_kernel_source_sha256": "5c94c0249f86e20778e84fd6e30553a420cdb69a957aacd27377d8efe8d5c4d6",
+  "vectors_per_window": 33,
+  "horizon_hours": 6,
+  "jitter_seeds": {
+    "fit": 196607,
+    "held": 196613
+  },
+  "seed_shared": 198541,
+  "seeds_refit": [
+    198563,
+    198569
+  ],
+  "epochs_shared": 24,
+  "epochs_refit": 12,
+  "batch": 512,
+  "scale_mixture_std_factors": [
+    0.35,
+    0.65,
+    1.0,
+    1.65,
+    2.7
+  ],
+  "refit": {
+    "shared_affine": {
+      "held_nll_nats_per_vector": 4.109887472264887,
+      "parameters": 11018
+    },
+    "affine_refit": {
+      "held_nll_nats_per_vector": 4.102313488348642,
+      "refinement_parameters": 2245,
+      "per_seed_held_nll": [
+        4.1017753451035865,
+        4.102851631593697
+      ]
+    },
+    "angle_only": {
+      "held_nll_nats_per_vector": 4.104752954167841,
+      "refinement_parameters": 2146,
+      "per_seed_held_nll": [
+        4.104159481622233,
+        4.105346426713451
+      ]
+    },
+    "radius_only": {
+      "held_nll_nats_per_vector": 4.108552230158285,
+      "refinement_parameters": 2179,
+      "per_seed_held_nll": [
+        4.108536789351553,
+        4.108567670965017
+      ]
+    },
+    "joint": {
+      "held_nll_nats_per_vector": 4.102957649615642,
+      "refinement_parameters": 2245,
+      "per_seed_held_nll": [
+        4.102505936635311,
+        4.103409362595974
+      ],
+      "exact_map_audit": [
+        {
+          "state_roundtrip": 1.6653345369377348e-16,
+          "logdet_roundtrip": 1.1102230246251565e-16,
+          "full_jacobian_logdet_error": 1.8388068845354155e-16
+        },
+        {
+          "state_roundtrip": 1.1102230246251565e-16,
+          "logdet_roundtrip": 2.220446049250313e-16,
+          "full_jacobian_logdet_error": 2.8102520310824275e-16
+        }
+      ]
+    },
+    "angle_stack": {
+      "held_nll_nats_per_vector": 4.106784469486091,
+      "refinement_parameters": 2278,
+      "per_seed_held_nll": [
+        4.106774013442693,
+        4.106794925529489
+      ]
+    },
+    "radius_stack": {
+      "held_nll_nats_per_vector": 4.10900900555354,
+      "refinement_parameters": 2278,
+      "per_seed_held_nll": [
+        4.108932677097497,
+        4.109085334009585
+      ]
+    }
+  },
+  "month_block_bootstrap_draws": 5000,
+  "month_block_seed": 198577,
+  "comparisons": {
+    "shared_affine_minus_affine_refit": {
+      "mean_nats_per_vector": 0.0075739839162451755,
+      "month_block_percentile_95": [
+        0.003937106612533935,
+        0.011064382396085128
+      ],
+      "positive_month_clusters": 21,
+      "by_station": {
+        "46013": 0.005956383542324559,
+        "46026": 0.004871887442037481,
+        "46042": 0.013372154879878745
+      },
+      "by_year": {
+        "2018": 0.008318606773166133,
+        "2019": 0.006787212595724919
+      }
+    },
+    "shared_affine_minus_angle_only": {
+      "mean_nats_per_vector": 0.005134518097044854,
+      "month_block_percentile_95": [
+        0.002568066450975828,
+        0.007683987120885017
+      ],
+      "positive_month_clusters": 19,
+      "by_station": {
+        "46013": 0.0055414712008097665,
+        "46026": 0.002288437090308802,
+        "46042": 0.008243428287923217
+      },
+      "by_year": {
+        "2018": 0.006513376350275861,
+        "2019": 0.003677611263442282
+      }
+    },
+    "shared_affine_minus_radius_only": {
+      "mean_nats_per_vector": 0.0013352421066023196,
+      "month_block_percentile_95": [
+        1.136265686977201e-05,
+        0.0026801052631361287
+      ],
+      "positive_month_clusters": 17,
+      "by_station": {
+        "46013": -1.9401363999424602e-05,
+        "46026": 0.003243562443737765,
+        "46042": 0.0007873093269634247
+      },
+      "by_year": {
+        "2018": 0.0005796337845697822,
+        "2019": 0.0021336207110140572
+      }
+    },
+    "shared_affine_minus_joint": {
+      "mean_nats_per_vector": 0.006929822649244244,
+      "month_block_percentile_95": [
+        0.004168802134868742,
+        0.009724231498922159
+      ],
+      "positive_month_clusters": 20,
+      "by_station": {
+        "46013": 0.005747983142696257,
+        "46026": 0.00610190995820762,
+        "46042": 0.009681095207160989
+      },
+      "by_year": {
+        "2018": 0.007602670980693653,
+        "2019": 0.006218888563184492
+      }
+    },
+    "shared_affine_minus_angle_stack": {
+      "mean_nats_per_vector": 0.0031030027787961626,
+      "month_block_percentile_95": [
+        -0.00033895918156156315,
+        0.006107010084205256
+      ],
+      "positive_month_clusters": 18,
+      "by_station": {
+        "46013": 0.004009685183113721,
+        "46026": 0.0025716676355110393,
+        "46042": 0.002503422162828087
+      },
+      "by_year": {
+        "2018": 0.004682886164963181,
+        "2019": 0.0014336920311479931
+      }
+    },
+    "shared_affine_minus_radius_stack": {
+      "mean_nats_per_vector": 0.000878466711346202,
+      "month_block_percentile_95": [
+        -0.00036285629897472816,
+        0.0021492993605923133
+      ],
+      "positive_month_clusters": 15,
+      "by_station": {
+        "46013": 0.0004003830011229006,
+        "46026": 0.002861040175051705,
+        "46042": -0.0010107709146141917
+      },
+      "by_year": {
+        "2018": 0.00034571340195796836,
+        "2019": 0.0014413758684356565
+      }
+    },
+    "affine_refit_minus_joint": {
+      "mean_nats_per_vector": -0.0006441612670009316,
+      "month_block_percentile_95": [
+        -0.003001243026012051,
+        0.0019099695307939234
+      ],
+      "positive_month_clusters": 7,
+      "by_station": {
+        "46013": -0.00020840039962830302,
+        "46026": 0.001230022516170139,
+        "46042": -0.003691059672717757
+      },
+      "by_year": {
+        "2018": -0.00071593579247248,
+        "2019": -0.0005683240325404275
+      }
+    },
+    "angle_only_minus_joint": {
+      "mean_nats_per_vector": 0.0017953045521993892,
+      "month_block_percentile_95": [
+        0.0005662653597872686,
+        0.0030422413257651074
+      ],
+      "positive_month_clusters": 18,
+      "by_station": {
+        "46013": 0.00020651194188648958,
+        "46026": 0.003813472867898818,
+        "46042": 0.0014376669192377707
+      },
+      "by_year": {
+        "2018": 0.001089294630417792,
+        "2019": 0.002541277299742209
+      }
+    },
+    "radius_only_minus_joint": {
+      "mean_nats_per_vector": 0.0055945805426419245,
+      "month_block_percentile_95": [
+        0.003225468002030275,
+        0.00795177051351345
+      ],
+      "positive_month_clusters": 20,
+      "by_station": {
+        "46013": 0.005767384506695681,
+        "46026": 0.0028583475144698554,
+        "46042": 0.008893785880197564
+      },
+      "by_year": {
+        "2018": 0.00702303719612387,
+        "2019": 0.004085267852170434
+      }
+    },
+    "angle_stack_minus_joint": {
+      "mean_nats_per_vector": 0.003826819870448081,
+      "month_block_percentile_95": [
+        0.0014634549518653152,
+        0.006242196218560459
+      ],
+      "positive_month_clusters": 18,
+      "by_station": {
+        "46013": 0.0017382979595825354,
+        "46026": 0.003530242322696581,
+        "46042": 0.007177673044332902
+      },
+      "by_year": {
+        "2018": 0.002919784815730472,
+        "2019": 0.004785196532036498
+      }
+    },
+    "radius_stack_minus_joint": {
+      "mean_nats_per_vector": 0.006051355937898042,
+      "month_block_percentile_95": [
+        0.003602107471116022,
+        0.008453006748867117
+      ],
+      "positive_month_clusters": 20,
+      "by_station": {
+        "46013": 0.0053476001415733556,
+        "46026": 0.0032408697831559155,
+        "46042": 0.01069186612177518
+      },
+      "by_year": {
+        "2018": 0.007256957578735684,
+        "2019": 0.004777512694748835
+      }
+    },
+    "joint_angular_only_minus_joint": {
+      "mean_nats_per_vector": 0.001591530065643427,
+      "month_block_percentile_95": [
+        0.00036081819333369297,
+        0.002797234104125677
+      ],
+      "positive_month_clusters": 17,
+      "by_station": {
+        "46013": 0.0002080743444243467,
+        "46026": 0.003461027944800445,
+        "46042": 0.0011348165080125746
+      },
+      "by_year": {
+        "2018": 0.0008636733386381242,
+        "2019": 0.0023605862300263886
+      }
+    },
+    "joint_radial_only_minus_joint": {
+      "mean_nats_per_vector": 0.005337017886631308,
+      "month_block_percentile_95": [
+        0.0028135764522993537,
+        0.007875468137162408
+      ],
+      "positive_month_clusters": 20,
+      "by_station": {
+        "46013": 0.005518143051392826,
+        "46026": 0.002647640874366955,
+        "46042": 0.008563703498028425
+      },
+      "by_year": {
+        "2018": 0.006743773383320714,
+        "2019": 0.003850634720317972
+      }
+    }
+  },
+  "held_rows": [
+    {
+      "station": "46013",
+      "month": "2018-01",
+      "start": "2018-01-01T00",
+      "nll_by_arm": {
+        "shared_affine": 4.338348981119053,
+        "affine_refit": 4.359000077684927,
+        "angle_only": 4.34789445881896,
+        "radius_only": 4.339588726621983,
+        "joint": 4.3488344196233415,
+        "joint_angular_only": 4.3483429685929025,
+        "joint_radial_only": 4.338824108159859,
+        "angle_stack": 4.355036332284623,
+        "radius_stack": 4.344000145933286
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-01",
+      "start": "2018-01-01T00",
+      "nll_by_arm": {
+        "shared_affine": 4.795287840299658,
+        "affine_refit": 4.791290766364018,
+        "angle_only": 4.8017393797880406,
+        "radius_only": 4.782670708389821,
+        "joint": 4.78473881328757,
+        "joint_angular_only": 4.797815674120912,
+        "joint_radial_only": 4.782157275525568,
+        "angle_stack": 4.799303908099139,
+        "radius_stack": 4.782426346407814
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-01",
+      "start": "2018-01-06T08",
+      "nll_by_arm": {
+        "shared_affine": 5.53156926129148,
+        "affine_refit": 5.498667108670016,
+        "angle_only": 5.538846475009995,
+        "radius_only": 5.531478598408219,
+        "joint": 5.54058485581281,
+        "joint_angular_only": 5.540947874465003,
+        "joint_radial_only": 5.5309955334562755,
+        "angle_stack": 5.544971410953401,
+        "radius_stack": 5.52274967675395
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-01",
+      "start": "2018-01-06T08",
+      "nll_by_arm": {
+        "shared_affine": 5.350333843840321,
+        "affine_refit": 5.308595110912245,
+        "angle_only": 5.35183826171115,
+        "radius_only": 5.349276288695751,
+        "joint": 5.348945919848452,
+        "joint_angular_only": 5.3521434176979845,
+        "joint_radial_only": 5.3472904196899815,
+        "angle_stack": 5.355742977764701,
+        "radius_stack": 5.34741034946588
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-01",
+      "start": "2018-01-11T16",
+      "nll_by_arm": {
+        "shared_affine": 4.456519379110005,
+        "affine_refit": 4.50364995267959,
+        "angle_only": 4.481996689734885,
+        "radius_only": 4.4631016676148,
+        "joint": 4.4846130335749805,
+        "joint_angular_only": 4.479369648036301,
+        "joint_radial_only": 4.4617276682627995,
+        "angle_stack": 4.476225771249255,
+        "radius_stack": 4.463802927909614
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-01",
+      "start": "2018-01-11T16",
+      "nll_by_arm": {
+        "shared_affine": 4.391900218713777,
+        "affine_refit": 4.430663668021533,
+        "angle_only": 4.429936280518577,
+        "radius_only": 4.396644842758757,
+        "joint": 4.430890847896363,
+        "joint_angular_only": 4.427006515317779,
+        "joint_radial_only": 4.395629708014097,
+        "angle_stack": 4.406630794851129,
+        "radius_stack": 4.392746870711215
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-01",
+      "start": "2018-01-17T00",
+      "nll_by_arm": {
+        "shared_affine": 4.920235262885385,
+        "affine_refit": 4.91065937176923,
+        "angle_only": 4.89744772794927,
+        "radius_only": 4.927004296670788,
+        "joint": 4.902351387187364,
+        "joint_angular_only": 4.897235678430347,
+        "joint_radial_only": 4.925371718764421,
+        "angle_stack": 4.897708925561478,
+        "radius_stack": 4.9223624897407205
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-01",
+      "start": "2018-01-17T00",
+      "nll_by_arm": {
+        "shared_affine": 4.351484647972767,
+        "affine_refit": 4.344612928372034,
+        "angle_only": 4.368365544456067,
+        "radius_only": 4.360766006746418,
+        "joint": 4.373617880067782,
+        "joint_angular_only": 4.366882521183408,
+        "joint_radial_only": 4.358343349567864,
+        "angle_stack": 4.3687753422426425,
+        "radius_stack": 4.354657460517755
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-01",
+      "start": "2018-01-22T08",
+      "nll_by_arm": {
+        "shared_affine": 4.696275548488288,
+        "affine_refit": 4.681213874622419,
+        "angle_only": 4.689610243606727,
+        "radius_only": 4.680515642786206,
+        "joint": 4.677205667120383,
+        "joint_angular_only": 4.691217166167561,
+        "joint_radial_only": 4.682301007067144,
+        "angle_stack": 4.695883645180091,
+        "radius_stack": 4.686797363032438
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-01",
+      "start": "2018-01-22T08",
+      "nll_by_arm": {
+        "shared_affine": 4.951651454857855,
+        "affine_refit": 4.938914953129562,
+        "angle_only": 4.958275982124553,
+        "radius_only": 4.94736218941869,
+        "joint": 4.948507875425749,
+        "joint_angular_only": 4.955303205087107,
+        "joint_radial_only": 4.944941915026515,
+        "angle_stack": 4.977108117271773,
+        "radius_stack": 4.952158552098855
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-01",
+      "start": "2018-01-27T16",
+      "nll_by_arm": {
+        "shared_affine": 4.336273721023024,
+        "affine_refit": 4.349485741755409,
+        "angle_only": 4.333478249920301,
+        "radius_only": 4.342867413643494,
+        "joint": 4.342685320774175,
+        "joint_angular_only": 4.336505581429485,
+        "joint_radial_only": 4.342364012582555,
+        "angle_stack": 4.369899617803554,
+        "radius_stack": 4.346751866429589
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-02",
+      "start": "2018-02-02T00",
+      "nll_by_arm": {
+        "shared_affine": 4.129065290193745,
+        "affine_refit": 4.135804469669408,
+        "angle_only": 4.13098608884812,
+        "radius_only": 4.130338873252709,
+        "joint": 4.131806813695478,
+        "joint_angular_only": 4.130039586962325,
+        "joint_radial_only": 4.131005227133329,
+        "angle_stack": 4.1249881236661015,
+        "radius_stack": 4.130425396156072
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-02",
+      "start": "2018-02-07T08",
+      "nll_by_arm": {
+        "shared_affine": 3.84262400736792,
+        "affine_refit": 3.831194520270378,
+        "angle_only": 3.8281321736274636,
+        "radius_only": 3.8309426740693775,
+        "joint": 3.8158585479634066,
+        "joint_angular_only": 3.825677671741823,
+        "joint_radial_only": 3.8325674988459792,
+        "angle_stack": 3.820676430977337,
+        "radius_stack": 3.8254782582343005
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-02",
+      "start": "2018-02-12T16",
+      "nll_by_arm": {
+        "shared_affine": 3.8124269056082185,
+        "affine_refit": 3.79687740932574,
+        "angle_only": 3.788441678557838,
+        "radius_only": 3.805139192130672,
+        "joint": 3.783327102636047,
+        "joint_angular_only": 3.7882984693192183,
+        "joint_radial_only": 3.8072561165309278,
+        "angle_stack": 3.7817050406314516,
+        "radius_stack": 3.8038743018713923
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-02",
+      "start": "2018-02-18T00",
+      "nll_by_arm": {
+        "shared_affine": 4.809467138057588,
+        "affine_refit": 4.796304119446313,
+        "angle_only": 4.792808696357243,
+        "radius_only": 4.8132243876416245,
+        "joint": 4.793334829579507,
+        "joint_angular_only": 4.793571396049069,
+        "joint_radial_only": 4.809264787251612,
+        "angle_stack": 4.783548891701751,
+        "radius_stack": 4.8031712301801
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-02",
+      "start": "2018-02-18T00",
+      "nll_by_arm": {
+        "shared_affine": 4.3827697330783515,
+        "affine_refit": 4.34998312508448,
+        "angle_only": 4.365660857004638,
+        "radius_only": 4.3741661735578425,
+        "joint": 4.355792602604476,
+        "joint_angular_only": 4.363124113623325,
+        "joint_radial_only": 4.375359332323638,
+        "angle_stack": 4.35927331462897,
+        "radius_stack": 4.385898490648471
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-02",
+      "start": "2018-02-23T08",
+      "nll_by_arm": {
+        "shared_affine": 4.901191747445467,
+        "affine_refit": 4.891907776105935,
+        "angle_only": 4.908838847658529,
+        "radius_only": 4.888908987843564,
+        "joint": 4.901085701368835,
+        "joint_angular_only": 4.911737199140537,
+        "joint_radial_only": 4.890554605282448,
+        "angle_stack": 4.902623303486129,
+        "radius_stack": 4.887271896822131
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-02",
+      "start": "2018-02-23T08",
+      "nll_by_arm": {
+        "shared_affine": 5.386613294032226,
+        "affine_refit": 5.3793440818903075,
+        "angle_only": 5.401838328513084,
+        "radius_only": 5.3919646133498045,
+        "joint": 5.408544475581168,
+        "joint_angular_only": 5.403163536709999,
+        "joint_radial_only": 5.392018102092303,
+        "angle_stack": 5.381327779144203,
+        "radius_stack": 5.390831602807554
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-02",
+      "start": "2018-02-28T16",
+      "nll_by_arm": {
+        "shared_affine": 5.5504246882302395,
+        "affine_refit": 5.536820352585544,
+        "angle_only": 5.558791183590861,
+        "radius_only": 5.547532440029922,
+        "joint": 5.55901958329917,
+        "joint_angular_only": 5.559132437832037,
+        "joint_radial_only": 5.550104338984925,
+        "angle_stack": 5.535242886448457,
+        "radius_stack": 5.5535953898398
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-02",
+      "start": "2018-02-28T16",
+      "nll_by_arm": {
+        "shared_affine": 5.158685213661667,
+        "affine_refit": 5.166887565855875,
+        "angle_only": 5.1653514019242355,
+        "radius_only": 5.1363931458626935,
+        "joint": 5.142470606422521,
+        "joint_angular_only": 5.163642403653148,
+        "joint_radial_only": 5.137382566199886,
+        "angle_stack": 5.159143851178486,
+        "radius_stack": 5.143274437936565
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-02",
+      "start": "2018-02-28T16",
+      "nll_by_arm": {
+        "shared_affine": 5.328607648162156,
+        "affine_refit": 5.341643889627274,
+        "angle_only": 5.345341259608533,
+        "radius_only": 5.347296933571057,
+        "joint": 5.36093403812606,
+        "joint_angular_only": 5.345424272670201,
+        "joint_radial_only": 5.343958676007762,
+        "angle_stack": 5.339267102394874,
+        "radius_stack": 5.342767065730165
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-03",
+      "start": "2018-03-06T00",
+      "nll_by_arm": {
+        "shared_affine": 3.931865117773187,
+        "affine_refit": 3.9405842805539306,
+        "angle_only": 3.955398673196956,
+        "radius_only": 3.9458980759686733,
+        "joint": 3.9595223569183293,
+        "joint_angular_only": 3.952089306132268,
+        "joint_radial_only": 3.939364714262066,
+        "angle_stack": 3.9546377946795115,
+        "radius_stack": 3.935689592563106
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-03",
+      "start": "2018-03-06T00",
+      "nll_by_arm": {
+        "shared_affine": 3.888798567760772,
+        "affine_refit": 3.884687123511707,
+        "angle_only": 3.9032690052482364,
+        "radius_only": 3.871831255454831,
+        "joint": 3.8863609152657848,
+        "joint_angular_only": 3.899524391102236,
+        "joint_radial_only": 3.875395596520918,
+        "angle_stack": 3.9057400063319943,
+        "radius_stack": 3.860543560926592
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-03",
+      "start": "2018-03-06T00",
+      "nll_by_arm": {
+        "shared_affine": 4.336886258722748,
+        "affine_refit": 4.364691978601249,
+        "angle_only": 4.361290451240195,
+        "radius_only": 4.3448739284855575,
+        "joint": 4.368460073321166,
+        "joint_angular_only": 4.361124968811461,
+        "joint_radial_only": 4.344281140529904,
+        "angle_stack": 4.36283664240767,
+        "radius_stack": 4.348220716300522
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-03",
+      "start": "2018-03-11T08",
+      "nll_by_arm": {
+        "shared_affine": 5.533479200519008,
+        "affine_refit": 5.538056358633675,
+        "angle_only": 5.532308188940647,
+        "radius_only": 5.536780252170059,
+        "joint": 5.538876267959356,
+        "joint_angular_only": 5.534217054868787,
+        "joint_radial_only": 5.538095709052052,
+        "angle_stack": 5.517781517218209,
+        "radius_stack": 5.530196836361014
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-03",
+      "start": "2018-03-16T16",
+      "nll_by_arm": {
+        "shared_affine": 4.944698706351487,
+        "affine_refit": 4.981054151309072,
+        "angle_only": 4.960677945989162,
+        "radius_only": 4.943276534941064,
+        "joint": 4.958000686574396,
+        "joint_angular_only": 4.957286223484115,
+        "joint_radial_only": 4.945542462831445,
+        "angle_stack": 4.940683947982715,
+        "radius_stack": 4.953353635834381
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-03",
+      "start": "2018-03-16T16",
+      "nll_by_arm": {
+        "shared_affine": 5.260145492940927,
+        "affine_refit": 5.319773431583142,
+        "angle_only": 5.281366505512654,
+        "radius_only": 5.274824274791158,
+        "joint": 5.296899211902195,
+        "joint_angular_only": 5.284216358040892,
+        "joint_radial_only": 5.272870235585188,
+        "angle_stack": 5.26298266863298,
+        "radius_stack": 5.267642566793521
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-03",
+      "start": "2018-03-22T00",
+      "nll_by_arm": {
+        "shared_affine": 4.927235159787757,
+        "affine_refit": 4.900772467222716,
+        "angle_only": 4.903668958773093,
+        "radius_only": 4.950646270630989,
+        "joint": 4.924919367156838,
+        "joint_angular_only": 4.90710986878781,
+        "joint_radial_only": 4.945062263040546,
+        "angle_stack": 4.885422448090189,
+        "radius_stack": 4.943042216227537
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-03",
+      "start": "2018-03-22T00",
+      "nll_by_arm": {
+        "shared_affine": 4.445716494766866,
+        "affine_refit": 4.413824507383355,
+        "angle_only": 4.425014690688435,
+        "radius_only": 4.459437176585807,
+        "joint": 4.435896414617595,
+        "joint_angular_only": 4.424709035988224,
+        "joint_radial_only": 4.456938957168649,
+        "angle_stack": 4.412004223925189,
+        "radius_stack": 4.463568343471962
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-03",
+      "start": "2018-03-22T00",
+      "nll_by_arm": {
+        "shared_affine": 4.383627548510471,
+        "affine_refit": 4.360563873410443,
+        "angle_only": 4.368947974106496,
+        "radius_only": 4.40027039578694,
+        "joint": 4.379367453812982,
+        "joint_angular_only": 4.366188726238404,
+        "joint_radial_only": 4.39677496854432,
+        "angle_stack": 4.371605516489783,
+        "radius_stack": 4.396851970043063
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-03",
+      "start": "2018-03-27T08",
+      "nll_by_arm": {
+        "shared_affine": 3.514614177672435,
+        "affine_refit": 3.492011540585972,
+        "angle_only": 3.504840281208156,
+        "radius_only": 3.5075872338453045,
+        "joint": 3.491761940223336,
+        "joint_angular_only": 3.5021565889402795,
+        "joint_radial_only": 3.504245529680798,
+        "angle_stack": 3.5055927624453096,
+        "radius_stack": 3.5043307344318566
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-03",
+      "start": "2018-03-27T08",
+      "nll_by_arm": {
+        "shared_affine": 3.5625746132535765,
+        "affine_refit": 3.5251133268299997,
+        "angle_only": 3.551349430783029,
+        "radius_only": 3.543745113223408,
+        "joint": 3.530851160355156,
+        "joint_angular_only": 3.549826448662169,
+        "joint_radial_only": 3.5436753953460336,
+        "angle_stack": 3.537210559545578,
+        "radius_stack": 3.5513372976127004
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-03",
+      "start": "2018-03-27T08",
+      "nll_by_arm": {
+        "shared_affine": 3.929860453440881,
+        "affine_refit": 3.9025698673150377,
+        "angle_only": 3.9202876582347175,
+        "radius_only": 3.9130601889898795,
+        "joint": 3.9030204294499775,
+        "joint_angular_only": 3.91970373073382,
+        "joint_radial_only": 3.9131031724517147,
+        "angle_stack": 3.9198684017470056,
+        "radius_stack": 3.912202816328688
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-04",
+      "start": "2018-04-01T16",
+      "nll_by_arm": {
+        "shared_affine": 3.8614923558026963,
+        "affine_refit": 3.8586084980377464,
+        "angle_only": 3.842395273152219,
+        "radius_only": 3.8559415758231843,
+        "joint": 3.8428899630886626,
+        "joint_angular_only": 3.8469700441692227,
+        "joint_radial_only": 3.8575561220048677,
+        "angle_stack": 3.8396895466998435,
+        "radius_stack": 3.8684738840465727
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-04",
+      "start": "2018-04-01T16",
+      "nll_by_arm": {
+        "shared_affine": 3.7830014952588367,
+        "affine_refit": 3.7551367447473183,
+        "angle_only": 3.7574406075291202,
+        "radius_only": 3.7816612111389043,
+        "joint": 3.7550084357048408,
+        "joint_angular_only": 3.7584341793064944,
+        "joint_radial_only": 3.779702949422203,
+        "angle_stack": 3.754481976985626,
+        "radius_stack": 3.7720018608855748
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-04",
+      "start": "2018-04-01T16",
+      "nll_by_arm": {
+        "shared_affine": 3.6536152148179295,
+        "affine_refit": 3.6244300600962376,
+        "angle_only": 3.6167488809425468,
+        "radius_only": 3.660433741744363,
+        "joint": 3.627716285706274,
+        "joint_angular_only": 3.6221730245197863,
+        "joint_radial_only": 3.6590303926510446,
+        "angle_stack": 3.6187259593294727,
+        "radius_stack": 3.65987766106303
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-04",
+      "start": "2018-04-07T00",
+      "nll_by_arm": {
+        "shared_affine": 5.054328840527464,
+        "affine_refit": 5.051957086922627,
+        "angle_only": 5.068899435045506,
+        "radius_only": 5.044500079504667,
+        "joint": 5.055473709837604,
+        "joint_angular_only": 5.066345887200271,
+        "joint_radial_only": 5.043290468072185,
+        "angle_stack": 5.0748872580975615,
+        "radius_stack": 5.042732649241515
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-04",
+      "start": "2018-04-07T00",
+      "nll_by_arm": {
+        "shared_affine": 4.834810485439807,
+        "affine_refit": 4.835297129909785,
+        "angle_only": 4.854588119182146,
+        "radius_only": 4.837104867318438,
+        "joint": 4.851986759661422,
+        "joint_angular_only": 4.853554311913079,
+        "joint_radial_only": 4.833140736915649,
+        "angle_stack": 4.846665342174813,
+        "radius_stack": 4.834562198764358
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-04",
+      "start": "2018-04-07T00",
+      "nll_by_arm": {
+        "shared_affine": 5.073658522606539,
+        "affine_refit": 5.060603050384068,
+        "angle_only": 5.075844225119977,
+        "radius_only": 5.092939975149987,
+        "joint": 5.090389025921725,
+        "joint_angular_only": 5.076059991917284,
+        "joint_radial_only": 5.087948585059984,
+        "angle_stack": 5.083103724117688,
+        "radius_stack": 5.092428775660343
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-04",
+      "start": "2018-04-12T08",
+      "nll_by_arm": {
+        "shared_affine": 4.689079739462575,
+        "affine_refit": 4.675611210554608,
+        "angle_only": 4.6773128950967795,
+        "radius_only": 4.704888037982007,
+        "joint": 4.692184870214352,
+        "joint_angular_only": 4.677816642651967,
+        "joint_radial_only": 4.703406479737035,
+        "angle_stack": 4.707316150751039,
+        "radius_stack": 4.708936881708446
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-04",
+      "start": "2018-04-12T08",
+      "nll_by_arm": {
+        "shared_affine": 4.557831590314923,
+        "affine_refit": 4.545964909212494,
+        "angle_only": 4.559176274532422,
+        "radius_only": 4.550392013676332,
+        "joint": 4.556441876450826,
+        "joint_angular_only": 4.561338764660132,
+        "joint_radial_only": 4.552954045585224,
+        "angle_stack": 4.564190657799484,
+        "radius_stack": 4.564762940760561
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-04",
+      "start": "2018-04-17T16",
+      "nll_by_arm": {
+        "shared_affine": 4.24685767749964,
+        "affine_refit": 4.255855303135636,
+        "angle_only": 4.243836981680493,
+        "radius_only": 4.242048126710935,
+        "joint": 4.246150303210067,
+        "joint_angular_only": 4.25078687817469,
+        "joint_radial_only": 4.242106988890306,
+        "angle_stack": 4.245736338229994,
+        "radius_stack": 4.23507257637658
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-04",
+      "start": "2018-04-17T16",
+      "nll_by_arm": {
+        "shared_affine": 3.920771425045,
+        "affine_refit": 3.9081869421211066,
+        "angle_only": 3.9137250226547446,
+        "radius_only": 3.909901167310847,
+        "joint": 3.904882211864595,
+        "joint_angular_only": 3.9156091408287885,
+        "joint_radial_only": 3.9099562258779557,
+        "angle_stack": 3.8982958750951835,
+        "radius_stack": 3.9127146834772972
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-04",
+      "start": "2018-04-17T16",
+      "nll_by_arm": {
+        "shared_affine": 3.8462572693317862,
+        "affine_refit": 3.815700181835818,
+        "angle_only": 3.8414048949519968,
+        "radius_only": 3.851308379711014,
+        "joint": 3.844749773964527,
+        "joint_angular_only": 3.842384205534552,
+        "joint_radial_only": 3.848619759861195,
+        "angle_stack": 3.8293683936017597,
+        "radius_stack": 3.8500559710979694
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-04",
+      "start": "2018-04-23T00",
+      "nll_by_arm": {
+        "shared_affine": 3.602404194368448,
+        "affine_refit": 3.5947338049979862,
+        "angle_only": 3.59403336344298,
+        "radius_only": 3.5908568943950003,
+        "joint": 3.58567825092001,
+        "joint_angular_only": 3.5965378212544206,
+        "joint_radial_only": 3.5915288434541273,
+        "angle_stack": 3.600065170682941,
+        "radius_stack": 3.58647766938149
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-04",
+      "start": "2018-04-23T00",
+      "nll_by_arm": {
+        "shared_affine": 3.2703406580799435,
+        "affine_refit": 3.2494845166615045,
+        "angle_only": 3.2509224549317706,
+        "radius_only": 3.2613993912384087,
+        "joint": 3.242779368590927,
+        "joint_angular_only": 3.2512608991515135,
+        "joint_radial_only": 3.2618779223987495,
+        "angle_stack": 3.2467579357526284,
+        "radius_stack": 3.2602008150505455
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-04",
+      "start": "2018-04-23T00",
+      "nll_by_arm": {
+        "shared_affine": 3.8756854586639915,
+        "affine_refit": 3.8409613571333763,
+        "angle_only": 3.869743231323829,
+        "radius_only": 3.882685535713053,
+        "joint": 3.8724613949429494,
+        "joint_angular_only": 3.8713011985557637,
+        "joint_radial_only": 3.8767574294142477,
+        "angle_stack": 3.8663119904330037,
+        "radius_stack": 3.8788084672342977
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-04",
+      "start": "2018-04-28T08",
+      "nll_by_arm": {
+        "shared_affine": 4.3933177672670185,
+        "affine_refit": 4.351068504569777,
+        "angle_only": 4.375386451770707,
+        "radius_only": 4.393966212613051,
+        "joint": 4.373468306287439,
+        "joint_angular_only": 4.373119800609029,
+        "joint_radial_only": 4.393657615223658,
+        "angle_stack": 4.369414491154847,
+        "radius_stack": 4.396710654775098
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-04",
+      "start": "2018-04-28T08",
+      "nll_by_arm": {
+        "shared_affine": 3.974435577251097,
+        "affine_refit": 3.927051124278266,
+        "angle_only": 3.957952226599841,
+        "radius_only": 3.9679710738083527,
+        "joint": 3.948927848677136,
+        "joint_angular_only": 3.9579345248004714,
+        "joint_radial_only": 3.9656273567779037,
+        "angle_stack": 3.947393975048766,
+        "radius_stack": 3.9596417057435156
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-05",
+      "start": "2018-05-03T16",
+      "nll_by_arm": {
+        "shared_affine": 3.6648791159739376,
+        "affine_refit": 3.6431299113294013,
+        "angle_only": 3.654632242883605,
+        "radius_only": 3.6655228345661888,
+        "joint": 3.6579951294229174,
+        "joint_angular_only": 3.657451905784403,
+        "joint_radial_only": 3.665431621025941,
+        "angle_stack": 3.6559081479641975,
+        "radius_stack": 3.667628487684758
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-05",
+      "start": "2018-05-03T16",
+      "nll_by_arm": {
+        "shared_affine": 4.055424134322196,
+        "affine_refit": 4.03109057843948,
+        "angle_only": 4.044537900995209,
+        "radius_only": 4.045078170712905,
+        "joint": 4.035048480132226,
+        "joint_angular_only": 4.044108049649379,
+        "joint_radial_only": 4.0463298578699805,
+        "angle_stack": 4.07551739795788,
+        "radius_stack": 4.048290020511894
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-05",
+      "start": "2018-05-09T00",
+      "nll_by_arm": {
+        "shared_affine": 3.632008502225283,
+        "affine_refit": 3.6110189595829914,
+        "angle_only": 3.623268322369707,
+        "radius_only": 3.6371466700486654,
+        "joint": 3.6227413478483848,
+        "joint_angular_only": 3.6178529332092015,
+        "joint_radial_only": 3.6370013649022326,
+        "angle_stack": 3.6140249856264908,
+        "radius_stack": 3.6354991073597525
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-05",
+      "start": "2018-05-14T08",
+      "nll_by_arm": {
+        "shared_affine": 3.263476963510548,
+        "affine_refit": 3.2570831165633995,
+        "angle_only": 3.2511226794426182,
+        "radius_only": 3.262676706642109,
+        "joint": 3.249466626258542,
+        "joint_angular_only": 3.2505184992492278,
+        "joint_radial_only": 3.2624337945697577,
+        "angle_stack": 3.253288864828222,
+        "radius_stack": 3.257285608325053
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-05",
+      "start": "2018-05-14T08",
+      "nll_by_arm": {
+        "shared_affine": 3.17755865013625,
+        "affine_refit": 3.1674623387778604,
+        "angle_only": 3.168855958906986,
+        "radius_only": 3.1902473985108535,
+        "joint": 3.1784962288906744,
+        "joint_angular_only": 3.1680002275197134,
+        "joint_radial_only": 3.1880726521794402,
+        "angle_stack": 3.1693804792408606,
+        "radius_stack": 3.1983696381649116
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-05",
+      "start": "2018-05-14T08",
+      "nll_by_arm": {
+        "shared_affine": 3.2336130751619607,
+        "affine_refit": 3.2286831082697134,
+        "angle_only": 3.2235084012272246,
+        "radius_only": 3.2291901212251988,
+        "joint": 3.2227931699816414,
+        "joint_angular_only": 3.2235151375920497,
+        "joint_radial_only": 3.232864680716951,
+        "angle_stack": 3.237300153044171,
+        "radius_stack": 3.23831753834056
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-05",
+      "start": "2018-05-19T16",
+      "nll_by_arm": {
+        "shared_affine": 3.5147583439890298,
+        "affine_refit": 3.4830946023946927,
+        "angle_only": 3.480393415714536,
+        "radius_only": 3.523636038884421,
+        "joint": 3.487990332357789,
+        "joint_angular_only": 3.478059686927149,
+        "joint_radial_only": 3.524621659046937,
+        "angle_stack": 3.4840404886276035,
+        "radius_stack": 3.5179419790441986
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-05",
+      "start": "2018-05-19T16",
+      "nll_by_arm": {
+        "shared_affine": 3.629232200260314,
+        "affine_refit": 3.604753060018036,
+        "angle_only": 3.59807796981408,
+        "radius_only": 3.63543051099818,
+        "joint": 3.600656619527112,
+        "joint_angular_only": 3.5946105018464127,
+        "joint_radial_only": 3.6354274997221276,
+        "angle_stack": 3.6141189021863394,
+        "radius_stack": 3.6268656737780907
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-05",
+      "start": "2018-05-19T16",
+      "nll_by_arm": {
+        "shared_affine": 3.5364674459145924,
+        "affine_refit": 3.52075798580118,
+        "angle_only": 3.5220077376208674,
+        "radius_only": 3.524328373516197,
+        "joint": 3.5130979001740945,
+        "joint_angular_only": 3.5224587196435646,
+        "joint_radial_only": 3.5272557882088904,
+        "angle_stack": 3.539557763253364,
+        "radius_stack": 3.532635937818306
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-05",
+      "start": "2018-05-25T00",
+      "nll_by_arm": {
+        "shared_affine": 3.848930618228989,
+        "affine_refit": 3.8252429664170036,
+        "angle_only": 3.8314838553889503,
+        "radius_only": 3.8444680593285137,
+        "joint": 3.8282741791267476,
+        "joint_angular_only": 3.830607580634888,
+        "joint_radial_only": 3.8467969956197967,
+        "angle_stack": 3.84062427663428,
+        "radius_stack": 3.8464115514669155
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-05",
+      "start": "2018-05-25T00",
+      "nll_by_arm": {
+        "shared_affine": 4.311672211593876,
+        "affine_refit": 4.303118616290555,
+        "angle_only": 4.319051062388917,
+        "radius_only": 4.324639653989873,
+        "joint": 4.3320177632182375,
+        "joint_angular_only": 4.316674875185068,
+        "joint_radial_only": 4.327042092779339,
+        "angle_stack": 4.299572702068731,
+        "radius_stack": 4.32069821353154
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-05",
+      "start": "2018-05-25T00",
+      "nll_by_arm": {
+        "shared_affine": 3.7510386773702824,
+        "affine_refit": 3.6969026143159684,
+        "angle_only": 3.7221520116546007,
+        "radius_only": 3.738001191609748,
+        "joint": 3.7114408703445343,
+        "joint_angular_only": 3.7217888339650638,
+        "joint_radial_only": 3.7407103718565136,
+        "angle_stack": 3.7132733876863635,
+        "radius_stack": 3.7344884175374533
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-05",
+      "start": "2018-05-30T08",
+      "nll_by_arm": {
+        "shared_affine": 3.3691688037264593,
+        "affine_refit": 3.3569912112382836,
+        "angle_only": 3.348057071008787,
+        "radius_only": 3.3673423848687474,
+        "joint": 3.346729686786687,
+        "joint_angular_only": 3.3472200610241503,
+        "joint_radial_only": 3.36876569216151,
+        "angle_stack": 3.352162331242366,
+        "radius_stack": 3.35642667711722
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-05",
+      "start": "2018-05-30T08",
+      "nll_by_arm": {
+        "shared_affine": 3.85220077666093,
+        "affine_refit": 3.8554065505505815,
+        "angle_only": 3.8641805337907806,
+        "radius_only": 3.858990215118159,
+        "joint": 3.8667225084644787,
+        "joint_angular_only": 3.861563053825517,
+        "joint_radial_only": 3.85735607317942,
+        "angle_stack": 3.8330234451023677,
+        "radius_stack": 3.8595525739525103
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-05",
+      "start": "2018-05-30T08",
+      "nll_by_arm": {
+        "shared_affine": 3.3834911926832567,
+        "affine_refit": 3.3649292802189854,
+        "angle_only": 3.356905594964241,
+        "radius_only": 3.3709870081262503,
+        "joint": 3.349099955258414,
+        "joint_angular_only": 3.357648295762192,
+        "joint_radial_only": 3.374918266938068,
+        "angle_stack": 3.3631701229994064,
+        "radius_stack": 3.39208839172019
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-06",
+      "start": "2018-06-04T16",
+      "nll_by_arm": {
+        "shared_affine": 3.574054615999604,
+        "affine_refit": 3.508362848078776,
+        "angle_only": 3.5246892960442304,
+        "radius_only": 3.5781723798799705,
+        "joint": 3.5236727765158764,
+        "joint_angular_only": 3.522941109543016,
+        "joint_radial_only": 3.5748636066593975,
+        "angle_stack": 3.5294564134472104,
+        "radius_stack": 3.5764003351514306
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-06",
+      "start": "2018-06-04T16",
+      "nll_by_arm": {
+        "shared_affine": 4.350328531920278,
+        "affine_refit": 4.356427422861047,
+        "angle_only": 4.35285931512438,
+        "radius_only": 4.344218946214068,
+        "joint": 4.346478695248177,
+        "joint_angular_only": 4.353236002038939,
+        "joint_radial_only": 4.3438884922728835,
+        "angle_stack": 4.37214370066864,
+        "radius_stack": 4.340885013383714
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-06",
+      "start": "2018-06-04T16",
+      "nll_by_arm": {
+        "shared_affine": 3.39279840871918,
+        "affine_refit": 3.3657373916948954,
+        "angle_only": 3.3675060146765414,
+        "radius_only": 3.40895317821645,
+        "joint": 3.376670406396105,
+        "joint_angular_only": 3.3647887703945836,
+        "joint_radial_only": 3.404534167118399,
+        "angle_stack": 3.3694926685456013,
+        "radius_stack": 3.4057558028765973
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-06",
+      "start": "2018-06-10T00",
+      "nll_by_arm": {
+        "shared_affine": 3.6101295118096184,
+        "affine_refit": 3.615524959705067,
+        "angle_only": 3.591431079665486,
+        "radius_only": 3.5917606058661278,
+        "joint": 3.5724687503834884,
+        "joint_angular_only": 3.5885127682807294,
+        "joint_radial_only": 3.5942197546137047,
+        "angle_stack": 3.616449144074066,
+        "radius_stack": 3.5982272951268115
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-06",
+      "start": "2018-06-10T00",
+      "nll_by_arm": {
+        "shared_affine": 3.5444024935355114,
+        "affine_refit": 3.529894379167512,
+        "angle_only": 3.5357112986621555,
+        "radius_only": 3.5434186137906334,
+        "joint": 3.5359028757929236,
+        "joint_angular_only": 3.537255547204459,
+        "joint_radial_only": 3.5431238057615566,
+        "angle_stack": 3.553971891578821,
+        "radius_stack": 3.5423287955532636
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-06",
+      "start": "2018-06-10T00",
+      "nll_by_arm": {
+        "shared_affine": 3.5612113913844534,
+        "affine_refit": 3.514904477998007,
+        "angle_only": 3.528131701809736,
+        "radius_only": 3.5715870532517835,
+        "joint": 3.5353381969415443,
+        "joint_angular_only": 3.5286694404718197,
+        "joint_radial_only": 3.5680884694081483,
+        "angle_stack": 3.5275468342822025,
+        "radius_stack": 3.5772378705952264
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-06",
+      "start": "2018-06-15T08",
+      "nll_by_arm": {
+        "shared_affine": 3.56477194023738,
+        "affine_refit": 3.539832881267702,
+        "angle_only": 3.557949922552509,
+        "radius_only": 3.5570589746371493,
+        "joint": 3.5507133387101444,
+        "joint_angular_only": 3.5586923866850046,
+        "joint_radial_only": 3.556755471365242,
+        "angle_stack": 3.5844814220980945,
+        "radius_stack": 3.554355483836075
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-06",
+      "start": "2018-06-15T08",
+      "nll_by_arm": {
+        "shared_affine": 4.253493054947973,
+        "affine_refit": 4.1889574337469035,
+        "angle_only": 4.231091734180028,
+        "radius_only": 4.244799339872678,
+        "joint": 4.22124744935285,
+        "joint_angular_only": 4.232456904508229,
+        "joint_radial_only": 4.242229105223789,
+        "angle_stack": 4.227729735609888,
+        "radius_stack": 4.2566773543516305
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-06",
+      "start": "2018-06-20T16",
+      "nll_by_arm": {
+        "shared_affine": 3.971319701876744,
+        "affine_refit": 3.975250270863768,
+        "angle_only": 3.992971681506434,
+        "radius_only": 3.966316361771733,
+        "joint": 3.9866116158755815,
+        "joint_angular_only": 3.9911116124564163,
+        "joint_radial_only": 3.9668065227633456,
+        "angle_stack": 4.01091072857942,
+        "radius_stack": 3.9653709178099596
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-06",
+      "start": "2018-06-20T16",
+      "nll_by_arm": {
+        "shared_affine": 4.28047985139694,
+        "affine_refit": 4.256116812453009,
+        "angle_only": 4.2792665633318485,
+        "radius_only": 4.284471192739451,
+        "joint": 4.278871866004316,
+        "joint_angular_only": 4.276985514444833,
+        "joint_radial_only": 4.28223318337632,
+        "angle_stack": 4.2851100251626555,
+        "radius_stack": 4.286785039261036
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-06",
+      "start": "2018-06-20T16",
+      "nll_by_arm": {
+        "shared_affine": 4.384670801074878,
+        "affine_refit": 4.34907506062409,
+        "angle_only": 4.348978537622173,
+        "radius_only": 4.369596210343129,
+        "joint": 4.340243441117398,
+        "joint_angular_only": 4.349213628973428,
+        "joint_radial_only": 4.375560093149414,
+        "angle_stack": 4.380963899298159,
+        "radius_stack": 4.372837859525438
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-06",
+      "start": "2018-06-26T00",
+      "nll_by_arm": {
+        "shared_affine": 3.7399819728092605,
+        "affine_refit": 3.7230135451357533,
+        "angle_only": 3.719788410853457,
+        "radius_only": 3.739701085444237,
+        "joint": 3.72002825826922,
+        "joint_angular_only": 3.7200808890405392,
+        "joint_radial_only": 3.7399616453377105,
+        "angle_stack": 3.709368692527507,
+        "radius_stack": 3.736844984161726
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-06",
+      "start": "2018-06-26T00",
+      "nll_by_arm": {
+        "shared_affine": 3.7274939590280547,
+        "affine_refit": 3.7249639952178404,
+        "angle_only": 3.7282514723364977,
+        "radius_only": 3.7334095295487693,
+        "joint": 3.734570502157726,
+        "joint_angular_only": 3.729205637144508,
+        "joint_radial_only": 3.732729130089951,
+        "angle_stack": 3.7054282757953283,
+        "radius_stack": 3.7273708798762186
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-06",
+      "start": "2018-06-26T00",
+      "nll_by_arm": {
+        "shared_affine": 4.235436113943477,
+        "affine_refit": 4.189340149211742,
+        "angle_only": 4.204325459124777,
+        "radius_only": 4.235202921353588,
+        "joint": 4.206400870515596,
+        "joint_angular_only": 4.203166633416699,
+        "joint_radial_only": 4.23878761664786,
+        "angle_stack": 4.213303177944537,
+        "radius_stack": 4.250727938783477
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-07",
+      "start": "2018-07-01T08",
+      "nll_by_arm": {
+        "shared_affine": 4.3113577032912955,
+        "affine_refit": 4.331110534364745,
+        "angle_only": 4.316923571787543,
+        "radius_only": 4.332646908452213,
+        "joint": 4.338372183647743,
+        "joint_angular_only": 4.3162361687054,
+        "joint_radial_only": 4.333531582599566,
+        "angle_stack": 4.327982943878128,
+        "radius_stack": 4.326564138073838
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-07",
+      "start": "2018-07-01T08",
+      "nll_by_arm": {
+        "shared_affine": 3.8377743023327677,
+        "affine_refit": 3.837552629941417,
+        "angle_only": 3.835007855704479,
+        "radius_only": 3.8231172061417156,
+        "joint": 3.8209295918853714,
+        "joint_angular_only": 3.8338765829783825,
+        "joint_radial_only": 3.8245975109644608,
+        "angle_stack": 3.852523048442931,
+        "radius_stack": 3.825986075966605
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-07",
+      "start": "2018-07-01T08",
+      "nll_by_arm": {
+        "shared_affine": 3.6656231132451174,
+        "affine_refit": 3.654339134121795,
+        "angle_only": 3.6686261131395774,
+        "radius_only": 3.6577249103423375,
+        "joint": 3.6598790610024046,
+        "joint_angular_only": 3.667834275760538,
+        "joint_radial_only": 3.6575927924727942,
+        "angle_stack": 3.666344339496198,
+        "radius_stack": 3.673266675004636
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-07",
+      "start": "2018-07-06T16",
+      "nll_by_arm": {
+        "shared_affine": 3.736429343522483,
+        "affine_refit": 3.7080989819835923,
+        "angle_only": 3.701160977870276,
+        "radius_only": 3.7320803661792876,
+        "joint": 3.697921881526571,
+        "joint_angular_only": 3.7010864808804125,
+        "joint_radial_only": 3.733326827291133,
+        "angle_stack": 3.7128779103350773,
+        "radius_stack": 3.73399540493601
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-07",
+      "start": "2018-07-06T16",
+      "nll_by_arm": {
+        "shared_affine": 3.3863110250668322,
+        "affine_refit": 3.4025509958472613,
+        "angle_only": 3.3822306702597995,
+        "radius_only": 3.392816640339423,
+        "joint": 3.389908905128021,
+        "joint_angular_only": 3.382739507687784,
+        "joint_radial_only": 3.393383627021339,
+        "angle_stack": 3.379254502433711,
+        "radius_stack": 3.3839640201109535
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-07",
+      "start": "2018-07-06T16",
+      "nll_by_arm": {
+        "shared_affine": 3.140049872689463,
+        "affine_refit": 3.1375084378708538,
+        "angle_only": 3.139471834160694,
+        "radius_only": 3.1549153351141705,
+        "joint": 3.150425140479733,
+        "joint_angular_only": 3.139496234325228,
+        "joint_radial_only": 3.1510269501447064,
+        "angle_stack": 3.1445900610242674,
+        "radius_stack": 3.14498212201719
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-07",
+      "start": "2018-07-12T00",
+      "nll_by_arm": {
+        "shared_affine": 3.0423288870260774,
+        "affine_refit": 3.0274770628788428,
+        "angle_only": 3.025118509017268,
+        "radius_only": 3.0429603397628675,
+        "joint": 3.028771849452436,
+        "joint_angular_only": 3.0262877215330883,
+        "joint_radial_only": 3.0447811722025393,
+        "angle_stack": 3.025279813546609,
+        "radius_stack": 3.0471092950816643
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-07",
+      "start": "2018-07-12T00",
+      "nll_by_arm": {
+        "shared_affine": 2.9246726791551456,
+        "affine_refit": 2.9082360789435215,
+        "angle_only": 2.908701989914837,
+        "radius_only": 2.9378101988965417,
+        "joint": 2.9198039429362748,
+        "joint_angular_only": 2.9096858038173665,
+        "joint_radial_only": 2.934889052224243,
+        "angle_stack": 2.9092586114090357,
+        "radius_stack": 2.930188205467874
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-07",
+      "start": "2018-07-12T00",
+      "nll_by_arm": {
+        "shared_affine": 3.3904221931012737,
+        "affine_refit": 3.3511696763387935,
+        "angle_only": 3.362736520632303,
+        "radius_only": 3.382634603056169,
+        "joint": 3.3597623699236916,
+        "joint_angular_only": 3.363765070391297,
+        "joint_radial_only": 3.3864394751878604,
+        "angle_stack": 3.391994597618681,
+        "radius_stack": 3.377345786368829
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-07",
+      "start": "2018-07-17T08",
+      "nll_by_arm": {
+        "shared_affine": 3.474701126169857,
+        "affine_refit": 3.5138621970086144,
+        "angle_only": 3.494400567829537,
+        "radius_only": 3.48378549849566,
+        "joint": 3.5017813612556914,
+        "joint_angular_only": 3.494358020473565,
+        "joint_radial_only": 3.4822753297792097,
+        "angle_stack": 3.4805417475711877,
+        "radius_stack": 3.4741867696432434
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-07",
+      "start": "2018-07-17T08",
+      "nll_by_arm": {
+        "shared_affine": 3.1489371244509896,
+        "affine_refit": 3.1458310009811683,
+        "angle_only": 3.1310537465371446,
+        "radius_only": 3.152116876081312,
+        "joint": 3.1293187274301353,
+        "joint_angular_only": 3.1271710327252658,
+        "joint_radial_only": 3.1513078860364248,
+        "angle_stack": 3.115523580719247,
+        "radius_stack": 3.1588319103531273
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-07",
+      "start": "2018-07-17T08",
+      "nll_by_arm": {
+        "shared_affine": 3.2240307764569778,
+        "affine_refit": 3.2136235233247508,
+        "angle_only": 3.22521692497284,
+        "radius_only": 3.2246585329682347,
+        "joint": 3.2177744329449847,
+        "joint_angular_only": 3.220558673459222,
+        "joint_radial_only": 3.221263922016779,
+        "angle_stack": 3.2128010773997913,
+        "radius_stack": 3.208844477199049
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-07",
+      "start": "2018-07-22T16",
+      "nll_by_arm": {
+        "shared_affine": 2.9498108155978278,
+        "affine_refit": 2.9375021672953734,
+        "angle_only": 2.914767158686036,
+        "radius_only": 2.9628231582291393,
+        "joint": 2.928575228190198,
+        "joint_angular_only": 2.915932055417896,
+        "joint_radial_only": 2.9624243138896054,
+        "angle_stack": 2.924486372301092,
+        "radius_stack": 2.9680929791175954
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-07",
+      "start": "2018-07-22T16",
+      "nll_by_arm": {
+        "shared_affine": 3.0647795451536486,
+        "affine_refit": 3.0989452638470016,
+        "angle_only": 3.0770369370881268,
+        "radius_only": 3.0792434374864373,
+        "joint": 3.093378028885879,
+        "joint_angular_only": 3.081498454557412,
+        "joint_radial_only": 3.0766526618094927,
+        "angle_stack": 3.1132955339544877,
+        "radius_stack": 3.070569054406893
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-07",
+      "start": "2018-07-22T16",
+      "nll_by_arm": {
+        "shared_affine": 3.2837683253130443,
+        "affine_refit": 3.2834577801552314,
+        "angle_only": 3.2531102821831857,
+        "radius_only": 3.2664577619683746,
+        "joint": 3.2443653908325922,
+        "joint_angular_only": 3.256370778532264,
+        "joint_radial_only": 3.2720590435507715,
+        "angle_stack": 3.2817501679743257,
+        "radius_stack": 3.271127469748671
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-07",
+      "start": "2018-07-28T00",
+      "nll_by_arm": {
+        "shared_affine": 3.170197224998829,
+        "affine_refit": 3.1562758055140687,
+        "angle_only": 3.113716367752922,
+        "radius_only": 3.1871913677528942,
+        "joint": 3.131775261391759,
+        "joint_angular_only": 3.1133616644366695,
+        "joint_radial_only": 3.18849022535031,
+        "angle_stack": 3.1494125221291625,
+        "radius_stack": 3.1810608992282323
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-07",
+      "start": "2018-07-28T00",
+      "nll_by_arm": {
+        "shared_affine": 3.1826861942832267,
+        "affine_refit": 3.1606651589763906,
+        "angle_only": 3.166894439574139,
+        "radius_only": 3.191108418673502,
+        "joint": 3.1743522481758903,
+        "joint_angular_only": 3.1673437693656394,
+        "joint_radial_only": 3.1898951133002864,
+        "angle_stack": 3.1424280743470563,
+        "radius_stack": 3.1893502317918823
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-07",
+      "start": "2018-07-28T00",
+      "nll_by_arm": {
+        "shared_affine": 2.9964136067531144,
+        "affine_refit": 3.0518983850205776,
+        "angle_only": 2.9939142241362626,
+        "radius_only": 3.00065798794886,
+        "joint": 3.0035856058193566,
+        "joint_angular_only": 2.9994466428769515,
+        "joint_radial_only": 3.000593196371017,
+        "angle_stack": 3.0288266804510284,
+        "radius_stack": 3.0010624163803348
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-08",
+      "start": "2018-08-02T08",
+      "nll_by_arm": {
+        "shared_affine": 3.372870257391553,
+        "affine_refit": 3.334415579666171,
+        "angle_only": 3.332934676264214,
+        "radius_only": 3.37767950151595,
+        "joint": 3.3363396373759073,
+        "joint_angular_only": 3.332060156377863,
+        "joint_radial_only": 3.377272642124108,
+        "angle_stack": 3.336005518813405,
+        "radius_stack": 3.3767296059337175
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-08",
+      "start": "2018-08-02T08",
+      "nll_by_arm": {
+        "shared_affine": 3.9868632769669925,
+        "affine_refit": 4.011889975324478,
+        "angle_only": 4.034324261250296,
+        "radius_only": 3.9682726409369393,
+        "joint": 4.017703806381266,
+        "joint_angular_only": 4.0332731660852925,
+        "joint_radial_only": 3.9711844041992244,
+        "angle_stack": 4.02072450004186,
+        "radius_stack": 3.9766075294609036
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-08",
+      "start": "2018-08-02T08",
+      "nll_by_arm": {
+        "shared_affine": 3.498235643230716,
+        "affine_refit": 3.504565175297718,
+        "angle_only": 3.473866755831507,
+        "radius_only": 3.4908742767063226,
+        "joint": 3.47131210780191,
+        "joint_angular_only": 3.476941253324766,
+        "joint_radial_only": 3.4927663138973912,
+        "angle_stack": 3.5027932083091358,
+        "radius_stack": 3.4968337695050846
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-08",
+      "start": "2018-08-07T16",
+      "nll_by_arm": {
+        "shared_affine": 3.3875869202235336,
+        "affine_refit": 3.386009440163052,
+        "angle_only": 3.374940537600769,
+        "radius_only": 3.401020810998588,
+        "joint": 3.386977524390046,
+        "joint_angular_only": 3.376270863963547,
+        "joint_radial_only": 3.3980500395832283,
+        "angle_stack": 3.3694175063045995,
+        "radius_stack": 3.3942415928348977
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-08",
+      "start": "2018-08-07T16",
+      "nll_by_arm": {
+        "shared_affine": 3.6999193270218593,
+        "affine_refit": 3.7184163827013523,
+        "angle_only": 3.724411607332035,
+        "radius_only": 3.6940494324907243,
+        "joint": 3.7193213148784183,
+        "joint_angular_only": 3.7238625460250843,
+        "joint_radial_only": 3.6953883796895513,
+        "angle_stack": 3.725426589328477,
+        "radius_stack": 3.704863369170228
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-08",
+      "start": "2018-08-13T00",
+      "nll_by_arm": {
+        "shared_affine": 3.5979724024569406,
+        "affine_refit": 3.569011926024655,
+        "angle_only": 3.5752631036823166,
+        "radius_only": 3.599504297004602,
+        "joint": 3.579587333373123,
+        "joint_angular_only": 3.5783211558427803,
+        "joint_radial_only": 3.5990196760338495,
+        "angle_stack": 3.5618415156183505,
+        "radius_stack": 3.601277960258838
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-08",
+      "start": "2018-08-13T00",
+      "nll_by_arm": {
+        "shared_affine": 3.012773366242731,
+        "affine_refit": 3.006224180403019,
+        "angle_only": 3.0018696167404415,
+        "radius_only": 3.0155296882110503,
+        "joint": 3.007919082640227,
+        "joint_angular_only": 3.00492308003849,
+        "joint_radial_only": 3.0158041549278414,
+        "angle_stack": 3.020262952216184,
+        "radius_stack": 3.020629912536757
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-08",
+      "start": "2018-08-13T00",
+      "nll_by_arm": {
+        "shared_affine": 3.08053841089522,
+        "affine_refit": 3.0829918642734215,
+        "angle_only": 3.0959822103770627,
+        "radius_only": 3.0905801405357223,
+        "joint": 3.101607516553447,
+        "joint_angular_only": 3.0932805730216195,
+        "joint_radial_only": 3.0888500950403692,
+        "angle_stack": 3.0993370144549095,
+        "radius_stack": 3.091714055553217
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-08",
+      "start": "2018-08-18T08",
+      "nll_by_arm": {
+        "shared_affine": 3.30262094109335,
+        "affine_refit": 3.28368437619955,
+        "angle_only": 3.3182791829976104,
+        "radius_only": 3.3097470811291334,
+        "joint": 3.3202552133567913,
+        "joint_angular_only": 3.315294639678885,
+        "joint_radial_only": 3.3076185100686764,
+        "angle_stack": 3.322454338617851,
+        "radius_stack": 3.3100504248819123
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-08",
+      "start": "2018-08-18T08",
+      "nll_by_arm": {
+        "shared_affine": 3.5976880401714264,
+        "affine_refit": 3.5862673152020985,
+        "angle_only": 3.595852349492847,
+        "radius_only": 3.5827941875095526,
+        "joint": 3.577728939123567,
+        "joint_angular_only": 3.5916893709885827,
+        "joint_radial_only": 3.583721456939872,
+        "angle_stack": 3.5938848051516246,
+        "radius_stack": 3.5948610529688536
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-08",
+      "start": "2018-08-18T08",
+      "nll_by_arm": {
+        "shared_affine": 3.967075568928329,
+        "affine_refit": 3.949080846500035,
+        "angle_only": 3.970596131324231,
+        "radius_only": 3.985538616238658,
+        "joint": 3.983129283522631,
+        "joint_angular_only": 3.967320392019075,
+        "joint_radial_only": 3.982823991536393,
+        "angle_stack": 3.9593085593413724,
+        "radius_stack": 3.981217121729441
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-08",
+      "start": "2018-08-23T16",
+      "nll_by_arm": {
+        "shared_affine": 3.6808598027240436,
+        "affine_refit": 3.6767516386070804,
+        "angle_only": 3.704874728792914,
+        "radius_only": 3.6711415316822507,
+        "joint": 3.6940828871887312,
+        "joint_angular_only": 3.7021627029375317,
+        "joint_radial_only": 3.6724778889584755,
+        "angle_stack": 3.709340718530041,
+        "radius_stack": 3.6767994464764753
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-08",
+      "start": "2018-08-23T16",
+      "nll_by_arm": {
+        "shared_affine": 3.713881710805775,
+        "affine_refit": 3.6862742233453987,
+        "angle_only": 3.7106383938902203,
+        "radius_only": 3.6869389010553295,
+        "joint": 3.686654133745301,
+        "joint_angular_only": 3.7077244474268154,
+        "joint_radial_only": 3.6927214073774453,
+        "angle_stack": 3.7264000942205016,
+        "radius_stack": 3.693485349027444
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-08",
+      "start": "2018-08-23T16",
+      "nll_by_arm": {
+        "shared_affine": 3.9553502659280286,
+        "affine_refit": 3.9213864156068245,
+        "angle_only": 3.9378903142120296,
+        "radius_only": 3.947223742513354,
+        "joint": 3.9309596447440986,
+        "joint_angular_only": 3.938701561120425,
+        "joint_radial_only": 3.9475805315547046,
+        "angle_stack": 3.953882114857975,
+        "radius_stack": 3.9558034974055216
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-08",
+      "start": "2018-08-29T00",
+      "nll_by_arm": {
+        "shared_affine": 4.343535447221826,
+        "affine_refit": 4.360561286769153,
+        "angle_only": 4.346904931820033,
+        "radius_only": 4.337700032076123,
+        "joint": 4.342414667223881,
+        "joint_angular_only": 4.347096504868588,
+        "joint_radial_only": 4.33904109888708,
+        "angle_stack": 4.337774577308719,
+        "radius_stack": 4.333096044872541
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-08",
+      "start": "2018-08-29T00",
+      "nll_by_arm": {
+        "shared_affine": 3.69899197062926,
+        "affine_refit": 3.674398972881597,
+        "angle_only": 3.688510226647706,
+        "radius_only": 3.6775426681140577,
+        "joint": 3.667271327272007,
+        "joint_angular_only": 3.6869884719190473,
+        "joint_radial_only": 3.6792755174488017,
+        "angle_stack": 3.6923522399121715,
+        "radius_stack": 3.6826233010015095
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-08",
+      "start": "2018-08-29T00",
+      "nll_by_arm": {
+        "shared_affine": 3.453770333484835,
+        "affine_refit": 3.4531998081525708,
+        "angle_only": 3.4513050855252794,
+        "radius_only": 3.4538071177873775,
+        "joint": 3.449442235375497,
+        "joint_angular_only": 3.450315700161818,
+        "joint_radial_only": 3.4529604510605,
+        "angle_stack": 3.468173102988633,
+        "radius_stack": 3.453642219002279
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-09",
+      "start": "2018-09-03T08",
+      "nll_by_arm": {
+        "shared_affine": 3.5243083556647665,
+        "affine_refit": 3.516382717600375,
+        "angle_only": 3.5129161162462177,
+        "radius_only": 3.524357381734493,
+        "joint": 3.5112385410081224,
+        "joint_angular_only": 3.5101393448269587,
+        "joint_radial_only": 3.525266784409882,
+        "angle_stack": 3.5250149605976038,
+        "radius_stack": 3.5259864577335076
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-09",
+      "start": "2018-09-03T08",
+      "nll_by_arm": {
+        "shared_affine": 3.309110492056607,
+        "affine_refit": 3.3258246641169187,
+        "angle_only": 3.3168570270553444,
+        "radius_only": 3.317946688335483,
+        "joint": 3.3221382360971785,
+        "joint_angular_only": 3.315518428186485,
+        "joint_radial_only": 3.3158990871133875,
+        "angle_stack": 3.3147786473088585,
+        "radius_stack": 3.315958889728759
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-09",
+      "start": "2018-09-03T08",
+      "nll_by_arm": {
+        "shared_affine": 3.2145638405739447,
+        "affine_refit": 3.2100796218735876,
+        "angle_only": 3.1923832826460172,
+        "radius_only": 3.220936299104617,
+        "joint": 3.2009576162958036,
+        "joint_angular_only": 3.1964969016020692,
+        "joint_radial_only": 3.2189827894190515,
+        "angle_stack": 3.1830682080533377,
+        "radius_stack": 3.2227373723292034
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-09",
+      "start": "2018-09-08T16",
+      "nll_by_arm": {
+        "shared_affine": 3.588028217475717,
+        "affine_refit": 3.5676815895814693,
+        "angle_only": 3.54419382607242,
+        "radius_only": 3.5984085346339736,
+        "joint": 3.5547600876906067,
+        "joint_angular_only": 3.5467730595507057,
+        "joint_radial_only": 3.5959886574388995,
+        "angle_stack": 3.5347993500691217,
+        "radius_stack": 3.590829689527285
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-09",
+      "start": "2018-09-08T16",
+      "nll_by_arm": {
+        "shared_affine": 3.6015305895774414,
+        "affine_refit": 3.614047517712682,
+        "angle_only": 3.584916379072497,
+        "radius_only": 3.607795794467081,
+        "joint": 3.5878836040230677,
+        "joint_angular_only": 3.5863354549966724,
+        "joint_radial_only": 3.6031157807640324,
+        "angle_stack": 3.580300779261229,
+        "radius_stack": 3.603499218757041
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-09",
+      "start": "2018-09-14T00",
+      "nll_by_arm": {
+        "shared_affine": 3.934346003627719,
+        "affine_refit": 3.9371336888255986,
+        "angle_only": 3.9124732572608623,
+        "radius_only": 3.948708766961161,
+        "joint": 3.9297626483572947,
+        "joint_angular_only": 3.917758412245574,
+        "joint_radial_only": 3.946237585485031,
+        "angle_stack": 3.9019490051910872,
+        "radius_stack": 3.9569635745007368
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-09",
+      "start": "2018-09-14T00",
+      "nll_by_arm": {
+        "shared_affine": 3.5371228252511027,
+        "affine_refit": 3.541699540770569,
+        "angle_only": 3.5396657157213367,
+        "radius_only": 3.5426447568228223,
+        "joint": 3.5443891443311575,
+        "joint_angular_only": 3.539285786649705,
+        "joint_radial_only": 3.5421654283936252,
+        "angle_stack": 3.533449874771578,
+        "radius_stack": 3.5486710250164313
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-09",
+      "start": "2018-09-19T08",
+      "nll_by_arm": {
+        "shared_affine": 4.061147567550136,
+        "affine_refit": 4.064308488513521,
+        "angle_only": 4.084519554869065,
+        "radius_only": 4.067423654298614,
+        "joint": 4.086328473409666,
+        "joint_angular_only": 4.083036520733012,
+        "joint_radial_only": 4.064367465790383,
+        "angle_stack": 4.094060474975233,
+        "radius_stack": 4.075284757345043
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-09",
+      "start": "2018-09-19T08",
+      "nll_by_arm": {
+        "shared_affine": 3.691980919678194,
+        "affine_refit": 3.680883285714338,
+        "angle_only": 3.697034775998344,
+        "radius_only": 3.6965955931733223,
+        "joint": 3.7018901004363527,
+        "joint_angular_only": 3.6984396704615907,
+        "joint_radial_only": 3.695497216335002,
+        "angle_stack": 3.698242277399264,
+        "radius_stack": 3.693784876935645
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-09",
+      "start": "2018-09-19T08",
+      "nll_by_arm": {
+        "shared_affine": 3.8273417749054746,
+        "affine_refit": 3.790964999066282,
+        "angle_only": 3.808983985002901,
+        "radius_only": 3.8214369601923313,
+        "joint": 3.805359903552768,
+        "joint_angular_only": 3.8100380757915806,
+        "joint_radial_only": 3.8226208930841388,
+        "angle_stack": 3.814252790115992,
+        "radius_stack": 3.8179367546437444
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-09",
+      "start": "2018-09-24T16",
+      "nll_by_arm": {
+        "shared_affine": 3.593676089134654,
+        "affine_refit": 3.592729975036068,
+        "angle_only": 3.6184702313846304,
+        "radius_only": 3.591901055698604,
+        "joint": 3.6123903737504834,
+        "joint_angular_only": 3.6135007784222273,
+        "joint_radial_only": 3.592406370529938,
+        "angle_stack": 3.605976467758222,
+        "radius_stack": 3.5954177453149825
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-09",
+      "start": "2018-09-24T16",
+      "nll_by_arm": {
+        "shared_affine": 3.5739681267243744,
+        "affine_refit": 3.568616779836483,
+        "angle_only": 3.580179912127619,
+        "radius_only": 3.56134461395557,
+        "joint": 3.5652076989606805,
+        "joint_angular_only": 3.578432773665037,
+        "joint_radial_only": 3.560785101784215,
+        "angle_stack": 3.5766897487698075,
+        "radius_stack": 3.5651909033412092
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-09",
+      "start": "2018-09-24T16",
+      "nll_by_arm": {
+        "shared_affine": 3.458249061743068,
+        "affine_refit": 3.4414801061113165,
+        "angle_only": 3.449012850517766,
+        "radius_only": 3.4475350924260897,
+        "joint": 3.4375038645541665,
+        "joint_angular_only": 3.44974697563737,
+        "joint_radial_only": 3.4461288937170282,
+        "angle_stack": 3.4576160834349183,
+        "radius_stack": 3.4569619167142003
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-09",
+      "start": "2018-09-30T00",
+      "nll_by_arm": {
+        "shared_affine": 4.078725034933653,
+        "affine_refit": 4.09048060264581,
+        "angle_only": 4.08382969330367,
+        "radius_only": 4.085426580284759,
+        "joint": 4.08680958627985,
+        "joint_angular_only": 4.083587261276335,
+        "joint_radial_only": 4.0819441433850905,
+        "angle_stack": 4.0855085524421515,
+        "radius_stack": 4.082471184477225
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-09",
+      "start": "2018-09-30T00",
+      "nll_by_arm": {
+        "shared_affine": 4.351266760834742,
+        "affine_refit": 4.3642178412112935,
+        "angle_only": 4.360424844178112,
+        "radius_only": 4.362495797824296,
+        "joint": 4.360806642623293,
+        "joint_angular_only": 4.352575733038638,
+        "joint_radial_only": 4.359519735803408,
+        "angle_stack": 4.364630071661667,
+        "radius_stack": 4.365933545081621
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-09",
+      "start": "2018-09-30T00",
+      "nll_by_arm": {
+        "shared_affine": 4.1255791905194865,
+        "affine_refit": 4.1294078832188905,
+        "angle_only": 4.139593010005603,
+        "radius_only": 4.14069332264394,
+        "joint": 4.154828130272431,
+        "joint_angular_only": 4.141034848141154,
+        "joint_radial_only": 4.139526030587179,
+        "angle_stack": 4.123439551054574,
+        "radius_stack": 4.131954663534827
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-10",
+      "start": "2018-10-05T08",
+      "nll_by_arm": {
+        "shared_affine": 3.6468489887930606,
+        "affine_refit": 3.644626852522527,
+        "angle_only": 3.6444231052389715,
+        "radius_only": 3.649192981115444,
+        "joint": 3.6442459926948185,
+        "joint_angular_only": 3.6424726124697413,
+        "joint_radial_only": 3.648713218613473,
+        "angle_stack": 3.6491970810544387,
+        "radius_stack": 3.648721296721816
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-10",
+      "start": "2018-10-05T08",
+      "nll_by_arm": {
+        "shared_affine": 3.9443384720676704,
+        "affine_refit": 3.947726250261776,
+        "angle_only": 3.9342476924165073,
+        "radius_only": 3.935984941749296,
+        "joint": 3.9287301861047546,
+        "joint_angular_only": 3.9369631264964458,
+        "joint_radial_only": 3.9360776796591113,
+        "angle_stack": 3.933092615959877,
+        "radius_stack": 3.9433024607785736
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-10",
+      "start": "2018-10-05T08",
+      "nll_by_arm": {
+        "shared_affine": 4.125021447828418,
+        "affine_refit": 4.1002591009577465,
+        "angle_only": 4.1128494161105795,
+        "radius_only": 4.133936613796701,
+        "joint": 4.115462240975905,
+        "joint_angular_only": 4.116243089919244,
+        "joint_radial_only": 4.124182353209443,
+        "angle_stack": 4.111251330845907,
+        "radius_stack": 4.129992435744127
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-10",
+      "start": "2018-10-10T16",
+      "nll_by_arm": {
+        "shared_affine": 3.7189654317520175,
+        "affine_refit": 3.7126300531509564,
+        "angle_only": 3.7060612239486854,
+        "radius_only": 3.7042794955245317,
+        "joint": 3.696392670522952,
+        "joint_angular_only": 3.708913164677345,
+        "joint_radial_only": 3.706499639093609,
+        "angle_stack": 3.7300723854567854,
+        "radius_stack": 3.7097991644457418
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-10",
+      "start": "2018-10-10T16",
+      "nll_by_arm": {
+        "shared_affine": 3.776994822239777,
+        "affine_refit": 3.782567363873862,
+        "angle_only": 3.773430261286224,
+        "radius_only": 3.780557188391393,
+        "joint": 3.7790837873861545,
+        "joint_angular_only": 3.7776662578621236,
+        "joint_radial_only": 3.7785343370570317,
+        "angle_stack": 3.7828717549852984,
+        "radius_stack": 3.773287692858929
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-10",
+      "start": "2018-10-10T16",
+      "nll_by_arm": {
+        "shared_affine": 3.78000026597919,
+        "affine_refit": 3.7626713151726374,
+        "angle_only": 3.767791609762174,
+        "radius_only": 3.777761449165792,
+        "joint": 3.7650137146383056,
+        "joint_angular_only": 3.765705908051028,
+        "joint_radial_only": 3.7793263685379586,
+        "angle_stack": 3.783192327345202,
+        "radius_stack": 3.781820574185436
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-10",
+      "start": "2018-10-16T00",
+      "nll_by_arm": {
+        "shared_affine": 3.332822181148342,
+        "affine_refit": 3.3228792310804103,
+        "angle_only": 3.337251438257913,
+        "radius_only": 3.3052174708239397,
+        "joint": 3.3132543167179733,
+        "joint_angular_only": 3.338310970888182,
+        "joint_radial_only": 3.3078149911576378,
+        "angle_stack": 3.329652265375863,
+        "radius_stack": 3.2955528472189064
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-10",
+      "start": "2018-10-16T00",
+      "nll_by_arm": {
+        "shared_affine": 3.1672060078789785,
+        "affine_refit": 3.1400603476283075,
+        "angle_only": 3.1621886512132527,
+        "radius_only": 3.155551268812238,
+        "joint": 3.1543539443827617,
+        "joint_angular_only": 3.162175249467646,
+        "joint_radial_only": 3.1594803923077315,
+        "angle_stack": 3.1693914472747613,
+        "radius_stack": 3.1684975646123226
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-10",
+      "start": "2018-10-16T00",
+      "nll_by_arm": {
+        "shared_affine": 3.1905210284680092,
+        "affine_refit": 3.1832654411486425,
+        "angle_only": 3.1807256615563637,
+        "radius_only": 3.188174742840693,
+        "joint": 3.1776643756392238,
+        "joint_angular_only": 3.1797878635576096,
+        "joint_radial_only": 3.1883251892210076,
+        "angle_stack": 3.1874204207129395,
+        "radius_stack": 3.1857595849957594
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-10",
+      "start": "2018-10-21T08",
+      "nll_by_arm": {
+        "shared_affine": 3.9488439444852887,
+        "affine_refit": 3.962451328323014,
+        "angle_only": 3.9467734510908183,
+        "radius_only": 3.9493937545519495,
+        "joint": 3.949888063152658,
+        "joint_angular_only": 3.948880741002114,
+        "joint_radial_only": 3.9498057739601524,
+        "angle_stack": 3.954637118134249,
+        "radius_stack": 3.939477484731264
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-10",
+      "start": "2018-10-21T08",
+      "nll_by_arm": {
+        "shared_affine": 3.5585351884048664,
+        "affine_refit": 3.5541333192145546,
+        "angle_only": 3.5453277317998744,
+        "radius_only": 3.5468755227083166,
+        "joint": 3.5369110422922265,
+        "joint_angular_only": 3.5466049620867905,
+        "joint_radial_only": 3.5490051955530455,
+        "angle_stack": 3.5449371960096605,
+        "radius_stack": 3.557034786326547
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-10",
+      "start": "2018-10-26T16",
+      "nll_by_arm": {
+        "shared_affine": 3.7846049920844824,
+        "affine_refit": 3.7794328406286617,
+        "angle_only": 3.7524446701931944,
+        "radius_only": 3.7790089460398715,
+        "joint": 3.7456098076812196,
+        "joint_angular_only": 3.7529892527521502,
+        "joint_radial_only": 3.777203521481354,
+        "angle_stack": 3.7502892053830514,
+        "radius_stack": 3.784489312664255
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-10",
+      "start": "2018-10-26T16",
+      "nll_by_arm": {
+        "shared_affine": 3.457957269893545,
+        "affine_refit": 3.453895031782226,
+        "angle_only": 3.4411651794259592,
+        "radius_only": 3.4647969602782696,
+        "joint": 3.447423001717608,
+        "joint_angular_only": 3.440845679685448,
+        "joint_radial_only": 3.46446413281961,
+        "angle_stack": 3.444510450167665,
+        "radius_stack": 3.457913584815926
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-10",
+      "start": "2018-10-26T16",
+      "nll_by_arm": {
+        "shared_affine": 3.5136279214888657,
+        "affine_refit": 3.5174906458121953,
+        "angle_only": 3.492362504332345,
+        "radius_only": 3.5213837897888336,
+        "joint": 3.4931401015159573,
+        "joint_angular_only": 3.490864887918444,
+        "joint_radial_only": 3.515944919146867,
+        "angle_stack": 3.500178956519167,
+        "radius_stack": 3.5133093879360633
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-11",
+      "start": "2018-11-01T00",
+      "nll_by_arm": {
+        "shared_affine": 3.869223388987452,
+        "affine_refit": 3.8790674484478664,
+        "angle_only": 3.8482695110763308,
+        "radius_only": 3.8713966778131446,
+        "joint": 3.8462364808279483,
+        "joint_angular_only": 3.8454308108506083,
+        "joint_radial_only": 3.870031963149941,
+        "angle_stack": 3.8414279863786676,
+        "radius_stack": 3.8665077724573877
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-11",
+      "start": "2018-11-01T00",
+      "nll_by_arm": {
+        "shared_affine": 3.685240102950365,
+        "affine_refit": 3.680644120392837,
+        "angle_only": 3.66444820198123,
+        "radius_only": 3.6949607931430863,
+        "joint": 3.6688736915939772,
+        "joint_angular_only": 3.6620620752904305,
+        "joint_radial_only": 3.6919312232281842,
+        "angle_stack": 3.6471924506074407,
+        "radius_stack": 3.680277008712994
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-11",
+      "start": "2018-11-06T08",
+      "nll_by_arm": {
+        "shared_affine": 3.5425759469866067,
+        "affine_refit": 3.5118000899779274,
+        "angle_only": 3.541092484751111,
+        "radius_only": 3.5432157598397316,
+        "joint": 3.538943802627199,
+        "joint_angular_only": 3.5402945893467472,
+        "joint_radial_only": 3.541122374781839,
+        "angle_stack": 3.5389068561535373,
+        "radius_stack": 3.550106381689604
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-11",
+      "start": "2018-11-06T08",
+      "nll_by_arm": {
+        "shared_affine": 3.5340822751218535,
+        "affine_refit": 3.5432679445267667,
+        "angle_only": 3.5450824414346895,
+        "radius_only": 3.5229290553626655,
+        "joint": 3.5336028025050785,
+        "joint_angular_only": 3.5434857828471222,
+        "joint_radial_only": 3.524196637854878,
+        "angle_stack": 3.545113582424035,
+        "radius_stack": 3.525762348146098
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-11",
+      "start": "2018-11-06T08",
+      "nll_by_arm": {
+        "shared_affine": 3.8923122407537125,
+        "affine_refit": 3.888701678966337,
+        "angle_only": 3.9022194036078783,
+        "radius_only": 3.8952417474275824,
+        "joint": 3.9044517335887425,
+        "joint_angular_only": 3.9027905736873185,
+        "joint_radial_only": 3.8941388573550775,
+        "angle_stack": 3.901828871286685,
+        "radius_stack": 3.8908399149402135
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-11",
+      "start": "2018-11-11T16",
+      "nll_by_arm": {
+        "shared_affine": 3.7335432952179697,
+        "affine_refit": 3.7157873592582282,
+        "angle_only": 3.736601295934058,
+        "radius_only": 3.724292888701162,
+        "joint": 3.7269038380733006,
+        "joint_angular_only": 3.7366225988560364,
+        "joint_radial_only": 3.72393438611813,
+        "angle_stack": 3.717574466470634,
+        "radius_stack": 3.7207169568331446
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-11",
+      "start": "2018-11-11T16",
+      "nll_by_arm": {
+        "shared_affine": 3.786528709214012,
+        "affine_refit": 3.7642525485166045,
+        "angle_only": 3.7703232649865885,
+        "radius_only": 3.791027362304713,
+        "joint": 3.775501760693197,
+        "joint_angular_only": 3.773502780601234,
+        "joint_radial_only": 3.7885174245532283,
+        "angle_stack": 3.7582497078387416,
+        "radius_stack": 3.791267899224179
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-11",
+      "start": "2018-11-17T00",
+      "nll_by_arm": {
+        "shared_affine": 4.097950898184736,
+        "affine_refit": 4.097772595932058,
+        "angle_only": 4.114184124957792,
+        "radius_only": 4.088327804124243,
+        "joint": 4.1049003069395535,
+        "joint_angular_only": 4.114059708061951,
+        "joint_radial_only": 4.088720352609844,
+        "angle_stack": 4.09472957367794,
+        "radius_stack": 4.081959535951217
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-11",
+      "start": "2018-11-17T00",
+      "nll_by_arm": {
+        "shared_affine": 4.349319037453759,
+        "affine_refit": 4.384680389040934,
+        "angle_only": 4.363437050848673,
+        "radius_only": 4.346685639445992,
+        "joint": 4.361795829627079,
+        "joint_angular_only": 4.362228400734228,
+        "joint_radial_only": 4.348919714498841,
+        "angle_stack": 4.371431622393733,
+        "radius_stack": 4.3445507941594865
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-11",
+      "start": "2018-11-17T00",
+      "nll_by_arm": {
+        "shared_affine": 4.4516716209152545,
+        "affine_refit": 4.458389961919769,
+        "angle_only": 4.462490219431903,
+        "radius_only": 4.432642446968524,
+        "joint": 4.447458601716873,
+        "joint_angular_only": 4.46217894696908,
+        "joint_radial_only": 4.437188467200826,
+        "angle_stack": 4.467836644884212,
+        "radius_stack": 4.428439050964585
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-11",
+      "start": "2018-11-22T08",
+      "nll_by_arm": {
+        "shared_affine": 4.327257281411863,
+        "affine_refit": 4.32950889442355,
+        "angle_only": 4.32837752874099,
+        "radius_only": 4.323218732707026,
+        "joint": 4.329200065679012,
+        "joint_angular_only": 4.330335972806296,
+        "joint_radial_only": 4.3262526166257125,
+        "angle_stack": 4.323872023264493,
+        "radius_stack": 4.335485878749563
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-11",
+      "start": "2018-11-22T08",
+      "nll_by_arm": {
+        "shared_affine": 4.476477768471782,
+        "affine_refit": 4.4690627613803695,
+        "angle_only": 4.470156639338002,
+        "radius_only": 4.4802114599657825,
+        "joint": 4.477384275380448,
+        "joint_angular_only": 4.47287009739302,
+        "joint_radial_only": 4.480961112815688,
+        "angle_stack": 4.484349352705772,
+        "radius_stack": 4.478098850832198
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-11",
+      "start": "2018-11-22T08",
+      "nll_by_arm": {
+        "shared_affine": 4.574703052404017,
+        "affine_refit": 4.578451766685883,
+        "angle_only": 4.561609751338773,
+        "radius_only": 4.590043259897023,
+        "joint": 4.574685214455403,
+        "joint_angular_only": 4.561116306832115,
+        "joint_radial_only": 4.5880742362154905,
+        "angle_stack": 4.568646920697666,
+        "radius_stack": 4.588575191482391
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-11",
+      "start": "2018-11-27T16",
+      "nll_by_arm": {
+        "shared_affine": 5.217501659942168,
+        "affine_refit": 5.230979482706616,
+        "angle_only": 5.229856524682965,
+        "radius_only": 5.228008389263163,
+        "joint": 5.242149039410785,
+        "joint_angular_only": 5.232061657915482,
+        "joint_radial_only": 5.227528478539654,
+        "angle_stack": 5.255863098915768,
+        "radius_stack": 5.2118485314660905
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-11",
+      "start": "2018-11-27T16",
+      "nll_by_arm": {
+        "shared_affine": 5.0898259722438155,
+        "affine_refit": 5.095971059892555,
+        "angle_only": 5.096673428408087,
+        "radius_only": 5.103863306622946,
+        "joint": 5.106592434563495,
+        "joint_angular_only": 5.093259292836073,
+        "joint_radial_only": 5.103137749584008,
+        "angle_stack": 5.114115051622812,
+        "radius_stack": 5.123246323800355
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-11",
+      "start": "2018-11-27T16",
+      "nll_by_arm": {
+        "shared_affine": 5.1592145540090195,
+        "affine_refit": 5.140880189182555,
+        "angle_only": 5.149325142292167,
+        "radius_only": 5.142938592793714,
+        "joint": 5.131388893642901,
+        "joint_angular_only": 5.145901965776318,
+        "joint_radial_only": 5.144767707600874,
+        "angle_stack": 5.1557498896732366,
+        "radius_stack": 5.15345922752401
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-12",
+      "start": "2018-12-03T00",
+      "nll_by_arm": {
+        "shared_affine": 4.4897508186933175,
+        "affine_refit": 4.481268220967408,
+        "angle_only": 4.483288627118577,
+        "radius_only": 4.479216781067898,
+        "joint": 4.465627186732737,
+        "joint_angular_only": 4.473920758481821,
+        "joint_radial_only": 4.481673614775982,
+        "angle_stack": 4.480392778055917,
+        "radius_stack": 4.477451967343924
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-12",
+      "start": "2018-12-03T00",
+      "nll_by_arm": {
+        "shared_affine": 4.092677966917376,
+        "affine_refit": 4.121298883004522,
+        "angle_only": 4.093941025797946,
+        "radius_only": 4.075213871186209,
+        "joint": 4.073658641621195,
+        "joint_angular_only": 4.089956005044673,
+        "joint_radial_only": 4.076447574833493,
+        "angle_stack": 4.086858583970084,
+        "radius_stack": 4.072861152128931
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-12",
+      "start": "2018-12-03T00",
+      "nll_by_arm": {
+        "shared_affine": 4.784755883833969,
+        "affine_refit": 4.752982864103005,
+        "angle_only": 4.769482645104965,
+        "radius_only": 4.765578263110449,
+        "joint": 4.749145587749831,
+        "joint_angular_only": 4.767527875387576,
+        "joint_radial_only": 4.766405887323778,
+        "angle_stack": 4.774546887363675,
+        "radius_stack": 4.773755347064845
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-12",
+      "start": "2018-12-13T16",
+      "nll_by_arm": {
+        "shared_affine": 5.0012628243017945,
+        "affine_refit": 4.995535823524778,
+        "angle_only": 4.991206195126624,
+        "radius_only": 4.989910013379006,
+        "joint": 4.982385105948863,
+        "joint_angular_only": 4.9912770189259295,
+        "joint_radial_only": 4.992270905961993,
+        "angle_stack": 4.9913092871403855,
+        "radius_stack": 4.999387128637242
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-12",
+      "start": "2018-12-13T16",
+      "nll_by_arm": {
+        "shared_affine": 4.838560898363022,
+        "affine_refit": 4.830087008482311,
+        "angle_only": 4.799447196468662,
+        "radius_only": 4.841504660479247,
+        "joint": 4.8068513101236245,
+        "joint_angular_only": 4.8027785798034515,
+        "joint_radial_only": 4.842655306216432,
+        "angle_stack": 4.805842291517478,
+        "radius_stack": 4.837826191386625
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-12",
+      "start": "2018-12-13T16",
+      "nll_by_arm": {
+        "shared_affine": 4.783992202631623,
+        "affine_refit": 4.74927431993644,
+        "angle_only": 4.756076572067402,
+        "radius_only": 4.789310614532561,
+        "joint": 4.760276982401298,
+        "joint_angular_only": 4.753709954766266,
+        "joint_radial_only": 4.790545063364524,
+        "angle_stack": 4.753438557590309,
+        "radius_stack": 4.774187869697759
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2018-12",
+      "start": "2018-12-24T08",
+      "nll_by_arm": {
+        "shared_affine": 4.034786808515425,
+        "affine_refit": 3.994908328621448,
+        "angle_only": 4.008841759661566,
+        "radius_only": 4.032585048867212,
+        "joint": 4.003836126951863,
+        "joint_angular_only": 4.0073739032926605,
+        "joint_radial_only": 4.031214042729699,
+        "angle_stack": 3.997386911755699,
+        "radius_stack": 4.032810439199565
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2018-12",
+      "start": "2018-12-24T08",
+      "nll_by_arm": {
+        "shared_affine": 4.4245678963929365,
+        "affine_refit": 4.433638599604289,
+        "angle_only": 4.403417656759396,
+        "radius_only": 4.400981144074086,
+        "joint": 4.383814953746183,
+        "joint_angular_only": 4.403160509406302,
+        "joint_radial_only": 4.405374843041406,
+        "angle_stack": 4.435552297543044,
+        "radius_stack": 4.413140387702411
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2018-12",
+      "start": "2018-12-24T08",
+      "nll_by_arm": {
+        "shared_affine": 4.203414286042975,
+        "affine_refit": 4.216955049940068,
+        "angle_only": 4.193133757111305,
+        "radius_only": 4.205989155590691,
+        "joint": 4.195102716019386,
+        "joint_angular_only": 4.1936830486153935,
+        "joint_radial_only": 4.20493493343603,
+        "angle_stack": 4.215758886038844,
+        "radius_stack": 4.215512569674169
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-01",
+      "start": "2019-01-04T00",
+      "nll_by_arm": {
+        "shared_affine": 5.887823556562921,
+        "affine_refit": 5.868626051405345,
+        "angle_only": 5.88548536167916,
+        "radius_only": 5.879872392260992,
+        "joint": 5.874833753528529,
+        "joint_angular_only": 5.88141169224209,
+        "joint_radial_only": 5.881367993674042,
+        "angle_stack": 5.872140690727206,
+        "radius_stack": 5.88616466308984
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-01",
+      "start": "2019-01-04T00",
+      "nll_by_arm": {
+        "shared_affine": 5.35427335221167,
+        "affine_refit": 5.333656756706553,
+        "angle_only": 5.330509374876232,
+        "radius_only": 5.3476744364421975,
+        "joint": 5.322873659425504,
+        "joint_angular_only": 5.3270522057840095,
+        "joint_radial_only": 5.350220055452015,
+        "angle_stack": 5.311473417870117,
+        "radius_stack": 5.351948777714298
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-01",
+      "start": "2019-01-09T08",
+      "nll_by_arm": {
+        "shared_affine": 4.639864791176179,
+        "affine_refit": 4.649800778022941,
+        "angle_only": 4.627133082213403,
+        "radius_only": 4.644695214761992,
+        "joint": 4.629573990124165,
+        "joint_angular_only": 4.627311717516407,
+        "joint_radial_only": 4.642118851157357,
+        "angle_stack": 4.6208355190918295,
+        "radius_stack": 4.633611579430886
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-01",
+      "start": "2019-01-09T08",
+      "nll_by_arm": {
+        "shared_affine": 4.794030903019384,
+        "affine_refit": 4.818653490681054,
+        "angle_only": 4.802461322603881,
+        "radius_only": 4.786120507709859,
+        "joint": 4.800230760385793,
+        "joint_angular_only": 4.808072535457025,
+        "joint_radial_only": 4.78610344709022,
+        "angle_stack": 4.821648025820059,
+        "radius_stack": 4.7899956906277446
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-01",
+      "start": "2019-01-09T08",
+      "nll_by_arm": {
+        "shared_affine": 4.6957218496729105,
+        "affine_refit": 4.705151705936554,
+        "angle_only": 4.685510456325093,
+        "radius_only": 4.7017612702803815,
+        "joint": 4.691077153655598,
+        "joint_angular_only": 4.687845779934445,
+        "joint_radial_only": 4.698936891861923,
+        "angle_stack": 4.692956651337209,
+        "radius_stack": 4.689342078478347
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-01",
+      "start": "2019-01-20T00",
+      "nll_by_arm": {
+        "shared_affine": 4.34355549114913,
+        "affine_refit": 4.350018020160502,
+        "angle_only": 4.362916882145614,
+        "radius_only": 4.346753291841239,
+        "joint": 4.368162977826756,
+        "joint_angular_only": 4.363694937536056,
+        "joint_radial_only": 4.347964926683485,
+        "angle_stack": 4.354204162949916,
+        "radius_stack": 4.3454823044782795
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-01",
+      "start": "2019-01-20T00",
+      "nll_by_arm": {
+        "shared_affine": 4.072139742592022,
+        "affine_refit": 4.094598772619609,
+        "angle_only": 4.07190620080256,
+        "radius_only": 4.076840723856019,
+        "joint": 4.077291212609414,
+        "joint_angular_only": 4.072866600260959,
+        "joint_radial_only": 4.076526329757134,
+        "angle_stack": 4.089491170267202,
+        "radius_stack": 4.083306480891994
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-01",
+      "start": "2019-01-20T00",
+      "nll_by_arm": {
+        "shared_affine": 4.107398849159778,
+        "affine_refit": 4.111938064816414,
+        "angle_only": 4.118431283153624,
+        "radius_only": 4.1126808303022635,
+        "joint": 4.124925372189166,
+        "joint_angular_only": 4.118782071601661,
+        "joint_radial_only": 4.113659554549875,
+        "angle_stack": 4.12749961349229,
+        "radius_stack": 4.104757735389899
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-01",
+      "start": "2019-01-25T08",
+      "nll_by_arm": {
+        "shared_affine": 3.9669786677530587,
+        "affine_refit": 3.95626542874259,
+        "angle_only": 3.9571244540522716,
+        "radius_only": 3.977788082378262,
+        "joint": 3.965350173101779,
+        "joint_angular_only": 3.9575629937353254,
+        "joint_radial_only": 3.974642988861871,
+        "angle_stack": 3.9649235287761764,
+        "radius_stack": 3.9775959532335894
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-01",
+      "start": "2019-01-25T08",
+      "nll_by_arm": {
+        "shared_affine": 4.042137214859554,
+        "affine_refit": 4.041258497928117,
+        "angle_only": 4.033693999621024,
+        "radius_only": 4.048847572922529,
+        "joint": 4.036046749451126,
+        "joint_angular_only": 4.031904853967215,
+        "joint_radial_only": 4.046201609578049,
+        "angle_stack": 4.057058709121566,
+        "radius_stack": 4.055680036799921
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-01",
+      "start": "2019-01-25T08",
+      "nll_by_arm": {
+        "shared_affine": 4.190921406517484,
+        "affine_refit": 4.156453735731148,
+        "angle_only": 4.156870576370684,
+        "radius_only": 4.185903475482714,
+        "joint": 4.155553220215017,
+        "joint_angular_only": 4.157486359046517,
+        "joint_radial_only": 4.188996853622427,
+        "angle_stack": 4.164448652288383,
+        "radius_stack": 4.193312098765097
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-01",
+      "start": "2019-01-30T16",
+      "nll_by_arm": {
+        "shared_affine": 7.0145951060677305,
+        "affine_refit": 6.966655692491047,
+        "angle_only": 7.004257619465221,
+        "radius_only": 6.984874720441956,
+        "joint": 6.973922842416951,
+        "joint_angular_only": 7.001803319847545,
+        "joint_radial_only": 6.986896863404607,
+        "angle_stack": 7.018237096880432,
+        "radius_stack": 6.994144335193183
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-01",
+      "start": "2019-01-30T16",
+      "nll_by_arm": {
+        "shared_affine": 6.7898704756073105,
+        "affine_refit": 6.734500393203257,
+        "angle_only": 6.779013768337811,
+        "radius_only": 6.7558522964957985,
+        "joint": 6.7482290427708005,
+        "joint_angular_only": 6.777856801790653,
+        "joint_radial_only": 6.760400532943116,
+        "angle_stack": 6.792617962701,
+        "radius_stack": 6.76075289242487
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-02",
+      "start": "2019-02-05T00",
+      "nll_by_arm": {
+        "shared_affine": 5.658743321956693,
+        "affine_refit": 5.681228475607195,
+        "angle_only": 5.6486409763429135,
+        "radius_only": 5.661846696199984,
+        "joint": 5.648776923112493,
+        "joint_angular_only": 5.65036695647947,
+        "joint_radial_only": 5.657108201333791,
+        "angle_stack": 5.633262166142687,
+        "radius_stack": 5.662668818520942
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-02",
+      "start": "2019-02-05T00",
+      "nll_by_arm": {
+        "shared_affine": 5.465934507320319,
+        "affine_refit": 5.515157173621871,
+        "angle_only": 5.479560766859391,
+        "radius_only": 5.467856921997498,
+        "joint": 5.485126386883278,
+        "joint_angular_only": 5.481742588031528,
+        "joint_radial_only": 5.469539493756625,
+        "angle_stack": 5.482305131704133,
+        "radius_stack": 5.464437456904542
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-02",
+      "start": "2019-02-05T00",
+      "nll_by_arm": {
+        "shared_affine": 5.679948710144884,
+        "affine_refit": 5.630728513075177,
+        "angle_only": 5.659431037687874,
+        "radius_only": 5.680679283963286,
+        "joint": 5.6561804577681745,
+        "joint_angular_only": 5.657809886347329,
+        "joint_radial_only": 5.6782902951917595,
+        "angle_stack": 5.672498951105343,
+        "radius_stack": 5.689123109814031
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-02",
+      "start": "2019-02-10T08",
+      "nll_by_arm": {
+        "shared_affine": 6.389361322197179,
+        "affine_refit": 6.368708917944454,
+        "angle_only": 6.375814566939516,
+        "radius_only": 6.379678548548256,
+        "joint": 6.367727522953729,
+        "joint_angular_only": 6.375978436554539,
+        "joint_radial_only": 6.381116789149413,
+        "angle_stack": 6.364634915164842,
+        "radius_stack": 6.389294725338873
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-02",
+      "start": "2019-02-10T08",
+      "nll_by_arm": {
+        "shared_affine": 5.756273303061868,
+        "affine_refit": 5.731557112212924,
+        "angle_only": 5.749384932255197,
+        "radius_only": 5.733816755737755,
+        "joint": 5.7316542050095975,
+        "joint_angular_only": 5.74969586097375,
+        "joint_radial_only": 5.738463223818724,
+        "angle_stack": 5.759997611358534,
+        "radius_stack": 5.733074851778815
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-02",
+      "start": "2019-02-15T16",
+      "nll_by_arm": {
+        "shared_affine": 4.403271294429745,
+        "affine_refit": 4.4327705415388685,
+        "angle_only": 4.4124668318339015,
+        "radius_only": 4.3940088870804725,
+        "joint": 4.40904634822828,
+        "joint_angular_only": 4.415560079331021,
+        "joint_radial_only": 4.396936307058605,
+        "angle_stack": 4.409802065123438,
+        "radius_stack": 4.396867036255431
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-02",
+      "start": "2019-02-15T16",
+      "nll_by_arm": {
+        "shared_affine": 4.564845272217094,
+        "affine_refit": 4.567700700202602,
+        "angle_only": 4.56813021263033,
+        "radius_only": 4.554898022303295,
+        "joint": 4.561650575906061,
+        "joint_angular_only": 4.570835462830734,
+        "joint_radial_only": 4.555632998983474,
+        "angle_stack": 4.567060001191018,
+        "radius_stack": 4.554072557866078
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-02",
+      "start": "2019-02-15T16",
+      "nll_by_arm": {
+        "shared_affine": 5.012148359335809,
+        "affine_refit": 5.015945495850893,
+        "angle_only": 5.009819497956107,
+        "radius_only": 4.995779803223023,
+        "joint": 4.99961592831794,
+        "joint_angular_only": 5.0099605421327364,
+        "joint_radial_only": 5.001872537416882,
+        "angle_stack": 5.014234646252988,
+        "radius_stack": 5.010139126974851
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-02",
+      "start": "2019-02-21T00",
+      "nll_by_arm": {
+        "shared_affine": 4.540952017633437,
+        "affine_refit": 4.561448754062644,
+        "angle_only": 4.522006307988543,
+        "radius_only": 4.554508663778584,
+        "joint": 4.535500645520692,
+        "joint_angular_only": 4.52523071522902,
+        "joint_radial_only": 4.551164467231624,
+        "angle_stack": 4.520966374136309,
+        "radius_stack": 4.561781032163935
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-02",
+      "start": "2019-02-21T00",
+      "nll_by_arm": {
+        "shared_affine": 4.584838436295897,
+        "affine_refit": 4.585418585343438,
+        "angle_only": 4.546165236943294,
+        "radius_only": 4.582619257437165,
+        "joint": 4.540110919777657,
+        "joint_angular_only": 4.541678089575706,
+        "joint_radial_only": 4.583455550571172,
+        "angle_stack": 4.562901596816221,
+        "radius_stack": 4.570666256917832
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-02",
+      "start": "2019-02-21T00",
+      "nll_by_arm": {
+        "shared_affine": 4.8815623057348745,
+        "affine_refit": 4.861564555784784,
+        "angle_only": 4.858819001887889,
+        "radius_only": 4.887545561230685,
+        "joint": 4.856641750325903,
+        "joint_angular_only": 4.857037219719194,
+        "joint_radial_only": 4.881325739816755,
+        "angle_stack": 4.883070828677709,
+        "radius_stack": 4.879636039207316
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-02",
+      "start": "2019-02-26T08",
+      "nll_by_arm": {
+        "shared_affine": 5.244637300043511,
+        "affine_refit": 5.268963134911219,
+        "angle_only": 5.262037160880624,
+        "radius_only": 5.247291662514437,
+        "joint": 5.262023661833293,
+        "joint_angular_only": 5.261385000839001,
+        "joint_radial_only": 5.245450593684357,
+        "angle_stack": 5.251144434731856,
+        "radius_stack": 5.236874530440557
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-02",
+      "start": "2019-02-26T08",
+      "nll_by_arm": {
+        "shared_affine": 5.025761881525615,
+        "affine_refit": 5.0722727818888576,
+        "angle_only": 5.061275049800818,
+        "radius_only": 5.023601128688382,
+        "joint": 5.060579271200123,
+        "joint_angular_only": 5.0648143064340845,
+        "joint_radial_only": 5.02165244410633,
+        "angle_stack": 5.044060872182166,
+        "radius_stack": 5.025527437900392
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-02",
+      "start": "2019-02-26T08",
+      "nll_by_arm": {
+        "shared_affine": 5.2856323804786784,
+        "affine_refit": 5.2935091319406,
+        "angle_only": 5.314093895338015,
+        "radius_only": 5.2719537326950885,
+        "joint": 5.3027464789875705,
+        "joint_angular_only": 5.316619473417177,
+        "joint_radial_only": 5.271677652393571,
+        "angle_stack": 5.324721149369823,
+        "radius_stack": 5.275108240377979
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-03",
+      "start": "2019-03-03T16",
+      "nll_by_arm": {
+        "shared_affine": 5.146422405535881,
+        "affine_refit": 5.160685074589463,
+        "angle_only": 5.166809424067315,
+        "radius_only": 5.146234802252657,
+        "joint": 5.162054900758957,
+        "joint_angular_only": 5.16387855592127,
+        "joint_radial_only": 5.144468430040581,
+        "angle_stack": 5.178568483486796,
+        "radius_stack": 5.149687380139557
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-03",
+      "start": "2019-03-03T16",
+      "nll_by_arm": {
+        "shared_affine": 4.721906444647127,
+        "affine_refit": 4.716255199510519,
+        "angle_only": 4.726122787798921,
+        "radius_only": 4.707585850054711,
+        "joint": 4.711365108921467,
+        "joint_angular_only": 4.724690509411598,
+        "joint_radial_only": 4.708503423141554,
+        "angle_stack": 4.722390058039742,
+        "radius_stack": 4.708111044080917
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-03",
+      "start": "2019-03-03T16",
+      "nll_by_arm": {
+        "shared_affine": 5.253038640225589,
+        "affine_refit": 5.230727440206989,
+        "angle_only": 5.262031495959668,
+        "radius_only": 5.23838211110597,
+        "joint": 5.250115033209779,
+        "joint_angular_only": 5.262374178343478,
+        "joint_radial_only": 5.240849115164384,
+        "angle_stack": 5.250668796035804,
+        "radius_stack": 5.23226676940814
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-03",
+      "start": "2019-03-09T00",
+      "nll_by_arm": {
+        "shared_affine": 4.556852125652621,
+        "affine_refit": 4.527763338116687,
+        "angle_only": 4.534517666346106,
+        "radius_only": 4.5460717444066425,
+        "joint": 4.525780932580004,
+        "joint_angular_only": 4.535253394129804,
+        "joint_radial_only": 4.54750263698593,
+        "angle_stack": 4.522180219224751,
+        "radius_stack": 4.552322303566979
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-03",
+      "start": "2019-03-09T00",
+      "nll_by_arm": {
+        "shared_affine": 4.439729749435216,
+        "affine_refit": 4.429098356652481,
+        "angle_only": 4.425216868936635,
+        "radius_only": 4.4133252187754515,
+        "joint": 4.403482847997233,
+        "joint_angular_only": 4.429523797081128,
+        "joint_radial_only": 4.413739507064524,
+        "angle_stack": 4.417096341640046,
+        "radius_stack": 4.417822405810066
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-03",
+      "start": "2019-03-09T00",
+      "nll_by_arm": {
+        "shared_affine": 4.723168701919358,
+        "affine_refit": 4.725687290470134,
+        "angle_only": 4.7186971598332,
+        "radius_only": 4.72380991312897,
+        "joint": 4.71433788857486,
+        "joint_angular_only": 4.715530951844906,
+        "joint_radial_only": 4.722050842052116,
+        "angle_stack": 4.7384661499885095,
+        "radius_stack": 4.738060153835844
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-03",
+      "start": "2019-03-19T16",
+      "nll_by_arm": {
+        "shared_affine": 4.619623836704849,
+        "affine_refit": 4.578611045465967,
+        "angle_only": 4.580695887910421,
+        "radius_only": 4.607175150617615,
+        "joint": 4.5730066448386015,
+        "joint_angular_only": 4.579942552878995,
+        "joint_radial_only": 4.612728021773812,
+        "angle_stack": 4.566690326439621,
+        "radius_stack": 4.607530025672061
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-03",
+      "start": "2019-03-19T16",
+      "nll_by_arm": {
+        "shared_affine": 4.709467862834423,
+        "affine_refit": 4.690895132269848,
+        "angle_only": 4.68905061915492,
+        "radius_only": 4.7157795233173125,
+        "joint": 4.6922941601768065,
+        "joint_angular_only": 4.689327651315773,
+        "joint_radial_only": 4.712627419869115,
+        "angle_stack": 4.685627217340639,
+        "radius_stack": 4.715701033923224
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-03",
+      "start": "2019-03-19T16",
+      "nll_by_arm": {
+        "shared_affine": 4.867540348198051,
+        "affine_refit": 4.859148773496951,
+        "angle_only": 4.865318245288771,
+        "radius_only": 4.880573890232675,
+        "joint": 4.877480617171665,
+        "joint_angular_only": 4.864003705333597,
+        "joint_radial_only": 4.881014161713736,
+        "angle_stack": 4.864248822396987,
+        "radius_stack": 4.88790472158526
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-03",
+      "start": "2019-03-25T00",
+      "nll_by_arm": {
+        "shared_affine": 4.951233239701064,
+        "affine_refit": 4.949472013249196,
+        "angle_only": 4.946331488491344,
+        "radius_only": 4.968069948844818,
+        "joint": 4.960514748093625,
+        "joint_angular_only": 4.949633027168535,
+        "joint_radial_only": 4.962089299558313,
+        "angle_stack": 4.932540926786514,
+        "radius_stack": 4.971663793969482
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-03",
+      "start": "2019-03-25T00",
+      "nll_by_arm": {
+        "shared_affine": 4.503867134129047,
+        "affine_refit": 4.519121141341047,
+        "angle_only": 4.509347538618204,
+        "radius_only": 4.51419374190482,
+        "joint": 4.516296993060192,
+        "joint_angular_only": 4.507636735267082,
+        "joint_radial_only": 4.512394079104105,
+        "angle_stack": 4.487261727883512,
+        "radius_stack": 4.515867061294271
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-03",
+      "start": "2019-03-30T08",
+      "nll_by_arm": {
+        "shared_affine": 4.243140299110336,
+        "affine_refit": 4.254927709647339,
+        "angle_only": 4.248556093027545,
+        "radius_only": 4.252247759843364,
+        "joint": 4.262817941929331,
+        "joint_angular_only": 4.252697626240977,
+        "joint_radial_only": 4.253200600313493,
+        "angle_stack": 4.248375142563283,
+        "radius_stack": 4.248279574787926
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-03",
+      "start": "2019-03-30T08",
+      "nll_by_arm": {
+        "shared_affine": 4.014149732662748,
+        "affine_refit": 4.015439817202416,
+        "angle_only": 4.010485084868085,
+        "radius_only": 4.018529799911153,
+        "joint": 4.017000636613188,
+        "joint_angular_only": 4.013927209903472,
+        "joint_radial_only": 4.017255964661257,
+        "angle_stack": 4.011149796541004,
+        "radius_stack": 4.022476519065892
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-03",
+      "start": "2019-03-30T08",
+      "nll_by_arm": {
+        "shared_affine": 4.752900994836051,
+        "affine_refit": 4.742938128500855,
+        "angle_only": 4.739254177822746,
+        "radius_only": 4.750762731417314,
+        "joint": 4.7359171450899336,
+        "joint_angular_only": 4.739735466105891,
+        "joint_radial_only": 4.749012161723437,
+        "angle_stack": 4.733785965012874,
+        "radius_stack": 4.756226539122249
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-04",
+      "start": "2019-04-04T16",
+      "nll_by_arm": {
+        "shared_affine": 4.3015230242851095,
+        "affine_refit": 4.2968627207739445,
+        "angle_only": 4.289992209226101,
+        "radius_only": 4.309914700717883,
+        "joint": 4.299727600109081,
+        "joint_angular_only": 4.290615032233782,
+        "joint_radial_only": 4.310588084074207,
+        "angle_stack": 4.293284145614162,
+        "radius_stack": 4.311712378013054
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-04",
+      "start": "2019-04-04T16",
+      "nll_by_arm": {
+        "shared_affine": 4.44892005174602,
+        "affine_refit": 4.418004362124284,
+        "angle_only": 4.425087189357057,
+        "radius_only": 4.434260488207433,
+        "joint": 4.4104127503488435,
+        "joint_angular_only": 4.426696948294804,
+        "joint_radial_only": 4.432731009027825,
+        "angle_stack": 4.417467626709487,
+        "radius_stack": 4.43810254367897
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-04",
+      "start": "2019-04-04T16",
+      "nll_by_arm": {
+        "shared_affine": 4.460522099079436,
+        "affine_refit": 4.443436756498935,
+        "angle_only": 4.456773042271067,
+        "radius_only": 4.458420476347538,
+        "joint": 4.452873732867858,
+        "joint_angular_only": 4.45540113632034,
+        "joint_radial_only": 4.45792983951964,
+        "angle_stack": 4.480292183759802,
+        "radius_stack": 4.454770634954572
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-04",
+      "start": "2019-04-10T00",
+      "nll_by_arm": {
+        "shared_affine": 3.4250723345646388,
+        "affine_refit": 3.419717120699509,
+        "angle_only": 3.4056094410818014,
+        "radius_only": 3.4385706330695207,
+        "joint": 3.4116660861830552,
+        "joint_angular_only": 3.4061897750189822,
+        "joint_radial_only": 3.430578724199626,
+        "angle_stack": 3.416123008413563,
+        "radius_stack": 3.4370293322511505
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-04",
+      "start": "2019-04-10T00",
+      "nll_by_arm": {
+        "shared_affine": 3.4023667299775764,
+        "affine_refit": 3.3956284131077448,
+        "angle_only": 3.3896803462281033,
+        "radius_only": 3.393099325411357,
+        "joint": 3.3810418168880503,
+        "joint_angular_only": 3.3898540060202986,
+        "joint_radial_only": 3.3936100757566523,
+        "angle_stack": 3.3879807705710374,
+        "radius_stack": 3.40073257558738
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-04",
+      "start": "2019-04-10T00",
+      "nll_by_arm": {
+        "shared_affine": 3.527879497877553,
+        "affine_refit": 3.531440994931728,
+        "angle_only": 3.5309604028807025,
+        "radius_only": 3.5279002794401815,
+        "joint": 3.5289204175172473,
+        "joint_angular_only": 3.528054612386372,
+        "joint_radial_only": 3.5287973912249173,
+        "angle_stack": 3.5193154072088078,
+        "radius_stack": 3.5137245181330705
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-04",
+      "start": "2019-04-15T08",
+      "nll_by_arm": {
+        "shared_affine": 3.7510368195228807,
+        "affine_refit": 3.7434396989370207,
+        "angle_only": 3.7548305446176964,
+        "radius_only": 3.752634259369981,
+        "joint": 3.7556830458454575,
+        "joint_angular_only": 3.7543697450160107,
+        "joint_radial_only": 3.752204604923188,
+        "angle_stack": 3.7651053885319254,
+        "radius_stack": 3.7509947678977755
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-04",
+      "start": "2019-04-15T08",
+      "nll_by_arm": {
+        "shared_affine": 3.548167398791842,
+        "affine_refit": 3.5446443265653667,
+        "angle_only": 3.5528143598068356,
+        "radius_only": 3.5491699311547755,
+        "joint": 3.5526071106746726,
+        "joint_angular_only": 3.5529441548416196,
+        "joint_radial_only": 3.547808624178165,
+        "angle_stack": 3.5465771500731766,
+        "radius_stack": 3.5465721819853977
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-04",
+      "start": "2019-04-15T08",
+      "nll_by_arm": {
+        "shared_affine": 3.974835095524034,
+        "affine_refit": 3.970766447930793,
+        "angle_only": 3.9611740829744315,
+        "radius_only": 3.970272887453464,
+        "joint": 3.958922849303022,
+        "joint_angular_only": 3.961273384249098,
+        "joint_radial_only": 3.9723920166951716,
+        "angle_stack": 3.955105142877045,
+        "radius_stack": 3.979742164815268
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-04",
+      "start": "2019-04-20T16",
+      "nll_by_arm": {
+        "shared_affine": 3.2453124021850286,
+        "affine_refit": 3.2379836028819877,
+        "angle_only": 3.2361002550096742,
+        "radius_only": 3.254276651439243,
+        "joint": 3.2468757534602504,
+        "joint_angular_only": 3.236937076461836,
+        "joint_radial_only": 3.2551606864415925,
+        "angle_stack": 3.2399141897816905,
+        "radius_stack": 3.260196253587268
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-04",
+      "start": "2019-04-20T16",
+      "nll_by_arm": {
+        "shared_affine": 3.861788883771433,
+        "affine_refit": 3.843377400251737,
+        "angle_only": 3.8597075774312826,
+        "radius_only": 3.863470477291982,
+        "joint": 3.8598851021505625,
+        "joint_angular_only": 3.8604959540199495,
+        "joint_radial_only": 3.861137794979063,
+        "angle_stack": 3.8678191422163337,
+        "radius_stack": 3.858577335106484
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-04",
+      "start": "2019-04-26T00",
+      "nll_by_arm": {
+        "shared_affine": 4.530674823674784,
+        "affine_refit": 4.51060932942525,
+        "angle_only": 4.5426171544365666,
+        "radius_only": 4.537220606370175,
+        "joint": 4.547847713169711,
+        "joint_angular_only": 4.541144466300247,
+        "joint_radial_only": 4.537402874039824,
+        "angle_stack": 4.537926231742761,
+        "radius_stack": 4.54604237363791
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-04",
+      "start": "2019-04-26T00",
+      "nll_by_arm": {
+        "shared_affine": 3.9216745529307397,
+        "affine_refit": 3.929084799541048,
+        "angle_only": 3.9138465757911383,
+        "radius_only": 3.9246087411188006,
+        "joint": 3.9162777918311917,
+        "joint_angular_only": 3.913106961365421,
+        "joint_radial_only": 3.9247586702299255,
+        "angle_stack": 3.9127305076224452,
+        "radius_stack": 3.9158452098565024
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-04",
+      "start": "2019-04-26T00",
+      "nll_by_arm": {
+        "shared_affine": 4.152004241391307,
+        "affine_refit": 4.140019806291395,
+        "angle_only": 4.1589454967877035,
+        "radius_only": 4.151461828107389,
+        "joint": 4.156952794089805,
+        "joint_angular_only": 4.157035756395004,
+        "joint_radial_only": 4.151803007611756,
+        "angle_stack": 4.1375539949928575,
+        "radius_stack": 4.163559900483476
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-05",
+      "start": "2019-05-01T08",
+      "nll_by_arm": {
+        "shared_affine": 3.6654713964850965,
+        "affine_refit": 3.6525184318600354,
+        "angle_only": 3.6486936300592365,
+        "radius_only": 3.6543902800716683,
+        "joint": 3.64167964161658,
+        "joint_angular_only": 3.65038504792831,
+        "joint_radial_only": 3.6567320400915677,
+        "angle_stack": 3.6637395410099405,
+        "radius_stack": 3.646954179024288
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-05",
+      "start": "2019-05-01T08",
+      "nll_by_arm": {
+        "shared_affine": 3.438172317172474,
+        "affine_refit": 3.414746792720619,
+        "angle_only": 3.4226641241854487,
+        "radius_only": 3.440817128836097,
+        "joint": 3.4244154856255378,
+        "joint_angular_only": 3.4214628358302317,
+        "joint_radial_only": 3.4410642981076096,
+        "angle_stack": 3.413298669152674,
+        "radius_stack": 3.4380801861517165
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-05",
+      "start": "2019-05-01T08",
+      "nll_by_arm": {
+        "shared_affine": 3.554305355805288,
+        "affine_refit": 3.5339863590676095,
+        "angle_only": 3.5255313883811095,
+        "radius_only": 3.5466232358460803,
+        "joint": 3.521822826715529,
+        "joint_angular_only": 3.526301169371145,
+        "joint_radial_only": 3.549925359341761,
+        "angle_stack": 3.552014644701531,
+        "radius_stack": 3.555243461332074
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-05",
+      "start": "2019-05-06T16",
+      "nll_by_arm": {
+        "shared_affine": 4.108860763700189,
+        "affine_refit": 4.10599358521088,
+        "angle_only": 4.108220740104421,
+        "radius_only": 4.12924296549002,
+        "joint": 4.122953176629148,
+        "joint_angular_only": 4.106061975803939,
+        "joint_radial_only": 4.125724757137263,
+        "angle_stack": 4.090968852960842,
+        "radius_stack": 4.13906525924491
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-05",
+      "start": "2019-05-06T16",
+      "nll_by_arm": {
+        "shared_affine": 3.6204956415492737,
+        "affine_refit": 3.622860918902715,
+        "angle_only": 3.619854864441938,
+        "radius_only": 3.6339525196168116,
+        "joint": 3.630311109205383,
+        "joint_angular_only": 3.6194331456932787,
+        "joint_radial_only": 3.631311910374704,
+        "angle_stack": 3.624710515113428,
+        "radius_stack": 3.632298622347204
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-05",
+      "start": "2019-05-06T16",
+      "nll_by_arm": {
+        "shared_affine": 3.7576826229454197,
+        "affine_refit": 3.748143295377847,
+        "angle_only": 3.759463907535734,
+        "radius_only": 3.7646825773807406,
+        "joint": 3.7609960249361354,
+        "joint_angular_only": 3.7546615194402526,
+        "joint_radial_only": 3.764026428054793,
+        "angle_stack": 3.7536853950719506,
+        "radius_stack": 3.7863899867846325
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-05",
+      "start": "2019-05-12T00",
+      "nll_by_arm": {
+        "shared_affine": 4.739757421954156,
+        "affine_refit": 4.744494441555505,
+        "angle_only": 4.776662958649183,
+        "radius_only": 4.727122845889619,
+        "joint": 4.762781169830058,
+        "joint_angular_only": 4.772332843538248,
+        "joint_radial_only": 4.730214889278814,
+        "angle_stack": 4.784614254353086,
+        "radius_stack": 4.728095589664038
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-05",
+      "start": "2019-05-12T00",
+      "nll_by_arm": {
+        "shared_affine": 4.639254935240214,
+        "affine_refit": 4.588696514893977,
+        "angle_only": 4.622168815405887,
+        "radius_only": 4.630394677953646,
+        "joint": 4.611633615690096,
+        "joint_angular_only": 4.621788692135242,
+        "joint_radial_only": 4.629140307416758,
+        "angle_stack": 4.621551845082215,
+        "radius_stack": 4.633760610699177
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-05",
+      "start": "2019-05-12T00",
+      "nll_by_arm": {
+        "shared_affine": 4.9904273761096425,
+        "affine_refit": 4.91841793123463,
+        "angle_only": 4.966585636295543,
+        "radius_only": 4.974212957656892,
+        "joint": 4.952242282500632,
+        "joint_angular_only": 4.969073867927313,
+        "joint_radial_only": 4.9736180333595055,
+        "angle_stack": 4.980464773619903,
+        "radius_stack": 4.986034377586849
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-05",
+      "start": "2019-05-17T08",
+      "nll_by_arm": {
+        "shared_affine": 5.1429224881147295,
+        "affine_refit": 5.152792987869438,
+        "angle_only": 5.163611505916255,
+        "radius_only": 5.152541012129682,
+        "joint": 5.172292173195854,
+        "joint_angular_only": 5.1648963930228895,
+        "joint_radial_only": 5.150138625107884,
+        "angle_stack": 5.17097403217573,
+        "radius_stack": 5.150205596354193
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-05",
+      "start": "2019-05-17T08",
+      "nll_by_arm": {
+        "shared_affine": 5.344906083655887,
+        "affine_refit": 5.32654361915105,
+        "angle_only": 5.3402024648691215,
+        "radius_only": 5.328070798381802,
+        "joint": 5.322690626266704,
+        "joint_angular_only": 5.339773082986689,
+        "joint_radial_only": 5.327574806231253,
+        "angle_stack": 5.3316645851605635,
+        "radius_stack": 5.331561201611814
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-05",
+      "start": "2019-05-17T08",
+      "nll_by_arm": {
+        "shared_affine": 5.41575745071502,
+        "affine_refit": 5.378913086322402,
+        "angle_only": 5.411638560898066,
+        "radius_only": 5.413144756400258,
+        "joint": 5.406220280528286,
+        "joint_angular_only": 5.411129349267005,
+        "joint_radial_only": 5.410785536322876,
+        "angle_stack": 5.424489015787412,
+        "radius_stack": 5.400532408609118
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-05",
+      "start": "2019-05-22T16",
+      "nll_by_arm": {
+        "shared_affine": 4.621520729443368,
+        "affine_refit": 4.61016998534158,
+        "angle_only": 4.619779705463311,
+        "radius_only": 4.610200597328962,
+        "joint": 4.611596500434878,
+        "joint_angular_only": 4.621982947659507,
+        "joint_radial_only": 4.611019522767791,
+        "angle_stack": 4.643419141476111,
+        "radius_stack": 4.60268957225693
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-05",
+      "start": "2019-05-22T16",
+      "nll_by_arm": {
+        "shared_affine": 4.958962438776098,
+        "affine_refit": 4.9491044520482985,
+        "angle_only": 4.956691306505341,
+        "radius_only": 4.937886432594935,
+        "joint": 4.934091652763654,
+        "joint_angular_only": 4.955386216844941,
+        "joint_radial_only": 4.937598651953129,
+        "angle_stack": 4.994025581822964,
+        "radius_stack": 4.936986437060909
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-05",
+      "start": "2019-05-22T16",
+      "nll_by_arm": {
+        "shared_affine": 4.588572080747543,
+        "affine_refit": 4.542811833133218,
+        "angle_only": 4.573337192944656,
+        "radius_only": 4.580508196869168,
+        "joint": 4.562469969323322,
+        "joint_angular_only": 4.570696236142369,
+        "joint_radial_only": 4.580372585205532,
+        "angle_stack": 4.575687803984122,
+        "radius_stack": 4.578512087728813
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-05",
+      "start": "2019-05-28T00",
+      "nll_by_arm": {
+        "shared_affine": 3.552623149879874,
+        "affine_refit": 3.583265586029555,
+        "angle_only": 3.578606596115089,
+        "radius_only": 3.55394919771592,
+        "joint": 3.5783902603510223,
+        "joint_angular_only": 3.5786956747266303,
+        "joint_radial_only": 3.55247671008833,
+        "angle_stack": 3.587032991171437,
+        "radius_stack": 3.5483319632380574
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-05",
+      "start": "2019-05-28T00",
+      "nll_by_arm": {
+        "shared_affine": 3.8726369057618735,
+        "affine_refit": 3.8725839767395858,
+        "angle_only": 3.8690360678235614,
+        "radius_only": 3.8571589325846674,
+        "joint": 3.8531235849242527,
+        "joint_angular_only": 3.866986062298213,
+        "joint_radial_only": 3.858746069388115,
+        "angle_stack": 3.878294392166742,
+        "radius_stack": 3.8600654478371275
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-06",
+      "start": "2019-06-07T16",
+      "nll_by_arm": {
+        "shared_affine": 3.7911620952759653,
+        "affine_refit": 3.8249393732838364,
+        "angle_only": 3.8179987625647023,
+        "radius_only": 3.79645929275193,
+        "joint": 3.8183381528831415,
+        "joint_angular_only": 3.8136836775759617,
+        "joint_radial_only": 3.795899508278911,
+        "angle_stack": 3.8378980816795765,
+        "radius_stack": 3.8032078997685663
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-06",
+      "start": "2019-06-07T16",
+      "nll_by_arm": {
+        "shared_affine": 3.9902493736794264,
+        "affine_refit": 4.057293390247269,
+        "angle_only": 4.0281037168154725,
+        "radius_only": 3.994087478757549,
+        "joint": 4.029815665359066,
+        "joint_angular_only": 4.026588851453224,
+        "joint_radial_only": 3.993434271872135,
+        "angle_stack": 4.048896599071185,
+        "radius_stack": 3.9960372794618713
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-06",
+      "start": "2019-06-07T16",
+      "nll_by_arm": {
+        "shared_affine": 4.7521753539435805,
+        "affine_refit": 4.833499854150165,
+        "angle_only": 4.790777783209254,
+        "radius_only": 4.750643085281575,
+        "joint": 4.787338451746372,
+        "joint_angular_only": 4.789626228594997,
+        "joint_radial_only": 4.749988834685638,
+        "angle_stack": 4.834450248885057,
+        "radius_stack": 4.739306632394229
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-06",
+      "start": "2019-06-13T00",
+      "nll_by_arm": {
+        "shared_affine": 4.178805034904711,
+        "affine_refit": 4.214569439775941,
+        "angle_only": 4.210068901493106,
+        "radius_only": 4.183524977394979,
+        "joint": 4.213885499009178,
+        "joint_angular_only": 4.21033319762175,
+        "joint_radial_only": 4.182338205919239,
+        "angle_stack": 4.235726645420392,
+        "radius_stack": 4.182688235292275
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-06",
+      "start": "2019-06-13T00",
+      "nll_by_arm": {
+        "shared_affine": 3.5878348899295047,
+        "affine_refit": 3.587247130049813,
+        "angle_only": 3.579134423414507,
+        "radius_only": 3.596377049735224,
+        "joint": 3.585993154931222,
+        "joint_angular_only": 3.5786871912355585,
+        "joint_radial_only": 3.59527766131027,
+        "angle_stack": 3.611760629237555,
+        "radius_stack": 3.601762719433374
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-06",
+      "start": "2019-06-13T00",
+      "nll_by_arm": {
+        "shared_affine": 3.5377056539674636,
+        "affine_refit": 3.5550892463702146,
+        "angle_only": 3.5467833332401986,
+        "radius_only": 3.530808081091219,
+        "joint": 3.544214925240918,
+        "joint_angular_only": 3.5496478203133144,
+        "joint_radial_only": 3.5321575881672524,
+        "angle_stack": 3.5684939810799707,
+        "radius_stack": 3.5560201696450644
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-06",
+      "start": "2019-06-29T00",
+      "nll_by_arm": {
+        "shared_affine": 3.276584856409285,
+        "affine_refit": 3.2668945298301253,
+        "angle_only": 3.2291163284415063,
+        "radius_only": 3.2950450256785313,
+        "joint": 3.246197637269745,
+        "joint_angular_only": 3.228891845324026,
+        "joint_radial_only": 3.293767412608297,
+        "angle_stack": 3.262629097506348,
+        "radius_stack": 3.2889108320131353
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-06",
+      "start": "2019-06-29T00",
+      "nll_by_arm": {
+        "shared_affine": 3.38795836906591,
+        "affine_refit": 3.375919592672358,
+        "angle_only": 3.3799079040121907,
+        "radius_only": 3.39604422054163,
+        "joint": 3.385394191404789,
+        "joint_angular_only": 3.3795315625643245,
+        "joint_radial_only": 3.3939139891022663,
+        "angle_stack": 3.402740596108078,
+        "radius_stack": 3.393599386229222
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-06",
+      "start": "2019-06-29T00",
+      "nll_by_arm": {
+        "shared_affine": 2.754500139972009,
+        "affine_refit": 2.7541175629011723,
+        "angle_only": 2.733271425908392,
+        "radius_only": 2.7791780336772267,
+        "joint": 2.753918713892718,
+        "joint_angular_only": 2.7330370106622937,
+        "joint_radial_only": 2.7754131243404134,
+        "angle_stack": 2.739430685457359,
+        "radius_stack": 2.7779225471893847
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-07",
+      "start": "2019-07-04T08",
+      "nll_by_arm": {
+        "shared_affine": 3.889322217594478,
+        "affine_refit": 3.870450083800652,
+        "angle_only": 3.8641048847126496,
+        "radius_only": 3.885522577506525,
+        "joint": 3.8606527872428202,
+        "joint_angular_only": 3.864291207161738,
+        "joint_radial_only": 3.885892911308397,
+        "angle_stack": 3.8945174830887117,
+        "radius_stack": 3.8807702316200356
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-07",
+      "start": "2019-07-04T08",
+      "nll_by_arm": {
+        "shared_affine": 4.008104002272589,
+        "affine_refit": 3.9670866638568096,
+        "angle_only": 4.005477426254718,
+        "radius_only": 4.006654790677848,
+        "joint": 4.004461532802818,
+        "joint_angular_only": 4.0058714445126515,
+        "joint_radial_only": 4.006777218994403,
+        "angle_stack": 3.9799684150338477,
+        "radius_stack": 4.011075739830216
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-07",
+      "start": "2019-07-04T08",
+      "nll_by_arm": {
+        "shared_affine": 3.3418838815045553,
+        "affine_refit": 3.35248234878672,
+        "angle_only": 3.3318648894857,
+        "radius_only": 3.333017114699846,
+        "joint": 3.327160395871614,
+        "joint_angular_only": 3.3305526211193985,
+        "joint_radial_only": 3.3385575154565057,
+        "angle_stack": 3.3600954159463186,
+        "radius_stack": 3.340061469465671
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-07",
+      "start": "2019-07-09T16",
+      "nll_by_arm": {
+        "shared_affine": 3.38913928741977,
+        "affine_refit": 3.3611809205164427,
+        "angle_only": 3.3402141251256956,
+        "radius_only": 3.396034518993941,
+        "joint": 3.3475820854442544,
+        "joint_angular_only": 3.3422886291926392,
+        "joint_radial_only": 3.394608337377589,
+        "angle_stack": 3.3792594189665652,
+        "radius_stack": 3.398379271446199
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-07",
+      "start": "2019-07-09T16",
+      "nll_by_arm": {
+        "shared_affine": 2.966641143009713,
+        "affine_refit": 2.974778289311083,
+        "angle_only": 2.9763714193113175,
+        "radius_only": 2.9767307781401575,
+        "joint": 2.9879276006800755,
+        "joint_angular_only": 2.9782114457273976,
+        "joint_radial_only": 2.976318540853602,
+        "angle_stack": 2.962612748986319,
+        "radius_stack": 2.9745357876485583
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-07",
+      "start": "2019-07-15T00",
+      "nll_by_arm": {
+        "shared_affine": 4.230142972126462,
+        "affine_refit": 4.231510606489064,
+        "angle_only": 4.222736385509594,
+        "radius_only": 4.238637465832017,
+        "joint": 4.232844817952506,
+        "joint_angular_only": 4.223648110839276,
+        "joint_radial_only": 4.23928176345416,
+        "angle_stack": 4.227748470040941,
+        "radius_stack": 4.234805224690854
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-07",
+      "start": "2019-07-15T00",
+      "nll_by_arm": {
+        "shared_affine": 4.081761858034955,
+        "affine_refit": 4.065548356073872,
+        "angle_only": 4.071560950423168,
+        "radius_only": 4.0623210653122594,
+        "joint": 4.052427732398977,
+        "joint_angular_only": 4.06986816920516,
+        "joint_radial_only": 4.0644041925059,
+        "angle_stack": 4.076725926723326,
+        "radius_stack": 4.05981126494402
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-07",
+      "start": "2019-07-15T00",
+      "nll_by_arm": {
+        "shared_affine": 4.03744676000183,
+        "affine_refit": 4.048493048354528,
+        "angle_only": 4.022427953017789,
+        "radius_only": 4.042165817767718,
+        "joint": 4.023145341518492,
+        "joint_angular_only": 4.019841344987641,
+        "joint_radial_only": 4.040952237575916,
+        "angle_stack": 4.034603415015974,
+        "radius_stack": 4.037588493742227
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-07",
+      "start": "2019-07-20T08",
+      "nll_by_arm": {
+        "shared_affine": 3.229429130036343,
+        "affine_refit": 3.229836953790877,
+        "angle_only": 3.238913739154272,
+        "radius_only": 3.217007397775026,
+        "joint": 3.2277560654168687,
+        "joint_angular_only": 3.2384969410214794,
+        "joint_radial_only": 3.218593298327199,
+        "angle_stack": 3.235370782302245,
+        "radius_stack": 3.219281374344583
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-07",
+      "start": "2019-07-20T08",
+      "nll_by_arm": {
+        "shared_affine": 3.8274441778533292,
+        "affine_refit": 3.825161238103955,
+        "angle_only": 3.8447787331565486,
+        "radius_only": 3.823789805719514,
+        "joint": 3.837736217941981,
+        "joint_angular_only": 3.842618575015858,
+        "joint_radial_only": 3.8222723374355407,
+        "angle_stack": 3.8183084585035685,
+        "radius_stack": 3.8262992933275966
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-07",
+      "start": "2019-07-20T08",
+      "nll_by_arm": {
+        "shared_affine": 3.7164147707985857,
+        "affine_refit": 3.669535869872565,
+        "angle_only": 3.690072914305807,
+        "radius_only": 3.7067311108690313,
+        "joint": 3.682841840419604,
+        "joint_angular_only": 3.691355441197666,
+        "joint_radial_only": 3.7079428075519463,
+        "angle_stack": 3.682193725675617,
+        "radius_stack": 3.7049719897526945
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-07",
+      "start": "2019-07-25T16",
+      "nll_by_arm": {
+        "shared_affine": 4.018349455210113,
+        "affine_refit": 4.002400474242774,
+        "angle_only": 3.9998344704804056,
+        "radius_only": 4.022424034251122,
+        "joint": 4.004117897463701,
+        "joint_angular_only": 4.000075149217185,
+        "joint_radial_only": 4.0224324171532215,
+        "angle_stack": 4.017778036029857,
+        "radius_stack": 4.013142513110869
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-07",
+      "start": "2019-07-25T16",
+      "nll_by_arm": {
+        "shared_affine": 3.9357971991039236,
+        "affine_refit": 3.9049325608359826,
+        "angle_only": 3.9242395502889598,
+        "radius_only": 3.918444827449237,
+        "joint": 3.909258893783351,
+        "joint_angular_only": 3.9226214747569896,
+        "joint_radial_only": 3.922414873372025,
+        "angle_stack": 3.9131705771571124,
+        "radius_stack": 3.91530741772778
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-07",
+      "start": "2019-07-25T16",
+      "nll_by_arm": {
+        "shared_affine": 4.098594036703204,
+        "affine_refit": 4.047152140180997,
+        "angle_only": 4.067834166568537,
+        "radius_only": 4.109386833708774,
+        "joint": 4.07538491022682,
+        "joint_angular_only": 4.0676323891338,
+        "joint_radial_only": 4.10625782553794,
+        "angle_stack": 4.080095466322545,
+        "radius_stack": 4.107739495557913
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-07",
+      "start": "2019-07-31T00",
+      "nll_by_arm": {
+        "shared_affine": 3.747800139346914,
+        "affine_refit": 3.7243727918523857,
+        "angle_only": 3.7208457874471446,
+        "radius_only": 3.759440112901456,
+        "joint": 3.7322982538081075,
+        "joint_angular_only": 3.72175020923218,
+        "joint_radial_only": 3.7582341978570106,
+        "angle_stack": 3.733300770907336,
+        "radius_stack": 3.754847460172434
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-07",
+      "start": "2019-07-31T00",
+      "nll_by_arm": {
+        "shared_affine": 3.3162696085257646,
+        "affine_refit": 3.3233709408815133,
+        "angle_only": 3.329528159930603,
+        "radius_only": 3.3179755743585986,
+        "joint": 3.3306194933977236,
+        "joint_angular_only": 3.330268808436575,
+        "joint_radial_only": 3.316711307849017,
+        "angle_stack": 3.315766964833631,
+        "radius_stack": 3.3189820175310762
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-08",
+      "start": "2019-08-05T08",
+      "nll_by_arm": {
+        "shared_affine": 3.6172923445646754,
+        "affine_refit": 3.574971476895233,
+        "angle_only": 3.58158121545294,
+        "radius_only": 3.626595859218499,
+        "joint": 3.586335367012481,
+        "joint_angular_only": 3.5798651290246877,
+        "joint_radial_only": 3.623663537773292,
+        "angle_stack": 3.5744569320729713,
+        "radius_stack": 3.630765391573684
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-08",
+      "start": "2019-08-05T08",
+      "nll_by_arm": {
+        "shared_affine": 3.7009371924064793,
+        "affine_refit": 3.6633489420635708,
+        "angle_only": 3.67399200125436,
+        "radius_only": 3.6886505849762807,
+        "joint": 3.6612834358500788,
+        "joint_angular_only": 3.6704562914394803,
+        "joint_radial_only": 3.691768573561686,
+        "angle_stack": 3.6717476489914818,
+        "radius_stack": 3.6852019524568735
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-08",
+      "start": "2019-08-10T16",
+      "nll_by_arm": {
+        "shared_affine": 3.3827846501404033,
+        "affine_refit": 3.4263285325281165,
+        "angle_only": 3.408974681963713,
+        "radius_only": 3.379289145660124,
+        "joint": 3.410551137173732,
+        "joint_angular_only": 3.413279770182874,
+        "joint_radial_only": 3.3799802541133808,
+        "angle_stack": 3.4217764393961945,
+        "radius_stack": 3.3669879581545095
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-08",
+      "start": "2019-08-10T16",
+      "nll_by_arm": {
+        "shared_affine": 3.2987862383312248,
+        "affine_refit": 3.3363322623462217,
+        "angle_only": 3.3567572299729824,
+        "radius_only": 3.3064970091055366,
+        "joint": 3.3622937710108296,
+        "joint_angular_only": 3.3555777455840436,
+        "joint_radial_only": 3.3055560451961625,
+        "angle_stack": 3.338779507986274,
+        "radius_stack": 3.299552684271408
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-08",
+      "start": "2019-08-10T16",
+      "nll_by_arm": {
+        "shared_affine": 3.2384119541736007,
+        "affine_refit": 3.1893045516449248,
+        "angle_only": 3.190489766980683,
+        "radius_only": 3.2451389208754984,
+        "joint": 3.1928062370862373,
+        "joint_angular_only": 3.188991615833328,
+        "joint_radial_only": 3.2424754516818157,
+        "angle_stack": 3.1776589898390997,
+        "radius_stack": 3.2443974896346424
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-08",
+      "start": "2019-08-16T00",
+      "nll_by_arm": {
+        "shared_affine": 3.7836945571795386,
+        "affine_refit": 3.7875452286590097,
+        "angle_only": 3.7809043921675283,
+        "radius_only": 3.787970512614097,
+        "joint": 3.7897240119521127,
+        "joint_angular_only": 3.7835771476287183,
+        "joint_radial_only": 3.7897754164278243,
+        "angle_stack": 3.773574176602639,
+        "radius_stack": 3.8039325007733753
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-08",
+      "start": "2019-08-16T00",
+      "nll_by_arm": {
+        "shared_affine": 3.776359414925119,
+        "affine_refit": 3.737072286241067,
+        "angle_only": 3.756272721101255,
+        "radius_only": 3.751290124253188,
+        "joint": 3.739033137683058,
+        "joint_angular_only": 3.7608609948603924,
+        "joint_radial_only": 3.7545559240880317,
+        "angle_stack": 3.762373376588533,
+        "radius_stack": 3.7519430463462236
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-08",
+      "start": "2019-08-21T08",
+      "nll_by_arm": {
+        "shared_affine": 3.6357393486473555,
+        "affine_refit": 3.6324922417661414,
+        "angle_only": 3.6560723367243515,
+        "radius_only": 3.6517891897087944,
+        "joint": 3.667752075847622,
+        "joint_angular_only": 3.6554400487827223,
+        "joint_radial_only": 3.6479209927005947,
+        "angle_stack": 3.6483805175933117,
+        "radius_stack": 3.645332241414863
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-08",
+      "start": "2019-08-21T08",
+      "nll_by_arm": {
+        "shared_affine": 3.449910971062957,
+        "affine_refit": 3.446423656859486,
+        "angle_only": 3.4523244151262773,
+        "radius_only": 3.467600033942798,
+        "joint": 3.46266730397853,
+        "joint_angular_only": 3.4491080266190832,
+        "joint_radial_only": 3.4632919251643894,
+        "angle_stack": 3.4392761506129066,
+        "radius_stack": 3.470816092303031
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-08",
+      "start": "2019-08-26T16",
+      "nll_by_arm": {
+        "shared_affine": 3.465889627181615,
+        "affine_refit": 3.452545553055364,
+        "angle_only": 3.4486681956054785,
+        "radius_only": 3.454627243322567,
+        "joint": 3.44122659483467,
+        "joint_angular_only": 3.45006385741866,
+        "joint_radial_only": 3.456828710586502,
+        "angle_stack": 3.445584931893232,
+        "radius_stack": 3.461957987903368
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-08",
+      "start": "2019-08-26T16",
+      "nll_by_arm": {
+        "shared_affine": 3.2607810719231747,
+        "affine_refit": 3.2622286690730338,
+        "angle_only": 3.24577531579574,
+        "radius_only": 3.269426482043423,
+        "joint": 3.2546219119944784,
+        "joint_angular_only": 3.2479591418709557,
+        "joint_radial_only": 3.2675027031143116,
+        "angle_stack": 3.2487658244249387,
+        "radius_stack": 3.2722502688058577
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-09",
+      "start": "2019-09-01T00",
+      "nll_by_arm": {
+        "shared_affine": 3.6786066383748106,
+        "affine_refit": 3.6659983224651707,
+        "angle_only": 3.6590824151156216,
+        "radius_only": 3.7001062261677196,
+        "joint": 3.680271964661658,
+        "joint_angular_only": 3.662298068786546,
+        "joint_radial_only": 3.696350763731007,
+        "angle_stack": 3.6753983391542606,
+        "radius_stack": 3.7013747106322694
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-09",
+      "start": "2019-09-01T00",
+      "nll_by_arm": {
+        "shared_affine": 3.4713310713374863,
+        "affine_refit": 3.4675701092721365,
+        "angle_only": 3.4821050500814974,
+        "radius_only": 3.4734443545394558,
+        "joint": 3.484963179748192,
+        "joint_angular_only": 3.48374109263668,
+        "joint_radial_only": 3.4726669212821992,
+        "angle_stack": 3.4664461604723495,
+        "radius_stack": 3.4715442429405647
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-09",
+      "start": "2019-09-06T08",
+      "nll_by_arm": {
+        "shared_affine": 3.83320353840126,
+        "affine_refit": 3.8075848562371535,
+        "angle_only": 3.8098090445624186,
+        "radius_only": 3.821383787867414,
+        "joint": 3.800712627485699,
+        "joint_angular_only": 3.81084226977428,
+        "joint_radial_only": 3.822824061268416,
+        "angle_stack": 3.810407449838883,
+        "radius_stack": 3.827979168502965
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-09",
+      "start": "2019-09-06T08",
+      "nll_by_arm": {
+        "shared_affine": 4.172805395105978,
+        "affine_refit": 4.181236800836255,
+        "angle_only": 4.162551219471719,
+        "radius_only": 4.187418537237775,
+        "joint": 4.171242665664348,
+        "joint_angular_only": 4.1630034118743655,
+        "joint_radial_only": 4.1808954181057505,
+        "angle_stack": 4.167047309720461,
+        "radius_stack": 4.1942295462129175
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-09",
+      "start": "2019-09-11T16",
+      "nll_by_arm": {
+        "shared_affine": 3.9696796980489104,
+        "affine_refit": 3.9581939575810314,
+        "angle_only": 3.9554668520973637,
+        "radius_only": 3.950894170741719,
+        "joint": 3.939529264700949,
+        "joint_angular_only": 3.955770420167376,
+        "joint_radial_only": 3.953355465356925,
+        "angle_stack": 3.9546578893113735,
+        "radius_stack": 3.9573186768387023
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-09",
+      "start": "2019-09-11T16",
+      "nll_by_arm": {
+        "shared_affine": 3.5531195771587454,
+        "affine_refit": 3.538066703111096,
+        "angle_only": 3.552338083618876,
+        "radius_only": 3.5337222083288173,
+        "joint": 3.5321921694014593,
+        "joint_angular_only": 3.5506501516025937,
+        "joint_radial_only": 3.534428438682901,
+        "angle_stack": 3.5336424705173632,
+        "radius_stack": 3.531780414543829
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-09",
+      "start": "2019-09-17T00",
+      "nll_by_arm": {
+        "shared_affine": 3.681203052758291,
+        "affine_refit": 3.6832691250023677,
+        "angle_only": 3.688801833749517,
+        "radius_only": 3.6768601689706304,
+        "joint": 3.6863555347099215,
+        "joint_angular_only": 3.686201103243438,
+        "joint_radial_only": 3.681183542614998,
+        "angle_stack": 3.686089254120735,
+        "radius_stack": 3.669292294119578
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-09",
+      "start": "2019-09-17T00",
+      "nll_by_arm": {
+        "shared_affine": 3.4774848735525374,
+        "affine_refit": 3.471170750628391,
+        "angle_only": 3.483628798351483,
+        "radius_only": 3.471400876557305,
+        "joint": 3.4775989829099445,
+        "joint_angular_only": 3.4835094079005566,
+        "joint_radial_only": 3.471601168971417,
+        "angle_stack": 3.471475456284656,
+        "radius_stack": 3.4749126987192005
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-09",
+      "start": "2019-09-22T08",
+      "nll_by_arm": {
+        "shared_affine": 4.075270277360861,
+        "affine_refit": 4.077686699897637,
+        "angle_only": 4.06903304691574,
+        "radius_only": 4.085255683118157,
+        "joint": 4.080436077432465,
+        "joint_angular_only": 4.070107250234974,
+        "joint_radial_only": 4.085560511055,
+        "angle_stack": 4.058150223914055,
+        "radius_stack": 4.073081119528769
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-09",
+      "start": "2019-09-22T08",
+      "nll_by_arm": {
+        "shared_affine": 4.229868253142262,
+        "affine_refit": 4.210550573180246,
+        "angle_only": 4.222463850828757,
+        "radius_only": 4.2164314499102105,
+        "joint": 4.207971409955613,
+        "joint_angular_only": 4.222558625342966,
+        "joint_radial_only": 4.215208911186869,
+        "angle_stack": 4.216929074883245,
+        "radius_stack": 4.218637206442056
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-09",
+      "start": "2019-09-27T16",
+      "nll_by_arm": {
+        "shared_affine": 3.9837922871653335,
+        "affine_refit": 3.944631632664071,
+        "angle_only": 3.965589849174922,
+        "radius_only": 3.980567256693953,
+        "joint": 3.962388592252016,
+        "joint_angular_only": 3.965716679873146,
+        "joint_radial_only": 3.9802434197948218,
+        "angle_stack": 3.9706865048890694,
+        "radius_stack": 3.9900919642481423
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-09",
+      "start": "2019-09-27T16",
+      "nll_by_arm": {
+        "shared_affine": 4.125731786607236,
+        "affine_refit": 4.099117002205883,
+        "angle_only": 4.113622759582368,
+        "radius_only": 4.120766220481444,
+        "joint": 4.104816678852279,
+        "joint_angular_only": 4.109992042604974,
+        "joint_radial_only": 4.120623152953634,
+        "angle_stack": 4.118611728074894,
+        "radius_stack": 4.127648611119335
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-10",
+      "start": "2019-10-03T00",
+      "nll_by_arm": {
+        "shared_affine": 3.356128546492159,
+        "affine_refit": 3.35748887714029,
+        "angle_only": 3.362585257784333,
+        "radius_only": 3.37074902383499,
+        "joint": 3.3727760862886482,
+        "joint_angular_only": 3.3614025326962973,
+        "joint_radial_only": 3.3674706628108053,
+        "angle_stack": 3.354575447392964,
+        "radius_stack": 3.361497768203531
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-10",
+      "start": "2019-10-03T00",
+      "nll_by_arm": {
+        "shared_affine": 3.25625636977555,
+        "affine_refit": 3.272539988386227,
+        "angle_only": 3.2909791543040825,
+        "radius_only": 3.248708489374199,
+        "joint": 3.281023186541562,
+        "joint_angular_only": 3.2897510486906913,
+        "joint_radial_only": 3.247568705112586,
+        "angle_stack": 3.309389223510914,
+        "radius_stack": 3.2503816560695302
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-10",
+      "start": "2019-10-08T08",
+      "nll_by_arm": {
+        "shared_affine": 3.755047597657646,
+        "affine_refit": 3.7470272077596967,
+        "angle_only": 3.7639563889152154,
+        "radius_only": 3.745530839018342,
+        "joint": 3.75737308429039,
+        "joint_angular_only": 3.766993212622337,
+        "joint_radial_only": 3.7453192307400784,
+        "angle_stack": 3.7590937084801355,
+        "radius_stack": 3.7512123552281853
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-10",
+      "start": "2019-10-08T08",
+      "nll_by_arm": {
+        "shared_affine": 3.8009558295871257,
+        "affine_refit": 3.8234891250339045,
+        "angle_only": 3.815703103615925,
+        "radius_only": 3.802202536539856,
+        "joint": 3.812111532978502,
+        "joint_angular_only": 3.812429413813666,
+        "joint_radial_only": 3.80077097287722,
+        "angle_stack": 3.817459555952304,
+        "radius_stack": 3.7980911009750256
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-10",
+      "start": "2019-10-13T16",
+      "nll_by_arm": {
+        "shared_affine": 4.122305577706687,
+        "affine_refit": 4.112837064158482,
+        "angle_only": 4.134177645499264,
+        "radius_only": 4.1116752812270985,
+        "joint": 4.124109451894747,
+        "joint_angular_only": 4.135749852417863,
+        "joint_radial_only": 4.110621495257524,
+        "angle_stack": 4.130040607994863,
+        "radius_stack": 4.1157710926903635
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-10",
+      "start": "2019-10-13T16",
+      "nll_by_arm": {
+        "shared_affine": 4.119915773530065,
+        "affine_refit": 4.09640338777099,
+        "angle_only": 4.124874831874785,
+        "radius_only": 4.115472099920858,
+        "joint": 4.113524815527203,
+        "joint_angular_only": 4.118882207937498,
+        "joint_radial_only": 4.114377256331219,
+        "angle_stack": 4.13580994073522,
+        "radius_stack": 4.105683536523994
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-10",
+      "start": "2019-10-19T00",
+      "nll_by_arm": {
+        "shared_affine": 3.5711819836033754,
+        "affine_refit": 3.5724288497540813,
+        "angle_only": 3.5694314822106215,
+        "radius_only": 3.582299385567085,
+        "joint": 3.579064836400632,
+        "joint_angular_only": 3.570149675607419,
+        "joint_radial_only": 3.5800886569493446,
+        "angle_stack": 3.5531130265353026,
+        "radius_stack": 3.580489506661776
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-10",
+      "start": "2019-10-19T00",
+      "nll_by_arm": {
+        "shared_affine": 3.5703127863500685,
+        "affine_refit": 3.5764861726218813,
+        "angle_only": 3.5726832262865327,
+        "radius_only": 3.577804332480328,
+        "joint": 3.5756867010558535,
+        "joint_angular_only": 3.5722677700380956,
+        "joint_radial_only": 3.573790235849246,
+        "angle_stack": 3.5626829843652956,
+        "radius_stack": 3.57103350475556
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-10",
+      "start": "2019-10-24T08",
+      "nll_by_arm": {
+        "shared_affine": 4.24587576418899,
+        "affine_refit": 4.222902005712465,
+        "angle_only": 4.241563456427675,
+        "radius_only": 4.2526850072365265,
+        "joint": 4.2468600070326055,
+        "joint_angular_only": 4.242479790061694,
+        "joint_radial_only": 4.250219607644165,
+        "angle_stack": 4.239764338096002,
+        "radius_stack": 4.251427853298635
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-10",
+      "start": "2019-10-24T08",
+      "nll_by_arm": {
+        "shared_affine": 4.658734956189445,
+        "affine_refit": 4.727083599670236,
+        "angle_only": 4.667255048132814,
+        "radius_only": 4.6691900191078215,
+        "joint": 4.67276295094058,
+        "joint_angular_only": 4.663944649072076,
+        "joint_radial_only": 4.667488083335053,
+        "angle_stack": 4.696384998672697,
+        "radius_stack": 4.669171750306155
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-10",
+      "start": "2019-10-29T16",
+      "nll_by_arm": {
+        "shared_affine": 3.51472655690758,
+        "affine_refit": 3.4960099774492654,
+        "angle_only": 3.5307135101464295,
+        "radius_only": 3.4873136511422573,
+        "joint": 3.5011081667527346,
+        "joint_angular_only": 3.5291059108972025,
+        "joint_radial_only": 3.4866469586851556,
+        "angle_stack": 3.53702434951058,
+        "radius_stack": 3.4898703303453766
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-10",
+      "start": "2019-10-29T16",
+      "nll_by_arm": {
+        "shared_affine": 3.4925426519354814,
+        "affine_refit": 3.479583020280998,
+        "angle_only": 3.505868505667232,
+        "radius_only": 3.46967816718621,
+        "joint": 3.482017971441361,
+        "joint_angular_only": 3.504143864530053,
+        "joint_radial_only": 3.470334390786224,
+        "angle_stack": 3.509652264522352,
+        "radius_stack": 3.472610353545003
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-11",
+      "start": "2019-11-04T00",
+      "nll_by_arm": {
+        "shared_affine": 3.6989770919563885,
+        "affine_refit": 3.6939907912447896,
+        "angle_only": 3.6987744003532455,
+        "radius_only": 3.691871020528576,
+        "joint": 3.691045680042232,
+        "joint_angular_only": 3.700058501317338,
+        "joint_radial_only": 3.6899430862539764,
+        "angle_stack": 3.706315656316977,
+        "radius_stack": 3.6953283117979447
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-11",
+      "start": "2019-11-04T00",
+      "nll_by_arm": {
+        "shared_affine": 3.350326548072092,
+        "affine_refit": 3.315788051759392,
+        "angle_only": 3.341517907702083,
+        "radius_only": 3.3292140202349594,
+        "joint": 3.327224977583895,
+        "joint_angular_only": 3.3437535381209478,
+        "joint_radial_only": 3.3338440186770497,
+        "angle_stack": 3.3293276522679642,
+        "radius_stack": 3.335780370948885
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-11",
+      "start": "2019-11-09T08",
+      "nll_by_arm": {
+        "shared_affine": 3.771938070083809,
+        "affine_refit": 3.730021662643586,
+        "angle_only": 3.761556856749624,
+        "radius_only": 3.775635223443079,
+        "joint": 3.763628244018901,
+        "joint_angular_only": 3.764767295750992,
+        "joint_radial_only": 3.7709352637168454,
+        "angle_stack": 3.7423146357091728,
+        "radius_stack": 3.7667218112561356
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-11",
+      "start": "2019-11-14T16",
+      "nll_by_arm": {
+        "shared_affine": 4.089379804198253,
+        "affine_refit": 4.0664564258438,
+        "angle_only": 4.080091297190102,
+        "radius_only": 4.0932021858170415,
+        "joint": 4.080462181488856,
+        "joint_angular_only": 4.078586110038005,
+        "joint_radial_only": 4.091136238749305,
+        "angle_stack": 4.068681898678376,
+        "radius_stack": 4.083406966730966
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-11",
+      "start": "2019-11-14T16",
+      "nll_by_arm": {
+        "shared_affine": 4.083774472475304,
+        "affine_refit": 4.037709728416361,
+        "angle_only": 4.0630278075346276,
+        "radius_only": 4.09046686434894,
+        "joint": 4.070745440592788,
+        "joint_angular_only": 4.064068032425485,
+        "joint_radial_only": 4.0903730603169395,
+        "angle_stack": 4.0383427422328095,
+        "radius_stack": 4.081562989427114
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-11",
+      "start": "2019-11-14T16",
+      "nll_by_arm": {
+        "shared_affine": 3.759715028763595,
+        "affine_refit": 3.7407919220085466,
+        "angle_only": 3.7335055003936857,
+        "radius_only": 3.753922982941009,
+        "joint": 3.7255695389003955,
+        "joint_angular_only": 3.7303983371727996,
+        "joint_radial_only": 3.7549705428026128,
+        "angle_stack": 3.752642380260921,
+        "radius_stack": 3.7526469020400888
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-11",
+      "start": "2019-11-20T00",
+      "nll_by_arm": {
+        "shared_affine": 3.8628332724237446,
+        "affine_refit": 3.8204596620390667,
+        "angle_only": 3.8513527471150253,
+        "radius_only": 3.844586560813684,
+        "joint": 3.8318058543072153,
+        "joint_angular_only": 3.8495395269833486,
+        "joint_radial_only": 3.845089134717753,
+        "angle_stack": 3.836859029321862,
+        "radius_stack": 3.8463393461804984
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-11",
+      "start": "2019-11-20T00",
+      "nll_by_arm": {
+        "shared_affine": 3.7978753206759444,
+        "affine_refit": 3.764131613394767,
+        "angle_only": 3.785591790825705,
+        "radius_only": 3.7832180389707375,
+        "joint": 3.77323457101795,
+        "joint_angular_only": 3.7841592034803013,
+        "joint_radial_only": 3.786918916774207,
+        "angle_stack": 3.7710483461152995,
+        "radius_stack": 3.7784897341708845
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-11",
+      "start": "2019-11-20T00",
+      "nll_by_arm": {
+        "shared_affine": 4.111174317698441,
+        "affine_refit": 4.084585371528529,
+        "angle_only": 4.092819320290621,
+        "radius_only": 4.0996788034444105,
+        "joint": 4.077224883169712,
+        "joint_angular_only": 4.08876660505404,
+        "joint_radial_only": 4.099673731622259,
+        "angle_stack": 4.102313272727688,
+        "radius_stack": 4.099267283747217
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-11",
+      "start": "2019-11-25T08",
+      "nll_by_arm": {
+        "shared_affine": 5.843878530061724,
+        "affine_refit": 5.819249116804027,
+        "angle_only": 5.8255433229142115,
+        "radius_only": 5.839343141224743,
+        "joint": 5.827957342099678,
+        "joint_angular_only": 5.829179789975644,
+        "joint_radial_only": 5.842572635135795,
+        "angle_stack": 5.829499023537541,
+        "radius_stack": 5.843993987309788
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-11",
+      "start": "2019-11-25T08",
+      "nll_by_arm": {
+        "shared_affine": 5.526526297924007,
+        "affine_refit": 5.5006035002125495,
+        "angle_only": 5.517888598322652,
+        "radius_only": 5.528479817690384,
+        "joint": 5.521221154425977,
+        "joint_angular_only": 5.520427626918949,
+        "joint_radial_only": 5.527312059203549,
+        "angle_stack": 5.506799666404181,
+        "radius_stack": 5.524475778504612
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-11",
+      "start": "2019-11-25T08",
+      "nll_by_arm": {
+        "shared_affine": 5.398102792144739,
+        "affine_refit": 5.369872677037116,
+        "angle_only": 5.3852727590727,
+        "radius_only": 5.390808868092204,
+        "joint": 5.380873314334098,
+        "joint_angular_only": 5.389441897345348,
+        "joint_radial_only": 5.389423119019813,
+        "angle_stack": 5.3999987981541056,
+        "radius_stack": 5.38762622928237
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-11",
+      "start": "2019-11-30T16",
+      "nll_by_arm": {
+        "shared_affine": 4.545541205855473,
+        "affine_refit": 4.558776510082508,
+        "angle_only": 4.547281182883361,
+        "radius_only": 4.528402417421157,
+        "joint": 4.531852490852351,
+        "joint_angular_only": 4.544684320562201,
+        "joint_radial_only": 4.532778673745346,
+        "angle_stack": 4.565302095140929,
+        "radius_stack": 4.528196397668776
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-11",
+      "start": "2019-11-30T16",
+      "nll_by_arm": {
+        "shared_affine": 5.000798298605985,
+        "affine_refit": 5.038132870681629,
+        "angle_only": 5.018857888606227,
+        "radius_only": 5.000735142146758,
+        "joint": 5.0153331963333185,
+        "joint_angular_only": 5.016965440718453,
+        "joint_radial_only": 4.999157333144401,
+        "angle_stack": 5.0147256450398086,
+        "radius_stack": 4.997883479412053
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-11",
+      "start": "2019-11-30T16",
+      "nll_by_arm": {
+        "shared_affine": 5.096883271610706,
+        "affine_refit": 5.1177248996395655,
+        "angle_only": 5.105358514155931,
+        "radius_only": 5.083178317422508,
+        "joint": 5.093131070660429,
+        "joint_angular_only": 5.104949507368349,
+        "joint_radial_only": 5.08502013085055,
+        "angle_stack": 5.112876354289792,
+        "radius_stack": 5.098830463860998
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-12",
+      "start": "2019-12-06T00",
+      "nll_by_arm": {
+        "shared_affine": 4.568290719046567,
+        "affine_refit": 4.587341120556907,
+        "angle_only": 4.5843405727792685,
+        "radius_only": 4.564760186441772,
+        "joint": 4.578242461394002,
+        "joint_angular_only": 4.581592590249177,
+        "joint_radial_only": 4.565089189658719,
+        "angle_stack": 4.583892518418586,
+        "radius_stack": 4.558653413755543
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-12",
+      "start": "2019-12-06T00",
+      "nll_by_arm": {
+        "shared_affine": 4.629011636631826,
+        "affine_refit": 4.648375566661219,
+        "angle_only": 4.645872823108819,
+        "radius_only": 4.639890269322347,
+        "joint": 4.65356197347252,
+        "joint_angular_only": 4.646559605353346,
+        "joint_radial_only": 4.635975094478576,
+        "angle_stack": 4.647256626063264,
+        "radius_stack": 4.639896192755462
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-12",
+      "start": "2019-12-06T00",
+      "nll_by_arm": {
+        "shared_affine": 4.148187296424462,
+        "affine_refit": 4.1683728364747665,
+        "angle_only": 4.167079966343549,
+        "radius_only": 4.168616576903052,
+        "joint": 4.184734836968449,
+        "joint_angular_only": 4.166382047272187,
+        "joint_radial_only": 4.1665958108906676,
+        "angle_stack": 4.145243235378827,
+        "radius_stack": 4.160995290761158
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-12",
+      "start": "2019-12-11T08",
+      "nll_by_arm": {
+        "shared_affine": 4.41386581606715,
+        "affine_refit": 4.40903432818771,
+        "angle_only": 4.416472965729569,
+        "radius_only": 4.411620712279124,
+        "joint": 4.413620611718083,
+        "joint_angular_only": 4.414288023535277,
+        "joint_radial_only": 4.412987521628583,
+        "angle_stack": 4.408861877420481,
+        "radius_stack": 4.408941006281676
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-12",
+      "start": "2019-12-11T08",
+      "nll_by_arm": {
+        "shared_affine": 4.558208493130806,
+        "affine_refit": 4.555443906456986,
+        "angle_only": 4.557224230098516,
+        "radius_only": 4.5608042656686205,
+        "joint": 4.562837686632143,
+        "joint_angular_only": 4.55835690309066,
+        "joint_radial_only": 4.562570470140866,
+        "angle_stack": 4.548095750247201,
+        "radius_stack": 4.556743181606791
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-12",
+      "start": "2019-12-11T08",
+      "nll_by_arm": {
+        "shared_affine": 4.3384146443847325,
+        "affine_refit": 4.330744559056734,
+        "angle_only": 4.352062081058469,
+        "radius_only": 4.348226617201517,
+        "joint": 4.360380692779964,
+        "joint_angular_only": 4.348425358825027,
+        "joint_radial_only": 4.350407461716865,
+        "angle_stack": 4.353433083299483,
+        "radius_stack": 4.352944451117374
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-12",
+      "start": "2019-12-16T16",
+      "nll_by_arm": {
+        "shared_affine": 4.682952193734881,
+        "affine_refit": 4.688027075251052,
+        "angle_only": 4.680927880820736,
+        "radius_only": 4.673084940096125,
+        "joint": 4.673541338593274,
+        "joint_angular_only": 4.682050273227649,
+        "joint_radial_only": 4.674447110906319,
+        "angle_stack": 4.697362632586648,
+        "radius_stack": 4.6802286063148895
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-12",
+      "start": "2019-12-16T16",
+      "nll_by_arm": {
+        "shared_affine": 4.779464341161814,
+        "affine_refit": 4.774603527113708,
+        "angle_only": 4.778499463504453,
+        "radius_only": 4.745826184123983,
+        "joint": 4.748143122602141,
+        "joint_angular_only": 4.778054335971222,
+        "joint_radial_only": 4.749504478414582,
+        "angle_stack": 4.782851874454989,
+        "radius_stack": 4.743340224068314
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-12",
+      "start": "2019-12-16T16",
+      "nll_by_arm": {
+        "shared_affine": 4.715811277703682,
+        "affine_refit": 4.698153261083247,
+        "angle_only": 4.730938422291404,
+        "radius_only": 4.698407270736096,
+        "joint": 4.709116160627911,
+        "joint_angular_only": 4.726800962894017,
+        "joint_radial_only": 4.698132964567485,
+        "angle_stack": 4.70646648102942,
+        "radius_stack": 4.708725182882771
+      }
+    },
+    {
+      "station": "46013",
+      "month": "2019-12",
+      "start": "2019-12-22T00",
+      "nll_by_arm": {
+        "shared_affine": 5.302684831696262,
+        "affine_refit": 5.314496446226267,
+        "angle_only": 5.2976625463984135,
+        "radius_only": 5.310436619103385,
+        "joint": 5.302707210194461,
+        "joint_angular_only": 5.296591603388533,
+        "joint_radial_only": 5.308906632353446,
+        "angle_stack": 5.304332891196929,
+        "radius_stack": 5.30457321858593
+      }
+    },
+    {
+      "station": "46026",
+      "month": "2019-12",
+      "start": "2019-12-22T00",
+      "nll_by_arm": {
+        "shared_affine": 5.23704370136086,
+        "affine_refit": 5.222593606979128,
+        "angle_only": 5.2108616601995426,
+        "radius_only": 5.219077626533203,
+        "joint": 5.191715114956384,
+        "joint_angular_only": 5.2089751305562935,
+        "joint_radial_only": 5.219732496047191,
+        "angle_stack": 5.2340915429700265,
+        "radius_stack": 5.230164715609262
+      }
+    },
+    {
+      "station": "46042",
+      "month": "2019-12",
+      "start": "2019-12-22T00",
+      "nll_by_arm": {
+        "shared_affine": 5.4700923929977545,
+        "affine_refit": 5.413464977893342,
+        "angle_only": 5.436836677979498,
+        "radius_only": 5.460008094272194,
+        "joint": 5.427764594470609,
+        "joint_angular_only": 5.437036611306818,
+        "joint_radial_only": 5.460924464071418,
+        "angle_stack": 5.447887706017954,
+        "radius_stack": 5.4683542824016
+      }
+    }
+  ]
+}

@@ -871,6 +871,40 @@
       "decision": "Retain as an optional inward numerical taper for thin requested collars. It has a different support profile from the fitted same-map fusion."
     },
     {
+      "id": "guarded_monomial_fibre",
+      "parent": "harmonic_phase_edges",
+      "source": "src/candidates/monomial_fibre.py",
+      "definition": "Warp energy and lifted phase on the signed monomial fibres of reciprocal vector pairs while using an additional recovered compact window for nonlocal conditioning",
+      "inverse": "Recover the signed cubic and window, recompute the attention summaries, invert the angular lift and then invert the local energy spline",
+      "invariants": ["weighted complex cubic of each ordered pair", "energy-window gate", "fixed paired subspace per layer"],
+      "proof": "proofs/derivations/monomial_fibre.md",
+      "evidence": "experiments/results/stage_e_monomial_noaa_v1/confirmation_available.json",
+      "related_evidence": ["experiments/results/monomial_production_audit.json", "experiments/results/monomial_noaa_scaling.json", "experiments/results/noaa_signed_phase_probe.json"],
+      "decision": "Retain the all-moving exact layer and tail obstruction. The registered post-whitening joint advantage failed on fresh covered NOAA stations. The next placement comparison must freeze all shared processing."
+    },
+    {
+      "id": "signed_polar_context",
+      "parent": "periodic_mobius",
+      "source": "src/candidates/signed_polar_context.py",
+      "definition": "Compose a smoothly scaled circle lift with an angle-conditioned exact radial shift in a reciprocal energy coordinate",
+      "inverse": "Undo the radial shift using the output angle and then invert the lifted Möbius map at the recovered radius",
+      "invariants": ["observed or interleaved donor partition per layer", "bounded score ratio for a Gaussian base at finite depth"],
+      "proof": "proofs/derivations/signed_polar_context.md",
+      "evidence": "experiments/results/noaa_conditional_polar_diagnostic.json",
+      "decision": "The controlled vector likelihood beats the isolated radius and angle changes, with a matched affine refit statistically unresolved. Donor side conditioning limits the no-partition claim."
+    },
+    {
+      "id": "signed_polar_tail",
+      "parent": "signed_polar_context",
+      "source": "src/candidates/signed_polar_tail.py",
+      "definition": "Compose a circle lift with a rational radial update capable of changing directional Gaussian tail rates",
+      "inverse": "Solve one explicit quadratic for the radius and then reverse the angular lift",
+      "invariants": ["conditional origin", "shared asymptotic geometry in the uniformly Lipschitz variant"],
+      "proof": "proofs/derivations/signed_polar_tail.md",
+      "evidence": "experiments/results/signed_polar_tail_checks.json",
+      "decision": "Retain as a tail-sensitive conditional alternative. A nontrivial donor-dependent leading scale prevents a globally Lipschitz full sequence map."
+    },
+    {
       "id": "arithmetic_head_average",
       "parent": "exponential_seed",
       "source": "experiments/discovery.py",

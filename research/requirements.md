@@ -2,6 +2,8 @@
 
 Status applies to the present candidate set. **Proven** means a stated mathematical result for the named model. **Supported** means measured evidence with limited scope. **Partial** records a material qualification. **Unresolved** records an open requirement. **Incompatible** applies under the assumption named in the justification.
 
+The guarded monomial fibre proves direct joint radial–angular transport, exact logdet, and parallel noncausal signed conditioning at fixed model width and declared matching. Its compact recovered window gives a length-uniform single-layer bound for requirement 9. A nonconstant nonlocal recipient of the unguarded polynomial invariant alone is incompatible with a global Lipschitz guarantee. The construction adds a restricted expressivity family to requirement 7. Learned head specialization, deep reduced-precision stability and transferable likelihood advantage remain open. Fused signed radial leads the new joint arm on fresh covered NOAA stations. [Proof](../proofs/derivations/monomial_fibre.md) · [Held and hardware evidence](monomial_noaa_results.md)
+
 | # | Requirement | Status and current evidence |
 |---:|---|---|
 | 1 | Global bijectivity for all admissible parameters | Proven for the seed, Cayley, fibre, angular and Lorentz actions, bounded spectral and moving Gram lifts, spline transports and their finite compositions. |

@@ -414,6 +414,18 @@
       "limit": "The preserved transverse coordinate still makes this a scalar coupling in the compactification. Current digit fits do not consistently lead simpler volume-changing controls."
     },
     {
+      "objective": "Signed context with joint radial and angular motion of two endpoints",
+      "candidate": "guarded_monomial_fibre",
+      "evidence": "experiments/results/monomial_production_audit.json",
+      "limit": "Reciprocal cubic fibres require recoverable bounded donor support for global conditioning. The held post-whitening joint likelihood trails a matched radius-only arm and fused signed radial."
+    },
+    {
+      "objective": "Conditional anisotropic Cartesian tails with explicit inverse",
+      "candidate": "signed_polar_tail",
+      "evidence": "experiments/results/signed_polar_tail_checks.json",
+      "limit": "A globally Lipschitz joint map permits contextual transition but fixes the asymptotic scale across donors. Natural likelihood remains unmeasured for this variant."
+    },
+    {
       "objective": "Four-channel physical likelihood at independent unseen sites",
       "candidate": "compact_pair_radial",
       "evidence": "experiments/results/cross_site_naps_development_v1/confirmation_fp64.json",

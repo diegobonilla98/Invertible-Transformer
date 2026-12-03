@@ -1,0 +1,439 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "forward_and_inverse_include_logdet": true,
+  "state_dtype": "torch.float32",
+  "medians_over_replays": 7,
+  "replays_per_timing": 18,
+  "arms": {
+    "monomial_joint": {
+      "1x32": {
+        "forward_and_ld": {
+          "median_ms": 1.3170346154106989,
+          "min_ms": 1.3144177330864801,
+          "captured_peak_extra_bytes": 17920
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.3550933202107747,
+          "min_ms": 1.1331875059339735,
+          "captured_peak_extra_bytes": 16896
+        }
+      },
+      "1x128": {
+        "forward_and_ld": {
+          "median_ms": 1.322439087761773,
+          "min_ms": 1.2646399603949652,
+          "captured_peak_extra_bytes": 45056
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.3100941975911458,
+          "min_ms": 1.194268438551161,
+          "captured_peak_extra_bytes": 43520
+        }
+      },
+      "1x512": {
+        "forward_and_ld": {
+          "median_ms": 1.4756977293226454,
+          "min_ms": 1.3324516084459093,
+          "captured_peak_extra_bytes": 166400
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.3238595326741536,
+          "min_ms": 1.2904106775919597,
+          "captured_peak_extra_bytes": 161792
+        }
+      },
+      "1x2048": {
+        "forward_and_ld": {
+          "median_ms": 1.6457387076483831,
+          "min_ms": 1.6023893356323242,
+          "captured_peak_extra_bytes": 657920
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.653646257188585,
+          "min_ms": 1.6133688820732965,
+          "captured_peak_extra_bytes": 641024
+        }
+      },
+      "32x32": {
+        "forward_and_ld": {
+          "median_ms": 1.2738559510972765,
+          "min_ms": 1.2635591295030382,
+          "captured_peak_extra_bytes": 330240
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.2745386759440105,
+          "min_ms": 1.2491661707560222,
+          "captured_peak_extra_bytes": 321536
+        }
+      },
+      "32x128": {
+        "forward_and_ld": {
+          "median_ms": 1.5493119557698567,
+          "min_ms": 1.52075375450982,
+          "captured_peak_extra_bytes": 1313280
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.566549301147461,
+          "min_ms": 1.5322453180948894,
+          "captured_peak_extra_bytes": 1280000
+        }
+      },
+      "32x512": {
+        "forward_and_ld": {
+          "median_ms": 2.246257781982422,
+          "min_ms": 2.173895094129774,
+          "captured_peak_extra_bytes": 5245440
+        },
+        "inverse_and_ld": {
+          "median_ms": 2.157624986436632,
+          "min_ms": 2.1359503004286022,
+          "captured_peak_extra_bytes": 5113856
+        }
+      }
+    },
+    "monomial_radial": {
+      "1x32": {
+        "forward_and_ld": {
+          "median_ms": 1.0358329349093967,
+          "min_ms": 0.9646079805162218,
+          "captured_peak_extra_bytes": 17920
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.0213261710272894,
+          "min_ms": 0.9652338027954102,
+          "captured_peak_extra_bytes": 16896
+        }
+      },
+      "1x128": {
+        "forward_and_ld": {
+          "median_ms": 1.1649707158406575,
+          "min_ms": 1.0361173417833116,
+          "captured_peak_extra_bytes": 45056
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.0502257876925998,
+          "min_ms": 1.0361173417833116,
+          "captured_peak_extra_bytes": 43520
+        }
+      },
+      "1x512": {
+        "forward_and_ld": {
+          "median_ms": 1.1554702123006184,
+          "min_ms": 1.131463156806098,
+          "captured_peak_extra_bytes": 166400
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.2045653661092122,
+          "min_ms": 1.1330560048421223,
+          "captured_peak_extra_bytes": 161792
+        }
+      },
+      "1x2048": {
+        "forward_and_ld": {
+          "median_ms": 1.472739537556966,
+          "min_ms": 1.430072890387641,
+          "captured_peak_extra_bytes": 657920
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.4543644587198894,
+          "min_ms": 1.4137457741631403,
+          "captured_peak_extra_bytes": 641024
+        }
+      },
+      "32x32": {
+        "forward_and_ld": {
+          "median_ms": 1.276757346259223,
+          "min_ms": 1.0861226187811956,
+          "captured_peak_extra_bytes": 330240
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.1851093504163954,
+          "min_ms": 1.0709902445475261,
+          "captured_peak_extra_bytes": 321536
+        }
+      },
+      "32x128": {
+        "forward_and_ld": {
+          "median_ms": 1.5685404671563044,
+          "min_ms": 1.358165317111545,
+          "captured_peak_extra_bytes": 1313280
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.4904889000786676,
+          "min_ms": 1.3402453528510199,
+          "captured_peak_extra_bytes": 1280000
+        }
+      },
+      "32x512": {
+        "forward_and_ld": {
+          "median_ms": 2.0852622985839844,
+          "min_ms": 2.047715504964193,
+          "captured_peak_extra_bytes": 5245440
+        },
+        "inverse_and_ld": {
+          "median_ms": 2.099313735961914,
+          "min_ms": 2.044131596883138,
+          "captured_peak_extra_bytes": 5113856
+        }
+      }
+    },
+    "monomial_angle": {
+      "1x32": {
+        "forward_and_ld": {
+          "median_ms": 1.794730716281467,
+          "min_ms": 1.618033727010091,
+          "captured_peak_extra_bytes": 17920
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.7753316031561956,
+          "min_ms": 1.6095573637220595,
+          "captured_peak_extra_bytes": 16896
+        }
+      },
+      "1x128": {
+        "forward_and_ld": {
+          "median_ms": 1.6788479487101238,
+          "min_ms": 1.6507448620266385,
+          "captured_peak_extra_bytes": 45056
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.703651534186469,
+          "min_ms": 1.6384568744235568,
+          "captured_peak_extra_bytes": 43520
+        }
+      },
+      "1x512": {
+        "forward_and_ld": {
+          "median_ms": 1.8971875508626301,
+          "min_ms": 1.757240931193034,
+          "captured_peak_extra_bytes": 166400
+        },
+        "inverse_and_ld": {
+          "median_ms": 2.0440745883517795,
+          "min_ms": 1.8187378777398004,
+          "captured_peak_extra_bytes": 161792
+        }
+      },
+      "1x2048": {
+        "forward_and_ld": {
+          "median_ms": 2.371015124850803,
+          "min_ms": 2.189425786336263,
+          "captured_peak_extra_bytes": 657920
+        },
+        "inverse_and_ld": {
+          "median_ms": 2.153130637274848,
+          "min_ms": 2.080426745944553,
+          "captured_peak_extra_bytes": 641024
+        }
+      },
+      "32x32": {
+        "forward_and_ld": {
+          "median_ms": 1.9445760515001085,
+          "min_ms": 1.7362488640679254,
+          "captured_peak_extra_bytes": 330240
+        },
+        "inverse_and_ld": {
+          "median_ms": 2.0668871137830944,
+          "min_ms": 1.7683341768052843,
+          "captured_peak_extra_bytes": 321536
+        }
+      },
+      "32x128": {
+        "forward_and_ld": {
+          "median_ms": 2.1152426401774087,
+          "min_ms": 1.9854791429307725,
+          "captured_peak_extra_bytes": 1313280
+        },
+        "inverse_and_ld": {
+          "median_ms": 2.1464746263292103,
+          "min_ms": 1.9565226236979167,
+          "captured_peak_extra_bytes": 1280000
+        }
+      },
+      "32x512": {
+        "forward_and_ld": {
+          "median_ms": 2.8383572896321616,
+          "min_ms": 2.686464097764757,
+          "captured_peak_extra_bytes": 5245440
+        },
+        "inverse_and_ld": {
+          "median_ms": 2.912256028917101,
+          "min_ms": 2.6975572374131946,
+          "captured_peak_extra_bytes": 5113856
+        }
+      }
+    },
+    "signed_fused": {
+      "1x32": {
+        "forward_and_ld": {
+          "median_ms": 0.6947271029154459,
+          "min_ms": 0.6436977916293674,
+          "captured_peak_extra_bytes": 17408
+        },
+        "inverse_and_ld": {
+          "median_ms": 0.7453582021925185,
+          "min_ms": 0.6513208813137479,
+          "captured_peak_extra_bytes": 16384
+        }
+      },
+      "1x128": {
+        "forward_and_ld": {
+          "median_ms": 0.8441173235575358,
+          "min_ms": 0.7050808800591363,
+          "captured_peak_extra_bytes": 38912
+        },
+        "inverse_and_ld": {
+          "median_ms": 0.8058880170186361,
+          "min_ms": 0.7093475659688314,
+          "captured_peak_extra_bytes": 37376
+        }
+      },
+      "1x512": {
+        "forward_and_ld": {
+          "median_ms": 0.7898453076680502,
+          "min_ms": 0.7793208758036295,
+          "captured_peak_extra_bytes": 138752
+        },
+        "inverse_and_ld": {
+          "median_ms": 0.8999822404649522,
+          "min_ms": 0.7808000246683756,
+          "captured_peak_extra_bytes": 134144
+        }
+      },
+      "1x2048": {
+        "forward_and_ld": {
+          "median_ms": 1.2079786724514432,
+          "min_ms": 1.1476764678955078,
+          "captured_peak_extra_bytes": 539648
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.098581314086914,
+          "min_ms": 1.0635947121514215,
+          "captured_peak_extra_bytes": 522752
+        }
+      },
+      "32x32": {
+        "forward_and_ld": {
+          "median_ms": 0.8413866890801324,
+          "min_ms": 0.7392142083909776,
+          "captured_peak_extra_bytes": 309248
+        },
+        "inverse_and_ld": {
+          "median_ms": 0.8714808887905545,
+          "min_ms": 0.8607858022054037,
+          "captured_peak_extra_bytes": 300544
+        }
+      },
+      "32x128": {
+        "forward_and_ld": {
+          "median_ms": 1.0682026545206706,
+          "min_ms": 1.0645617379082575,
+          "captured_peak_extra_bytes": 1184768
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.0150115754869249,
+          "min_ms": 0.9741652806599935,
+          "captured_peak_extra_bytes": 1151488
+        }
+      },
+      "32x512": {
+        "forward_and_ld": {
+          "median_ms": 1.260032018025716,
+          "min_ms": 1.259520000881619,
+          "captured_peak_extra_bytes": 4686848
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.3094684812757704,
+          "min_ms": 1.2789191140068903,
+          "captured_peak_extra_bytes": 4555264
+        }
+      }
+    },
+    "shared_dense_spline": {
+      "1x32": {
+        "forward_and_ld": {
+          "median_ms": 0.968931516011556,
+          "min_ms": 0.7694222132364908,
+          "captured_peak_extra_bytes": 31232
+        },
+        "inverse_and_ld": {
+          "median_ms": 0.9236479865180122,
+          "min_ms": 0.83205689324273,
+          "captured_peak_extra_bytes": 30208
+        }
+      },
+      "1x128": {
+        "forward_and_ld": {
+          "median_ms": 0.8659626642862955,
+          "min_ms": 0.8070258034600152,
+          "captured_peak_extra_bytes": 330240
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.0002204047309027,
+          "min_ms": 0.9453226725260416,
+          "captured_peak_extra_bytes": 328704
+        }
+      },
+      "1x512": {
+        "forward_and_ld": {
+          "median_ms": 1.1940409342447917,
+          "min_ms": 1.068259557088216,
+          "captured_peak_extra_bytes": 4849664
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.2092871136135526,
+          "min_ms": 1.1151360405815973,
+          "captured_peak_extra_bytes": 4845056
+        }
+      },
+      "1x2048": {
+        "forward_and_ld": {
+          "median_ms": 6.889984130859375,
+          "min_ms": 6.81693861219618,
+          "captured_peak_extra_bytes": 76012544
+        },
+        "inverse_and_ld": {
+          "median_ms": 7.034595489501953,
+          "min_ms": 6.843221452501085,
+          "captured_peak_extra_bytes": 75995648
+        }
+      },
+      "32x32": {
+        "forward_and_ld": {
+          "median_ms": 1.1493831210666232,
+          "min_ms": 1.0333297517564561,
+          "captured_peak_extra_bytes": 829440
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.2628196080525715,
+          "min_ms": 1.0371981726752386,
+          "captured_peak_extra_bytes": 820736
+        }
+      },
+      "32x128": {
+        "forward_and_ld": {
+          "median_ms": 1.4231893751356337,
+          "min_ms": 1.3429191377427843,
+          "captured_peak_extra_bytes": 10384896
+        },
+        "inverse_and_ld": {
+          "median_ms": 1.590044445461697,
+          "min_ms": 1.4777457978990343,
+          "captured_peak_extra_bytes": 10351616
+        }
+      },
+      "32x512": {
+        "forward_and_ld": {
+          "median_ms": 17.561543782552082,
+          "min_ms": 17.53668212890625,
+          "captured_peak_extra_bytes": 154776576
+        },
+        "inverse_and_ld": {
+          "median_ms": 17.596927218967014,
+          "min_ms": 17.57132805718316,
+          "captured_peak_extra_bytes": 154644992
+        }
+      }
+    }
+  }
+}

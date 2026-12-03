@@ -1,0 +1,922 @@
+{
+  "lock_sha256_lf": "db5d80eb808585f634645a0f480be23716cde6f5c6abbd823217b1dd957176c6",
+  "archive": {
+    "archive_root": "https://www.ndbc.noaa.gov/data/historical/stdmet",
+    "stations": [
+      "46013",
+      "46026",
+      "46042"
+    ],
+    "chronology": {
+      "confirmation": [
+        2024,
+        2026
+      ]
+    },
+    "reserved_years": [
+      2022,
+      2023
+    ],
+    "grid_anchor_utc": "2012-01-01T00:00:00Z",
+    "window_hours": 128,
+    "wind_components": [
+      "eastward_m_s",
+      "northward_m_s"
+    ],
+    "cohorts": {
+      "confirmation": {
+        "46013": {
+          "expected_hours": 17544,
+          "selected_valid_hours": 13956,
+          "candidate_windows": 136,
+          "eligible_windows": 106,
+          "dropped_windows": 30,
+          "windows_by_start_year": {
+            "2024": 69,
+            "2025": 37
+          }
+        },
+        "46026": {
+          "expected_hours": 17544,
+          "selected_valid_hours": 6257,
+          "candidate_windows": 136,
+          "eligible_windows": 47,
+          "dropped_windows": 89,
+          "windows_by_start_year": {
+            "2024": 6,
+            "2025": 41
+          }
+        },
+        "46042": {
+          "expected_hours": 17544,
+          "selected_valid_hours": 0,
+          "candidate_windows": 136,
+          "eligible_windows": 0,
+          "dropped_windows": 136,
+          "windows_by_start_year": {}
+        }
+      }
+    },
+    "eligible_totals": {
+      "confirmation": 153
+    },
+    "files": {
+      "46013h2024.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46013h2024.txt.gz",
+        "sha256": "b909cfa4a501866c3bae9a739a745fe2e024c28fe6e08f4f3f2c1a0dc33d44ce",
+        "gzip_bytes": 722793,
+        "rows": 52700,
+        "off_year_rows": 0,
+        "valid_wind_rows": 52685,
+        "discarded_wind_rows": 15,
+        "invalid_direction_rows": 15,
+        "variable_direction_rows": 0,
+        "invalid_speed_rows": 15,
+        "extra_exact_minute_rows": 0,
+        "extra_valid_hour_rows": 43901,
+        "expected_hours": 8784,
+        "selected_valid_hours": 8784,
+        "selected_minutes": {
+          "40": 1,
+          "50": 8783
+        },
+        "selected_calm_hours": 8
+      },
+      "46013h2025.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46013h2025.txt.gz",
+        "sha256": "49ace7b29f671904593bf2dd5a1aabfab847fbf99bdd4aff79e7ff3ed1af778e",
+        "gzip_bytes": 425712,
+        "rows": 31459,
+        "off_year_rows": 0,
+        "valid_wind_rows": 30989,
+        "discarded_wind_rows": 470,
+        "invalid_direction_rows": 470,
+        "variable_direction_rows": 0,
+        "invalid_speed_rows": 438,
+        "extra_exact_minute_rows": 0,
+        "extra_valid_hour_rows": 25817,
+        "expected_hours": 8760,
+        "selected_valid_hours": 5172,
+        "selected_minutes": {
+          "0": 2,
+          "10": 1,
+          "30": 1,
+          "40": 1,
+          "50": 5167
+        },
+        "selected_calm_hours": 2
+      },
+      "46026h2024.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46026h2024.txt.gz",
+        "sha256": "d6aecacdfafa7211d3aa2a95f3e8cb2ee496eb5087284e3b40946302cdb94e93",
+        "gzip_bytes": 349937,
+        "rows": 49309,
+        "off_year_rows": 0,
+        "valid_wind_rows": 5033,
+        "discarded_wind_rows": 44276,
+        "invalid_direction_rows": 44276,
+        "variable_direction_rows": 0,
+        "invalid_speed_rows": 44276,
+        "extra_exact_minute_rows": 0,
+        "extra_valid_hour_rows": 4194,
+        "expected_hours": 8784,
+        "selected_valid_hours": 839,
+        "selected_minutes": {
+          "50": 839
+        },
+        "selected_calm_hours": 0
+      },
+      "46026h2025.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46026h2025.txt.gz",
+        "sha256": "1ea732d7b1a56295a23393938bc1c45b515bbc764a7470016ec3b86d75a3bb90",
+        "gzip_bytes": 467470,
+        "rows": 37504,
+        "off_year_rows": 0,
+        "valid_wind_rows": 32503,
+        "discarded_wind_rows": 5001,
+        "invalid_direction_rows": 5001,
+        "variable_direction_rows": 0,
+        "invalid_speed_rows": 5001,
+        "extra_exact_minute_rows": 0,
+        "extra_valid_hour_rows": 27085,
+        "expected_hours": 8760,
+        "selected_valid_hours": 5418,
+        "selected_minutes": {
+          "50": 5418
+        },
+        "selected_calm_hours": 3
+      },
+      "46042h2024.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2024.txt.gz",
+        "unavailable": true
+      },
+      "46042h2025.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2025.txt.gz",
+        "unavailable": true
+      }
+    },
+    "unavailable_station_years": {
+      "46042h2024.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2024.txt.gz",
+        "official_text_http_status": 404,
+        "alternate_noaa_record": "absent from THREDDS catalog; FileNotFound body"
+      },
+      "46042h2025.txt.gz": {
+        "url": "https://www.ndbc.noaa.gov/data/historical/stdmet/46042h2025.txt.gz",
+        "official_text_http_status": 404,
+        "alternate_noaa_record": "absent from THREDDS catalog; FileNotFound body"
+      }
+    }
+  },
+  "scores_sha256": "c9ec30341bfaee8f04861f4f5c7b162e87d4e9c98a38e2a4a3e3b092474c27ab",
+  "availability_amendment_sha256_lf": "055fa5b63692940b65012b0fdec0cd73ef53597ffb453dc96cd3a5f62523763f",
+  "raw_windows_sha256_le_f32": "589b951211e653306584fd20b6d179c58823eeebf5202e2e776dd505f698252e",
+  "jittered_windows_sha256_le_f32": "bb146d8eaf9536ccfc6b1b192b8271232d3851cab098227993eb93db358d2c73",
+  "adjudication": {
+    "month_counts": {
+      "2024-01": 12,
+      "2024-02": 6,
+      "2024-03": 5,
+      "2024-04": 6,
+      "2024-05": 6,
+      "2024-06": 5,
+      "2024-07": 6,
+      "2024-08": 6,
+      "2024-09": 6,
+      "2024-10": 5,
+      "2024-11": 6,
+      "2024-12": 6,
+      "2025-01": 6,
+      "2025-02": 5,
+      "2025-03": 6,
+      "2025-04": 5,
+      "2025-05": 8,
+      "2025-06": 10,
+      "2025-07": 6,
+      "2025-08": 5,
+      "2025-09": 6,
+      "2025-10": 6,
+      "2025-11": 8,
+      "2025-12": 7
+    },
+    "updates": {
+      "nll": {
+        "monomial_joint": 1.4781673827414028,
+        "monomial_radial": 1.4722289795694246,
+        "monomial_angle": 1.479382984105974,
+        "monomial_axis": 1.4764935245129753,
+        "signed_fused": 1.470236423785309,
+        "shared_dense_spline": 1.4788112109938354
+      },
+      "paired": {
+        "monomial_radial": {
+          "candidate_minus_reference": 0.005938403171978195,
+          "occupied_months": 24,
+          "monthly_difference_sums": [
+            0.07106755215639682,
+            0.060369673701127,
+            0.028624327181969944,
+            0.05383018959688868,
+            0.03734748273067212,
+            0.04246540609879501,
+            0.03876471664255332,
+            0.01372991197579343,
+            0.012691364164997498,
+            0.018330307376313915,
+            0.05171022245384993,
+            0.054759692408336225,
+            0.054632004242437526,
+            0.0424922436379338,
+            0.03841557097794723,
+            0.021323841393546372,
+            0.07151730058669892,
+            0.03552712035153638,
+            -0.007190522043681868,
+            0.01112546247066426,
+            0.0035404125311158108,
+            0.02713743224045806,
+            0.05916365723168493,
+            0.06720031520462855
+          ],
+          "one_sided_95_upper": 0.006904246202285053,
+          "two_sided_95": [
+            0.004712185229139034,
+            0.00709393000583408
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46013": 0.007375648665459371,
+            "46026": 0.002696955888807884
+          },
+          "by_year": {
+            "2024": 0.006449211286502585,
+            "2025": 0.005447241523397051
+          }
+        },
+        "monomial_angle": {
+          "candidate_minus_reference": -0.0012156013645713377,
+          "occupied_months": 24,
+          "monthly_difference_sums": [
+            0.00327136322142918,
+            0.0031297482675365362,
+            -0.017442607251087372,
+            0.005192999476169913,
+            -0.027312895031308182,
+            0.004643405120046795,
+            -0.009129685798490605,
+            -0.06623099698044,
+            0.002106862347669658,
+            0.0070066103400756585,
+            -0.0022286915826605913,
+            -0.02378138883578229,
+            -0.01929570542186254,
+            0.008865590240553445,
+            -0.00375805581200761,
+            -0.008865721387783854,
+            -0.002510081643688711,
+            -0.09525529071358019,
+            -0.03481007532549274,
+            -0.0005727499891052812,
+            -0.03369923429882382,
+            0.024013651750461884,
+            0.06878691305380458,
+            0.03188902747495148
+          ],
+          "one_sided_95_upper": 0.0003843085109247731,
+          "two_sided_95": [
+            -0.0031491213809792433,
+            0.000654468141979366
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46013": -0.0014523483567191024,
+            "46026": -0.0006816613397274424
+          },
+          "by_year": {
+            "2024": -0.001610337022757884,
+            "2025": -0.0008360478470842738
+          }
+        },
+        "monomial_axis": {
+          "candidate_minus_reference": 0.001673858228427621,
+          "occupied_months": 24,
+          "monthly_difference_sums": [
+            0.017349556752440654,
+            0.022849619888392958,
+            0.007535171588415324,
+            0.010493731082645175,
+            0.013489483248505296,
+            0.014033369992427991,
+            0.0066033014659787614,
+            0.00996303198834858,
+            -0.0001240533069779559,
+            0.01651034070521873,
+            0.01529113453094988,
+            0.023290143555680265,
+            0.009643913212408428,
+            0.0009219373877848991,
+            0.007816103963001808,
+            0.006269415849519566,
+            0.016659867814421414,
+            0.016147420410735913,
+            -0.0026971718394861455,
+            -0.0001111810956426762,
+            0.006941081141875527,
+            0.006186228780097558,
+            0.016260614082705294,
+            0.014777247749978795
+          ],
+          "one_sided_95_upper": 0.002002322413103184,
+          "two_sided_95": [
+            0.0012756905466932886,
+            0.0020802925308511682
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46013": 0.0019759839302250647,
+            "46026": 0.000992468347778068
+          },
+          "by_year": {
+            "2024": 0.002097131086560342,
+            "2025": 0.0012668650956076972
+          }
+        },
+        "signed_fused": {
+          "candidate_minus_reference": 0.007930958956093736,
+          "occupied_months": 24,
+          "monthly_difference_sums": [
+            0.082153221296001,
+            0.0676882153207945,
+            0.028973834665938725,
+            0.05858255762980735,
+            0.03817395205118235,
+            0.05965481561945962,
+            0.058769338582993935,
+            0.02096462707906288,
+            0.031327071138381735,
+            0.01539871667783621,
+            0.07421961934736565,
+            0.0518993517377897,
+            0.05915531857812839,
+            0.04875761049177574,
+            0.06201980558950648,
+            0.007964750111397967,
+            0.09931992795633238,
+            0.062128215711556356,
+            0.017727906245083913,
+            0.014368222238919204,
+            0.006824155200016557,
+            0.051686050453192856,
+            0.10336557955368075,
+            0.09231385700613726
+          ],
+          "one_sided_95_upper": 0.009123206220899446,
+          "two_sided_95": [
+            0.00646782925683293,
+            0.009343508031361062
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46013": 0.008574331478339125,
+            "46026": 0.006479948586774345
+          },
+          "by_year": {
+            "2024": 0.00783740428195485,
+            "2025": 0.008020915373534972
+          }
+        },
+        "shared_dense_spline": {
+          "candidate_minus_reference": -0.0006438282524326516,
+          "occupied_months": 24,
+          "monthly_difference_sums": [
+            -0.005055417107125537,
+            0.03202412642675312,
+            -0.036923058043778934,
+            -0.006656601460144129,
+            -0.027285465229008654,
+            -0.01074428577200326,
+            0.004096818352940179,
+            -0.047964852338616915,
+            0.017432784689168423,
+            -0.013542500705001848,
+            0.04513405099565926,
+            0.003146567444735515,
+            0.007183697159558244,
+            0.024121113323446908,
+            -0.018731641498914486,
+            -0.021963555146166103,
+            -0.03420743332732279,
+            -0.06249446394352676,
+            -0.04234875110554226,
+            0.015037300569507472,
+            0.008206315428230138,
+            0.034104024218966966,
+            0.03224476117856079,
+            0.006680743267428957
+          ],
+          "one_sided_95_upper": 0.0007987021993100185,
+          "two_sided_95": [
+            -0.002372541318844676,
+            0.0011319333690537265
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46013": -0.0011376813272819327,
+            "46026": 0.00046996804403593947
+          },
+          "by_year": {
+            "2024": -0.0006178377699523037,
+            "2025": -0.0006688191009714478
+          }
+        }
+      }
+    },
+    "wall_time": {
+      "nll": {
+        "monomial_joint": 1.4819017547482616,
+        "monomial_radial": 1.4750251629633766,
+        "monomial_angle": 1.4828953710052768,
+        "monomial_axis": 1.4792643942894799,
+        "signed_fused": 1.4747586616562174,
+        "shared_dense_spline": 1.4782846851613165
+      },
+      "paired": {
+        "monomial_radial": {
+          "candidate_minus_reference": 0.006876591784884875,
+          "occupied_months": 24,
+          "monthly_difference_sums": [
+            0.03232345049872176,
+            0.05666975146425757,
+            0.03795946169208397,
+            0.06513951127385198,
+            0.04931793299284215,
+            0.06072460772353194,
+            0.0549551059400033,
+            0.018904081166130737,
+            0.023915012436666494,
+            0.02668124476565703,
+            0.06955588375464528,
+            0.0770047497296511,
+            0.0581485739540033,
+            0.04258761155730184,
+            0.05471239862518984,
+            0.027396177307724923,
+            0.06780736930150955,
+            0.05446145273222447,
+            0.009946301673420033,
+            0.012361436884831711,
+            0.006584193115511727,
+            0.028025197566048377,
+            0.04064289688795486,
+            0.0762941400436219
+          ],
+          "one_sided_95_upper": 0.00805342677436672,
+          "two_sided_95": [
+            0.005512566166310786,
+            0.008275381954652569
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46013": 0.0084366269596951,
+            "46026": 0.0033582145821213867
+          },
+          "by_year": {
+            "2024": 0.0076420105791739105,
+            "2025": 0.006140612174991571
+          }
+        },
+        "monomial_angle": {
+          "candidate_minus_reference": -0.0009936162570154787,
+          "occupied_months": 24,
+          "monthly_difference_sums": [
+            0.05333941573814194,
+            0.03911610293724288,
+            -0.006217295457884964,
+            0.006293565354335895,
+            -0.012161426201461545,
+            0.02607812278076116,
+            -0.02266515711144801,
+            -0.08626620230946691,
+            -0.01424114073820082,
+            0.01083371629879104,
+            0.001828058062007809,
+            -0.02817183405653023,
+            -0.021040797509791487,
+            0.030434287500440416,
+            -0.009202722373860439,
+            -0.005394443140752658,
+            -0.01729549837819011,
+            -0.10584841508564824,
+            -0.042246611268460965,
+            -0.022679865993654902,
+            -0.04153190284665076,
+            0.004869155737882602,
+            0.06955009622146391,
+            0.04059750451756616
+          ],
+          "one_sided_95_upper": 0.001024931898869359,
+          "two_sided_95": [
+            -0.003470815925117789,
+            0.001370849701985542
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46013": -0.001125579862420588,
+            "46026": -0.0006959962107826787
+          },
+          "by_year": {
+            "2024": -0.00042978766271615674,
+            "2025": -0.001535759136149442
+          }
+        },
+        "monomial_axis": {
+          "candidate_minus_reference": 0.0026373604587817006,
+          "occupied_months": 24,
+          "monthly_difference_sums": [
+            0.007461937931217744,
+            0.023234711735962366,
+            0.011245039381697852,
+            0.028225530701890822,
+            0.032358372413925585,
+            0.03307876662431153,
+            0.012598773259860696,
+            0.010146735511900706,
+            -0.0013179797267977023,
+            0.02260409281362752,
+            0.02274706229271195,
+            0.031024682894253308,
+            0.015414156662379108,
+            0.005500945090021858,
+            0.013678758550443426,
+            0.014771397538150266,
+            0.02526986614103599,
+            0.027172804320202193,
+            -0.0061094668654162465,
+            -0.004737604672141016,
+            0.007285560174788541,
+            0.008357843227440043,
+            0.04105748461748293,
+            0.02244667957465074
+          ],
+          "one_sided_95_upper": 0.0032780442845819456,
+          "two_sided_95": [
+            0.001871237122228351,
+            0.0034024273889954526
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46013": 0.0032771522349744372,
+            "46026": 0.0011944258146023372
+          },
+          "by_year": {
+            "2024": 0.0031121030111274984,
+            "2025": 0.0021808772353722797
+          }
+        },
+        "signed_fused": {
+          "candidate_minus_reference": 0.00714309309204402,
+          "occupied_months": 24,
+          "monthly_difference_sums": [
+            0.09368682770336068,
+            0.0839062212222974,
+            0.015611209827226524,
+            0.053301674390212384,
+            0.05825530720534133,
+            0.07262618937044318,
+            0.02748044092829871,
+            -0.03937357464607549,
+            0.0011230581476369128,
+            0.017495278604356068,
+            0.08617290425098423,
+            0.06041652932426844,
+            0.06261474139857826,
+            0.05992813586276524,
+            0.06492592190838486,
+            0.017209093149931798,
+            0.06129661935718955,
+            0.051878578639997563,
+            -0.007171822185778165,
+            -0.008261552921791981,
+            -0.0010067176708192793,
+            0.012773313131132724,
+            0.11097576660706432,
+            0.13702909947772968
+          ],
+          "one_sided_95_upper": 0.009098944979513579,
+          "two_sided_95": [
+            0.004700954857559512,
+            0.00949610634574842
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46013": 0.007705261279070165,
+            "46026": 0.005875224414921222
+          },
+          "by_year": {
+            "2024": 0.007076027551044672,
+            "2025": 0.007207579189158777
+          }
+        },
+        "shared_dense_spline": {
+          "candidate_minus_reference": 0.0036170695869448123,
+          "occupied_months": 24,
+          "monthly_difference_sums": [
+            0.07350796903385537,
+            0.08723231802990083,
+            0.012023256005003757,
+            0.024377954824575943,
+            0.004699087671839575,
+            0.007014616460735423,
+            0.017543775929869776,
+            -0.051916070287971294,
+            0.02499605714753561,
+            0.00887834500321838,
+            0.0906935155728037,
+            0.035180464229193076,
+            0.027324831954942175,
+            0.06230567085320571,
+            0.0180400326099297,
+            -0.009234065885315168,
+            -0.027610855914282917,
+            -0.06103651033146096,
+            -0.03240651604835443,
+            0.0176996097761124,
+            0.008208666533572995,
+            0.04807981453516441,
+            0.08581989788296873,
+            0.08198978121551348
+          ],
+          "one_sided_95_upper": 0.00577190799986771,
+          "two_sided_95": [
+            0.0010554975452417993,
+            0.006178470419853869
+          ],
+          "bootstrap_support": 10000,
+          "by_station": {
+            "46013": 0.003632481513966169,
+            "46026": 0.003582310772811539
+          },
+          "by_year": {
+            "2024": 0.004456417194940802,
+            "2025": 0.002810004579256361
+          }
+        }
+      }
+    },
+    "joint_advantage_at_600_updates": false
+  },
+  "checkpoint_audits": {
+    "updates_monomial_joint_6411.pt": {
+      "mean_nll_nats_per_coord": 1.47585575879991,
+      "max_physical_roundtrip_m_s": 3.197442310920451e-14,
+      "max_latent_roundtrip": 1.049160758270773e-14,
+      "max_data_logdet_closure": 7.105427357601002e-14,
+      "max_latent_logdet_closure": 5.684341886080802e-14
+    },
+    "updates_monomial_joint_6421.pt": {
+      "mean_nll_nats_per_coord": 1.477938299628064,
+      "max_physical_roundtrip_m_s": 3.907985046680551e-14,
+      "max_latent_roundtrip": 1.1102230246251565e-14,
+      "max_data_logdet_closure": 8.526512829121202e-14,
+      "max_latent_logdet_closure": 6.750155989720952e-14
+    },
+    "updates_monomial_joint_6439.pt": {
+      "mean_nll_nats_per_coord": 1.4807080897962346,
+      "max_physical_roundtrip_m_s": 3.197442310920451e-14,
+      "max_latent_roundtrip": 1.2434497875801753e-14,
+      "max_data_logdet_closure": 7.105427357601002e-14,
+      "max_latent_logdet_closure": 7.460698725481052e-14
+    },
+    "updates_monomial_radial_6411.pt": {
+      "mean_nll_nats_per_coord": 1.4714599391774434,
+      "max_physical_roundtrip_m_s": 2.531308496145357e-14,
+      "max_latent_roundtrip": 1.1421419365831298e-14,
+      "max_data_logdet_closure": 7.815970093361102e-14,
+      "max_latent_logdet_closure": 6.750155989720952e-14
+    },
+    "updates_monomial_radial_6421.pt": {
+      "mean_nll_nats_per_coord": 1.4726579862158713,
+      "max_physical_roundtrip_m_s": 3.197442310920451e-14,
+      "max_latent_roundtrip": 1.0436096431476471e-14,
+      "max_data_logdet_closure": 8.526512829121202e-14,
+      "max_latent_logdet_closure": 9.237055564881302e-14
+    },
+    "updates_monomial_radial_6439.pt": {
+      "mean_nll_nats_per_coord": 1.4725690133149592,
+      "max_physical_roundtrip_m_s": 3.2862601528904634e-14,
+      "max_latent_roundtrip": 1.509903313490213e-14,
+      "max_data_logdet_closure": 9.947598300641403e-14,
+      "max_latent_logdet_closure": 6.572520305780927e-14
+    },
+    "updates_monomial_angle_6411.pt": {
+      "mean_nll_nats_per_coord": 1.4783388310340582,
+      "max_physical_roundtrip_m_s": 2.842170943040401e-14,
+      "max_latent_roundtrip": 1.3433698597964394e-14,
+      "max_data_logdet_closure": 7.105427357601002e-14,
+      "max_latent_logdet_closure": 6.750155989720952e-14
+    },
+    "updates_monomial_angle_6421.pt": {
+      "mean_nll_nats_per_coord": 1.4797399001310736,
+      "max_physical_roundtrip_m_s": 3.197442310920451e-14,
+      "max_latent_roundtrip": 1.1782241848834474e-14,
+      "max_data_logdet_closure": 7.105427357601002e-14,
+      "max_latent_logdet_closure": 7.283063041541027e-14
+    },
+    "updates_monomial_angle_6439.pt": {
+      "mean_nll_nats_per_coord": 1.4800702211527907,
+      "max_physical_roundtrip_m_s": 3.375077994860476e-14,
+      "max_latent_roundtrip": 1.1268763699945339e-14,
+      "max_data_logdet_closure": 8.526512829121202e-14,
+      "max_latent_logdet_closure": 6.750155989720952e-14
+    },
+    "updates_monomial_axis_6411.pt": {
+      "mean_nll_nats_per_coord": 1.474442507275401,
+      "max_physical_roundtrip_m_s": 3.197442310920451e-14,
+      "max_latent_roundtrip": 1.0658141036401503e-14,
+      "max_data_logdet_closure": 1.1368683772161603e-13,
+      "max_latent_logdet_closure": 7.105427357601002e-14
+    },
+    "updates_monomial_axis_6421.pt": {
+      "mean_nll_nats_per_coord": 1.478033599874097,
+      "max_physical_roundtrip_m_s": 3.730349362740526e-14,
+      "max_latent_roundtrip": 1.1546319456101628e-14,
+      "max_data_logdet_closure": 7.105427357601002e-14,
+      "max_latent_logdet_closure": 6.927791673660977e-14
+    },
+    "updates_monomial_axis_6439.pt": {
+      "mean_nll_nats_per_coord": 1.4770044663894275,
+      "max_physical_roundtrip_m_s": 4.618527782440651e-14,
+      "max_latent_roundtrip": 1.0658141036401503e-14,
+      "max_data_logdet_closure": 7.105427357601002e-14,
+      "max_latent_logdet_closure": 6.039613253960852e-14
+    },
+    "updates_signed_fused_6411.pt": {
+      "mean_nll_nats_per_coord": 1.4700893178528742,
+      "max_physical_roundtrip_m_s": 2.842170943040401e-14,
+      "max_latent_roundtrip": 1.0061396160665481e-14,
+      "max_data_logdet_closure": 7.105427357601002e-14,
+      "max_latent_logdet_closure": 9.059419880941277e-14
+    },
+    "updates_signed_fused_6421.pt": {
+      "mean_nll_nats_per_coord": 1.4699792792848243,
+      "max_physical_roundtrip_m_s": 3.197442310920451e-14,
+      "max_latent_roundtrip": 1.176836406102666e-14,
+      "max_data_logdet_closure": 5.684341886080802e-14,
+      "max_latent_logdet_closure": 9.237055564881302e-14
+    },
+    "updates_signed_fused_6439.pt": {
+      "mean_nll_nats_per_coord": 1.4706406742182287,
+      "max_physical_roundtrip_m_s": 2.5757174171303632e-14,
+      "max_latent_roundtrip": 1.2434497875801753e-14,
+      "max_data_logdet_closure": 7.105427357601002e-14,
+      "max_latent_logdet_closure": 6.750155989720952e-14
+    },
+    "updates_shared_dense_spline_6411.pt": {
+      "mean_nll_nats_per_coord": 1.4785983369648383,
+      "max_physical_roundtrip_m_s": 3.375077994860476e-14,
+      "max_latent_roundtrip": 1.0547118733938987e-14,
+      "max_data_logdet_closure": 8.526512829121202e-14,
+      "max_latent_logdet_closure": 6.572520305780927e-14
+    },
+    "updates_shared_dense_spline_6421.pt": {
+      "mean_nll_nats_per_coord": 1.4864542997431256,
+      "max_physical_roundtrip_m_s": 3.019806626980426e-14,
+      "max_latent_roundtrip": 1.1296519275560968e-14,
+      "max_data_logdet_closure": 7.105427357601002e-14,
+      "max_latent_logdet_closure": 9.947598300641403e-14
+    },
+    "updates_shared_dense_spline_6439.pt": {
+      "mean_nll_nats_per_coord": 1.4713809962735427,
+      "max_physical_roundtrip_m_s": 3.241851231905457e-14,
+      "max_latent_roundtrip": 1.1546319456101628e-14,
+      "max_data_logdet_closure": 7.105427357601002e-14,
+      "max_latent_logdet_closure": 8.08242361927114e-14
+    },
+    "wall_time_monomial_joint_6411.pt": {
+      "mean_nll_nats_per_coord": 1.4778981133236584,
+      "max_physical_roundtrip_m_s": 3.552713678800501e-14,
+      "max_latent_roundtrip": 1.199040866595169e-14,
+      "max_data_logdet_closure": 1.2789769243681803e-13,
+      "max_latent_logdet_closure": 6.217248937900877e-14
+    },
+    "wall_time_monomial_joint_6421.pt": {
+      "mean_nll_nats_per_coord": 1.4822218359385242,
+      "max_physical_roundtrip_m_s": 4.618527782440651e-14,
+      "max_latent_roundtrip": 1.0880185641326534e-14,
+      "max_data_logdet_closure": 8.526512829121202e-14,
+      "max_latent_logdet_closure": 8.348877145181177e-14
+    },
+    "wall_time_monomial_joint_6439.pt": {
+      "mean_nll_nats_per_coord": 1.4855853149826022,
+      "max_physical_roundtrip_m_s": 3.064215547965432e-14,
+      "max_latent_roundtrip": 2.0039525594484076e-14,
+      "max_data_logdet_closure": 8.526512829121202e-14,
+      "max_latent_logdet_closure": 5.684341886080802e-14
+    },
+    "wall_time_monomial_radial_6411.pt": {
+      "mean_nll_nats_per_coord": 1.4747316529479324,
+      "max_physical_roundtrip_m_s": 3.730349362740526e-14,
+      "max_latent_roundtrip": 1.3655743202889425e-14,
+      "max_data_logdet_closure": 5.684341886080802e-14,
+      "max_latent_logdet_closure": 8.526512829121202e-14
+    },
+    "wall_time_monomial_radial_6421.pt": {
+      "mean_nll_nats_per_coord": 1.4757067256198428,
+      "max_physical_roundtrip_m_s": 3.2862601528904634e-14,
+      "max_latent_roundtrip": 1.1407541578023483e-14,
+      "max_data_logdet_closure": 7.815970093361102e-14,
+      "max_latent_logdet_closure": 9.237055564881302e-14
+    },
+    "wall_time_monomial_radial_6439.pt": {
+      "mean_nll_nats_per_coord": 1.4746371103223541,
+      "max_physical_roundtrip_m_s": 2.842170943040401e-14,
+      "max_latent_roundtrip": 1.1601830607332886e-14,
+      "max_data_logdet_closure": 1.1368683772161603e-13,
+      "max_latent_logdet_closure": 8.881784197001252e-14
+    },
+    "wall_time_monomial_angle_6411.pt": {
+      "mean_nll_nats_per_coord": 1.4827167504375312,
+      "max_physical_roundtrip_m_s": 3.6415315207705135e-14,
+      "max_latent_roundtrip": 1.3766765505351941e-14,
+      "max_data_logdet_closure": 9.237055564881302e-14,
+      "max_latent_logdet_closure": 8.881784197001252e-14
+    },
+    "wall_time_monomial_angle_6421.pt": {
+      "mean_nll_nats_per_coord": 1.483189396407617,
+      "max_physical_roundtrip_m_s": 4.618527782440651e-14,
+      "max_latent_roundtrip": 1.2656542480726785e-14,
+      "max_data_logdet_closure": 8.526512829121202e-14,
+      "max_latent_logdet_closure": 8.881784197001252e-14
+    },
+    "wall_time_monomial_angle_6439.pt": {
+      "mean_nll_nats_per_coord": 1.4827799661706826,
+      "max_physical_roundtrip_m_s": 3.730349362740526e-14,
+      "max_latent_roundtrip": 1.2878587085651816e-14,
+      "max_data_logdet_closure": 6.394884621840902e-14,
+      "max_latent_logdet_closure": 6.394884621840902e-14
+    },
+    "wall_time_monomial_axis_6411.pt": {
+      "mean_nll_nats_per_coord": 1.4781716193073027,
+      "max_physical_roundtrip_m_s": 3.042011087472929e-14,
+      "max_latent_roundtrip": 1.379452108096757e-14,
+      "max_data_logdet_closure": 1.3500311979441904e-13,
+      "max_latent_logdet_closure": 8.171241461241152e-14
+    },
+    "wall_time_monomial_axis_6421.pt": {
+      "mean_nll_nats_per_coord": 1.4803783812094795,
+      "max_physical_roundtrip_m_s": 3.108624468950438e-14,
+      "max_latent_roundtrip": 1.1324274851176597e-14,
+      "max_data_logdet_closure": 4.263256414560601e-14,
+      "max_latent_logdet_closure": 8.881784197001252e-14
+    },
+    "wall_time_monomial_axis_6439.pt": {
+      "mean_nll_nats_per_coord": 1.4792431823516572,
+      "max_physical_roundtrip_m_s": 3.108624468950438e-14,
+      "max_latent_roundtrip": 1.1926223897340549e-14,
+      "max_data_logdet_closure": 7.815970093361102e-14,
+      "max_latent_logdet_closure": 8.171241461241152e-14
+    },
+    "wall_time_signed_fused_6411.pt": {
+      "mean_nll_nats_per_coord": 1.476461393274699,
+      "max_physical_roundtrip_m_s": 3.197442310920451e-14,
+      "max_latent_roundtrip": 1.021405182655144e-14,
+      "max_data_logdet_closure": 6.394884621840902e-14,
+      "max_latent_logdet_closure": 9.947598300641403e-14
+    },
+    "wall_time_signed_fused_6421.pt": {
+      "mean_nll_nats_per_coord": 1.4744438830126194,
+      "max_physical_roundtrip_m_s": 3.241851231905457e-14,
+      "max_latent_roundtrip": 1.6708856520608606e-14,
+      "max_data_logdet_closure": 6.394884621840902e-14,
+      "max_latent_logdet_closure": 7.105427357601002e-14
+    },
+    "wall_time_signed_fused_6439.pt": {
+      "mean_nll_nats_per_coord": 1.473370708681334,
+      "max_physical_roundtrip_m_s": 4.085620730620576e-14,
+      "max_latent_roundtrip": 1.3822276656583199e-14,
+      "max_data_logdet_closure": 7.105427357601002e-14,
+      "max_latent_logdet_closure": 8.526512829121202e-14
+    },
+    "wall_time_shared_dense_spline_6411.pt": {
+      "mean_nll_nats_per_coord": 1.4783844481163342,
+      "max_physical_roundtrip_m_s": 2.9753977059954195e-14,
+      "max_latent_roundtrip": 1.3988810110276972e-14,
+      "max_data_logdet_closure": 9.237055564881302e-14,
+      "max_latent_logdet_closure": 7.283063041541027e-14
+    },
+    "wall_time_shared_dense_spline_6421.pt": {
+      "mean_nll_nats_per_coord": 1.4854715026799743,
+      "max_physical_roundtrip_m_s": 3.552713678800501e-14,
+      "max_latent_roundtrip": 1.124100812432971e-14,
+      "max_data_logdet_closure": 8.526512829121202e-14,
+      "max_latent_logdet_closure": 1.0391687510491465e-13
+    },
+    "wall_time_shared_dense_spline_6439.pt": {
+      "mean_nll_nats_per_coord": 1.4709981046876417,
+      "max_physical_roundtrip_m_s": 4.3520742565306136e-14,
+      "max_latent_roundtrip": 1.6431300764452317e-14,
+      "max_data_logdet_closure": 5.684341886080802e-14,
+      "max_latent_logdet_closure": 6.483702463810914e-14
+    }
+  }
+}
