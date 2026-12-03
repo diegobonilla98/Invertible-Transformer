@@ -1,0 +1,129 @@
+{
+  "seeds": {
+    "191": {
+      "native": {
+        "mixed_logit_difference": 6.938893903907228e-18,
+        "corner_gains": [
+          -0.014287138209822432,
+          -0.014193974162677862,
+          -0.05975106687992974,
+          -0.05965821609993845
+        ],
+        "corner_sup_error": 0.5596582160999385,
+        "held_gain_mse": 0.1581352212907098,
+        "held_forward_coordinate_mse": 0.0033198868054590135,
+        "held_independent_inverse_coordinate_mse": 0.005339443466090872,
+        "corner_energy_gain_formula_error": 3.885780586188048e-16
+      },
+      "gate": {
+        "mixed_logit_difference": 2.1969955138706565,
+        "corner_gains": [
+          0.49992639614254963,
+          -0.4999510903474203,
+          -0.49998486115562973,
+          0.49996584861901894
+        ],
+        "corner_sup_error": 7.360385745036613e-05,
+        "held_gain_mse": 1.4031579119533365e-09,
+        "held_forward_coordinate_mse": 2.7831768845209998e-11,
+        "held_independent_inverse_coordinate_mse": 5.6491419248130714e-11,
+        "corner_energy_gain_formula_error": 6.106226635438361e-16,
+        "learned_strength": 1.6477466354029924
+      }
+    },
+    "367": {
+      "native": {
+        "mixed_logit_difference": -3.469446951953614e-18,
+        "corner_gains": [
+          -0.014632173776373679,
+          -0.03079182145036875,
+          -0.011236596413163956,
+          -0.027398550862964097
+        ],
+        "corner_sup_error": 0.527398550862964,
+        "held_gain_mse": 0.15787366783279913,
+        "held_forward_coordinate_mse": 0.003313537480591435,
+        "held_independent_inverse_coordinate_mse": 0.0053288884229455505,
+        "corner_energy_gain_formula_error": 3.920475055707584e-16
+      },
+      "gate": {
+        "mixed_logit_difference": 2.196953428613912,
+        "corner_gains": [
+          0.4999550696168312,
+          -0.49993898331180237,
+          -0.4999427786119825,
+          0.4999597998301671
+        ],
+        "corner_sup_error": 6.101668819763484e-05,
+        "held_gain_mse": 1.3095451555781493e-09,
+        "held_forward_coordinate_mse": 2.8366721238786682e-11,
+        "held_independent_inverse_coordinate_mse": 8.333266636494197e-11,
+        "corner_energy_gain_formula_error": 4.996003610813204e-16,
+        "learned_strength": 1.647715071460434
+      }
+    },
+    "701": {
+      "native": {
+        "mixed_logit_difference": 0.0,
+        "corner_gains": [
+          0.0528330327717093,
+          0.0544523921816307,
+          0.019368875262548664,
+          0.020992246499475623
+        ],
+        "corner_sup_error": 0.5544523921816307,
+        "held_gain_mse": 0.1568237230928068,
+        "held_forward_coordinate_mse": 0.00336052083577541,
+        "held_independent_inverse_coordinate_mse": 0.0056472404505862415,
+        "corner_energy_gain_formula_error": 4.3368086899420177e-16
+      },
+      "gate": {
+        "mixed_logit_difference": 2.1970445296206673,
+        "corner_gains": [
+          0.4999092524110755,
+          -0.4999277709255447,
+          -0.5000135860434638,
+          0.5000143456060513
+        ],
+        "corner_sup_error": 9.07475889245224e-05,
+        "held_gain_mse": 3.1624261066188414e-09,
+        "held_forward_coordinate_mse": 6.493332867313834e-11,
+        "held_independent_inverse_coordinate_mse": 9.901178823791066e-11,
+        "corner_energy_gain_formula_error": 6.661338147750939e-16,
+        "learned_strength": 1.6477833972155005
+      }
+    }
+  },
+  "updates": 320,
+  "batch": 64,
+  "test_headings": 2048,
+  "pairs": 4,
+  "teacher_coefficient": 1.6479184330021646,
+  "native_minimax_gain_lower_bound": 0.5,
+  "oracle": {
+    "mixed_logit_difference": 2.197224577336219,
+    "corner_gains": [
+      0.49999999999999994,
+      -0.49999999999999994,
+      -0.49999999999999994,
+      0.49999999999999994
+    ],
+    "corner_sup_error": 5.551115123125783e-17,
+    "held_gain_mse": 0.0,
+    "held_forward_coordinate_mse": 6.53728482632077e-33,
+    "held_independent_inverse_coordinate_mse": 7.652110690016037e-33,
+    "corner_energy_gain_formula_error": 3.3306690738754696e-16
+  },
+  "oracle_off_teacher_support": {
+    "forward": {
+      "roundtrip": 2.220446049250313e-16,
+      "ambient_logdet": 6.661338147750939e-16,
+      "logdet_closure": 2.220446049250313e-16
+    },
+    "inverse": {
+      "roundtrip": 2.220446049250313e-16,
+      "ambient_logdet": 1.2212453270876722e-15,
+      "logdet_closure": 1.0547118733938987e-15
+    }
+  }
+}

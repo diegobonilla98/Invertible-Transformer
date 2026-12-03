@@ -1,0 +1,18 @@
+# Sealed spoken-digit likelihood pilot
+
+The prespecified primary decision failed. Conventional attention coupling gave lower held negative log likelihood than the isolated-pair flow in both seeds at both budgets. The two fixed-update fits of the full candidate learned exactly the same state dictionaries as the independently trained rotation-bypass controls. The isolated route never activated on the held recordings.
+
+| Budget | Seed | Isolated | Retrained bypass | Coupling | Isolated minus coupling | Updates, isolated / bypass / coupling |
+|---|---:|---:|---:|---:|---:|---|
+| 200 updates | 317 | 1.144350 | 1.144350 | 1.112041 | +0.032309 | 200 / 200 / 200 |
+| 200 updates | 719 | 1.141844 | 1.141844 | 1.103689 | +0.038155 | 200 / 200 / 200 |
+| 8 seconds | 317 | 1.126518 | 1.088776 | 1.056631 | +0.069887 | 286 / 701 / 1,687 |
+| 8 seconds | 719 | 1.126200 | 1.088887 | 1.058751 | +0.067448 | 265 / 598 / 1,229 |
+
+Units are nats per retained raw MFCC coefficient, including each model's exact standardization Jacobian. Every eligible test utterance contributed one eight-frame, twelve-coefficient window. The training-only per-coefficient diagonal Gaussian scored 1.256473. At 200 updates nine of ten digit means favored coupling in each seed. At eight seconds all ten did in each seed. All forty paired per-digit primary differences are in the results file. Two seeds and twenty-two held speakers limit generalization. [Frozen design](protocol.md) · [Per-digit results](results.json) · [Individual scores](scores.npz)
+
+Each arm stores 276 trainable parameters. The independent bypass disconnects 12 projection weights by design. The full model's six query/key weight tensors remained bitwise equal to their original values in all four fits. Across the four fitted full models, three blocks per model, and 2,198 held windows, zero of 1,688,064 candidate query/key edges had a positive angle fraction. Disabling only rotation at the fitted weights reproduced each individual score bitwise. At equal time the independent bypass completed more updates and improved on the full model by 0.03774 and 0.03731 nats per coefficient. This contrasts the compute cost of evaluating the inactive production route with the model's useful local chart, volume and affine updates. Different optimization trajectories and processing speeds also enter the equal-time comparison.
+
+The three blocks share the same fixed within-token mixing design across arms, using exactly representable signed/permuted binary Hadamard blocks. Each flow has one token-local diagonal affine at the latent end. The conventional coupling conditions active features on the six fixed features at each frame and six remote features aggregated by softmax. All three flows commute with common frame permutations, and their isotropic Gaussian scores are permutation-invariant. The pilot measures joint window density without positional information. It cannot identify ordered temporal modeling from the coupling advantage.
+
+We excluded one of 6,600 training utterances and two of 2,200 test utterances because they had fewer than eight frames, all carrying digit 5. The 12 checkpoints and FP64 training means/scales were sealed jointly before parsing test coefficients. The maximum state or logdet-cycle error in the original two-direction replay over the 12 tested checkpoints was 7.11e−15. The single-thread CPU wall clock included minibatch sampling and optimization after one warm forward, with the last already-started update allowed to finish. The longest overrun was 0.017 seconds. [Source metadata](source_metadata.json) · [Training seal and all checksums](train_seal.json) · [Models](models.py) · [Fit and scoring runner](run.py)

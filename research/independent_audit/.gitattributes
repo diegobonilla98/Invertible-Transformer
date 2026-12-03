@@ -1,0 +1,3 @@
+digit_results.json -text whitespace=trailing-space,cr-at-eol
+retrieval/isolation_continuation_readouts.json -text whitespace=trailing-space,cr-at-eol
+speech/train_seal.json -text whitespace=trailing-space,cr-at-eol

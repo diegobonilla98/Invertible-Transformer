@@ -1,0 +1,109 @@
+{
+  "format": "row-major query.weight and key.weight, float32",
+  "flow_class": "src.candidates.isolated_pair.IsolatedPairFlow",
+  "flow_kwargs": {
+    "address_width": 6,
+    "payload_width": 8,
+    "key_width": 1,
+    "reach": 3.0
+  },
+  "torch": "2.11.0+cu130",
+  "cpu_threads": 1,
+  "training_length": 4,
+  "evaluation_lengths": [
+    4,
+    8
+  ],
+  "training_batch": 32,
+  "test_examples_per_length": 512,
+  "steps": 240,
+  "switch": 180,
+  "adam_rate": 0.01,
+  "adam_state_carried": true,
+  "initialization": "Gaussian readout rows normalized once",
+  "address_basis_generator_seed": 813415,
+  "training_generator_seeds": [
+    308232,
+    308248,
+    308260
+  ],
+  "evaluation_generator_seeds": [
+    776414,
+    776418
+  ],
+  "training_initialization_seeds": [
+    31,
+    47,
+    59
+  ],
+  "target": "signed bilateral swap with paired output values only",
+  "archived_metrics_sha256": "dec8e52e32023fad7dea63e49ff0c33b6b899ff637c7f38e57080b19593e436f",
+  "seeds": {
+    "31": {
+      "query.weight": [
+        [
+          -0.23354628682136536,
+          -0.09593981504440308,
+          0.03431936353445053,
+          -0.8727721571922302,
+          0.23818784952163696,
+          0.06130865961313248
+        ]
+      ],
+      "key.weight": [
+        [
+          0.13632912933826447,
+          0.7194458842277527,
+          0.31349578499794006,
+          0.4308648109436035,
+          0.21428751945495605,
+          -0.14227589964866638
+        ]
+      ]
+    },
+    "47": {
+      "query.weight": [
+        [
+          -0.2049105316400528,
+          -0.08615556359291077,
+          0.026544369757175446,
+          -0.7946199774742126,
+          0.22168631851673126,
+          0.054515618830919266
+        ]
+      ],
+      "key.weight": [
+        [
+          0.12945814430713654,
+          0.6524410247802734,
+          0.2842441201210022,
+          0.39997076988220215,
+          0.2004460245370865,
+          -0.13273943960666656
+        ]
+      ]
+    },
+    "59": {
+      "query.weight": [
+        [
+          0.1724630743265152,
+          0.07309579849243164,
+          -0.023158662021160126,
+          0.6423441767692566,
+          -0.18082848191261292,
+          -0.04530710726976395
+        ]
+      ],
+      "key.weight": [
+        [
+          -0.1072445884346962,
+          -0.5268644690513611,
+          -0.23131315410137177,
+          -0.32486656308174133,
+          -0.15706105530261993,
+          0.10338059812784195
+        ]
+      ]
+    }
+  }
+}

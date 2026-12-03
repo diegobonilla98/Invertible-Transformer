@@ -1,0 +1,174 @@
+{
+  "posthoc": true,
+  "split": "training only",
+  "count": 6599,
+  "gains": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "observations": [
+    {
+      "seed": 317,
+      "address_multiplier": 1,
+      "active_edges_by_block": [
+        0,
+        0,
+        0
+      ],
+      "utterances_with_edges_by_block": [
+        0,
+        0,
+        0
+      ],
+      "nll_minus_bypass": 0.0,
+      "fraction_changed_scores": 0.0
+    },
+    {
+      "seed": 317,
+      "address_multiplier": 2,
+      "active_edges_by_block": [
+        0,
+        0,
+        0
+      ],
+      "utterances_with_edges_by_block": [
+        0,
+        0,
+        0
+      ],
+      "nll_minus_bypass": 0.0,
+      "fraction_changed_scores": 0.0
+    },
+    {
+      "seed": 317,
+      "address_multiplier": 4,
+      "active_edges_by_block": [
+        2,
+        0,
+        0
+      ],
+      "utterances_with_edges_by_block": [
+        2,
+        0,
+        0
+      ],
+      "nll_minus_bypass": 1.3362857352099395e-06,
+      "fraction_changed_scores": 0.00030307622367025305
+    },
+    {
+      "seed": 317,
+      "address_multiplier": 8,
+      "active_edges_by_block": [
+        104,
+        26,
+        121
+      ],
+      "utterances_with_edges_by_block": [
+        102,
+        26,
+        120
+      ],
+      "nll_minus_bypass": 0.0003032387973937433,
+      "fraction_changed_scores": 0.035611456281254734
+    },
+    {
+      "seed": 317,
+      "address_multiplier": 16,
+      "active_edges_by_block": [
+        751,
+        496,
+        850
+      ],
+      "utterances_with_edges_by_block": [
+        692,
+        469,
+        787
+      ],
+      "nll_minus_bypass": 0.003625453692671927,
+      "fraction_changed_scores": 0.2564024852250341
+    },
+    {
+      "seed": 719,
+      "address_multiplier": 1,
+      "active_edges_by_block": [
+        0,
+        0,
+        0
+      ],
+      "utterances_with_edges_by_block": [
+        0,
+        0,
+        0
+      ],
+      "nll_minus_bypass": 0.0,
+      "fraction_changed_scores": 0.0
+    },
+    {
+      "seed": 719,
+      "address_multiplier": 2,
+      "active_edges_by_block": [
+        0,
+        0,
+        0
+      ],
+      "utterances_with_edges_by_block": [
+        0,
+        0,
+        0
+      ],
+      "nll_minus_bypass": 0.0,
+      "fraction_changed_scores": 0.0
+    },
+    {
+      "seed": 719,
+      "address_multiplier": 4,
+      "active_edges_by_block": [
+        0,
+        6,
+        1
+      ],
+      "utterances_with_edges_by_block": [
+        0,
+        6,
+        1
+      ],
+      "nll_minus_bypass": 1.2948957785166906e-05,
+      "fraction_changed_scores": 0.0010607667828458857
+    },
+    {
+      "seed": 719,
+      "address_multiplier": 8,
+      "active_edges_by_block": [
+        52,
+        179,
+        55
+      ],
+      "utterances_with_edges_by_block": [
+        52,
+        171,
+        54
+      ],
+      "nll_minus_bypass": 0.00043850659348600147,
+      "fraction_changed_scores": 0.04061221397181391
+    },
+    {
+      "seed": 719,
+      "address_multiplier": 16,
+      "active_edges_by_block": [
+        455,
+        983,
+        612
+      ],
+      "utterances_with_edges_by_block": [
+        433,
+        898,
+        581
+      ],
+      "nll_minus_bypass": 0.0034232499166264065,
+      "fraction_changed_scores": 0.25094711319896956
+    }
+  ]
+}

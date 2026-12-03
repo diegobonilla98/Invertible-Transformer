@@ -1,0 +1,144 @@
+{
+  "std": [
+    0.5,
+    1.5
+  ],
+  "test_seeds": [
+    1101,
+    1102
+  ],
+  "torch": "2.11.0+cu130",
+  "training_steps": 450,
+  "batch": 32,
+  "rate": 0.035,
+  "seeds": [
+    31,
+    47,
+    59
+  ],
+  "fp64_checks": {
+    "wrong_vs_true_isotropic_nll_max": 2.842170943040401e-14,
+    "wrong_isotropic_nll_gradient_max": 5.0222416091550066e-17,
+    "wrong_inverse_map_error_ratio": 0.8961278721464873,
+    "recovered_route_from_covariance_max_error": 6.8833827526759706e-15
+  },
+  "fits": [
+    {
+      "seed": 31,
+      "initial_kl_nats_sequence": [
+        75.75758429039445,
+        131.4192563354174
+      ],
+      "initial_average_energy_gradient_norm": 0.06636743992567062,
+      "training_seconds": 1.3586333999992348,
+      "final_kl_nats_sequence": [
+        0.022804048219794537,
+        0.08389652590563096
+      ],
+      "test": {
+        "6": {
+          "forward_ratio": 0.00023617662372998893,
+          "inverse_ratio": 0.00023617662372998893,
+          "swap_response_ratio": 0.0002096235693898052,
+          "route_accuracy": 1.0,
+          "inverse_after_forward_max": 2.384185791015625e-06,
+          "forward_after_inverse_max": 1.430511474609375e-06,
+          "cut_modes_above_point_two": 48,
+          "cut_min": 0.7195999026298523,
+          "cut_max": 0.748526930809021,
+          "conditional_gaussian_nll_change_abs_max": 8.940696716308594e-06
+        },
+        "10": {
+          "forward_ratio": 0.0005266642547212541,
+          "inverse_ratio": 0.0005266641965135932,
+          "swap_response_ratio": 0.0004198451933916658,
+          "route_accuracy": 1.0,
+          "inverse_after_forward_max": 2.1457672119140625e-06,
+          "forward_after_inverse_max": 1.9073486328125e-06,
+          "cut_modes_above_point_two": 80,
+          "cut_min": 0.6962317228317261,
+          "cut_max": 0.7493330836296082,
+          "conditional_gaussian_nll_change_abs_max": 1.4424324035644531e-05
+        }
+      }
+    },
+    {
+      "seed": 47,
+      "initial_kl_nats_sequence": [
+        75.56161181162264,
+        131.20553153493023
+      ],
+      "initial_average_energy_gradient_norm": 0.06920132040977478,
+      "training_seconds": 1.1895664000039687,
+      "final_kl_nats_sequence": [
+        0.022314239603020078,
+        0.08195313384339747
+      ],
+      "test": {
+        "6": {
+          "forward_ratio": 0.00023079519451130182,
+          "inverse_ratio": 0.00023079525271896273,
+          "swap_response_ratio": 0.00020093610510230064,
+          "route_accuracy": 1.0,
+          "inverse_after_forward_max": 1.430511474609375e-06,
+          "forward_after_inverse_max": 1.6689300537109375e-06,
+          "cut_modes_above_point_two": 48,
+          "cut_min": 0.7201477289199829,
+          "cut_max": 0.7486304640769958,
+          "conditional_gaussian_nll_change_abs_max": 8.434057235717773e-06
+        },
+        "10": {
+          "forward_ratio": 0.0005173308891244233,
+          "inverse_ratio": 0.0005173308891244233,
+          "swap_response_ratio": 0.0004036551690660417,
+          "route_accuracy": 1.0,
+          "inverse_after_forward_max": 2.1457672119140625e-06,
+          "forward_after_inverse_max": 2.6226043701171875e-06,
+          "cut_modes_above_point_two": 80,
+          "cut_min": 0.6980348825454712,
+          "cut_max": 0.7491264939308167,
+          "conditional_gaussian_nll_change_abs_max": 1.2580305337905884e-05
+        }
+      }
+    },
+    {
+      "seed": 59,
+      "initial_kl_nats_sequence": [
+        75.28950452334547,
+        130.90303476281304
+      ],
+      "initial_average_energy_gradient_norm": 0.06770598143339157,
+      "training_seconds": 1.1832951000105822,
+      "final_kl_nats_sequence": [
+        0.021991500582092108,
+        0.08119055753471222
+      ],
+      "test": {
+        "6": {
+          "forward_ratio": 0.00022969490964896977,
+          "inverse_ratio": 0.00022969490964896977,
+          "swap_response_ratio": 0.0002015203208429739,
+          "route_accuracy": 1.0,
+          "inverse_after_forward_max": 1.430511474609375e-06,
+          "forward_after_inverse_max": 1.6689300537109375e-06,
+          "cut_modes_above_point_two": 48,
+          "cut_min": 0.7192339301109314,
+          "cut_max": 0.7485746741294861,
+          "conditional_gaussian_nll_change_abs_max": 8.501112461090088e-06
+        },
+        "10": {
+          "forward_ratio": 0.0005116832326166332,
+          "inverse_ratio": 0.0005116832326166332,
+          "swap_response_ratio": 0.0004128538421355188,
+          "route_accuracy": 1.0,
+          "inverse_after_forward_max": 1.9073486328125e-06,
+          "forward_after_inverse_max": 1.6689300537109375e-06,
+          "cut_modes_above_point_two": 80,
+          "cut_min": 0.6972099542617798,
+          "cut_max": 0.7491028904914856,
+          "conditional_gaussian_nll_change_abs_max": 1.7642974853515625e-05
+        }
+      }
+    }
+  ]
+}

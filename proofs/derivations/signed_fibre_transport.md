@@ -46,10 +46,10 @@ This includes the effect of differentiating through contextual parameters. Those
 a = |v|, r = exp(t)(1−exp(−2a))/2, e = exp(−a)
 d = log(hypot(e,r)+r)
 |H_t(v)| = a+d
-L_t(v) = t−d + log1p(exp(−2(a+d))) − log1p(exp(−2a)).
+L_t(v) = t−d + log1p(exp(−2a)) − log1p(exp(−2(a+d))).
 ```
 
-This expression evaluates the slope without subtracting two logarithms of large hyperbolic cosines.
+This expression evaluates the slope without subtracting two logarithms of large hyperbolic cosines. The FP16 implementation uses the same tail formula from absolute value four to avoid overflowing the central hyperbolic sine. The independent audit corrected the order of the last two terms in the written derivation and checked the implementation against an 80-digit reference. [Numerical audit](../../research/independent_audit/proofs/mathematical_audit.md#corrected-signed-fibre-tail-equation)
 
 ## No fixed linear projection in generic cases
 

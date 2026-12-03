@@ -16,7 +16,7 @@ def bounded_attention(query, key, value, kernel):
         return F.scaled_dot_product_attention(query, key, value)
     query = 1 + 0.5 * query
     key = 1 + 0.5 * key
-    context = key.mT @ (value / query.shape[-2])
+    context = key.mT @ (value / key.shape[-2])
     normalization = query @ key.mean(dim=-2, keepdim=True).mT
     return (query @ context) / normalization
 

@@ -1,0 +1,83 @@
+{
+  "citation": "Bedda, M. and Hammami, N. (2008). Spoken Arabic Digit. UCI Machine Learning Repository. DOI 10.24432/C52C9Q.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "landing_page": "https://archive.ics.uci.edu/dataset/195/spoken+arabic+digit",
+  "authors_format": "https://archive.ics.uci.edu/ml/machine-learning-databases/00195/documentation.html",
+  "official_speakers_train_test": [
+    66,
+    22
+  ],
+  "training": {
+    "split": "train",
+    "source_file": "Train_Arabic_Digit.txt",
+    "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00195/Train_Arabic_Digit.txt",
+    "sha256": "cecd3ee9951658e5391f0342e9b6467ba7c0e7ecff5c9012b9c1ed9f81b97bc6",
+    "source_bytes": 28343795,
+    "source_count": 6600,
+    "eligible_count": 6599,
+    "excluded_count": 1,
+    "source_per_digit": [
+      660,
+      660,
+      660,
+      660,
+      660,
+      660,
+      660,
+      660,
+      660,
+      660
+    ],
+    "eligible_per_digit": [
+      660,
+      660,
+      660,
+      660,
+      660,
+      659,
+      660,
+      660,
+      660,
+      660
+    ],
+    "excluded_per_digit": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "window_frames": 8,
+    "coefficient_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "held_file_acquisition_only": {
+    "source_file": "Test_Arabic_Digit.txt",
+    "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00195/Test_Arabic_Digit.txt",
+    "sha256": "de40eac66ce18fca8924bad592002ee7ef646fc84d48b065ce21ac9f88946922",
+    "bytes": 9371474
+  },
+  "training_window_tensor_sha256": "d96ff95c1566a932bbb01f58faa42c035e70ae80309cdf3045485fb5bfe5a676",
+  "training_eligible_digit_labels_sha256": "7dbc23601dfd5122f1fc7d2a76f8ec82402a9babb31195370aaf110c1aaa60d6",
+  "streaming_parser_independent_exact_crop_and_label_checks_train": 6599,
+  "order": "Original file block index determines digit prior to excluding short utterances.",
+  "speaker_ids": "The release documentation guarantees disjoint subsets; no individual speaker ID is inferred."
+}
