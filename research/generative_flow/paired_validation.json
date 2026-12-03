@@ -1,0 +1,113 @@
+{
+  "validation_count": 1024,
+  "stages": {
+    "1000": {
+      "scores": {
+        "gram_d12": {
+          "mean": 5.106663901449839,
+          "standard_error": 0.020903214025559273
+        },
+        "directional_d12": {
+          "mean": 5.199834629518638,
+          "standard_error": 0.020788288693904432
+        },
+        "coupling_d12": {
+          "mean": 4.956120212653379,
+          "standard_error": 0.02086935001383436
+        },
+        "gram_d3": {
+          "mean": 5.306487111465732,
+          "standard_error": 0.021471107732552338
+        },
+        "static_d12": {
+          "mean": 5.160569107483799,
+          "standard_error": 0.020870064001042885
+        }
+      },
+      "mismatched_routing_bpd": {
+        "gram_d12": {
+          "mean": 0.25732835941016674,
+          "standard_error": 0.026715205180644793
+        },
+        "directional_d12": {
+          "mean": 0.382410841062665,
+          "standard_error": 0.04856703144979021
+        },
+        "gram_d3": {
+          "mean": 0.09320446848869325,
+          "standard_error": 0.011919864253661306
+        },
+        "static_d12": {
+          "mean": 0.0,
+          "standard_error": 0.0
+        }
+      },
+      "paired_minus_gram": {
+        "directional_d12": {
+          "mean": 0.09317072806879878,
+          "standard_error": 0.002205411159037853
+        },
+        "coupling_d12": {
+          "mean": -0.1505436887964606,
+          "standard_error": 0.0068737889673764225
+        },
+        "gram_d3": {
+          "mean": 0.19982321001589298,
+          "standard_error": 0.006028620169641541
+        },
+        "static_d12": {
+          "mean": 0.053905206033959985,
+          "standard_error": 0.001867534286942479
+        }
+      }
+    },
+    "2500": {
+      "scores": {
+        "gram_d12": {
+          "mean": 4.945180927261437,
+          "standard_error": 0.0200891683288799
+        },
+        "directional_d12": {
+          "mean": 5.034980056898395,
+          "standard_error": 0.02016738741399528
+        },
+        "coupling_d12": {
+          "mean": 4.890151902891422,
+          "standard_error": 0.02093743043318881
+        },
+        "gram_d3": {
+          "mean": 5.238342080589111,
+          "standard_error": 0.021050303933823
+        }
+      },
+      "mismatched_routing_bpd": {
+        "gram_d12": {
+          "mean": 0.17122041434049606,
+          "standard_error": 0.01560664676979579
+        },
+        "directional_d12": {
+          "mean": 0.2686095591634512,
+          "standard_error": 0.031773721095801566
+        },
+        "gram_d3": {
+          "mean": 0.09421450272202492,
+          "standard_error": 0.009761796781394995
+        }
+      },
+      "paired_minus_gram": {
+        "directional_d12": {
+          "mean": 0.08979912963695824,
+          "standard_error": 0.0019370347114807372
+        },
+        "coupling_d12": {
+          "mean": -0.055029024370014654,
+          "standard_error": 0.005627284644549542
+        },
+        "gram_d3": {
+          "mean": 0.2931611533276737,
+          "standard_error": 0.005538709955722257
+        }
+      }
+    }
+  }
+}
