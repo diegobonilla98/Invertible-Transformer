@@ -15,7 +15,7 @@ def random_latents(count,model,seed):
 
 
 def grid(pixels,path,columns=8,zoom=2):
-    x=pixels.detach().cpu().clamp(0,255).round().to(torch.uint8).permute(0,2,3,1).numpy()
+    x=pixels.detach().cpu().floor().clamp(0,255).to(torch.uint8).permute(0,2,3,1).numpy()
     count,height,width,channels=x.shape
     gap=2
     empty=np.full((math.ceil(count/columns)*(height+gap)-gap,columns*(width+gap)-gap,channels),48,dtype=np.uint8)
@@ -49,7 +49,7 @@ def write_samples(model,real,folder,step):
     codes=(left*(1-weights)+right*weights).flatten(0,1)
     path=torch.cat([model.decode(chunk)[0] for chunk in codes.split(16)])
     grid(path,folder/f"{prefix}_interpolations.png")
-    outside=float(((fixed_images<0)|(fixed_images>255)).float().mean())
+    outside=float(((fixed_images<0)|(fixed_images>=256)).float().mean())
     return dict(sample_seed_fixed=FIXED_LATENTS,sample_seed_checkpoint=570100+step,
                 images_per_unconditional_grid=64,image_range_before_display=[float(fixed_images.min()),float(fixed_images.max())],
                 clipped_display_fraction=outside)

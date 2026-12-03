@@ -11,7 +11,7 @@ from research.generative_flow.train import RUNS,noise_like,restore_model
 
 ROOT=Path(__file__).resolve().parent
 DEVICE="cuda"
-STAGES=(1000,2500,5000)
+STAGES=(1000,2500,5000,7500,10000)
 VALIDATION_COUNT=1024
 MODELS=("gram_d12","directional_d12","coupling_d12","gram_d3","static_d12")
 

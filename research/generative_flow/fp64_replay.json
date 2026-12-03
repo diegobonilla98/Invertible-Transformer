@@ -1,23 +1,23 @@
 [
   {
     "run": "cifar_coupling_d12_s612_logit_dct",
-    "step": 5000,
-    "pixel_roundtrip": 3.399236447876319e-11,
-    "latent_roundtrip": 2.043781810456835e-12,
+    "step": 10000,
+    "pixel_roundtrip": 1.524824710941175e-11,
+    "latent_roundtrip": 1.3036238755148588e-12,
     "gaussian_examples": 16,
     "gaussian_roundtrip_inside_domain": 16,
-    "input_ld_cycle": 7.275957614183426e-12,
-    "latent_ld_cycle": 1.0913936421275139e-11
+    "input_ld_cycle": 3.637978807091713e-12,
+    "latent_ld_cycle": 1.4551915228366852e-11
   },
   {
     "run": "cifar_directional_d12_s612_logit_dct",
-    "step": 5000,
-    "pixel_roundtrip": 3.666400516522117e-12,
-    "latent_roundtrip": 6.810663144563023e-13,
+    "step": 10000,
+    "pixel_roundtrip": 4.348521542851813e-12,
+    "latent_roundtrip": 8.610445689782864e-12,
     "gaussian_examples": 16,
     "gaussian_roundtrip_inside_domain": 16,
-    "input_ld_cycle": 9.094947017729282e-12,
-    "latent_ld_cycle": 6.366462912410498e-12
+    "input_ld_cycle": 1.0913936421275139e-11,
+    "latent_ld_cycle": 1.6370904631912708e-11
   },
   {
     "run": "cifar_gram_d12_s612_logit_dct",
@@ -58,6 +58,16 @@
     "gaussian_roundtrip_inside_domain": 16,
     "input_ld_cycle": 1.3642420526593924e-11,
     "latent_ld_cycle": 7.095025011949474e-08
+  },
+  {
+    "run": "mnist_gram_d6_s612_copula_energy_fork",
+    "step": 500,
+    "pixel_roundtrip": 1.1722534054570133e-10,
+    "latent_roundtrip": 5.768734379074658e-10,
+    "gaussian_examples": 16,
+    "gaussian_roundtrip_inside_domain": 16,
+    "input_ld_cycle": 1.546140993013978e-11,
+    "latent_ld_cycle": 1.1675069799821358e-08
   },
   {
     "run": "mnist_gram_d6_s612_logit_dct",

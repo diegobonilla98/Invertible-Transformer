@@ -168,6 +168,78 @@
           "standard_error": 0.0012174138654516917
         }
       }
+    },
+    "7500": {
+      "scores": {
+        "gram_d12": {
+          "mean": 4.7871154221684735,
+          "standard_error": 0.020036812314764372
+        },
+        "directional_d12": {
+          "mean": 4.808371255963768,
+          "standard_error": 0.02001236785162302
+        },
+        "coupling_d12": {
+          "mean": 4.827176733266289,
+          "standard_error": 0.02110160425066539
+        }
+      },
+      "mismatched_routing_bpd": {
+        "gram_d12": {
+          "mean": 0.1003229022026062,
+          "standard_error": 0.009005438761965386
+        },
+        "directional_d12": {
+          "mean": 0.10365163534879683,
+          "standard_error": 0.010992464990515401
+        }
+      },
+      "paired_minus_gram": {
+        "directional_d12": {
+          "mean": 0.021255833795294166,
+          "standard_error": 0.0008671113076169198
+        },
+        "coupling_d12": {
+          "mean": 0.04006131109781563,
+          "standard_error": 0.006177696306956136
+        }
+      }
+    },
+    "10000": {
+      "scores": {
+        "gram_d12": {
+          "mean": 4.76869805422398,
+          "standard_error": 0.019769160078823605
+        },
+        "directional_d12": {
+          "mean": 4.783330060632626,
+          "standard_error": 0.019789405053283225
+        },
+        "coupling_d12": {
+          "mean": 4.8177498128243785,
+          "standard_error": 0.021075822847461206
+        }
+      },
+      "mismatched_routing_bpd": {
+        "gram_d12": {
+          "mean": 0.0920747434720397,
+          "standard_error": 0.008081751709350915
+        },
+        "directional_d12": {
+          "mean": 0.09136206936091183,
+          "standard_error": 0.009392491349221483
+        }
+      },
+      "paired_minus_gram": {
+        "directional_d12": {
+          "mean": 0.014632006408646701,
+          "standard_error": 0.0007924487755009059
+        },
+        "coupling_d12": {
+          "mean": 0.049051758600398905,
+          "standard_error": 0.006171269506102081
+        }
+      }
     }
   }
 }

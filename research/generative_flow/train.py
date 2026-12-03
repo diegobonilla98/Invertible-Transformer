@@ -31,10 +31,13 @@ class Run:
     milestones: tuple
     learning_rate: float=.0015
     decay_horizon: int=25000
+    parent: str = ""
 
     @property
     def name(self):
-        return f"{self.model.dataset}_{self.model.arm}_d{self.model.depth}_s{self.model.seed}_{self.model.preprocessing}"
+        name=f"{self.model.dataset}_{self.model.arm}_d{self.model.depth}_s{self.model.seed}_{self.model.preprocessing}"
+        architecture="_energy" if self.model.energy_scale else ""
+        return name+architecture+("_fork" if self.parent else "")
 
 
 def checkpoint(path):
@@ -136,6 +139,8 @@ def evaluate(model,held,device=DEVICE,count=2048):
         valid=((x>0)&(x<256)&torch.isfinite(x)).flatten(1).all(-1)
     ret,x_back_ld=model.encode(x[valid]) if valid.any() else (None,None)
     q=torch.cat(scores)
+    token_energy=torch.corrcoef(pooled.square().mean(-1).mT)
+    off_diagonal=~torch.eye(token_energy.size(0),dtype=torch.bool)
     contrast={}
     if model.config.arm in ("gram","directional","hybrid"):
         changed,c_ld=model.encode(probe,mismatch=True)
@@ -144,6 +149,7 @@ def evaluate(model,held,device=DEVICE,count=2048):
                     samples=len(q),latent_mean=float(pooled.mean()),latent_std=float(pooled.std()),
                     latent_excess_kurtosis=float(((pooled-pooled.mean())/pooled.std()).pow(4).mean()-3),
                     latent_coordinate_mean_rms=float(pooled.mean(0).square().mean().sqrt()),
+                    latent_token_energy_corr_rms=float(token_energy[off_diagonal].square().mean().sqrt()),
                     pixel_reconstruction_max=float((reconstructed-probe).abs().max()),
                     latent_reconstruction_max=float((ret-noise[valid]).abs().max()) if valid.any() else None,
                     latent_reconstruction_relative=float((ret-noise[valid]).norm()/noise[valid].norm()) if valid.any() else None,
@@ -169,7 +175,8 @@ def train(run,data=None,device=DEVICE):
     history=[]
     if latest.exists():
         old=checkpoint(latest)
-        assert old["run"]["model"]==asdict(run.model) and old["source_sha256"]==source_sha
+        assert ModelConfig(**old["run"]["model"])==run.model and old["source_sha256"]==source_sha
+        assert old["run"].get("parent","")==run.parent
         assert all(old["run"][key]==getattr(run,key) for key in ("batch","learning_rate","decay_horizon"))
         optimizer.load_state_dict(old["optimizer"])
         model.load_state_dict(old["model"])
@@ -177,6 +184,15 @@ def train(run,data=None,device=DEVICE):
         begin=old["step"]
         history=[{key:(None if isinstance(value,float) and not math.isfinite(value) else value)
                   for key,value in row.items()} for row in old["history"]]
+    elif run.parent:
+        parent=checkpoint(RUNS/run.parent)
+        parent_model=ModelConfig(**parent["run"]["model"])
+        expected=asdict(run.model)|{"energy_scale":parent_model.energy_scale}
+        assert asdict(parent_model)==expected and parent["source_sha256"]==source_sha
+        loaded=model.load_state_dict(parent["model"],strict=False)
+        assert not loaded.unexpected_keys
+        assert set(loaded.missing_keys)==({f"blocks.{i}.energy_scale" for i in range(run.model.depth)} if run.model.energy_scale else set())
+        rng.manual_seed(run.model.seed+43301)
     else:
         calibrate(model,images,train_ids)
     print(run.name,"parameters",parameter_count(model),"start",begin,"target",run.updates,flush=True)

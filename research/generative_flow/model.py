@@ -20,6 +20,7 @@ class ModelConfig:
     heads: int = 3
     spline_every: int = 3
     preprocessing: str = "linear_dct"
+    energy_scale: bool = False
 
 
 def geometry(dataset):
@@ -41,7 +42,7 @@ def positions():
 
 
 class AttentionBlock(nn.Module):
-    def __init__(self,width,address,heads,kind):
+    def __init__(self,width,address,heads,kind,energy_scale=False):
         super().__init__()
         self.address=address
         self.chart=nn.Linear(width-address,address)
@@ -52,6 +53,17 @@ class AttentionBlock(nn.Module):
         nn.init.normal_(self.location.weight,std=.006)
         nn.init.zeros_(self.location.bias)
         self.transport.strength.data.fill_(-2.2)
+        self.energy_scale=nn.Parameter(torch.zeros(heads,4)) if energy_scale else None
+
+    def head_logscale(self,statistic,context):
+        token_energy=statistic.square().mean(-1).log1p()
+        global_energy=token_energy.mean(-1,keepdim=True)
+        _,_,_,attention=next(self.transport.attention_tiles(context))
+        read=(attention[:,0]@token_energy[:,None,:,None]).squeeze(-1).transpose(1,2)
+        coefficients=self.energy_scale
+        logscale=coefficients[:,0]+token_energy[...,None]*coefficients[:,1]
+        logscale=logscale+global_energy[...,None]*coefficients[:,2]+(read-global_energy[...,None])*coefficients[:,3]
+        return 2*logscale.tanh()
 
     def forward(self,x,pos,inverse,mismatch=False,static=False):
         raw,value=x.split((self.address,x.size(-1)-self.address),-1)
@@ -64,13 +76,24 @@ class AttentionBlock(nn.Module):
             target,s_ld=hyperbolic_stretch(s,motion)
         location=self.location(torch.cat((s,pos),-1))
         route=torch.zeros_like(s) if static else (s.roll(1,dims=0) if mismatch else s)
+        context=torch.cat((route,pos),-1)
+        payload_ld=0.
+        if self.energy_scale is not None:
+            head_scale=self.head_logscale(s,context)
+            head_width=value.size(-1)//self.transport.heads
+            gain=head_scale.repeat_interleave(head_width,dim=-1)
+            payload_ld=head_width*head_scale.sum((1,2))
         if inverse:
             value=value-location
-        value,v_ld=self.transport(torch.cat((route,pos),-1),value,inverse)
+            if self.energy_scale is not None:
+                value=value*(-gain).exp()
+        value,v_ld=self.transport(context,value,inverse)
         if not inverse:
+            if self.energy_scale is not None:
+                value=value*gain.exp()
             value=value+location
         raw=target-.3*self.chart(value).tanh()
-        return torch.cat((raw,value),-1),s_ld.sum((1,2))+v_ld
+        return torch.cat((raw,value),-1),s_ld.sum((1,2))+v_ld+(-payload_ld if inverse else payload_ld)
 
 
 class CouplingBlock(nn.Module):
@@ -135,7 +158,7 @@ class ImageGenerator(nn.Module):
                 block=CouplingBlock(self.width,hidden)
             else:
                 kind="directional" if config.arm=="directional" or (config.arm=="hybrid" and index%2) else "gram"
-                block=AttentionBlock(self.width,address,config.heads,kind)
+                block=AttentionBlock(self.width,address,config.heads,kind,config.energy_scale)
             self.blocks.append(block)
         self.splines=nn.ModuleDict({str(i):SplineTransport(self.width,bins=6,bound=7.)
             for i in range(config.depth) if (i+1)%config.spline_every==0 or i==config.depth-1})
