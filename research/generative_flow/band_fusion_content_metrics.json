@@ -1,0 +1,85 @@
+[
+  {
+    "step": 100,
+    "training_bpd": 1.9062472152709962,
+    "gradient_norm": 0.25647851824760437
+  },
+  {
+    "step": 100,
+    "parameters": 6298,
+    "validation_bpd": 1.8937952518463135,
+    "validation_standard_error": 0.01005009189248085,
+    "samples": 1024,
+    "latent_mean": 0.00335871079005301,
+    "latent_std": 0.9972217679023743,
+    "latent_excess_kurtosis": 0.03551054000854492,
+    "latent_coordinate_mean_rms": 0.06912153959274292,
+    "latent_token_energy_corr_rms": 0.15157906711101532,
+    "pixel_reconstruction_max": 0.004990530040359431,
+    "latent_reconstruction_max": 0.0009423792362213135,
+    "latent_reconstruction_relative": 1.0631601071509067e-05,
+    "valid_inverse_roundtrips": 16,
+    "inverse_roundtrip_examples": 16,
+    "inverse_logdet_max": 0.0008087158203125,
+    "forward_logdet_max": 0.0019073486328125,
+    "fixed_mismatched_address_bpd": 0.14497321844100952,
+    "sample_seed_fixed": 550702,
+    "sample_seed_checkpoint": 570200,
+    "images_per_unconditional_grid": 64,
+    "image_range_before_display": [
+      6.78267781037383e-14,
+      255.9999999999999
+    ],
+    "clipped_display_fraction": 0.0,
+    "checkpoint_sha256": "4d7df21fabc354bba40d807292c73f944edce32fded0e5076f213cbf911bd404"
+  },
+  {
+    "step": 200,
+    "training_bpd": 1.9099554443359374,
+    "gradient_norm": 0.27644747495651245
+  },
+  {
+    "step": 300,
+    "training_bpd": 1.9129033863544465,
+    "gradient_norm": 0.3369552791118622
+  },
+  {
+    "step": 400,
+    "training_bpd": 1.8989387989044189,
+    "gradient_norm": 0.35089418292045593
+  },
+  {
+    "step": 500,
+    "training_bpd": 1.8959906935691833,
+    "gradient_norm": 0.42335906624794006
+  },
+  {
+    "step": 500,
+    "parameters": 6298,
+    "validation_bpd": 1.889569878578186,
+    "validation_standard_error": 0.01005553174763918,
+    "samples": 1024,
+    "latent_mean": 0.0028115420136600733,
+    "latent_std": 0.996978759765625,
+    "latent_excess_kurtosis": 0.031008005142211914,
+    "latent_coordinate_mean_rms": 0.07344289124011993,
+    "latent_token_energy_corr_rms": 0.15378974378108978,
+    "pixel_reconstruction_max": 0.0043716383983962714,
+    "latent_reconstruction_max": 0.0029281675815582275,
+    "latent_reconstruction_relative": 3.215044125681743e-05,
+    "valid_inverse_roundtrips": 16,
+    "inverse_roundtrip_examples": 16,
+    "inverse_logdet_max": 0.00042724609375,
+    "forward_logdet_max": 0.0074462890625,
+    "fixed_mismatched_address_bpd": 0.1437322497367859,
+    "sample_seed_fixed": 550702,
+    "sample_seed_checkpoint": 570600,
+    "images_per_unconditional_grid": 64,
+    "image_range_before_display": [
+      7.211907086120307e-10,
+      255.9999999999988
+    ],
+    "clipped_display_fraction": 0.0,
+    "checkpoint_sha256": "cbf3d31d079e1854d756f6124ca04d9dfcb1c0ce4452708b6c7c20406ade1813"
+  }
+]
