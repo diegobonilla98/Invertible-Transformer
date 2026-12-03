@@ -1,0 +1,52 @@
+{
+  "fp64_adjoint_checks": [
+    {
+      "direction": 1,
+      "state": 0.0,
+      "logdet": 0.0,
+      "input_vjp": 2.220446049250313e-15,
+      "parameter_vjp": 8.881784197001252e-16,
+      "gate_vjp": 8.881784197001252e-16
+    },
+    {
+      "direction": -1,
+      "state": 0.0,
+      "logdet": 0.0,
+      "input_vjp": 1.7763568394002505e-15,
+      "parameter_vjp": 8.881784197001252e-16,
+      "gate_vjp": 6.661338147750939e-16
+    }
+  ],
+  "aten_forward_dispatches": 46,
+  "aten_backward_dispatches": 88,
+  "offline_compilation": [
+    {
+      "dtype": "fp32",
+      "entry": "_ball_forward",
+      "cubin_bytes": 17200,
+      "shared_bytes": 128
+    },
+    {
+      "dtype": "fp32",
+      "entry": "_ball_backward",
+      "cubin_bytes": 18864,
+      "shared_bytes": 128
+    },
+    {
+      "dtype": "fp64",
+      "entry": "_ball_forward",
+      "cubin_bytes": 33824,
+      "shared_bytes": 256
+    },
+    {
+      "dtype": "fp64",
+      "entry": "_ball_backward",
+      "cubin_bytes": 30752,
+      "shared_bytes": 256
+    }
+  ],
+  "device": "cpu",
+  "torch": "2.11.0+cu130",
+  "triton": "3.4.0",
+  "total_seconds": 3.875059899990447
+}

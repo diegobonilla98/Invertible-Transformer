@@ -1,0 +1,1821 @@
+{
+  "moment_estimation_dtype": "float64",
+  "training_dtype": "float32",
+  "device": "cpu",
+  "donor_weight": "tanh(raw donor)",
+  "known_companion_dimension": 4,
+  "fit_training_count": 16384,
+  "fit_held_count": 12288,
+  "fit_epochs": 13,
+  "fit_batch": 256,
+  "independent_moment_calibration_count": 8192,
+  "exact_weighted_gamma_magnitudes": {
+    "raw": 0.48336308328849314,
+    "hermite": 0.48336308328849314,
+    "spherical": 0.026946969380879
+  },
+  "radial_quadrature_disagreement": 2.7904345500928684e-11,
+  "noiseless_eigensolve": {
+    "max_plane_error_degrees": 7.259175906594082e-14,
+    "max_relative_spectral_error": 2.6645352591003757e-15,
+    "max_contrast_frobenius_error": 1.8703183237392617e-15
+  },
+  "recovery_curve": {
+    "raw": [
+      {
+        "count": 1024,
+        "plane_error_degrees_median": 45.208474285526734,
+        "plane_error_degrees_min": 23.129896726468544,
+        "plane_error_degrees_max": 85.70626533067602,
+        "success_within_10_degrees": 0
+      },
+      {
+        "count": 4096,
+        "plane_error_degrees_median": 46.286602012849734,
+        "plane_error_degrees_min": 5.223051380312424,
+        "plane_error_degrees_max": 80.15819666515907,
+        "success_within_10_degrees": 1
+      },
+      {
+        "count": 16384,
+        "plane_error_degrees_median": 6.926445023011868,
+        "plane_error_degrees_min": 1.7371519537340618,
+        "plane_error_degrees_max": 86.90467985408827,
+        "success_within_10_degrees": 9
+      },
+      {
+        "count": 65536,
+        "plane_error_degrees_median": 1.874051383272144,
+        "plane_error_degrees_min": 1.068334829349762,
+        "plane_error_degrees_max": 3.117796140486606,
+        "success_within_10_degrees": 12
+      }
+    ],
+    "hermite": [
+      {
+        "count": 1024,
+        "plane_error_degrees_median": 27.398164497256765,
+        "plane_error_degrees_min": 13.344544275220144,
+        "plane_error_degrees_max": 57.4726588094006,
+        "success_within_10_degrees": 0
+      },
+      {
+        "count": 4096,
+        "plane_error_degrees_median": 7.241851908082289,
+        "plane_error_degrees_min": 2.194743754679508,
+        "plane_error_degrees_max": 17.369884312658,
+        "success_within_10_degrees": 10
+      },
+      {
+        "count": 16384,
+        "plane_error_degrees_median": 3.166550236117061,
+        "plane_error_degrees_min": 1.3802160611757062,
+        "plane_error_degrees_max": 4.60251290431516,
+        "success_within_10_degrees": 12
+      },
+      {
+        "count": 65536,
+        "plane_error_degrees_median": 1.727210623249508,
+        "plane_error_degrees_min": 0.8000505064051208,
+        "plane_error_degrees_max": 2.5278810475016877,
+        "success_within_10_degrees": 12
+      }
+    ],
+    "spherical": [
+      {
+        "count": 1024,
+        "plane_error_degrees_median": 3.7192995647529266,
+        "plane_error_degrees_min": 1.669641193515669,
+        "plane_error_degrees_max": 8.650445503622333,
+        "success_within_10_degrees": 12
+      },
+      {
+        "count": 4096,
+        "plane_error_degrees_median": 2.2370505335927273,
+        "plane_error_degrees_min": 1.0181633552659315,
+        "plane_error_degrees_max": 3.490325484868677,
+        "success_within_10_degrees": 12
+      },
+      {
+        "count": 16384,
+        "plane_error_degrees_median": 1.123902729951149,
+        "plane_error_degrees_min": 0.5229197436707275,
+        "plane_error_degrees_max": 1.377280030216385,
+        "success_within_10_degrees": 12
+      },
+      {
+        "count": 65536,
+        "plane_error_degrees_median": 0.5193550129116249,
+        "plane_error_degrees_min": 0.33474111165145726,
+        "plane_error_degrees_max": 0.7748331528338692,
+        "success_within_10_degrees": 12
+      }
+    ],
+    "pooled_hermite": [
+      {
+        "count": 1024,
+        "plane_error_degrees_median": 46.007147044083254,
+        "plane_error_degrees_min": 37.261665754046014,
+        "plane_error_degrees_max": 74.94675320490701,
+        "success_within_10_degrees": 0
+      },
+      {
+        "count": 4096,
+        "plane_error_degrees_median": 50.01549569140804,
+        "plane_error_degrees_min": 25.27732103342403,
+        "plane_error_degrees_max": 84.94678612761584,
+        "success_within_10_degrees": 0
+      },
+      {
+        "count": 16384,
+        "plane_error_degrees_median": 50.46218996811053,
+        "plane_error_degrees_min": 26.163333947715152,
+        "plane_error_degrees_max": 74.62323723246381,
+        "success_within_10_degrees": 0
+      },
+      {
+        "count": 65536,
+        "plane_error_degrees_median": 49.55433196339963,
+        "plane_error_degrees_min": 33.00331784414502,
+        "plane_error_degrees_max": 70.19000127514515,
+        "success_within_10_degrees": 0
+      }
+    ]
+  },
+  "trials": [
+    {
+      "seed": 163301,
+      "frame_seed": 213301,
+      "held_seed": 263301,
+      "curve": {
+        "raw": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 33.25147374930912,
+            "quartic_error_relative": 1.2297244578303397,
+            "negative_eigenvalue": -0.8408572646185616,
+            "quartic_tensor_norm": 0.9303126636912605
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 46.4168299252079,
+            "quartic_error_relative": 0.7748279801232505,
+            "negative_eigenvalue": -0.47199217413251104,
+            "quartic_tensor_norm": 0.7250894948828359
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 9.597956588712979,
+            "quartic_error_relative": 0.36408641288009547,
+            "negative_eigenvalue": -0.3457824400172155,
+            "quartic_tensor_norm": 0.6152066694682368
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 1.8665141778078442,
+            "quartic_error_relative": 0.11162022453703763,
+            "negative_eigenvalue": -0.3174432728569873,
+            "quartic_tensor_norm": 0.5640156713929249
+          }
+        ],
+        "hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 15.58824234799309,
+            "quartic_error_relative": 0.9595841168002911,
+            "negative_eigenvalue": -0.5256698602748638,
+            "quartic_tensor_norm": 0.8253741091843698
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 4.143822774129294,
+            "quartic_error_relative": 0.5002509196955296,
+            "negative_eigenvalue": -0.3833852614632517,
+            "quartic_tensor_norm": 0.6455148130520989
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 1.3802160611757062,
+            "quartic_error_relative": 0.20434294197825312,
+            "negative_eigenvalue": -0.3459465548359135,
+            "quartic_tensor_norm": 0.5917705207888031
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 2.0088899656131254,
+            "quartic_error_relative": 0.10617689862678004,
+            "negative_eigenvalue": -0.3161564356324769,
+            "quartic_tensor_norm": 0.5636881745571807
+          }
+        ],
+        "spherical": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 3.682093694226138,
+            "quartic_error_relative": 0.38681981388815645,
+            "negative_eigenvalue": -0.001242439846102835,
+            "quartic_tensor_norm": 0.03759593717421087
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 1.627004877276527,
+            "quartic_error_relative": 0.1694969943465067,
+            "negative_eigenvalue": -0.001052400944775594,
+            "quartic_tensor_norm": 0.03306577297959075
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 0.5229197436707275,
+            "quartic_error_relative": 0.06838934217353858,
+            "negative_eigenvalue": -0.0010214254297257399,
+            "quartic_tensor_norm": 0.03203909315125141
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 0.39177000976684095,
+            "quartic_error_relative": 0.039475881489097614,
+            "negative_eigenvalue": -0.0009673562132506788,
+            "quartic_tensor_norm": 0.031148677483123152
+          }
+        ],
+        "pooled_hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 56.92543867608551,
+            "negative_eigenvalue": -0.6244862221880622,
+            "quartic_tensor_norm": 0.786708142076183
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 51.658947707225735,
+            "negative_eigenvalue": -0.2198121005460714,
+            "quartic_tensor_norm": 0.43967079071340776
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 61.490908843037985,
+            "negative_eigenvalue": -0.044198264255377435,
+            "quartic_tensor_norm": 0.2495998957370129
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 39.104525741601165,
+            "negative_eigenvalue": -0.013464896750757202,
+            "quartic_tensor_norm": 0.120933548031865
+          }
+        ]
+      },
+      "held_fourth_moment": {
+        "held_weighted_mean": 0.5234283417853848,
+        "held_weighted_se": 0.03340643275353988,
+        "held_weighted_gaussian_null_scale": 0.0339876395155324,
+        "held_weighted_standardized": 15.400550001307895,
+        "held_pooled_mean": 0.019583388485746926,
+        "held_pooled_gaussian_null_scale": 0.05412658773652741,
+        "held_pooled_standardized": 0.3618071876445122,
+        "exact_held_weighted_population_mean": 0.5571106895156266
+      },
+      "held_likelihood": {
+        "known": {
+          "held_excess_nats": 0.0016660044155623437,
+          "held_excess_nats_se": 0.0005672985569355138,
+          "parameters": 338,
+          "plane_error_degrees": 0.0,
+          "training_weighted_plus_moment": 0.20983566376161683,
+          "training_weighted_minus_moment": 0.0007519887478236538
+        },
+        "recovered": {
+          "held_excess_nats": 0.0028434207666407844,
+          "held_excess_nats_se": 0.0006663785689646196,
+          "parameters": 338,
+          "plane_error_degrees": 0.5229197436707275,
+          "training_weighted_plus_moment": 0.21006916307115617,
+          "training_weighted_minus_moment": 0.0006168447553557222
+        },
+        "random": {
+          "held_excess_nats": 0.4146433289918152,
+          "held_excess_nats_se": 0.008062763514560834,
+          "parameters": 338,
+          "plane_error_degrees": 36.40573724823337,
+          "training_weighted_plus_moment": 0.04729581561274627,
+          "training_weighted_minus_moment": 0.023396552622692218
+        }
+      }
+    },
+    {
+      "seed": 163307,
+      "frame_seed": 213307,
+      "held_seed": 263307,
+      "curve": {
+        "raw": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 45.23458122125413,
+            "quartic_error_relative": 1.077539314357551,
+            "negative_eigenvalue": -0.8710800196368906,
+            "quartic_tensor_norm": 0.864146327699815
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 46.15637410049157,
+            "quartic_error_relative": 0.819341561952432,
+            "negative_eigenvalue": -0.9047697766521723,
+            "quartic_tensor_norm": 0.7354733091332317
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 5.202351217052405,
+            "quartic_error_relative": 0.2841192404138837,
+            "negative_eigenvalue": -0.34819412818282464,
+            "quartic_tensor_norm": 0.5887039661700263
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 2.0385555664928257,
+            "quartic_error_relative": 0.16328970854165745,
+            "negative_eigenvalue": -0.3253288034708565,
+            "quartic_tensor_norm": 0.5734701322723682
+          }
+        ],
+        "hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 13.732759736396797,
+            "quartic_error_relative": 0.9288972306561769,
+            "negative_eigenvalue": -0.4514337745587943,
+            "quartic_tensor_norm": 0.8086043033082481
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 17.369884312658,
+            "quartic_error_relative": 0.5109482612808063,
+            "negative_eigenvalue": -0.3996534328770982,
+            "quartic_tensor_norm": 0.6427435025905289
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 3.691252550555596,
+            "quartic_error_relative": 0.23437926874545378,
+            "negative_eigenvalue": -0.3351013066944517,
+            "quartic_tensor_norm": 0.5818403835526864
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 1.912457973357864,
+            "quartic_error_relative": 0.13206653790424525,
+            "negative_eigenvalue": -0.3209874897824544,
+            "quartic_tensor_norm": 0.5709598669760001
+          }
+        ],
+        "spherical": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 5.18896368360142,
+            "quartic_error_relative": 0.40362948147196315,
+            "negative_eigenvalue": -0.001019366656346847,
+            "quartic_tensor_norm": 0.03459739062281922
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 2.2431504951409695,
+            "quartic_error_relative": 0.2119949281751766,
+            "negative_eigenvalue": -0.0010322084577159374,
+            "quartic_tensor_norm": 0.03268440329404363
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 1.261430004072689,
+            "quartic_error_relative": 0.07869682549990425,
+            "negative_eigenvalue": -0.0009665273049878559,
+            "quartic_tensor_norm": 0.031185951096650517
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 0.7025596920764376,
+            "quartic_error_relative": 0.03881356734432522,
+            "negative_eigenvalue": -0.0009650030503953386,
+            "quartic_tensor_norm": 0.031085884551466113
+          }
+        ],
+        "pooled_hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 39.16878859696091,
+            "negative_eigenvalue": -0.8916251740437436,
+            "quartic_tensor_norm": 1.0340402162947882
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 32.16000848547568,
+            "negative_eigenvalue": -0.1734311980206802,
+            "quartic_tensor_norm": 0.4003101862039401
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 74.62323723246381,
+            "negative_eigenvalue": -0.04045064202094128,
+            "quartic_tensor_norm": 0.25191326003401865
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 66.3123991616684,
+            "negative_eigenvalue": -0.01643581631388229,
+            "quartic_tensor_norm": 0.14138006829957656
+          }
+        ]
+      },
+      "held_fourth_moment": {
+        "held_weighted_mean": 0.4849472694384911,
+        "held_weighted_se": 0.03415070939613433,
+        "held_weighted_gaussian_null_scale": 0.0339876395155324,
+        "held_weighted_standardized": 14.26834214882353,
+        "held_pooled_mean": 0.0021821589563899083,
+        "held_pooled_gaussian_null_scale": 0.05412658773652741,
+        "held_pooled_standardized": 0.04031584194836053,
+        "exact_held_weighted_population_mean": 0.5564165946413269
+      },
+      "held_likelihood": {
+        "known": {
+          "held_excess_nats": 0.001421445298274254,
+          "held_excess_nats_se": 0.000577657081885957,
+          "parameters": 338,
+          "plane_error_degrees": 0.0,
+          "training_weighted_plus_moment": 0.20660808326427102,
+          "training_weighted_minus_moment": 0.0008386843016427866
+        },
+        "recovered": {
+          "held_excess_nats": 0.0042442000075483535,
+          "held_excess_nats_se": 0.0008920201985936463,
+          "parameters": 338,
+          "plane_error_degrees": 1.261430004072689,
+          "training_weighted_plus_moment": 0.2063229481086,
+          "training_weighted_minus_moment": 0.0009086692987723078
+        },
+        "random": {
+          "held_excess_nats": 0.4190167094242809,
+          "held_excess_nats_se": 0.00793294657315211,
+          "parameters": 338,
+          "plane_error_degrees": 56.79367809320467,
+          "training_weighted_plus_moment": 0.034222785575642,
+          "training_weighted_minus_moment": 0.05430646599184457
+        }
+      }
+    },
+    {
+      "seed": 163309,
+      "frame_seed": 213309,
+      "held_seed": 263309,
+      "curve": {
+        "raw": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 46.306607775687795,
+            "quartic_error_relative": 1.5235407504666496,
+            "negative_eigenvalue": -1.2537160392986333,
+            "quartic_tensor_norm": 1.0589508246668018
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 5.223051380312424,
+            "quartic_error_relative": 0.589153869922975,
+            "negative_eigenvalue": -0.4140041449430024,
+            "quartic_tensor_norm": 0.6874551403178308
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 6.607433360197707,
+            "quartic_error_relative": 0.3672004170159645,
+            "negative_eigenvalue": -0.27854225237941244,
+            "quartic_tensor_norm": 0.5973058647349118
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 1.8815885887364436,
+            "quartic_error_relative": 0.19223467875831543,
+            "negative_eigenvalue": -0.33794609938023074,
+            "quartic_tensor_norm": 0.5838864603635353
+          }
+        ],
+        "hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 24.13778656562198,
+            "quartic_error_relative": 1.0812994188411316,
+            "negative_eigenvalue": -0.6465757823060505,
+            "quartic_tensor_norm": 0.8732216107979941
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 3.502756507274331,
+            "quartic_error_relative": 0.536202832759529,
+            "negative_eigenvalue": -0.37359990160598894,
+            "quartic_tensor_norm": 0.6738185778462978
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 3.06559279395853,
+            "quartic_error_relative": 0.21285068074028252,
+            "negative_eigenvalue": -0.31960529355154943,
+            "quartic_tensor_norm": 0.5734838247818451
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 2.021967455911399,
+            "quartic_error_relative": 0.1320881725956112,
+            "negative_eigenvalue": -0.32941860750532403,
+            "quartic_tensor_norm": 0.5786593270009898
+          }
+        ],
+        "spherical": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 2.8294969456987085,
+            "quartic_error_relative": 0.2665669750165468,
+            "negative_eigenvalue": -0.0010522498869937945,
+            "quartic_tensor_norm": 0.03317776239414129
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 1.5687165474865303,
+            "quartic_error_relative": 0.17897521931399193,
+            "negative_eigenvalue": -0.0009963377580504348,
+            "quartic_tensor_norm": 0.032355387394591414
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 1.377280030216385,
+            "quartic_error_relative": 0.09425879433053497,
+            "negative_eigenvalue": -0.0009918717627656302,
+            "quartic_tensor_norm": 0.031595178767695825
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 0.7748331528338692,
+            "quartic_error_relative": 0.04382754619357005,
+            "negative_eigenvalue": -0.0009687083069678316,
+            "quartic_tensor_norm": 0.031144253527802274
+          }
+        ],
+        "pooled_hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 42.338687742691825,
+            "negative_eigenvalue": -1.1492161410552713,
+            "quartic_tensor_norm": 1.083119087725153
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 64.7453741333304,
+            "negative_eigenvalue": -0.222299594877405,
+            "quartic_tensor_norm": 0.46943086625504216
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 26.163333947715152,
+            "negative_eigenvalue": -0.034484488087831555,
+            "quartic_tensor_norm": 0.2125310916747953
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 46.48955449643388,
+            "negative_eigenvalue": -0.018606247635461766,
+            "quartic_tensor_norm": 0.11664804346751574
+          }
+        ]
+      },
+      "held_fourth_moment": {
+        "held_weighted_mean": 0.5412792870476412,
+        "held_weighted_se": 0.031286360899970944,
+        "held_weighted_gaussian_null_scale": 0.0339876395155324,
+        "held_weighted_standardized": 15.925768743083077,
+        "held_pooled_mean": -0.03069590635613474,
+        "held_pooled_gaussian_null_scale": 0.05412658773652741,
+        "held_pooled_standardized": -0.5671132735274861,
+        "exact_held_weighted_population_mean": 0.5557630504755158
+      },
+      "held_likelihood": {
+        "known": {
+          "held_excess_nats": 0.0027527394288160653,
+          "held_excess_nats_se": 0.0006467315377955554,
+          "parameters": 338,
+          "plane_error_degrees": 0.0,
+          "training_weighted_plus_moment": 0.2065426660203354,
+          "training_weighted_minus_moment": 0.0022957184069518953
+        },
+        "recovered": {
+          "held_excess_nats": 0.006041685488855648,
+          "held_excess_nats_se": 0.0011190635621663005,
+          "parameters": 338,
+          "plane_error_degrees": 1.377280030216385,
+          "training_weighted_plus_moment": 0.20633738620230826,
+          "training_weighted_minus_moment": 0.0014998043112149995
+        },
+        "random": {
+          "held_excess_nats": 0.42005750776818834,
+          "held_excess_nats_se": 0.008149193963685726,
+          "parameters": 338,
+          "plane_error_degrees": 56.99908012232351,
+          "training_weighted_plus_moment": 0.026960873743100543,
+          "training_weighted_minus_moment": 0.0014056318099680666
+        }
+      }
+    },
+    {
+      "seed": 163321,
+      "frame_seed": 213321,
+      "held_seed": 263321,
+      "curve": {
+        "raw": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 85.70626533067602,
+            "quartic_error_relative": 1.0619367378739037,
+            "negative_eigenvalue": -0.7349812166674904,
+            "quartic_tensor_norm": 0.8710076570827984
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 22.49989871647605,
+            "quartic_error_relative": 0.6201548862721064,
+            "negative_eigenvalue": -0.47977324865904986,
+            "quartic_tensor_norm": 0.6993671951959711
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 3.689413499688591,
+            "quartic_error_relative": 0.2801926443592963,
+            "negative_eigenvalue": -0.35430199835114395,
+            "quartic_tensor_norm": 0.5988610509475212
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 1.5238689032269692,
+            "quartic_error_relative": 0.2000340844834051,
+            "negative_eigenvalue": -0.3366652917080884,
+            "quartic_tensor_norm": 0.5787394747642257
+          }
+        ],
+        "hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 14.632368960735581,
+            "quartic_error_relative": 0.949799069965003,
+            "negative_eigenvalue": -0.46119237913832106,
+            "quartic_tensor_norm": 0.8296855769758703
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 9.004860227308855,
+            "quartic_error_relative": 0.532048065049186,
+            "negative_eigenvalue": -0.37964915403575145,
+            "quartic_tensor_norm": 0.6763800221015094
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 3.2675076782755914,
+            "quartic_error_relative": 0.2532559070248797,
+            "negative_eigenvalue": -0.33121673992886697,
+            "quartic_tensor_norm": 0.595111936283018
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 1.3417763250289159,
+            "quartic_error_relative": 0.1433319038419496,
+            "negative_eigenvalue": -0.31877727081384255,
+            "quartic_tensor_norm": 0.5734755558290305
+          }
+        ],
+        "spherical": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 5.430265542039088,
+            "quartic_error_relative": 0.29048322010158045,
+            "negative_eigenvalue": -0.001078136744574422,
+            "quartic_tensor_norm": 0.03349343583279568
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 3.4619102748098767,
+            "quartic_error_relative": 0.19703368442466399,
+            "negative_eigenvalue": -0.0010093628469618112,
+            "quartic_tensor_norm": 0.032517057624956505
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 0.8899281947266556,
+            "quartic_error_relative": 0.07521740145027676,
+            "negative_eigenvalue": -0.0009585822743010457,
+            "quartic_tensor_norm": 0.03107736095760502
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 0.5280093008165155,
+            "quartic_error_relative": 0.045629121733924374,
+            "negative_eigenvalue": -0.0009621374600701953,
+            "quartic_tensor_norm": 0.031050424158618566
+          }
+        ],
+        "pooled_hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 71.92186120326848,
+            "negative_eigenvalue": -1.0767205192084546,
+            "quartic_tensor_norm": 1.021622331282429
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 73.18635974880377,
+            "negative_eigenvalue": -0.08874315649885808,
+            "quartic_tensor_norm": 0.33159850312357136
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 53.086021562910524,
+            "negative_eigenvalue": -0.036282646947675086,
+            "quartic_tensor_norm": 0.18936691569185146
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 51.714503125189275,
+            "negative_eigenvalue": -0.007795770944864367,
+            "quartic_tensor_norm": 0.09326540914709797
+          }
+        ]
+      },
+      "held_fourth_moment": {
+        "held_weighted_mean": 0.5323491900280528,
+        "held_weighted_se": 0.03180417709085313,
+        "held_weighted_gaussian_null_scale": 0.0339876395155324,
+        "held_weighted_standardized": 15.663023311306112,
+        "held_pooled_mean": 0.01447068052510738,
+        "held_pooled_gaussian_null_scale": 0.05412658773652741,
+        "held_pooled_standardized": 0.2673488414888903,
+        "exact_held_weighted_population_mean": 0.5565592080920466
+      }
+    },
+    {
+      "seed": 163327,
+      "frame_seed": 213327,
+      "held_seed": 263327,
+      "curve": {
+        "raw": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 24.382369223382717,
+            "quartic_error_relative": 1.2724478467373155,
+            "negative_eigenvalue": -1.1315255112758307,
+            "quartic_tensor_norm": 0.9290358373784153
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 29.231722537687347,
+            "quartic_error_relative": 0.6960724443421371,
+            "negative_eigenvalue": -0.43930126711612005,
+            "quartic_tensor_norm": 0.6898232103767731
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 23.884944229397004,
+            "quartic_error_relative": 0.4463807622801626,
+            "negative_eigenvalue": -0.2761253355859701,
+            "quartic_tensor_norm": 0.6026124799577253
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 2.0712792802392586,
+            "quartic_error_relative": 0.2173838916225327,
+            "negative_eigenvalue": -0.30519000402447616,
+            "quartic_tensor_norm": 0.5643877339432385
+          }
+        ],
+        "hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 14.337059484568451,
+            "quartic_error_relative": 0.9529339694337287,
+            "negative_eigenvalue": -0.5303808395493649,
+            "quartic_tensor_norm": 0.8010021306135507
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 2.194743754679508,
+            "quartic_error_relative": 0.4921636825888686,
+            "negative_eigenvalue": -0.3559978214525393,
+            "quartic_tensor_norm": 0.632753803023865
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 3.7845741698573634,
+            "quartic_error_relative": 0.2981627205380698,
+            "negative_eigenvalue": -0.29980044259605365,
+            "quartic_tensor_norm": 0.5733795426688106
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 1.076241264012605,
+            "quartic_error_relative": 0.11346090698504657,
+            "negative_eigenvalue": -0.3052605692599032,
+            "quartic_tensor_norm": 0.5548177371803812
+          }
+        ],
+        "spherical": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 3.4463889091026414,
+            "quartic_error_relative": 0.2958937867484048,
+            "negative_eigenvalue": -0.0010534350043310916,
+            "quartic_tensor_norm": 0.033762559362874464
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 2.269002021232935,
+            "quartic_error_relative": 0.21294482948111962,
+            "negative_eigenvalue": -0.0010378779298951951,
+            "quartic_tensor_norm": 0.03300431015612206
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 0.6500790349277744,
+            "quartic_error_relative": 0.10151668867306854,
+            "negative_eigenvalue": -0.0010051696101424056,
+            "quartic_tensor_norm": 0.031931621146024235
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 0.5084777638606933,
+            "quartic_error_relative": 0.04063347138315736,
+            "negative_eigenvalue": -0.000998448871948077,
+            "quartic_tensor_norm": 0.0316240938282002
+          }
+        ],
+        "pooled_hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 43.65999161005569,
+            "negative_eigenvalue": -0.6074073487184746,
+            "quartic_tensor_norm": 0.7741459655323784
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 25.27732103342403,
+            "negative_eigenvalue": -0.22574634700330726,
+            "quartic_tensor_norm": 0.5169206522693475
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 46.747712207035384,
+            "negative_eigenvalue": -0.05526764073527691,
+            "quartic_tensor_norm": 0.22488806759977184
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 70.19000127514515,
+            "negative_eigenvalue": -0.011770092297952263,
+            "quartic_tensor_norm": 0.1165006900240188
+          }
+        ]
+      },
+      "held_fourth_moment": {
+        "held_weighted_mean": 0.5571567049920692,
+        "held_weighted_se": 0.032766221735786506,
+        "held_weighted_gaussian_null_scale": 0.0339876395155324,
+        "held_weighted_standardized": 16.392921454208306,
+        "held_pooled_mean": 0.05716180772284438,
+        "held_pooled_gaussian_null_scale": 0.05412658773652741,
+        "held_pooled_standardized": 1.0560763224367946,
+        "exact_held_weighted_population_mean": 0.5555241047199166
+      }
+    },
+    {
+      "seed": 163337,
+      "frame_seed": 213337,
+      "held_seed": 263337,
+      "curve": {
+        "raw": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 32.30407548823354,
+            "quartic_error_relative": 1.8115245424638895,
+            "negative_eigenvalue": -1.2141157178271338,
+            "quartic_tensor_norm": 1.1818661261788797
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 48.440236828307185,
+            "quartic_error_relative": 0.8422236671424075,
+            "negative_eigenvalue": -0.5732545138325347,
+            "quartic_tensor_norm": 0.6934383002924347
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 3.195266050296786,
+            "quartic_error_relative": 0.38820825291654404,
+            "negative_eigenvalue": -0.2939165415876521,
+            "quartic_tensor_norm": 0.576631045590043
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 3.117796140486606,
+            "quartic_error_relative": 0.21817229005947592,
+            "negative_eigenvalue": -0.31667013927836185,
+            "quartic_tensor_norm": 0.561632988296107
+          }
+        ],
+        "hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 42.947677759411114,
+            "quartic_error_relative": 1.1491790816541008,
+            "negative_eigenvalue": -0.9776015276169102,
+            "quartic_tensor_norm": 0.8865181771141899
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 8.542801842221179,
+            "quartic_error_relative": 0.5104029209718778,
+            "negative_eigenvalue": -0.24553021341057701,
+            "quartic_tensor_norm": 0.5839840479297256
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 4.493392560106404,
+            "quartic_error_relative": 0.2352306401566654,
+            "negative_eigenvalue": -0.2835051074712211,
+            "quartic_tensor_norm": 0.5502663296023125
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 1.5419632731411517,
+            "quartic_error_relative": 0.12845907813223623,
+            "negative_eigenvalue": -0.3009826156753473,
+            "quartic_tensor_norm": 0.5529413646128238
+          }
+        ],
+        "spherical": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 3.7565054352797156,
+            "quartic_error_relative": 0.35589787609548346,
+            "negative_eigenvalue": -0.0011940499649623299,
+            "quartic_tensor_norm": 0.03637760640700856
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 2.0946751738535507,
+            "quartic_error_relative": 0.14135110501162695,
+            "negative_eigenvalue": -0.0010640859292155003,
+            "quartic_tensor_norm": 0.032929067086473515
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 1.291602543680401,
+            "quartic_error_relative": 0.10327858662299623,
+            "negative_eigenvalue": -0.0010003849758143531,
+            "quartic_tensor_norm": 0.03187122765139178
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 0.5042493179903901,
+            "quartic_error_relative": 0.046781275617731904,
+            "negative_eigenvalue": -0.000982781420548516,
+            "quartic_tensor_norm": 0.03139544777224743
+          }
+        ],
+        "pooled_hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 68.56814051020395,
+            "negative_eigenvalue": -1.0921471994552054,
+            "quartic_tensor_norm": 0.918907381387064
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 43.756418891184396,
+            "negative_eigenvalue": -0.18914308324414794,
+            "quartic_tensor_norm": 0.40948558111442335
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 48.073879800683116,
+            "negative_eigenvalue": -0.05181943730375084,
+            "quartic_tensor_norm": 0.21928374958156027
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 43.818733618019536,
+            "negative_eigenvalue": -0.014434601410048658,
+            "quartic_tensor_norm": 0.11435623138949347
+          }
+        ]
+      },
+      "held_fourth_moment": {
+        "held_weighted_mean": 0.5116170973325642,
+        "held_weighted_se": 0.03192700983610427,
+        "held_weighted_gaussian_null_scale": 0.0339876395155324,
+        "held_weighted_standardized": 15.0530341213827,
+        "held_pooled_mean": -0.009533140838119795,
+        "held_pooled_gaussian_null_scale": 0.05412658773652741,
+        "held_pooled_standardized": -0.1761267657315545,
+        "exact_held_weighted_population_mean": 0.5553941316830475
+      }
+    },
+    {
+      "seed": 163343,
+      "frame_seed": 213343,
+      "held_seed": 263343,
+      "curve": {
+        "raw": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 56.118605840024095,
+            "quartic_error_relative": 1.5804236716871753,
+            "negative_eigenvalue": -1.1677850085734067,
+            "quartic_tensor_norm": 1.0620458906909258
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 23.36988618680353,
+            "quartic_error_relative": 0.8363450793323948,
+            "negative_eigenvalue": -0.47160116985671957,
+            "quartic_tensor_norm": 0.7054673937830067
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 59.96539752955513,
+            "quartic_error_relative": 0.49324668634753466,
+            "negative_eigenvalue": -0.4012379261043399,
+            "quartic_tensor_norm": 0.5833020353313845
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 1.642398180699549,
+            "quartic_error_relative": 0.17233350704212944,
+            "negative_eigenvalue": -0.31319247163362535,
+            "quartic_tensor_norm": 0.5605228143271146
+          }
+        ],
+        "hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 56.19393708925986,
+            "quartic_error_relative": 1.0007434953838241,
+            "negative_eigenvalue": -0.6022503086536712,
+            "quartic_tensor_norm": 0.8135290311960339
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 11.635034950634777,
+            "quartic_error_relative": 0.44867463094295723,
+            "negative_eigenvalue": -0.284841961298646,
+            "quartic_tensor_norm": 0.5852317732837891
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 4.60251290431516,
+            "quartic_error_relative": 0.2719937498715832,
+            "negative_eigenvalue": -0.2574060505399169,
+            "quartic_tensor_norm": 0.5361877608700768
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 1.2332914292782613,
+            "quartic_error_relative": 0.11101262207552162,
+            "negative_eigenvalue": -0.30577313371895276,
+            "quartic_tensor_norm": 0.555673606860844
+          }
+        ],
+        "spherical": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 4.818589788094818,
+            "quartic_error_relative": 0.361652895879389,
+            "negative_eigenvalue": -0.0009166619919048033,
+            "quartic_tensor_norm": 0.03270352405679717
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 2.230950572044485,
+            "quartic_error_relative": 0.1568085218548653,
+            "negative_eigenvalue": -0.0009547773283594813,
+            "quartic_tensor_norm": 0.031280113778851974
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 1.2748747586934652,
+            "quartic_error_relative": 0.09218872029573044,
+            "negative_eigenvalue": -0.0009386412062366825,
+            "quartic_tensor_norm": 0.030726038459291463
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 0.7092371406534149,
+            "quartic_error_relative": 0.04243846961713796,
+            "negative_eigenvalue": -0.000970166488508138,
+            "quartic_tensor_norm": 0.03117396703316302
+          }
+        ],
+        "pooled_hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 74.94675320490701,
+            "negative_eigenvalue": -1.0671885093293052,
+            "quartic_tensor_norm": 0.9324495149884803
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 84.94678612761584,
+            "negative_eigenvalue": -0.1987359872973872,
+            "quartic_tensor_norm": 0.41414848337281623
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 68.83061858919234,
+            "negative_eigenvalue": -0.05530963418356531,
+            "quartic_tensor_norm": 0.23192014431822153
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 65.07484551951482,
+            "negative_eigenvalue": -0.01082833153266833,
+            "quartic_tensor_norm": 0.10234083865501907
+          }
+        ]
+      },
+      "held_fourth_moment": {
+        "held_weighted_mean": 0.5704462432707438,
+        "held_weighted_se": 0.03149534052990631,
+        "held_weighted_gaussian_null_scale": 0.0339876395155324,
+        "held_weighted_standardized": 16.783932376652665,
+        "held_pooled_mean": -0.06942104262368494,
+        "held_pooled_gaussian_null_scale": 0.05412658773652741,
+        "held_pooled_standardized": -1.2825682446786875,
+        "exact_held_weighted_population_mean": 0.5557821043655966
+      }
+    },
+    {
+      "seed": 163349,
+      "frame_seed": 213349,
+      "held_seed": 263349,
+      "curve": {
+        "raw": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 23.129896726468544,
+            "quartic_error_relative": 1.407456112449178,
+            "negative_eigenvalue": -0.9736846958675711,
+            "quartic_tensor_norm": 0.9484025649018663
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 11.767703818040552,
+            "quartic_error_relative": 0.6965767296790197,
+            "negative_eigenvalue": -0.4551422051884774,
+            "quartic_tensor_norm": 0.6938430629685697
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 7.487689097466754,
+            "quartic_error_relative": 0.4465032065548511,
+            "negative_eigenvalue": -0.3834677260756036,
+            "quartic_tensor_norm": 0.5933111637117017
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 2.020153657102945,
+            "quartic_error_relative": 0.17173323322240347,
+            "negative_eigenvalue": -0.33435716493591056,
+            "quartic_tensor_norm": 0.5819628377229566
+          }
+        ],
+        "hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 52.2353697516041,
+            "quartic_error_relative": 1.1609963807018293,
+            "negative_eigenvalue": -0.6070539002117338,
+            "quartic_tensor_norm": 0.8380149814641911
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 5.055452535465402,
+            "quartic_error_relative": 0.612019759849385,
+            "negative_eigenvalue": -0.40742999075589137,
+            "quartic_tensor_norm": 0.6685418685563939
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 1.5107464884414747,
+            "quartic_error_relative": 0.2628244126297876,
+            "negative_eigenvalue": -0.305399475839871,
+            "quartic_tensor_norm": 0.5580597675828011
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 2.0128098725819084,
+            "quartic_error_relative": 0.11594896257071965,
+            "negative_eigenvalue": -0.3303313723959701,
+            "quartic_tensor_norm": 0.5776516512871902
+          }
+        ],
+        "spherical": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 2.39183672265409,
+            "quartic_error_relative": 0.28399001777575605,
+            "negative_eigenvalue": -0.0008285872682073595,
+            "quartic_tensor_norm": 0.03086822752576649
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 1.0181633552659315,
+            "quartic_error_relative": 0.13149591803681338,
+            "negative_eigenvalue": -0.0009868517545848486,
+            "quartic_tensor_norm": 0.03178327859386126
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 0.5512959664642578,
+            "quartic_error_relative": 0.07676477918798484,
+            "negative_eigenvalue": -0.0009630385606167172,
+            "quartic_tensor_norm": 0.0311899571702174
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 0.5107007250067342,
+            "quartic_error_relative": 0.036898960231228635,
+            "negative_eigenvalue": -0.0009690837016361699,
+            "quartic_tensor_norm": 0.03114930766753151
+          }
+        ],
+        "pooled_hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 70.00246724489124,
+            "negative_eigenvalue": -0.31260001199058535,
+            "quartic_tensor_norm": 0.7482007734696503
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 48.37204367559035,
+            "negative_eigenvalue": -0.15752891194879842,
+            "quartic_tensor_norm": 0.43577791584153086
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 51.73123936466862,
+            "negative_eigenvalue": -0.059091930192476085,
+            "quartic_tensor_norm": 0.2528295979266741
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 59.741049144390516,
+            "negative_eigenvalue": -0.014739708090387474,
+            "quartic_tensor_norm": 0.11604442370793298
+          }
+        ]
+      },
+      "held_fourth_moment": {
+        "held_weighted_mean": 0.5858198630132381,
+        "held_weighted_se": 0.03578877353961471,
+        "held_weighted_gaussian_null_scale": 0.0339876395155324,
+        "held_weighted_standardized": 17.23626210480188,
+        "held_pooled_mean": -0.03236136145700207,
+        "held_pooled_gaussian_null_scale": 0.05412658773652741,
+        "held_pooled_standardized": -0.5978829039533737,
+        "exact_held_weighted_population_mean": 0.556500603979742
+      }
+    },
+    {
+      "seed": 163363,
+      "frame_seed": 213363,
+      "held_seed": 263363,
+      "curve": {
+        "raw": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 45.18236734979934,
+            "quartic_error_relative": 1.1339052667395666,
+            "negative_eigenvalue": -0.48373160213295413,
+            "quartic_tensor_norm": 0.7521304121858837
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 75.51408017081538,
+            "quartic_error_relative": 0.7170240102409265,
+            "negative_eigenvalue": -0.517458907257073,
+            "quartic_tensor_norm": 0.6662779533084144
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 86.90467985408827,
+            "quartic_error_relative": 0.36917931014672656,
+            "negative_eigenvalue": -0.27765984678303735,
+            "quartic_tensor_norm": 0.5807233097161558
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 1.3439378411606564,
+            "quartic_error_relative": 0.17735499147233935,
+            "negative_eigenvalue": -0.3100697920396299,
+            "quartic_tensor_norm": 0.5680589608145135
+          }
+        ],
+        "hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 30.658542428891547,
+            "quartic_error_relative": 0.7929353946593761,
+            "negative_eigenvalue": -0.3313978675235432,
+            "quartic_tensor_norm": 0.6008604733722098
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 9.102529702868555,
+            "quartic_error_relative": 0.5074064693040468,
+            "negative_eigenvalue": -0.32409520934640795,
+            "quartic_tensor_norm": 0.603300071391362
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 3.640833524272959,
+            "quartic_error_relative": 0.19892572850485313,
+            "negative_eigenvalue": -0.3090862802589148,
+            "quartic_tensor_norm": 0.5541739504989693
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 0.8000505064051208,
+            "quartic_error_relative": 0.11487529295286142,
+            "negative_eigenvalue": -0.3127444462439754,
+            "quartic_tensor_norm": 0.5630302928251354
+          }
+        ],
+        "spherical": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 1.669641193515669,
+            "quartic_error_relative": 0.29643282795299397,
+            "negative_eigenvalue": -0.0008153897690917514,
+            "quartic_tensor_norm": 0.029669080808072533
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 1.631151021899972,
+            "quartic_error_relative": 0.13070439679774906,
+            "negative_eigenvalue": -0.0009682469556217581,
+            "quartic_tensor_norm": 0.03143373383312565
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 1.0514685694831551,
+            "quartic_error_relative": 0.09254608980077779,
+            "negative_eigenvalue": -0.0009489568913463586,
+            "quartic_tensor_norm": 0.030914051957803317
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 0.33474111165145726,
+            "quartic_error_relative": 0.044785273169721265,
+            "negative_eigenvalue": -0.0009664211715761119,
+            "quartic_tensor_norm": 0.03111097568862576
+          }
+        ],
+        "pooled_hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 37.261665754046014,
+            "negative_eigenvalue": -0.3986444761589609,
+            "quartic_tensor_norm": 0.8254847200063963
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 43.59408756660557,
+            "negative_eigenvalue": -0.22582393575475973,
+            "quartic_tensor_norm": 0.4618245490830414
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 49.19314057155244,
+            "negative_eigenvalue": -0.0373373537656961,
+            "quartic_tensor_norm": 0.2013211895302502
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 43.82509833055347,
+            "negative_eigenvalue": -0.012145847901876346,
+            "quartic_tensor_norm": 0.11289772470390305
+          }
+        ]
+      },
+      "held_fourth_moment": {
+        "held_weighted_mean": 0.5633234139545884,
+        "held_weighted_se": 0.03195060100199098,
+        "held_weighted_gaussian_null_scale": 0.0339876395155324,
+        "held_weighted_standardized": 16.57436120849607,
+        "held_pooled_mean": -0.04076821632259791,
+        "held_pooled_gaussian_null_scale": 0.05412658773652741,
+        "held_pooled_standardized": -0.7532013013834495,
+        "exact_held_weighted_population_mean": 0.5557456466576782
+      }
+    },
+    {
+      "seed": 163367,
+      "frame_seed": 213367,
+      "held_seed": 263367,
+      "curve": {
+        "raw": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 40.40720132987133,
+            "quartic_error_relative": 1.4888646101396195,
+            "negative_eigenvalue": -0.9339055330608406,
+            "quartic_tensor_norm": 0.975617511912524
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 80.15819666515907,
+            "quartic_error_relative": 0.7964412595855143,
+            "negative_eigenvalue": -0.3580940096531749,
+            "quartic_tensor_norm": 0.6798574557068343
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 7.24545668582603,
+            "quartic_error_relative": 0.49500661598591966,
+            "negative_eigenvalue": -0.2820840610990961,
+            "quartic_tensor_norm": 0.6113351673108357
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 2.033792485352523,
+            "quartic_error_relative": 0.21991860896636964,
+            "negative_eigenvalue": -0.2981584229297657,
+            "quartic_tensor_norm": 0.5693136657791203
+          }
+        ],
+        "hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 57.4726588094006,
+            "quartic_error_relative": 0.8350645483516403,
+            "negative_eigenvalue": -0.45241886500482875,
+            "quartic_tensor_norm": 0.6917448724719312
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 5.9409019739434,
+            "quartic_error_relative": 0.46953440259382745,
+            "negative_eigenvalue": -0.2455396187417783,
+            "quartic_tensor_norm": 0.5773056137566046
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 2.770173879917849,
+            "quartic_error_relative": 0.2743083069609527,
+            "negative_eigenvalue": -0.2986396715484605,
+            "quartic_tensor_norm": 0.5664263631446345
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 1.9417487231393398,
+            "quartic_error_relative": 0.15214529653329759,
+            "negative_eigenvalue": -0.3095484849641583,
+            "quartic_tensor_norm": 0.5623724433612515
+          }
+        ],
+        "spherical": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 8.031151272305989,
+            "quartic_error_relative": 0.36491142623818623,
+            "negative_eigenvalue": -0.001023857336854069,
+            "quartic_tensor_norm": 0.03381009543958712
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 3.490325484868677,
+            "quartic_error_relative": 0.2524722283718716,
+            "negative_eigenvalue": -0.0010472133620344402,
+            "quartic_tensor_norm": 0.03346882896457954
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 1.196336890419143,
+            "quartic_error_relative": 0.11961789670194001,
+            "negative_eigenvalue": -0.0009891023643730378,
+            "quartic_tensor_norm": 0.03179856181972328
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 0.7362003567655413,
+            "quartic_error_relative": 0.048626107126350904,
+            "negative_eigenvalue": -0.0009965579743931284,
+            "quartic_tensor_norm": 0.03160464309042737
+          }
+        ],
+        "pooled_hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 48.35430247811082,
+            "negative_eigenvalue": -0.8536804933122037,
+            "quartic_tensor_norm": 0.9200447953802031
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 61.90137848111596,
+            "negative_eigenvalue": -0.18626970207140384,
+            "quartic_tensor_norm": 0.4629841499526901
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 33.576035290105146,
+            "negative_eigenvalue": -0.022657932521322355,
+            "quartic_tensor_norm": 0.2063417377902847
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 33.00331784414502,
+            "negative_eigenvalue": -0.016905153863576192,
+            "quartic_tensor_norm": 0.11323869837968736
+          }
+        ]
+      },
+      "held_fourth_moment": {
+        "held_weighted_mean": 0.569608749733338,
+        "held_weighted_se": 0.033649917809000535,
+        "held_weighted_gaussian_null_scale": 0.0339876395155324,
+        "held_weighted_standardized": 16.759291255664458,
+        "held_pooled_mean": 0.04072253393832383,
+        "held_pooled_gaussian_null_scale": 0.05412658773652741,
+        "held_pooled_standardized": 0.7523573098039978,
+        "exact_held_weighted_population_mean": 0.5543638380483285
+      }
+    },
+    {
+      "seed": 163379,
+      "frame_seed": 213379,
+      "held_seed": 263379,
+      "curve": {
+        "raw": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 70.920513270911,
+            "quartic_error_relative": 1.5263669092939203,
+            "negative_eigenvalue": -0.9670900654756414,
+            "quartic_tensor_norm": 0.9763349673843194
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 51.48907320449072,
+            "quartic_error_relative": 0.8580090231506237,
+            "negative_eigenvalue": -0.821284763320723,
+            "quartic_tensor_norm": 0.7429966191839733
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 5.685078412243093,
+            "quartic_error_relative": 0.3327449353720356,
+            "negative_eigenvalue": -0.32300260526192004,
+            "quartic_tensor_norm": 0.5902647211459212
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 1.068334829349762,
+            "quartic_error_relative": 0.16361660742508097,
+            "negative_eigenvalue": -0.29375094894432696,
+            "quartic_tensor_norm": 0.5594407246332788
+          }
+        ],
+        "hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 38.224632972170376,
+            "quartic_error_relative": 1.0085207167489778,
+            "negative_eigenvalue": -0.4163884263123571,
+            "quartic_tensor_norm": 0.7377692920635553
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 5.503771270555416,
+            "quartic_error_relative": 0.5298847061819825,
+            "negative_eigenvalue": -0.3311688884647224,
+            "quartic_tensor_norm": 0.6404508747097213
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 2.2425234443993625,
+            "quartic_error_relative": 0.22824583033262064,
+            "negative_eigenvalue": -0.3149384366764232,
+            "quartic_tensor_norm": 0.5745869855325432
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 0.9852210330019872,
+            "quartic_error_relative": 0.12573478880706238,
+            "negative_eigenvalue": -0.2978461318152997,
+            "quartic_tensor_norm": 0.5563805411868608
+          }
+        ],
+        "spherical": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 3.472742717554413,
+            "quartic_error_relative": 0.3452025243024666,
+            "negative_eigenvalue": -0.0008656801036202389,
+            "quartic_tensor_norm": 0.03204124466629696
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 2.3016748593879406,
+            "quartic_error_relative": 0.2074015175478156,
+            "negative_eigenvalue": -0.0009868008539548512,
+            "quartic_tensor_norm": 0.032308453215448306
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 0.6516164101795511,
+            "quartic_error_relative": 0.07059061454843367,
+            "negative_eigenvalue": -0.0009744866666502209,
+            "quartic_tensor_norm": 0.03131367441196275
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 0.4103154527843991,
+            "quartic_error_relative": 0.034524380475018,
+            "negative_eigenvalue": -0.0009593707732981909,
+            "quartic_tensor_norm": 0.030989951193614897
+          }
+        ],
+        "pooled_hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 43.00161988828355,
+            "negative_eigenvalue": -0.4198238661784917,
+            "quartic_tensor_norm": 0.6159574026574302
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 58.064890843499,
+            "negative_eigenvalue": -0.14520890925550395,
+            "quartic_tensor_norm": 0.38576164680084696
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 72.17944247245043,
+            "negative_eigenvalue": -0.05726363774407109,
+            "quartic_tensor_norm": 0.2122274351902926
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 66.88576329852854,
+            "negative_eigenvalue": -0.007337685529403637,
+            "quartic_tensor_norm": 0.08713833946542793
+          }
+        ]
+      },
+      "held_fourth_moment": {
+        "held_weighted_mean": 0.5329947827480982,
+        "held_weighted_se": 0.03285400038979442,
+        "held_weighted_gaussian_null_scale": 0.0339876395155324,
+        "held_weighted_standardized": 15.682018237969094,
+        "held_pooled_mean": 0.037769353663623544,
+        "held_pooled_gaussian_null_scale": 0.05412658773652741,
+        "held_pooled_standardized": 0.6977966881539595,
+        "exact_held_weighted_population_mean": 0.5567690187705766
+      }
+    },
+    {
+      "seed": 163393,
+      "frame_seed": 213393,
+      "held_seed": 263393,
+      "curve": {
+        "raw": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 63.00900222765004,
+            "quartic_error_relative": 1.5940168819287195,
+            "negative_eigenvalue": -1.0740493768970674,
+            "quartic_tensor_norm": 1.0361977205247024
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 60.30063075508368,
+            "quartic_error_relative": 0.7963311864535055,
+            "negative_eigenvalue": -0.6072117318791445,
+            "quartic_tensor_norm": 0.7370025205809587
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 1.7371519537340618,
+            "quartic_error_relative": 0.23361586259644596,
+            "negative_eigenvalue": -0.335684044568249,
+            "quartic_tensor_norm": 0.5974265629211575
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 1.2854032069981107,
+            "quartic_error_relative": 0.24700955167076735,
+            "negative_eigenvalue": -0.3518677116708312,
+            "quartic_tensor_norm": 0.5906328334620287
+          }
+        ],
+        "hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 13.344544275220144,
+            "quartic_error_relative": 1.1704833384068067,
+            "negative_eigenvalue": -0.8834191462080853,
+            "quartic_tensor_norm": 0.8419976576155094
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 9.392553405751453,
+            "quartic_error_relative": 0.5305974756018922,
+            "negative_eigenvalue": -0.3989938805496374,
+            "quartic_tensor_norm": 0.6582763930314306
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 2.8464326380092895,
+            "quartic_error_relative": 0.2826161435737097,
+            "negative_eigenvalue": -0.35124990693696073,
+            "quartic_tensor_norm": 0.6039855561420605
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 2.5278810475016877,
+            "quartic_error_relative": 0.14680855140929072,
+            "negative_eigenvalue": -0.33241987034918585,
+            "quartic_tensor_norm": 0.5801329762077764
+          }
+        ],
+        "spherical": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 8.650445503622333,
+            "quartic_error_relative": 0.3932930879878795,
+            "negative_eigenvalue": -0.0008742573742516813,
+            "quartic_tensor_norm": 0.031536498266544824
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 2.5325904656716376,
+            "quartic_error_relative": 0.19266673368680148,
+            "negative_eigenvalue": -0.0010124637644392514,
+            "quartic_tensor_norm": 0.03249967723853947
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 1.2071410970518204,
+            "quartic_error_relative": 0.08256822889424563,
+            "negative_eigenvalue": -0.000979622230752758,
+            "quartic_tensor_norm": 0.031386381327272554
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 0.5916282292100556,
+            "quartic_error_relative": 0.04065508541085681,
+            "negative_eigenvalue": -0.0009540535346051256,
+            "quartic_tensor_norm": 0.030919949687057927
+          }
+        ],
+        "pooled_hermite": [
+          {
+            "count": 1024,
+            "plane_error_degrees": 42.88215595981151,
+            "negative_eigenvalue": -0.5415780483985068,
+            "quartic_tensor_norm": 0.8004171264282269
+          },
+          {
+            "count": 4096,
+            "plane_error_degrees": 41.7998535248732,
+            "negative_eigenvalue": -0.27729339038140843,
+            "quartic_tensor_norm": 0.5034525122515966
+          },
+          {
+            "count": 16384,
+            "plane_error_degrees": 33.980981641046434,
+            "negative_eigenvalue": -0.07099952012835588,
+            "quartic_tensor_norm": 0.24549150734608488
+          },
+          {
+            "count": 65536,
+            "plane_error_degrees": 47.39416080161,
+            "negative_eigenvalue": -0.017828595783035767,
+            "quartic_tensor_norm": 0.11725383649201702
+          }
+        ]
+      },
+      "held_fourth_moment": {
+        "held_weighted_mean": 0.5955966755100697,
+        "held_weighted_se": 0.031047643641177663,
+        "held_weighted_gaussian_null_scale": 0.0339876395155324,
+        "held_weighted_standardized": 17.52391998973277,
+        "held_pooled_mean": -0.0447587699616855,
+        "held_pooled_gaussian_null_scale": 0.05412658773652741,
+        "held_pooled_standardized": -0.8269276123512211,
+        "exact_held_weighted_population_mean": 0.5562743996698001
+      }
+    }
+  ]
+}

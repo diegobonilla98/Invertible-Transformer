@@ -1,0 +1,713 @@
+{
+  "scope": "same 128 development images with seeded fresh uniform noise and fixed-weight FP64 replay",
+  "selected_development_indices": [
+    1033,
+    1060,
+    356,
+    1796,
+    5423,
+    3290,
+    1883,
+    1999,
+    4637,
+    2828,
+    1565,
+    146,
+    4675,
+    5294,
+    5749,
+    3669,
+    3107,
+    4710,
+    5491,
+    2388,
+    3133,
+    2932,
+    5909,
+    2961,
+    2017,
+    5220,
+    580,
+    2760,
+    5800,
+    1481,
+    1105,
+    1873,
+    479,
+    4620,
+    4206,
+    3583,
+    4906,
+    3931,
+    3571,
+    1634,
+    5622,
+    4258,
+    3022,
+    214,
+    2172,
+    4314,
+    3012,
+    221,
+    84,
+    2280,
+    5664,
+    2581,
+    3697,
+    3257,
+    3644,
+    4053,
+    1856,
+    1278,
+    4744,
+    3318,
+    1601,
+    4299,
+    5726,
+    3698,
+    1013,
+    4445,
+    3258,
+    5268,
+    5846,
+    5003,
+    2334,
+    3990,
+    2751,
+    3529,
+    4511,
+    4044,
+    3483,
+    2558,
+    3488,
+    1739,
+    2768,
+    2076,
+    5766,
+    4415,
+    5296,
+    45,
+    3768,
+    2442,
+    1783,
+    2715,
+    94,
+    4945,
+    3561,
+    3078,
+    2451,
+    2446,
+    4958,
+    1546,
+    3335,
+    536,
+    2144,
+    1258,
+    1370,
+    4979,
+    3169,
+    4871,
+    4250,
+    4372,
+    4657,
+    1767,
+    1008,
+    1916,
+    4198,
+    1600,
+    3178,
+    2734,
+    4368,
+    2097,
+    787,
+    1611,
+    4659,
+    2998,
+    1775,
+    4697,
+    4967,
+    5262,
+    2376,
+    4075
+  ],
+  "index_seed": 98213,
+  "noise_seed": 98227,
+  "rows": [
+    {
+      "name": "equal_angle",
+      "budget": "updates",
+      "seed": 8123,
+      "layers": [
+        {
+          "euclidean_ball_fraction": 0.8128255208333334,
+          "two_disk_fraction": 0.8680013020833334,
+          "mean_change": 0.0005762575894333783,
+          "mean_abs_local_logdet": 0.0064471799041169245,
+          "mean_sum_local_logdet": 0.02875321349238527,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 0,
+          "bypass_minus_full_bpd": 7.711341983018816e-06
+        },
+        {
+          "euclidean_ball_fraction": 0.9021809895833334,
+          "two_disk_fraction": 0.9349772135416666,
+          "mean_change": 0.00031771249029313264,
+          "mean_abs_local_logdet": 0.003870955663292546,
+          "mean_sum_local_logdet": 0.0021802355602581606,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 1,
+          "bypass_minus_full_bpd": 4.7715024159566966e-06
+        },
+        {
+          "euclidean_ball_fraction": 0.900634765625,
+          "two_disk_fraction": 0.9401041666666666,
+          "mean_change": 0.0002599223973849581,
+          "mean_abs_local_logdet": 0.003037698915601036,
+          "mean_sum_local_logdet": 0.0009977225871434926,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 2,
+          "bypass_minus_full_bpd": 1.998240408834784e-06
+        },
+        {
+          "euclidean_ball_fraction": 0.8487141927083334,
+          "two_disk_fraction": 0.927734375,
+          "mean_change": 0.000360862464635178,
+          "mean_abs_local_logdet": 0.0035273465866790476,
+          "mean_sum_local_logdet": -0.006826612352820979,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 3,
+          "bypass_minus_full_bpd": -1.3128365471321013e-05
+        }
+      ],
+      "all_bypass_minus_full_bpd": 2.4878190068300388e-06
+    },
+    {
+      "name": "equal_angle",
+      "budget": "updates",
+      "seed": 8147,
+      "layers": [
+        {
+          "euclidean_ball_fraction": 0.7960611979166666,
+          "two_disk_fraction": 0.852294921875,
+          "mean_change": 0.0005504673358652204,
+          "mean_abs_local_logdet": 0.006197954976363974,
+          "mean_sum_local_logdet": 0.03211115632701286,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 0,
+          "bypass_minus_full_bpd": 4.2924113502762484e-06
+        },
+        {
+          "euclidean_ball_fraction": 0.901123046875,
+          "two_disk_fraction": 0.9352213541666666,
+          "mean_change": 0.0003637792456031806,
+          "mean_abs_local_logdet": 0.0044867885899320566,
+          "mean_sum_local_logdet": 0.008857288340904865,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 1,
+          "bypass_minus_full_bpd": 1.1097093264272884e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.9141438802083334,
+          "two_disk_fraction": 0.9532063802083334,
+          "mean_change": 0.00038378478243497523,
+          "mean_abs_local_logdet": 0.004423741886234533,
+          "mean_sum_local_logdet": -0.006565118215330263,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 2,
+          "bypass_minus_full_bpd": -1.3541826388935307e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.8428548177083334,
+          "two_disk_fraction": 0.9286295572916666,
+          "mean_change": 0.00025288640207464036,
+          "mean_abs_local_logdet": 0.0025610746497511092,
+          "mean_sum_local_logdet": 0.00047707227189231567,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 3,
+          "bypass_minus_full_bpd": 7.567348611625668e-07
+        }
+      ],
+      "all_bypass_minus_full_bpd": 1.5518024019944843e-06
+    },
+    {
+      "name": "equal_angle",
+      "budget": "updates",
+      "seed": 8161,
+      "layers": [
+        {
+          "euclidean_ball_fraction": 0.817626953125,
+          "two_disk_fraction": 0.8719075520833334,
+          "mean_change": 0.0005060453752699736,
+          "mean_abs_local_logdet": 0.006014709935788669,
+          "mean_sum_local_logdet": 0.0196729283675195,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 0,
+          "bypass_minus_full_bpd": 2.4177905345923456e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.8997395833333334,
+          "two_disk_fraction": 0.934326171875,
+          "mean_change": 0.0003164811700961566,
+          "mean_abs_local_logdet": 0.00396574055385382,
+          "mean_sum_local_logdet": 0.008582990016451013,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 1,
+          "bypass_minus_full_bpd": -5.858450039086804e-06
+        },
+        {
+          "euclidean_ball_fraction": 0.902099609375,
+          "two_disk_fraction": 0.94580078125,
+          "mean_change": 0.0001845503513399487,
+          "mean_abs_local_logdet": 0.002128809544067352,
+          "mean_sum_local_logdet": -0.0011945313000032364,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 2,
+          "bypass_minus_full_bpd": -6.927689231411849e-06
+        },
+        {
+          "euclidean_ball_fraction": 0.8509114583333334,
+          "two_disk_fraction": 0.9295247395833334,
+          "mean_change": 0.0003269069339337797,
+          "mean_abs_local_logdet": 0.003154760944651183,
+          "mean_sum_local_logdet": -0.00189317540924081,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 3,
+          "bypass_minus_full_bpd": -3.817601442551721e-06
+        }
+      ],
+      "all_bypass_minus_full_bpd": 6.944411076487134e-06
+    },
+    {
+      "name": "equal_angle",
+      "budget": "wall_time",
+      "seed": 8123,
+      "layers": [
+        {
+          "euclidean_ball_fraction": 0.8082682291666666,
+          "two_disk_fraction": 0.86376953125,
+          "mean_change": 0.0005794307706112081,
+          "mean_abs_local_logdet": 0.006398946148586459,
+          "mean_sum_local_logdet": 0.028618319079264213,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 0,
+          "bypass_minus_full_bpd": 4.418854074361711e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.9039713541666666,
+          "two_disk_fraction": 0.9341634114583334,
+          "mean_change": 0.00029125113602089737,
+          "mean_abs_local_logdet": 0.003675019641996563,
+          "mean_sum_local_logdet": -0.004893368484120529,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 1,
+          "bypass_minus_full_bpd": -2.51023773073511e-07
+        },
+        {
+          "euclidean_ball_fraction": 0.90673828125,
+          "two_disk_fraction": 0.9413248697916666,
+          "mean_change": 0.0003756926439714007,
+          "mean_abs_local_logdet": 0.004487059984673878,
+          "mean_sum_local_logdet": -0.010429894823182663,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 2,
+          "bypass_minus_full_bpd": -2.3050104282773543e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.8631184895833334,
+          "two_disk_fraction": 0.9358723958333334,
+          "mean_change": 0.0002793696958282411,
+          "mean_abs_local_logdet": 0.002853365838709694,
+          "mean_sum_local_logdet": -0.011669188096202945,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 3,
+          "bypass_minus_full_bpd": -2.1640729489014188e-05
+        }
+      ],
+      "all_bypass_minus_full_bpd": -1.5285080418592223e-06
+    },
+    {
+      "name": "equal_angle",
+      "budget": "wall_time",
+      "seed": 8147,
+      "layers": [
+        {
+          "euclidean_ball_fraction": 0.7933756510416666,
+          "two_disk_fraction": 0.8463541666666666,
+          "mean_change": 0.0005174699655972392,
+          "mean_abs_local_logdet": 0.0058062528104670325,
+          "mean_sum_local_logdet": 0.027433445181255182,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 0,
+          "bypass_minus_full_bpd": 1.301887624649556e-07
+        },
+        {
+          "euclidean_ball_fraction": 0.901123046875,
+          "two_disk_fraction": 0.9345703125,
+          "mean_change": 0.000296154138713666,
+          "mean_abs_local_logdet": 0.0036035031898948686,
+          "mean_sum_local_logdet": 0.01561724601106972,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 1,
+          "bypass_minus_full_bpd": 1.986830681081908e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.9212239583333334,
+          "two_disk_fraction": 0.957275390625,
+          "mean_change": 0.000299368616610445,
+          "mean_abs_local_logdet": 0.0035826830288480135,
+          "mean_sum_local_logdet": 0.002221908155416919,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 2,
+          "bypass_minus_full_bpd": 1.7648815232029769e-06
+        },
+        {
+          "euclidean_ball_fraction": 0.8499348958333334,
+          "two_disk_fraction": 0.9317220052083334,
+          "mean_change": 0.00029377493302062296,
+          "mean_abs_local_logdet": 0.002931591902147987,
+          "mean_sum_local_logdet": -0.002142772273954235,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 3,
+          "bypass_minus_full_bpd": -3.974805113646229e-06
+        }
+      ],
+      "all_bypass_minus_full_bpd": 1.6549767461085385e-05
+    },
+    {
+      "name": "equal_angle",
+      "budget": "wall_time",
+      "seed": 8161,
+      "layers": [
+        {
+          "euclidean_ball_fraction": 0.8129069010416666,
+          "two_disk_fraction": 0.8666178385416666,
+          "mean_change": 0.0005763232343838946,
+          "mean_abs_local_logdet": 0.0066688953834910525,
+          "mean_sum_local_logdet": 0.024238115372807744,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 0,
+          "bypass_minus_full_bpd": 1.8214904499491702e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.9016927083333334,
+          "two_disk_fraction": 0.935791015625,
+          "mean_change": 0.0003846670077401004,
+          "mean_abs_local_logdet": 0.004847414036834082,
+          "mean_sum_local_logdet": -0.0014276207191147756,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 1,
+          "bypass_minus_full_bpd": -3.430968985633498e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.9134114583333334,
+          "two_disk_fraction": 0.9532877604166666,
+          "mean_change": 0.00039506447110941204,
+          "mean_abs_local_logdet": 0.004565307321755683,
+          "mean_sum_local_logdet": -0.009823656115219546,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 2,
+          "bypass_minus_full_bpd": -1.5404724316492313e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.8628743489583334,
+          "two_disk_fraction": 0.9376627604166666,
+          "mean_change": 0.00046255293351090684,
+          "mean_abs_local_logdet": 0.004711082483256492,
+          "mean_sum_local_logdet": -0.002124484018064591,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 3,
+          "bypass_minus_full_bpd": -4.522598378631226e-06
+        }
+      ],
+      "all_bypass_minus_full_bpd": -3.811687830819477e-05
+    },
+    {
+      "name": "independent_quotients",
+      "budget": "updates",
+      "seed": 8123,
+      "layers": [
+        {
+          "euclidean_ball_fraction": 0.81005859375,
+          "two_disk_fraction": 0.8649088541666666,
+          "mean_change": 0.0008015585726946422,
+          "mean_abs_local_logdet": 0.002723190611100235,
+          "mean_sum_local_logdet": -0.003036691115774255,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 0,
+          "bypass_minus_full_bpd": 5.1852435157706545e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.898193359375,
+          "two_disk_fraction": 0.9320475260416666,
+          "mean_change": 0.0005626466183172712,
+          "mean_abs_local_logdet": 0.00177789770051426,
+          "mean_sum_local_logdet": 0.0011940794836379693,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 1,
+          "bypass_minus_full_bpd": -2.0929002622849247e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.904541015625,
+          "two_disk_fraction": 0.9466145833333334,
+          "mean_change": 0.0007572469725746594,
+          "mean_abs_local_logdet": 0.0024367889570136767,
+          "mean_sum_local_logdet": -0.0026159742136397397,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 2,
+          "bypass_minus_full_bpd": 7.745721519403226e-06
+        },
+        {
+          "euclidean_ball_fraction": 0.8513997395833334,
+          "two_disk_fraction": 0.9298502604166666,
+          "mean_change": 0.0017801274668085116,
+          "mean_abs_local_logdet": 0.004871585597197331,
+          "mean_sum_local_logdet": 0.004207015080874152,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 3,
+          "bypass_minus_full_bpd": 8.659364575308581e-06
+        }
+      ],
+      "all_bypass_minus_full_bpd": 4.753074370200672e-05
+    },
+    {
+      "name": "independent_quotients",
+      "budget": "updates",
+      "seed": 8147,
+      "layers": [
+        {
+          "euclidean_ball_fraction": 0.7947591145833334,
+          "two_disk_fraction": 0.8499348958333334,
+          "mean_change": 0.000906499499554193,
+          "mean_abs_local_logdet": 0.0027648443225806074,
+          "mean_sum_local_logdet": 0.005932089661903024,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 0,
+          "bypass_minus_full_bpd": 6.665985579745737e-06
+        },
+        {
+          "euclidean_ball_fraction": 0.8882649739583334,
+          "two_disk_fraction": 0.9235026041666666,
+          "mean_change": 0.0006933999036042239,
+          "mean_abs_local_logdet": 0.0022710612768795132,
+          "mean_sum_local_logdet": -0.004849577272124489,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 1,
+          "bypass_minus_full_bpd": -1.4337423296650886e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.8871256510416666,
+          "two_disk_fraction": 0.9305826822916666,
+          "mean_change": 0.0008087909759436802,
+          "mean_abs_local_logdet": 0.002520179858638742,
+          "mean_sum_local_logdet": 0.0064156896320884515,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 2,
+          "bypass_minus_full_bpd": 1.1201491387335949e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.8588053385416666,
+          "two_disk_fraction": 0.9357096354166666,
+          "mean_change": 0.0018200151671021226,
+          "mean_abs_local_logdet": 0.004903755700019614,
+          "mean_sum_local_logdet": -0.00014763702112586055,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 3,
+          "bypass_minus_full_bpd": 4.206316089883089e-08
+        }
+      ],
+      "all_bypass_minus_full_bpd": 3.2342266897411598e-06
+    },
+    {
+      "name": "independent_quotients",
+      "budget": "updates",
+      "seed": 8161,
+      "layers": [
+        {
+          "euclidean_ball_fraction": 0.819091796875,
+          "two_disk_fraction": 0.872314453125,
+          "mean_change": 0.0009339864740868222,
+          "mean_abs_local_logdet": 0.003069466445374249,
+          "mean_sum_local_logdet": 0.005991425263020831,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 0,
+          "bypass_minus_full_bpd": 2.06957845985678e-06
+        },
+        {
+          "euclidean_ball_fraction": 0.9009602864583334,
+          "two_disk_fraction": 0.9352213541666666,
+          "mean_change": 0.000735851671843935,
+          "mean_abs_local_logdet": 0.002470442888579651,
+          "mean_sum_local_logdet": -0.0019300721706700238,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 1,
+          "bypass_minus_full_bpd": 6.671405064828662e-06
+        },
+        {
+          "euclidean_ball_fraction": 0.8986002604166666,
+          "two_disk_fraction": 0.9427897135416666,
+          "mean_change": 0.0005924084821844227,
+          "mean_abs_local_logdet": 0.0019028364805629965,
+          "mean_sum_local_logdet": -0.0018473909488348587,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 2,
+          "bypass_minus_full_bpd": 1.8904153033794113e-06
+        },
+        {
+          "euclidean_ball_fraction": 0.852294921875,
+          "two_disk_fraction": 0.93115234375,
+          "mean_change": 0.0015570522371849969,
+          "mean_abs_local_logdet": 0.004149242996009643,
+          "mean_sum_local_logdet": 0.002497510443035709,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 3,
+          "bypass_minus_full_bpd": 6.081469622026825e-06
+        }
+      ],
+      "all_bypass_minus_full_bpd": 2.0455910546057776e-05
+    },
+    {
+      "name": "independent_quotients",
+      "budget": "wall_time",
+      "seed": 8123,
+      "layers": [
+        {
+          "euclidean_ball_fraction": 0.8046875,
+          "two_disk_fraction": 0.860107421875,
+          "mean_change": 0.000670793280155051,
+          "mean_abs_local_logdet": 0.0022607508703060887,
+          "mean_sum_local_logdet": -0.0037588594200653,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 0,
+          "bypass_minus_full_bpd": 4.23842610697972e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.899658203125,
+          "two_disk_fraction": 0.9330240885416666,
+          "mean_change": 0.0006777795454348028,
+          "mean_abs_local_logdet": 0.0021317803345587854,
+          "mean_sum_local_logdet": -0.0007540077368645792,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 1,
+          "bypass_minus_full_bpd": -1.0690766219914605e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.9130045572916666,
+          "two_disk_fraction": 0.9510904947916666,
+          "mean_change": 0.0006744569267288248,
+          "mean_abs_local_logdet": 0.0020870845645915882,
+          "mean_sum_local_logdet": -0.0007315867993444056,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 2,
+          "bypass_minus_full_bpd": 1.6312009946964356e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.8597819010416666,
+          "two_disk_fraction": 0.9358723958333334,
+          "mean_change": 0.0014723851737229012,
+          "mean_abs_local_logdet": 0.0038094257336651906,
+          "mean_sum_local_logdet": -0.0001897639619132807,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 3,
+          "bypass_minus_full_bpd": 1.6685035933439174e-06
+        }
+      ],
+      "all_bypass_minus_full_bpd": 4.834754669078012e-05
+    },
+    {
+      "name": "independent_quotients",
+      "budget": "wall_time",
+      "seed": 8147,
+      "layers": [
+        {
+          "euclidean_ball_fraction": 0.7925618489583334,
+          "two_disk_fraction": 0.8470865885416666,
+          "mean_change": 0.0008266964626903094,
+          "mean_abs_local_logdet": 0.0025539423087639064,
+          "mean_sum_local_logdet": 0.0033125575388121696,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 0,
+          "bypass_minus_full_bpd": 5.376029526318882e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.8872884114583334,
+          "two_disk_fraction": 0.92333984375,
+          "mean_change": 0.0007554939485407844,
+          "mean_abs_local_logdet": 0.0025802819225437985,
+          "mean_sum_local_logdet": 0.0006922984527376868,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 1,
+          "bypass_minus_full_bpd": -1.777300461996978e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.895263671875,
+          "two_disk_fraction": 0.9356282552083334,
+          "mean_change": 0.0009585975230198811,
+          "mean_abs_local_logdet": 0.0027305174217134433,
+          "mean_sum_local_logdet": 0.009741880674760898,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 2,
+          "bypass_minus_full_bpd": -2.48007391218108e-06
+        },
+        {
+          "euclidean_ball_fraction": 0.8642578125,
+          "two_disk_fraction": 0.93701171875,
+          "mean_change": 0.0012325871501838658,
+          "mean_abs_local_logdet": 0.0033549744894242656,
+          "mean_sum_local_logdet": 0.0016075220144233697,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 3,
+          "bypass_minus_full_bpd": 1.0285780495111752e-06
+        }
+      ],
+      "all_bypass_minus_full_bpd": 3.3460269860258185e-05
+    },
+    {
+      "name": "independent_quotients",
+      "budget": "wall_time",
+      "seed": 8161,
+      "layers": [
+        {
+          "euclidean_ball_fraction": 0.815673828125,
+          "two_disk_fraction": 0.8675130208333334,
+          "mean_change": 0.0007016228558716957,
+          "mean_abs_local_logdet": 0.0023608241974819974,
+          "mean_sum_local_logdet": 0.004420865778761528,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 0,
+          "bypass_minus_full_bpd": 7.177018337453656e-06
+        },
+        {
+          "euclidean_ball_fraction": 0.90185546875,
+          "two_disk_fraction": 0.9352213541666666,
+          "mean_change": 0.0005934491231838745,
+          "mean_abs_local_logdet": 0.0019052547326353874,
+          "mean_sum_local_logdet": -0.002135767373061075,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 1,
+          "bypass_minus_full_bpd": -2.6394458139081256e-05
+        },
+        {
+          "euclidean_ball_fraction": 0.9086100260416666,
+          "two_disk_fraction": 0.9505208333333334,
+          "mean_change": 0.0006514897623034899,
+          "mean_abs_local_logdet": 0.002047937895701676,
+          "mean_sum_local_logdet": 0.0028454392824143492,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 2,
+          "bypass_minus_full_bpd": -1.6684367670494193e-06
+        },
+        {
+          "euclidean_ball_fraction": 0.86474609375,
+          "two_disk_fraction": 0.9376627604166666,
+          "mean_change": 0.001295657147781246,
+          "mean_abs_local_logdet": 0.00355060778261021,
+          "mean_sum_local_logdet": -0.006202221008626411,
+          "max_plane_squared_radius_gap": 2.220446049250313e-16,
+          "level": 3,
+          "bypass_minus_full_bpd": -1.4986077796430575e-05
+        }
+      ],
+      "all_bypass_minus_full_bpd": -3.482668656346055e-05
+    }
+  ]
+}

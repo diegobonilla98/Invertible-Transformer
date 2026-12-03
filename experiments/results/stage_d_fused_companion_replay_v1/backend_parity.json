@@ -1,0 +1,21 @@
+{
+  "selected_pair_backend": "fused",
+  "checks": [
+    {
+      "arm": "ball_fused",
+      "inverse": false,
+      "state": 1.516929885604525e-07,
+      "logdet": 4.6850756563586023e-07,
+      "input_vjp": 1.3933169682589255e-09,
+      "parameter_vjp": 6.850746686859014e-08
+    },
+    {
+      "arm": "ball_fused",
+      "inverse": true,
+      "state": 1.1603449334176672e-07,
+      "logdet": 1.675072740033736e-06,
+      "input_vjp": 2.5523773933370757e-09,
+      "parameter_vjp": 5.430553122743181e-08
+    }
+  ]
+}

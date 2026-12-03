@@ -1,0 +1,73 @@
+{
+  "selected_pair_backend": "fused",
+  "checks": [
+    {
+      "arm": "ball_angular",
+      "inverse": false,
+      "state": 1.2024534137983093e-07,
+      "logdet": 4.6713968192770484e-07,
+      "input_vjp": 1.39406781403011e-09,
+      "parameter_vjp": 7.112836569349944e-08
+    },
+    {
+      "arm": "ball_angular",
+      "inverse": true,
+      "state": 1.1603449334176672e-07,
+      "logdet": 3.350145480067472e-06,
+      "input_vjp": 2.782524321126858e-09,
+      "parameter_vjp": 5.738053551819286e-08
+    },
+    {
+      "arm": "mixed_harmonic",
+      "inverse": false,
+      "state": 1.4594936155546408e-07,
+      "logdet": 2.0469467230941647e-07,
+      "input_vjp": 2.0911185424961753e-09,
+      "parameter_vjp": 5.3443665286279144e-08
+    },
+    {
+      "arm": "mixed_harmonic",
+      "inverse": true,
+      "state": 9.825100439545518e-08,
+      "logdet": 8.707627054074799e-07,
+      "input_vjp": 2.3174247586593997e-09,
+      "parameter_vjp": 6.361733376403682e-08
+    },
+    {
+      "arm": "independent_harmonic",
+      "inverse": false,
+      "state": 1.4119712855871477e-07,
+      "logdet": 4.4830575169554837e-07,
+      "input_vjp": 1.6262444534243804e-09,
+      "parameter_vjp": 4.230499349317471e-08
+    },
+    {
+      "arm": "independent_harmonic",
+      "inverse": true,
+      "state": 1.4071367159961893e-07,
+      "logdet": 2.1460962152162513e-06,
+      "input_vjp": 2.0904367205400794e-09,
+      "parameter_vjp": 6.795484898620427e-08
+    },
+    {
+      "arm": "disk_rotation",
+      "inverse": false,
+      "state": 1.4898641561727257e-07,
+      "logdet": 3.514919956485291e-07,
+      "input_vjp": 1.8547442568261406e-09,
+      "parameter_vjp": 4.9552605628378205e-08
+    },
+    {
+      "arm": "disk_rotation",
+      "inverse": true,
+      "state": 1.0823546907709942e-07,
+      "logdet": 4.011885880568832e-06,
+      "input_vjp": 2.3218989408452957e-09,
+      "parameter_vjp": 4.9137650812202986e-08
+    }
+  ],
+  "terminal_rotation_gradient": {
+    "without_final_feature_tail": 5.07738833070432e-17,
+    "with_final_feature_tail": 0.06777049884531305
+  }
+}

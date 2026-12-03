@@ -26,7 +26,9 @@ def _geometry(values, inner, outer, softener):
     ramp = ((1 - squared) / (1 - (inner / outer).square())).clamp(0, 1)
     profile = ramp.square() * (3 - 2 * ramp)
     profile = profile[..., 0] * profile[..., 1] * eligible[..., 0, 0]
-    directions = normalized * (squared + softener**2).rsqrt()[..., None]
+    range_limit = torch.finfo(values.dtype).max
+    effective_softening = min(max(softener, 2 * range_limit**(-1 / 3)), 0.5 * math.sqrt(range_limit))
+    directions = normalized * (squared + effective_softening**2).rsqrt()[..., None]
     return safe, directions, profile
 
 
@@ -83,7 +85,7 @@ def mixed_companion_harmonic_displacement(
         raise ValueError("use a four-coordinate companion, four real center parameters, and direction ±1")
     _check_settings(characters, inner, outer, softener, limit, mode)
     return _harmonic_displacement(
-        values, parameters, gate, direction, characters, values.new_tensor(inner), values.new_tensor(outer),
+        values, parameters, gate.clamp(0, 1), direction, characters, values.new_tensor(inner), values.new_tensor(outer),
         softener, limit, mode,
     )
 

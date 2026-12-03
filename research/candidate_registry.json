@@ -776,6 +776,42 @@
       "decision": "Retain as an independent joint fibre mechanism. It establishes a conditional density separation from affine-elliptical laws and awaits matched natural-density training."
     },
     {
+      "id": "companion_character_transport",
+      "parent": "ball_companion",
+      "source": "src/candidates/companion_character_transport.py",
+      "definition": "Guarded motion within a product of companion disks, lifting either mixed or independent circle characters in the aligned chart.",
+      "inverse": "Recover the two radii and contextual signature, apply the negated circle centers, and invert the scalar splines.",
+      "invariants": ["recoverable direction and tails", "two normalized companion plane radii during the angular stage"],
+      "proof": "proofs/derivations/companion_characters.md",
+      "evidence": "experiments/results/companion_character_audit.json",
+      "related_evidence": ["experiments/results/mixed_harmonic_teacher_checks.json", "experiments/results/stage_d_companion_characters_v1/summary.json"],
+      "decision": "Retain the directly inverted mixed-character capacity control. The tested mixed and independent image arms have mixed seed rankings and trail the scalar anchor at equal time."
+    },
+    {
+      "id": "homogeneous_phase_companion",
+      "parent": "companion_character_transport",
+      "source": "src/candidates/mixed_companion_harmonic.py",
+      "definition": "Sum same-charge readouts before a single circle update along a common phase direction, using compact disk guards.",
+      "inverse": "Recover fixed descriptors and phase differences, negate all centers and apply the same rank-one angular update in reverse.",
+      "invariants": ["two companion plane radii", "same-charge phase differences", "total harmonic modulus"],
+      "proof": "proofs/derivations/homogeneous_phase_transport.md",
+      "evidence": "experiments/results/mixed_companion_harmonic_checks.json",
+      "related_evidence": ["experiments/results/stage_d_equal_angle_companion_v1/summary.json"],
+      "decision": "Retain the strict conditional likelihood separation at matched character order. The fitted image branch has weak realized motion and nearly zero bypass penalty."
+    },
+    {
+      "id": "fused_spherical_companion",
+      "parent": "ball_companion",
+      "source": "src/candidates/companion_kernel.py",
+      "definition": "One fused forward and one analytic VJP kernel for the existing Euclidean spherical companion action.",
+      "inverse": "Evaluate the same guarded fused kernel with opposite sign, with the original native fallback.",
+      "invariants": ["same as the original spherical companion"],
+      "proof": "proofs/derivations/companion_kernel.md",
+      "evidence": "experiments/results/stage_d_fused_companion_replay_v1/fitted_checkpoint_parity.json",
+      "related_evidence": ["experiments/results/stage_d_fused_companion_replay_v1/summary.json"],
+      "decision": "Retain as a same-map speed improvement. Likelihood differences from independent training have mixed signs, while frozen checkpoint scoring agrees numerically."
+    },
+    {
       "id": "arithmetic_head_average",
       "parent": "exponential_seed",
       "source": "experiments/discovery.py",

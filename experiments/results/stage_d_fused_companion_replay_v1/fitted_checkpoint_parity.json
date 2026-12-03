@@ -1,0 +1,354 @@
+{
+  "scope": "all 6000 development images at unchanged fitted weights, same split and uniform noise",
+  "split_sha256": "a4196de09cc90a674455896808933e4fd859a7c9b75b0991f79f578cc91f35eb",
+  "rows": [
+    {
+      "checkpoint": "updates_ball_fused_8123.pt",
+      "budget": "updates",
+      "seed": 8123,
+      "training_action": "ball_fused",
+      "mean_paired_bpd": 2.246304000586008e-10,
+      "max_abs_paired_bpd": 8.985216046752953e-07,
+      "max_own_replay_bpd": 0.0,
+      "scorers": {
+        "ball_angular": {
+          "development_bpd": 3.711166453030184,
+          "closure": {
+            "data_relative_l2": 6.018338467583817e-07,
+            "latent_relative_l2": 2.1781661416753195e-06,
+            "observed_max_abs_logdet_cycle": 0.00048828125,
+            "latent_max_abs_logdet_cycle": 0.000244140625
+          }
+        },
+        "ball_fused": {
+          "development_bpd": 3.711166453254815,
+          "closure": {
+            "data_relative_l2": 6.051456580280501e-07,
+            "latent_relative_l2": 2.1797989120386774e-06,
+            "observed_max_abs_logdet_cycle": 0.0003662109375,
+            "latent_max_abs_logdet_cycle": 0.00018310546875
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "updates_ball_angular_8123.pt",
+      "budget": "updates",
+      "seed": 8123,
+      "training_action": "ball_angular",
+      "mean_paired_bpd": 3.182263988617725e-10,
+      "max_abs_paired_bpd": 8.985216046752953e-07,
+      "max_own_replay_bpd": 0.0,
+      "scorers": {
+        "ball_angular": {
+          "development_bpd": 3.7135443217757693,
+          "closure": {
+            "data_relative_l2": 7.171310016929056e-07,
+            "latent_relative_l2": 2.5699814614199568e-06,
+            "observed_max_abs_logdet_cycle": 0.00048828125,
+            "latent_max_abs_logdet_cycle": 0.000244140625
+          }
+        },
+        "ball_fused": {
+          "development_bpd": 3.7135443220939948,
+          "closure": {
+            "data_relative_l2": 7.180522061389638e-07,
+            "latent_relative_l2": 2.572126959421439e-06,
+            "observed_max_abs_logdet_cycle": 0.00048828125,
+            "latent_max_abs_logdet_cycle": 0.000244140625
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "wall_time_ball_fused_8123.pt",
+      "budget": "wall_time",
+      "seed": 8123,
+      "training_action": "ball_fused",
+      "mean_paired_bpd": 5.990144025247446e-10,
+      "max_abs_paired_bpd": 8.985216046752953e-07,
+      "max_own_replay_bpd": 0.0,
+      "scorers": {
+        "ball_angular": {
+          "development_bpd": 3.6741080813008025,
+          "closure": {
+            "data_relative_l2": 4.855454562857631e-07,
+            "latent_relative_l2": 2.3838013021304505e-06,
+            "observed_max_abs_logdet_cycle": 0.000244140625,
+            "latent_max_abs_logdet_cycle": 0.000244140625
+          }
+        },
+        "ball_fused": {
+          "development_bpd": 3.6741080818998166,
+          "closure": {
+            "data_relative_l2": 4.832257332054724e-07,
+            "latent_relative_l2": 2.3787226837157505e-06,
+            "observed_max_abs_logdet_cycle": 0.0001220703125,
+            "latent_max_abs_logdet_cycle": 0.000244140625
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "wall_time_ball_angular_8123.pt",
+      "budget": "wall_time",
+      "seed": 8123,
+      "training_action": "ball_angular",
+      "mean_paired_bpd": -1.3852208068006651e-09,
+      "max_abs_paired_bpd": 8.985216046752953e-07,
+      "max_own_replay_bpd": 0.0,
+      "scorers": {
+        "ball_angular": {
+          "development_bpd": 3.6809123915557027,
+          "closure": {
+            "data_relative_l2": 5.347816909306857e-07,
+            "latent_relative_l2": 2.0183092601655517e-06,
+            "observed_max_abs_logdet_cycle": 0.0003662109375,
+            "latent_max_abs_logdet_cycle": 0.00018310546875
+          }
+        },
+        "ball_fused": {
+          "development_bpd": 3.6809123901704823,
+          "closure": {
+            "data_relative_l2": 5.389724151427799e-07,
+            "latent_relative_l2": 2.0145521375525277e-06,
+            "observed_max_abs_logdet_cycle": 0.0003662109375,
+            "latent_max_abs_logdet_cycle": 0.000244140625
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "updates_ball_fused_8147.pt",
+      "budget": "updates",
+      "seed": 8147,
+      "training_action": "ball_fused",
+      "mean_paired_bpd": -1.6660088104636372e-09,
+      "max_abs_paired_bpd": 8.985216046752953e-07,
+      "max_own_replay_bpd": 0.0,
+      "scorers": {
+        "ball_angular": {
+          "development_bpd": 3.709485397710072,
+          "closure": {
+            "data_relative_l2": 4.78746358112403e-07,
+            "latent_relative_l2": 1.9336828245286597e-06,
+            "observed_max_abs_logdet_cycle": 0.000244140625,
+            "latent_max_abs_logdet_cycle": 0.000244140625
+          }
+        },
+        "ball_fused": {
+          "development_bpd": 3.7094853960440632,
+          "closure": {
+            "data_relative_l2": 4.815971692551102e-07,
+            "latent_relative_l2": 1.9374203930055955e-06,
+            "observed_max_abs_logdet_cycle": 0.000244140625,
+            "latent_max_abs_logdet_cycle": 0.000244140625
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "updates_ball_angular_8147.pt",
+      "budget": "updates",
+      "seed": 8147,
+      "training_action": "ball_angular",
+      "mean_paired_bpd": 1.7783240095307444e-09,
+      "max_abs_paired_bpd": 8.985216046752953e-07,
+      "max_own_replay_bpd": 0.0,
+      "scorers": {
+        "ball_angular": {
+          "development_bpd": 3.7017863411014997,
+          "closure": {
+            "data_relative_l2": 5.188907721276337e-07,
+            "latent_relative_l2": 1.7241967498193844e-06,
+            "observed_max_abs_logdet_cycle": 0.000244140625,
+            "latent_max_abs_logdet_cycle": 0.000244140625
+          }
+        },
+        "ball_fused": {
+          "development_bpd": 3.701786342879824,
+          "closure": {
+            "data_relative_l2": 5.201094950280094e-07,
+            "latent_relative_l2": 1.7229292552656261e-06,
+            "observed_max_abs_logdet_cycle": 0.000244140625,
+            "latent_max_abs_logdet_cycle": 0.000244140625
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "wall_time_ball_fused_8147.pt",
+      "budget": "wall_time",
+      "seed": 8147,
+      "training_action": "ball_fused",
+      "mean_paired_bpd": 1.7221664100712058e-09,
+      "max_abs_paired_bpd": 8.985216046752953e-07,
+      "max_own_replay_bpd": 0.0,
+      "scorers": {
+        "ball_angular": {
+          "development_bpd": 3.684750213789491,
+          "closure": {
+            "data_relative_l2": 5.299449412632384e-07,
+            "latent_relative_l2": 1.8940148720503203e-06,
+            "observed_max_abs_logdet_cycle": 0.0003662109375,
+            "latent_max_abs_logdet_cycle": 0.000244140625
+          }
+        },
+        "ball_fused": {
+          "development_bpd": 3.6847502155116576,
+          "closure": {
+            "data_relative_l2": 5.321604135133384e-07,
+            "latent_relative_l2": 1.8848691070161294e-06,
+            "observed_max_abs_logdet_cycle": 0.00030517578125,
+            "latent_max_abs_logdet_cycle": 0.000244140625
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "wall_time_ball_angular_8147.pt",
+      "budget": "wall_time",
+      "seed": 8147,
+      "training_action": "ball_angular",
+      "mean_paired_bpd": -2.9763528168006797e-09,
+      "max_abs_paired_bpd": 8.985216046752953e-07,
+      "max_own_replay_bpd": 0.0,
+      "scorers": {
+        "ball_angular": {
+          "development_bpd": 3.675394218498898,
+          "closure": {
+            "data_relative_l2": 6.474958809121745e-07,
+            "latent_relative_l2": 2.0255304207239533e-06,
+            "observed_max_abs_logdet_cycle": 0.0006103515625,
+            "latent_max_abs_logdet_cycle": 0.00018310546875
+          }
+        },
+        "ball_fused": {
+          "development_bpd": 3.675394215522545,
+          "closure": {
+            "data_relative_l2": 6.472664608736522e-07,
+            "latent_relative_l2": 2.0160480289632687e-06,
+            "observed_max_abs_logdet_cycle": 0.0006103515625,
+            "latent_max_abs_logdet_cycle": 0.00018310546875
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "updates_ball_angular_8161.pt",
+      "budget": "updates",
+      "seed": 8161,
+      "training_action": "ball_angular",
+      "mean_paired_bpd": 7.487680031559307e-10,
+      "max_abs_paired_bpd": 8.985216046752953e-07,
+      "max_own_replay_bpd": 0.0,
+      "scorers": {
+        "ball_angular": {
+          "development_bpd": 3.706291244381359,
+          "closure": {
+            "data_relative_l2": 5.585897611126711e-07,
+            "latent_relative_l2": 2.159092446163413e-06,
+            "observed_max_abs_logdet_cycle": 0.000244140625,
+            "latent_max_abs_logdet_cycle": 0.00018310546875
+          }
+        },
+        "ball_fused": {
+          "development_bpd": 3.706291245130127,
+          "closure": {
+            "data_relative_l2": 5.596512551164778e-07,
+            "latent_relative_l2": 2.154496087314328e-06,
+            "observed_max_abs_logdet_cycle": 0.000244140625,
+            "latent_max_abs_logdet_cycle": 0.000244140625
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "updates_ball_fused_8161.pt",
+      "budget": "updates",
+      "seed": 8161,
+      "training_action": "ball_fused",
+      "mean_paired_bpd": 9.359600017984823e-10,
+      "max_abs_paired_bpd": 8.985216046752953e-07,
+      "max_own_replay_bpd": 0.0,
+      "scorers": {
+        "ball_angular": {
+          "development_bpd": 3.710911703417387,
+          "closure": {
+            "data_relative_l2": 4.5652694780073944e-07,
+            "latent_relative_l2": 1.7580640587766538e-06,
+            "observed_max_abs_logdet_cycle": 0.000244140625,
+            "latent_max_abs_logdet_cycle": 0.00018310546875
+          }
+        },
+        "ball_fused": {
+          "development_bpd": 3.7109117043533466,
+          "closure": {
+            "data_relative_l2": 4.563350159969559e-07,
+            "latent_relative_l2": 1.7523881297165644e-06,
+            "observed_max_abs_logdet_cycle": 0.000244140625,
+            "latent_max_abs_logdet_cycle": 0.00018310546875
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "wall_time_ball_angular_8161.pt",
+      "budget": "wall_time",
+      "seed": 8161,
+      "training_action": "ball_angular",
+      "mean_paired_bpd": 1.8344816112107292e-09,
+      "max_abs_paired_bpd": 8.985216046752953e-07,
+      "max_own_replay_bpd": 0.0,
+      "scorers": {
+        "ball_angular": {
+          "development_bpd": 3.679121639944716,
+          "closure": {
+            "data_relative_l2": 4.666840140998829e-07,
+            "latent_relative_l2": 1.768474021446309e-06,
+            "observed_max_abs_logdet_cycle": 0.000244140625,
+            "latent_max_abs_logdet_cycle": 0.0001220703125
+          }
+        },
+        "ball_fused": {
+          "development_bpd": 3.6791216417791985,
+          "closure": {
+            "data_relative_l2": 4.6924364482947567e-07,
+            "latent_relative_l2": 1.76112848748744e-06,
+            "observed_max_abs_logdet_cycle": 0.000244140625,
+            "latent_max_abs_logdet_cycle": 0.0001220703125
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "wall_time_ball_fused_8161.pt",
+      "budget": "wall_time",
+      "seed": 8161,
+      "training_action": "ball_fused",
+      "mean_paired_bpd": -1.2541864074696226e-09,
+      "max_abs_paired_bpd": 8.985216055634737e-07,
+      "max_own_replay_bpd": 0.0,
+      "scorers": {
+        "ball_angular": {
+          "development_bpd": 3.6801320442613883,
+          "closure": {
+            "data_relative_l2": 5.529038844542811e-07,
+            "latent_relative_l2": 2.258534550492186e-06,
+            "observed_max_abs_logdet_cycle": 0.00048828125,
+            "latent_max_abs_logdet_cycle": 0.000244140625
+          }
+        },
+        "ball_fused": {
+          "development_bpd": 3.680132043007202,
+          "closure": {
+            "data_relative_l2": 5.520021204574732e-07,
+            "latent_relative_l2": 2.243980361527065e-06,
+            "observed_max_abs_logdet_cycle": 0.00048828125,
+            "latent_max_abs_logdet_cycle": 0.000244140625
+          }
+        }
+      }
+    }
+  ]
+}
