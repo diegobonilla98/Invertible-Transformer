@@ -1,0 +1,40 @@
+{
+  "factor_sha256": "40b65596bab69db93ca20b13c9eec4d69a4ff5d6347bf098669e55cac07e518a",
+  "parent_sha256": "94715f80e7bf9eb516ae30c3dbc84d932c27fb02f206630a138cf175022dd252",
+  "fit_count": 4096,
+  "affine_bands": 2,
+  "dequantization_seed": 963330,
+  "regularization": 0.0001,
+  "checkpoint": "mnist_gram_d18_s612_logit_pyramid_coarse_affine_bands2_jitter_calibration/005000.pt",
+  "checkpoint_sha256": "b8d99d28a2c04c1450ef13f5a9c8a66bf82c7a1f06096bb6fa74d5bf5fc7ac25",
+  "source_sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+  "reproduces_scored_sampling": true,
+  "numerics": {
+    "fp32": {
+      "prelogit_cycle_max": 0.00010401010513305664,
+      "prelogit_logdet_cycle_max": 0.000274658203125,
+      "independent_draws": 256,
+      "independent_draws_inside_pixel_chart": 255,
+      "pixel_cycle_max": 0.00439077615737915,
+      "pixel_logdet_cycle_max": 0.00115966796875,
+      "held_count": 32,
+      "held_pixel_cycle_max": 0.00806683986300527,
+      "held_logdet_cycle_max": 0.001251220703125
+    },
+    "fp64": {
+      "prelogit_cycle_max": 1.0125233984581428E-13,
+      "prelogit_logdet_cycle_max": 4.263256414560601E-13,
+      "independent_draws": 256,
+      "independent_draws_inside_pixel_chart": 255,
+      "pixel_cycle_max": 0.004392152793302184,
+      "pixel_logdet_cycle_max": 0.001415949777822334,
+      "held_count": 32,
+      "held_pixel_cycle_max": 1.730882104311604E-11,
+      "held_logdet_cycle_max": 2.8137492336099967E-12
+    }
+  },
+  "public_readback": {
+    "grid_sha256": "6f9bddf4816d47341abffc54c0f996439232b01d55b7670770c9ce996054531e",
+    "seed": 942303
+  }
+}

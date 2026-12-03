@@ -51,6 +51,8 @@ EXPECTED_SHA256="f0c21b94d055272b0d520b9ce9ffa65cfde8206c33bb3f0333bc953e3e45741
 SEED=942303
 ```
 
+The MNIST wavelet checkpoint with its two-band covariance can be loaded in the same interface. Use the published SHA-256 `b8d99d28a2c04c1450ef13f5a9c8a66bf82c7a1f06096bb6fa74d5bf5fc7ac25` and seed `942303` to reproduce its grid. [MNIST checkpoint](https://github.com/diegobonilla98/Invertible-Transformer/releases/download/generative-checkpoints-v1/mnist-wavelet-5000-band-covariance.pt) · [Calibration and verification](coarse_read_iteration.md#portable-joint-band-baseline)
+
 From the repository root, the default command downloads the MNIST checkpoint with its pinned SHA-256 and writes one uncurated grid using CPU. The tested Python 3.11 environment uses PyTorch 2.11.0, NumPy 1.26.4, Pillow 11.3.0, PyArrow 24.0.0, and Matplotlib 3.9.4 for learning curves. Training used the CUDA 13.0 PyTorch build for the primary runs.
 
 ~~~~powershell

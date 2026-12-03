@@ -66,7 +66,8 @@ def boundary_exchange(side,patch):
 
 
 class TokenStage(nn.Module):
-    def __init__(self,side,grid,channels,address,depth,heads,block_factory,generator,transpose=False,bands=False,reblock=False):
+    def __init__(self,side,grid,channels,address,depth,heads,block_factory,generator,transpose=False,bands=False,reblock=False,
+                 splines=True):
         super().__init__()
         self.side=side
         self.rows,self.columns=grid
@@ -97,7 +98,7 @@ class TokenStage(nn.Module):
         self.register_buffer("reverse_order",order.argsort(-1))
         self.blocks=nn.ModuleList(block_factory(self.width,address,heads,self.tokens) for _ in range(depth))
         self.splines=nn.ModuleDict({str(i):SplineTransport(self.width,bins=6,bound=7.)
-            for i in range(depth) if (i+1)%3==0 or i==depth-1})
+            for i in range(depth) if splines and ((i+1)%3==0 or i==depth-1)})
 
     def pack(self,image):
         shape=(-1,image.shape[1],self.rows,self.patch_height,self.columns,self.patch_width)

@@ -5,7 +5,7 @@ from pathlib import Path
 import torch
 
 from research.generative_flow.coarse_covariance_probe import FIT_COUNT,FIT_NOISE_SEED,HELD_NOISE_SEED,REGULARIZATION
-from research.generative_flow.coarse_covariance_probe import affine_delta_bpd,color_top,encoded_tail,grouped_factors
+from research.generative_flow.coarse_covariance_probe import affine_delta_bpd,color_top,encoded_tail,fit_for_bands
 from research.generative_flow.data import partitions,source
 from research.generative_flow.mnist_recognition import CHECKPOINTS,CONFIDENCE,SAMPLE_SEEDS
 from research.generative_flow.mnist_recognition import feature_moments,features_and_probabilities,fit,load_labels,record
@@ -23,11 +23,9 @@ SEED=SAMPLE_SEEDS[0]
 def measure(model,raw,split,classifier,folder):
     middle,top=model.pyramid.latent_sizes[-2:]
     size=middle+top
-    train_z=encoded_tail(model,raw,split["train"][:FIT_COUNT],FIT_NOISE_SEED,size)
     ids=split["validation"][:COUNT]
     held=encoded_tail(model,raw,ids,HELD_NOISE_SEED,size)
-    group=torch.arange(2).repeat_interleave(torch.tensor((middle,top)))
-    center,block,full=grouped_factors(train_z,group)
+    center,block,full=fit_for_bands(model,raw,2)
     prior=random_latents(COUNT,model,SEED)
     reference=feature_moments(features_and_probabilities(classifier,raw[ids])[0])
     identity=torch.eye(size,dtype=held.dtype)

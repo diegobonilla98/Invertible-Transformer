@@ -6,7 +6,7 @@ import torch
 from torch import nn
 from torch.nn.functional import scaled_dot_product_attention
 
-from research.generative_flow.pyramid import CoarseAffine,WaveletAttention
+from research.generative_flow.pyramid import CoarseAffine,TokenStage,WaveletAttention
 from src.architectures.spline_transport import SplineTransport
 from src.candidates.directional_tiles import DirectionalTiles
 from src.candidates.headwise_tiles import HeadwiseTiles
@@ -31,6 +31,8 @@ class ModelConfig:
     coarse_directional: str = ""
     coarse_affine: bool = False
     coarse_joint: str = ""
+    coarse_affine_bands: int = 1
+    band_fusion: str = ""
 
 
 def geometry(dataset):
@@ -102,23 +104,30 @@ class JointChannelAttention(nn.Module):
 
 
 class AttentionBlock(nn.Module):
-    def __init__(self,width,address,heads,kind,energy_scale=False,radix=16,read_width=0,read_local=False,directional="",joint=""):
+    def __init__(self,width,address,heads,kind,energy_scale=False,radix=16,read_width=0,read_local=False,directional="",joint="",
+                 joint_only=False):
         super().__init__()
         self.address=address
         self.chart=nn.Linear(width-address,address)
         self.location=nn.Linear(address+4,width-address)
         self.motion=nn.Parameter(torch.zeros(address))
         operator=DirectionalTiles if kind=="directional" else HeadwiseTiles
-        self.transport=operator(address+4,width-address,heads=heads,radix=radix)
+        self.transport=None if joint_only else operator(address+4,width-address,heads=heads,radix=radix)
         nn.init.normal_(self.location.weight,std=.006)
         nn.init.zeros_(self.location.bias)
-        self.transport.strength.data.fill_(-2.2)
+        if self.transport is not None:
+            self.transport.strength.data.fill_(-2.2)
         self.energy_scale=nn.Parameter(torch.zeros(heads,4)) if energy_scale else None
         self.context_read=ContextRead(address+4,width-address,heads,read_width,read_local) if read_width else None
         self.directional=directional
         self.directional_gain=nn.Parameter(torch.zeros(heads)) if directional else None
         self.joint_mode=joint
         self.joint=JointChannelAttention(address+4,width-address,heads) if joint else None
+        self.fusion_scale=nn.Linear(address+4,width-address) if joint_only else None
+        if self.fusion_scale is not None:
+            nn.init.zeros_(self.location.weight)
+            nn.init.zeros_(self.fusion_scale.weight)
+            nn.init.zeros_(self.fusion_scale.bias)
 
     def directional_payload(self,context,pos,value,inverse):
         if self.directional=="position":
@@ -167,9 +176,13 @@ class AttentionBlock(nn.Module):
             head_width=value.size(-1)//self.transport.heads
             gain=head_scale.repeat_interleave(head_width,dim=-1)
             payload_ld=head_width*head_scale.sum((1,2))
+        if self.fusion_scale is not None:
+            gain=.7*self.fusion_scale(statistics).tanh()
+            payload_ld=gain.sum((1,2))
+        scaled=self.energy_scale is not None or self.fusion_scale is not None
         if inverse:
             value=value-location
-            if self.energy_scale is not None:
+            if scaled:
                 value=value*(-gain).exp()
         directional_ld=0.
         if inverse and self.directional_gain is not None:
@@ -179,13 +192,15 @@ class AttentionBlock(nn.Module):
             joint_context=torch.cat((torch.zeros_like(route),pos),-1) if self.joint_mode=="position" else context
             if not inverse:
                 value,joint_ld=self.joint(joint_context,value)
-        value,v_ld=self.transport(context,value,inverse)
+        v_ld=0.
+        if self.transport is not None:
+            value,v_ld=self.transport(context,value,inverse)
         if inverse and self.joint is not None:
             value,joint_ld=self.joint(joint_context,value,True)
         if not inverse:
             if self.directional_gain is not None:
                 value,directional_ld=self.directional_payload(context,pos,value,False)
-            if self.energy_scale is not None:
+            if scaled:
                 value=value*gain.exp()
             value=value+location
         raw=target-.3*self.chart(value).tanh()
@@ -233,8 +248,13 @@ class ImageGenerator(nn.Module):
             raise ValueError("A coarse directional factor requires a Gram wavelet hierarchy and content or position routing.")
         if config.coarse_affine and not config.pyramid:
             raise ValueError("A coarse affine calibration requires a wavelet hierarchy.")
+        if config.coarse_affine_bands not in (1,2) or (config.coarse_affine_bands!=1 and not config.coarse_affine):
+            raise ValueError("Affine calibration may cover the top band or the two coarser bands.")
         if config.coarse_joint and (not config.pyramid or config.arm!="gram" or config.coarse_joint not in ("content","position")):
             raise ValueError("Joint coarse attention requires a Gram wavelet hierarchy and content or position routing.")
+        if config.band_fusion and (config.dataset!="mnist" or config.arm!="gram" or not config.pyramid
+                                   or config.coarse_affine_bands!=2 or config.band_fusion not in ("content","position")):
+            raise ValueError("Band fusion requires the two-band calibrated MNIST Gram hierarchy and content or position routing.")
         self.side,self.channels,self.tile,address=geometry(config.dataset)
         self.width=self.tile**2*self.channels
         self.register_buffer("mean",torch.zeros(()) if config.pyramid else torch.zeros(16,self.width))
@@ -248,6 +268,7 @@ class ImageGenerator(nn.Module):
             self.register_buffer("copula_ld",torch.tensor(0.))
         self.pyramid=None
         self.coarse_affine=None
+        self.band_fusion=None
         if config.pyramid:
             if config.depth<3 or config.spatial_tokens or config.arm=="hybrid":
                 raise ValueError("The wavelet hierarchy needs at least three stages and one common attention family.")
@@ -260,7 +281,16 @@ class ImageGenerator(nn.Module):
                                           self.pyramid_block,transpose=mnist,
                                           coarse_factory=partial(self.pyramid_block,coarse=True),reblock=config.coarse_reblock)
             if config.coarse_affine:
-                self.coarse_affine=CoarseAffine(self.pyramid.latent_sizes[-1])
+                self.coarse_affine=CoarseAffine(sum(self.pyramid.latent_sizes[-config.coarse_affine_bands:]))
+            if config.band_fusion:
+                side=self.side//4
+                self.band_fusion=TokenStage(side,(side,side),4,1,6,1,self.fusion_block,
+                                            torch.Generator().manual_seed(41621),splines=False)
+                terminal_order=torch.arange(self.band_fusion.width)
+                for order in self.band_fusion.order:
+                    terminal_order=terminal_order[order]
+                self.band_fusion.register_buffer("terminal_order",terminal_order)
+                self.band_fusion.register_buffer("terminal_restore",terminal_order.argsort())
             return
         basis_size=self.tile if config.spatial_tokens else self.side
         basis=dct_basis(basis_size).float()
@@ -302,6 +332,20 @@ class ImageGenerator(nn.Module):
         target=parameter_count(block)
         hidden=min(range(1,90),key=lambda h:abs(parameter_count(CouplingBlock(width,h,address))-target))
         return CouplingBlock(width,hidden,address)
+
+    def fusion_block(self,width,address,heads,tokens):
+        return AttentionBlock(width,address,heads,"gram",radix=tokens,joint=self.config.band_fusion,joint_only=True)
+
+    def fuse_bands(self,x,inverse,mismatch):
+        fine_size,mid_size,top_size=self.pyramid.latent_sizes
+        fine,middle,top=x.flatten(1).split((fine_size,mid_size,top_size),dim=-1)
+        tokens=torch.cat((middle.unflatten(-1,(self.band_fusion.tokens,3)),top.unsqueeze(-1)),-1)
+        if inverse:
+            tokens=tokens[...,self.band_fusion.terminal_order]
+        output,ld=self.band_fusion(tokens,inverse=inverse,mismatch=mismatch)
+        if not inverse:
+            output=output[...,self.band_fusion.terminal_restore]
+        return torch.cat((fine,output[...,:3].flatten(1),output[...,3]),-1).reshape_as(x),ld
 
     def pack_patches(self,pixels):
         shape=(-1,self.channels,4,self.tile,4,self.tile)
@@ -404,15 +448,21 @@ class ImageGenerator(nn.Module):
         if self.pyramid is not None:
             static=self.config.arm=="static"
             if inverse:
+                fusion_ld=0.
+                if self.band_fusion is not None:
+                    x,fusion_ld=self.fuse_bands(x,True,mismatch)
                 affine_ld=0.
                 if self.coarse_affine is not None:
                     x,affine_ld=self.coarse_affine(x,inverse=True)
                 image,ld=self.pyramid.decode(x.flatten(1),mismatch,static)
-                return self.pack_patches(image),ld+affine_ld
+                return self.pack_patches(image),ld+affine_ld+fusion_ld
             z,ld=self.pyramid.encode(self.unpack_patches(x),mismatch,static)
             if self.coarse_affine is not None:
                 z,affine_ld=self.coarse_affine(z)
                 ld=ld+affine_ld
+            if self.band_fusion is not None:
+                z,fusion_ld=self.fuse_bands(z,False,mismatch)
+                ld=ld+fusion_ld
             return z.reshape_as(x),ld
         features=1.2*self.scale.tanh()
         pos=self.pos.expand(len(x),-1,-1)

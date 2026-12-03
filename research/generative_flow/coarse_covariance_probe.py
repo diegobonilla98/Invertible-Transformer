@@ -69,6 +69,13 @@ def fit_for_model(model,raw):
     return factors(train_z,coarse.tokens,coarse.width)
 
 
+def fit_for_bands(model,raw,bands):
+    indices=partitions(model.config.dataset)["train"][:FIT_COUNT]
+    sizes=model.pyramid.latent_sizes[-bands:]
+    locations=torch.arange(bands).repeat_interleave(torch.tensor(sizes))
+    return grouped_factors(encoded_tail(model,raw,indices,FIT_NOISE_SEED,sum(sizes)),locations)
+
+
 def residuals(z,tokens,width):
     values=z.unflatten(-1,(tokens,width))
     angle=torch.nn.functional.normalize(values,dim=-1).flatten(1)

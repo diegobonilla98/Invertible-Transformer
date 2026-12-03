@@ -10,6 +10,7 @@ import torch
 from torch import nn
 from torch.nn.functional import cross_entropy
 
+from research.generative_flow.band_fusion_trial import plans as fusion_plans
 from research.generative_flow.coarse_read_ablation import intervention
 from research.generative_flow.coarse_read_trial import plans
 from research.generative_flow.data import ROOT,partitions,source
@@ -37,6 +38,7 @@ ROUTING_STEP=0
 ANCHOR_BANDS=False
 ANCHOR_COUNT=1024
 ANCHOR_NOISE_SEED=486191
+BAND_FUSION_FINAL=False
 
 
 def load_labels():
@@ -124,6 +126,10 @@ def record(reference,features,probabilities):
 
 
 def checkpoints():
+    if BAND_FUSION_FINAL:
+        pair=fusion_plans()
+        files={f"band_fusion_{label}":RUNS/run.name/f"{run.updates:06d}.pt" for label,run in pair}
+        return files|{"band_calibrated":RUNS/pair[0][1].parent}
     files={label:RUNS/path for label,path in CHECKPOINTS.items()}
     pair=plans()
     for step in (500,1500,3000,4000):
@@ -161,6 +167,7 @@ def evaluate(classifier,raw,labels,validation,files):
         print(name,report[name],flush=True)
     pairs=[("wavelet","flat"),("copula_energy","copula_continuation")]
     pairs.extend((f"wavelet_attention_{step}",f"wavelet_local_{step}") for step in (500,1500,3000,4000))
+    pairs.extend(("band_fusion_content",other) for other in ("band_fusion_position","band_calibrated"))
     paired={f"{a}_minus_{b}":dict(peak_probability=describe(scores[a]-scores[b]),confident_fraction=describe(
         (scores[a]>=CONFIDENCE).double()-(scores[b]>=CONFIDENCE).double())) for a,b in pairs if a in scores and b in scores}
     return comparison,report,paired
@@ -250,7 +257,7 @@ def main():
         output=OUTPUT.with_name("mnist_held_band_recognition.json")
     else:
         references,models,paired=evaluate(classifier,data,labels,split["validation"],checkpoints())
-        output=OUTPUT
+        output=OUTPUT.with_name("mnist_band_fusion_recognition.json") if BAND_FUSION_FINAL else OUTPUT
     state=hashlib.sha256()
     for weight in classifier.state_dict().values():
         state.update(weight.numpy().tobytes())
