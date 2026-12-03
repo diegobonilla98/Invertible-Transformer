@@ -3,9 +3,12 @@ from pathlib import Path
 
 import torch
 
+from research.generative_flow.coherence_probe import neighborhoods
 from research.generative_flow.data import partitions,source
+from research.generative_flow.energy_evaluate import components
 from research.generative_flow.interface import ENDPOINT_CORRECTION_BPD
 from research.generative_flow.model import bits_per_dimension
+from research.generative_flow.samples import random_latents
 from research.generative_flow.train import RUNS,calibrate_features,noise_like,restore_model
 
 
@@ -13,6 +16,8 @@ ROOT=Path(__file__).resolve().parent
 CASES=("mnist_gram_d6_s612_copula","mnist_gram_d6_s612_copula_spatial")
 COUNT=1024
 SEED=90515
+GAUSSIAN_COUNT=512
+GAUSSIAN_SEED=942303
 
 
 def score(encode,images):
@@ -31,7 +36,8 @@ def main():
     held=raw[split["validation"][:COUNT]]
     jittered=noise_like(held,torch.Generator().manual_seed(SEED),"cpu")
     midpoint=held.float()+.5
-    result=dict(count=COUNT,jitter_seed=SEED,models={})
+    result=dict(count=COUNT,jitter_seed=SEED,gaussian_count=GAUSSIAN_COUNT,gaussian_seed=GAUSSIAN_SEED,
+                held_foreground=components(held[:GAUSSIAN_COUNT]),models={})
     for folder in CASES:
         path=sorted((RUNS/folder).glob("[0-9]*.pt"))[-1]
         model,saved=restore_model(path,"cpu")
@@ -54,8 +60,11 @@ def main():
         fresh=sorted((RUNS/(folder+"_jitter_calibration")).glob("[0-9]*.pt"))
         if fresh:
             trained,metadata=restore_model(fresh[-1],"cpu")
+            noise=random_latents(GAUSSIAN_COUNT,trained,GAUSSIAN_SEED)
+            generated=torch.cat([trained.decode(batch)[0] for batch in noise.split(16)])
             result["models"][folder]["jitter_calibrated_trained"]=dict(step=metadata["step"],bpd=score(trained.encode,jittered),
-                                                                   chart_bpd=score(trained.preprocess,jittered))
+                chart_bpd=score(trained.preprocess,jittered),foreground=components(generated),
+                generated=neighborhoods(generated,trained.tile))
     (ROOT/"spatial_calibration.json").write_text(json.dumps(result,indent=2,allow_nan=False),encoding="utf-8")
     print(result,flush=True)
 

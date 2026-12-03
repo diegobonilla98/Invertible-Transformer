@@ -1,0 +1,74 @@
+import hashlib
+import json
+from pathlib import Path
+
+import torch
+from torch.nn.functional import avg_pool2d
+
+from research.generative_flow.energy_evaluate import components
+from research.generative_flow.pyramid_trial import CONFIG
+from research.generative_flow.replay import accurate
+from research.generative_flow.samples import grid,random_latents
+from research.generative_flow.train import RUNS,Run,restore_model
+
+
+ROOT=Path(__file__).resolve().parent
+COUNT=128
+SEEDS=(65339,87520)
+STEP=3000
+
+
+def images(model,latent):
+    return torch.cat([model.decode(batch)[0] for batch in latent.split(16)])
+
+
+def jitter_energy(x,y):
+    delta=((x-y)/256).float()
+    return dict(pixels=float(delta.square().mean()),coarse=float(avg_pool2d(delta,4,4).square().mean()))
+
+
+@torch.no_grad()
+def main():
+    torch.set_num_threads(2)
+    folder=RUNS/Run(CONFIG,0,48,(),jitter_calibration=True).name
+    path=folder/f"{STEP:06d}.pt"
+    model,saved=restore_model(path,"cpu")
+    a,b=[random_latents(COUNT,model,seed) for seed in SEEDS]
+    first,second=images(model,a),images(model,b)
+    baseline=jitter_energy(first,second)
+    flat_a=a.flatten(1)
+    flat_b=b.flatten(1)
+    start=0
+    outputs={}
+    output=folder/"samples"
+    for band,width in zip(("fine_detail","middle_detail","top"),model.pyramid.latent_sizes):
+        stop=start+width
+        mix=flat_a.clone()
+        mix[:,start:stop]=flat_b[:,start:stop]
+        swapped=images(model,mix.reshape_as(a))
+        change=jitter_energy(first,swapped)
+        outputs[band]=dict(energy=change,fraction_of_independent={k:change[k]/baseline[k] for k in change})
+        grid(swapped[:64],output/f"{STEP:06d}_diagnostic_replace_{band}.png")
+        start=stop
+    grid(first[:64],output/f"{STEP:06d}_diagnostic_replace_reference.png")
+    calc=accurate(model)
+    gaussian=a[:16].double()
+    generated,ild=calc.decode(gaussian)
+    returned,ld=calc.encode(generated)
+    logits,stage_ild=calc.transform(gaussian,inverse=True)
+    stage_z,stage_ld=calc.transform(logits)
+    sample_morphology=components(first)
+    digest=hashlib.sha256(path.read_bytes()).hexdigest()
+    report=dict(step=saved["step"],sha256=digest,count=COUNT,seeds=SEEDS,independent=baseline,interventions=outputs,
+                largest_foreground_fraction=sample_morphology["largest_foreground_fraction"],
+                fp64_gaussian_cycle=float((gaussian-returned).abs().max()),fp64_logdet_cycle=float((ild+ld).abs().max()),
+                fp64_prelogit_stage_cycle=float((gaussian-stage_z).abs().max()),
+                fp64_prelogit_stage_logdet_cycle=float((stage_ild+stage_ld).abs().max()),
+                max_absolute_pixel_logit=float(logits.abs().max()),
+                smallest_pixel_distance_to_endpoint=float(torch.minimum(generated,256-generated).min()))
+    (ROOT/"pyramid_probe.json").write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
+    print(report,flush=True)
+
+
+if __name__=="__main__":
+    main()

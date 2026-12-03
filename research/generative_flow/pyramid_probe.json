@@ -1,0 +1,52 @@
+{
+  "step": 3000,
+  "sha256": "da7d109287f95e94cbfff1d5b9161f84534f40b292432853b1c85f1aa02843e2",
+  "count": 128,
+  "seeds": [
+    65339,
+    87520
+  ],
+  "independent": {
+    "pixels": 0.1202145665884018,
+    "coarse": 0.05185549706220627
+  },
+  "interventions": {
+    "fine_detail": {
+      "energy": {
+        "pixels": 0.02040993981063366,
+        "coarse": 0.001080529298633337
+      },
+      "fraction_of_independent": {
+        "pixels": 0.1697792571220965,
+        "coarse": 0.020837314457464857
+      }
+    },
+    "middle_detail": {
+      "energy": {
+        "pixels": 0.05808121711015701,
+        "coarse": 0.006413686089217663
+      },
+      "fraction_of_independent": {
+        "pixels": 0.48314625056228955,
+        "coarse": 0.12368382240216025
+      }
+    },
+    "top": {
+      "energy": {
+        "pixels": 0.08091670274734497,
+        "coarse": 0.048803023993968964
+      },
+      "fraction_of_independent": {
+        "pixels": 0.673102312337844,
+        "coarse": 0.9411350147781723
+      }
+    }
+  },
+  "largest_foreground_fraction": 0.6509483410611848,
+  "fp64_gaussian_cycle": 6.161143955196735e-05,
+  "fp64_logdet_cycle": 6.108520909720028e-05,
+  "fp64_prelogit_stage_cycle": 4.3076653355456074e-14,
+  "fp64_prelogit_stage_logdet_cycle": 2.8421709430404007e-13,
+  "max_absolute_pixel_logit": 27.694763351333826,
+  "smallest_pixel_distance_to_endpoint": 2.4016344468691386e-10
+}

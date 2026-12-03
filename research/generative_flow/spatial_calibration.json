@@ -1,6 +1,14 @@
 {
   "count": 1024,
   "jitter_seed": 90515,
+  "gaussian_count": 512,
+  "gaussian_seed": 942303,
+  "held_foreground": {
+    "components": 1.052734375,
+    "largest_foreground_fraction": 0.9964380138039225,
+    "tiny_components": 0.02734375,
+    "foreground_pixels": 103.01171875
+  },
   "models": {
     "mnist_gram_d6_s612_copula": {
       "checkpoint_step": 5000,
@@ -47,7 +55,27 @@
         1.0011937618255615,
         1.0014551877975464
       ],
-      "jitter_calibrated_chart_bpd": 1.4397125154246644
+      "jitter_calibrated_chart_bpd": 1.4397125154246644,
+      "jitter_calibrated_trained": {
+        "step": 5000,
+        "bpd": 1.4390868756782331,
+        "chart_bpd": 1.4397125148425878,
+        "foreground": {
+          "components": 10.359375,
+          "largest_foreground_fraction": 0.621854535289941,
+          "tiny_components": 6.984375,
+          "foreground_pixels": 103.51171875
+        },
+        "generated": {
+          "edge_rmse": 0.2841344177722931,
+          "seam_rmse": 0.3262307941913605,
+          "other_edge_rmse": 0.2784252166748047,
+          "coarse_image_std": 0.20571531355381012,
+          "sample_min": 4.701422943222135e-07,
+          "sample_max": 255.9998804207734,
+          "outside_open_domain": 0
+        }
+      }
     },
     "mnist_gram_d6_s612_copula_spatial": {
       "checkpoint_step": 500,
@@ -96,9 +124,24 @@
       ],
       "jitter_calibrated_chart_bpd": 1.4393906906807863,
       "jitter_calibrated_trained": {
-        "step": 500,
-        "bpd": 1.4390786011099883,
-        "chart_bpd": 1.4393906919613548
+        "step": 5000,
+        "bpd": 1.4302453465389156,
+        "chart_bpd": 1.4393906919613548,
+        "foreground": {
+          "components": 9.83203125,
+          "largest_foreground_fraction": 0.6288216064595173,
+          "tiny_components": 6.4921875,
+          "foreground_pixels": 103.2421875
+        },
+        "generated": {
+          "edge_rmse": 0.2800467610359192,
+          "seam_rmse": 0.3275092840194702,
+          "other_edge_rmse": 0.27353549003601074,
+          "coarse_image_std": 0.2064754068851471,
+          "sample_min": 1.8257286594920667e-06,
+          "sample_max": 255.99999950861064,
+          "outside_open_domain": 0
+        }
       }
     }
   }

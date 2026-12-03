@@ -910,6 +910,261 @@
     },
     "stages": {
       "500": {
+        "control": {
+          "bpd": {
+            "mean": 4.753452583074297,
+            "standard_error": 0.019828645506191626
+          },
+          "latent": {
+            "cross_token_corr_rms": 0.04872229588319688,
+            "within_token_feature_corr_rms": 0.05166164795354875,
+            "token_energy_corr_rms": 0.8947758078575134,
+            "coordinate_means_rms": 0.06810494512319565
+          },
+          "generated": {
+            "edge_rmse": 0.11419491469860077,
+            "seam_rmse": 0.11169497668743134,
+            "other_edge_rmse": 0.11445952951908112,
+            "coarse_image_std": 0.24761353433132172,
+            "sample_min": 7.756160461675782e-06,
+            "sample_max": 255.99999995690712,
+            "outside_open_domain": 0
+          },
+          "layers": [
+            {
+              "index": 0,
+              "input_rms": 1.2008233070373535,
+              "statistic_rms": 1.176201343536377,
+              "value_rms": 1.2006882429122925,
+              "tanh_saturation": 0.017578125,
+              "attention_entropy": 0.881979763507843,
+              "strength": [
+                0.024935413151979446,
+                0.026803284883499146,
+                0.029386650770902634
+              ],
+              "system_offdiag_rms": 0.0007711969083175063,
+              "system_singular_min": 0.9999996423721313,
+              "system_singular_max": 1.052025318145752,
+              "wrong_context_response_rms": 0.01885354466192413,
+              "output_rms": 1.1754599809646606,
+              "logdet_per_dimension": 0.04989277198910713
+            },
+            {
+              "index": 1,
+              "input_rms": 1.1754599809646606,
+              "statistic_rms": 0.9788720011711121,
+              "value_rms": 1.2308233976364136,
+              "tanh_saturation": 0.01708984375,
+              "attention_entropy": 0.8791899085044861,
+              "strength": [
+                0.032700326293706894,
+                0.02972741611301899,
+                0.034706100821495056
+              ],
+              "system_offdiag_rms": 0.000854919315315783,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.071396827697754,
+              "wrong_context_response_rms": 0.026829755290489636,
+              "output_rms": 1.0492846965789795,
+              "logdet_per_dimension": -0.04751201346516609
+            },
+            {
+              "index": 2,
+              "input_rms": 1.0492846965789795,
+              "statistic_rms": 0.8300866484642029,
+              "value_rms": 1.111261010169983,
+              "tanh_saturation": 0.015299479477107525,
+              "attention_entropy": 0.8669002056121826,
+              "strength": [
+                0.037209462374448776,
+                0.03774280101060867,
+                0.03619161248207092
+              ],
+              "system_offdiag_rms": 0.0010581421665847301,
+              "system_singular_min": 0.9999996423721313,
+              "system_singular_max": 1.0540244579315186,
+              "wrong_context_response_rms": 0.02464692006475481,
+              "output_rms": 0.9042413830757141,
+              "logdet_per_dimension": -0.10004538297653198
+            },
+            {
+              "index": 3,
+              "input_rms": 1.0171598196029663,
+              "statistic_rms": 0.8040975332260132,
+              "value_rms": 1.0809944868087769,
+              "tanh_saturation": 0.01774088479578495,
+              "attention_entropy": 0.8454915881156921,
+              "strength": [
+                0.04681174084544182,
+                0.04779130220413208,
+                0.04987931251525879
+              ],
+              "system_offdiag_rms": 0.0016451372066512704,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.0586881637573242,
+              "wrong_context_response_rms": 0.030017239670010243,
+              "output_rms": 0.870316743850708,
+              "logdet_per_dimension": -0.1603228598833084
+            },
+            {
+              "index": 4,
+              "input_rms": 0.870316743850708,
+              "statistic_rms": 0.6789920330047607,
+              "value_rms": 0.9279292821884155,
+              "tanh_saturation": 0.013346354477107525,
+              "attention_entropy": 0.8592765927314758,
+              "strength": [
+                0.049036622047424316,
+                0.052847281098365784,
+                0.04505085200071335
+              ],
+              "system_offdiag_rms": 0.0014892711769789457,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.0926249027252197,
+              "wrong_context_response_rms": 0.036743335076216896,
+              "output_rms": 0.7523797154426575,
+              "logdet_per_dimension": -0.11982068419456482
+            },
+            {
+              "index": 5,
+              "input_rms": 0.7523797154426575,
+              "statistic_rms": 0.5817750096321106,
+              "value_rms": 0.8021920323371887,
+              "tanh_saturation": 0.014322916977107525,
+              "attention_entropy": 0.8540046215057373,
+              "strength": [
+                0.05782614275813103,
+                0.050297051668167114,
+                0.04898478463292122
+              ],
+              "system_offdiag_rms": 0.001721341977827251,
+              "system_singular_min": 0.9999998211860657,
+              "system_singular_max": 1.0939438343048096,
+              "wrong_context_response_rms": 0.04292388336216631,
+              "output_rms": 0.6601301431655884,
+              "logdet_per_dimension": -0.08718087524175644
+            },
+            {
+              "index": 6,
+              "input_rms": 0.7717610597610474,
+              "statistic_rms": 0.573694109916687,
+              "value_rms": 0.8296152353286743,
+              "tanh_saturation": 0.02506510354578495,
+              "attention_entropy": 0.812920093536377,
+              "strength": [
+                0.10468786209821701,
+                0.09796136617660522,
+                0.09927957504987717
+              ],
+              "system_offdiag_rms": 0.003574323607608676,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.1341978311538696,
+              "wrong_context_response_rms": 0.07398204001197244,
+              "output_rms": 0.6832778453826904,
+              "logdet_per_dimension": -0.12058016657829285
+            },
+            {
+              "index": 7,
+              "input_rms": 0.6832779049873352,
+              "statistic_rms": 0.4923996329307556,
+              "value_rms": 0.7370966672897339,
+              "tanh_saturation": 0.012858073227107525,
+              "attention_entropy": 0.8226969838142395,
+              "strength": [
+                0.10941451787948608,
+                0.10147973895072937,
+                0.09586772322654724
+              ],
+              "system_offdiag_rms": 0.003351476276293397,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.1316815614700317,
+              "wrong_context_response_rms": 0.06897269462569229,
+              "output_rms": 0.6150555610656738,
+              "logdet_per_dimension": -0.09223821759223938
+            },
+            {
+              "index": 8,
+              "input_rms": 0.6150555610656738,
+              "statistic_rms": 0.49806979298591614,
+              "value_rms": 0.6498951315879822,
+              "tanh_saturation": 0.01806640625,
+              "attention_entropy": 0.8184853196144104,
+              "strength": [
+                0.10187516361474991,
+                0.0963575467467308,
+                0.09329868853092194
+              ],
+              "system_offdiag_rms": 0.0035226086620241404,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.111202597618103,
+              "wrong_context_response_rms": 0.0697129130729584,
+              "output_rms": 0.5522535443305969,
+              "logdet_per_dimension": -0.049712855368852615
+            },
+            {
+              "index": 9,
+              "input_rms": 0.7587451338768005,
+              "statistic_rms": 0.5770180225372314,
+              "value_rms": 0.8149451613426208,
+              "tanh_saturation": 0.0060221352614462376,
+              "attention_entropy": 0.8301587700843811,
+              "strength": [
+                0.16542313992977142,
+                0.14732712507247925,
+                0.16804608702659607
+              ],
+              "system_offdiag_rms": 0.005042327102273703,
+              "system_singular_min": 0.9999998211860657,
+              "system_singular_max": 1.1689445972442627,
+              "wrong_context_response_rms": 0.08320037189949966,
+              "output_rms": 0.6858958005905151,
+              "logdet_per_dimension": -0.06897256523370743
+            },
+            {
+              "index": 10,
+              "input_rms": 0.6858958005905151,
+              "statistic_rms": 0.5030763149261475,
+              "value_rms": 0.738778293132782,
+              "tanh_saturation": 0.00830078125,
+              "attention_entropy": 0.8350754380226135,
+              "strength": [
+                0.17547379434108734,
+                0.165991872549057,
+                0.1618383675813675
+              ],
+              "system_offdiag_rms": 0.005630268715322018,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.1737273931503296,
+              "wrong_context_response_rms": 0.08703103631141293,
+              "output_rms": 0.6200186610221863,
+              "logdet_per_dimension": -0.04473165050148964
+            },
+            {
+              "index": 11,
+              "input_rms": 0.6200186610221863,
+              "statistic_rms": 0.45038291811943054,
+              "value_rms": 0.6668700575828552,
+              "tanh_saturation": 0.0037434895057231188,
+              "attention_entropy": 0.8643432855606079,
+              "strength": [
+                0.1880519688129425,
+                0.19721604883670807,
+                0.2006388157606125
+              ],
+              "system_offdiag_rms": 0.0056770723313093185,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.2015730142593384,
+              "wrong_context_response_rms": 0.08832629185170872,
+              "output_rms": 0.5669584274291992,
+              "logdet_per_dimension": 0.02966582588851452
+            }
+          ],
+          "paired_minus_parent_bpd": {
+            "mean": -0.015245222486555573,
+            "standard_error": 0.00036536288169368685
+          }
+        },
         "energy": {
           "bpd": {
             "mean": 4.684604008540239,
@@ -1200,9 +1455,268 @@
             "mean": -0.08409379702061413,
             "standard_error": 0.0028710482772249836
           }
+        },
+        "energy_minus_control_bpd": {
+          "mean": -0.06884857453405856,
+          "standard_error": 0.0028462239416379223
         }
       },
       "1500": {
+        "control": {
+          "bpd": {
+            "mean": 4.749672747308115,
+            "standard_error": 0.01983127583609114
+          },
+          "latent": {
+            "cross_token_corr_rms": 0.04868169809496286,
+            "within_token_feature_corr_rms": 0.05158166919826364,
+            "token_energy_corr_rms": 0.8947466015815735,
+            "coordinate_means_rms": 0.07054650038480759
+          },
+          "generated": {
+            "edge_rmse": 0.11457827687263489,
+            "seam_rmse": 0.111282579600811,
+            "other_edge_rmse": 0.11492576450109482,
+            "coarse_image_std": 0.2467242181301117,
+            "sample_min": 2.819713208769409e-06,
+            "sample_max": 255.99999995123648,
+            "outside_open_domain": 0
+          },
+          "layers": [
+            {
+              "index": 0,
+              "input_rms": 1.2008233070373535,
+              "statistic_rms": 1.1780650615692139,
+              "value_rms": 1.2006882429122925,
+              "tanh_saturation": 0.01774088479578495,
+              "attention_entropy": 0.8815025687217712,
+              "strength": [
+                0.024624302983283997,
+                0.026721570640802383,
+                0.028981763869524002
+              ],
+              "system_offdiag_rms": 0.0007582331891171634,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.0555272102355957,
+              "wrong_context_response_rms": 0.018952667456835975,
+              "output_rms": 1.1734082698822021,
+              "logdet_per_dimension": 0.04665237292647362
+            },
+            {
+              "index": 1,
+              "input_rms": 1.1734082698822021,
+              "statistic_rms": 0.9761328101158142,
+              "value_rms": 1.2291444540023804,
+              "tanh_saturation": 0.015299479477107525,
+              "attention_entropy": 0.8786230683326721,
+              "strength": [
+                0.031737469136714935,
+                0.02975410595536232,
+                0.03362580016255379
+              ],
+              "system_offdiag_rms": 0.00084781798068434,
+              "system_singular_min": 0.9999998211860657,
+              "system_singular_max": 1.0737906694412231,
+              "wrong_context_response_rms": 0.025963600850602342,
+              "output_rms": 1.0416778326034546,
+              "logdet_per_dimension": -0.05388166382908821
+            },
+            {
+              "index": 2,
+              "input_rms": 1.0416778326034546,
+              "statistic_rms": 0.8222206830978394,
+              "value_rms": 1.1040074825286865,
+              "tanh_saturation": 0.014322916977107525,
+              "attention_entropy": 0.8656423091888428,
+              "strength": [
+                0.036240700632333755,
+                0.036869220435619354,
+                0.03620624169707298
+              ],
+              "system_offdiag_rms": 0.0010376436403021216,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.0493063926696777,
+              "wrong_context_response_rms": 0.023648012905829834,
+              "output_rms": 0.8918537497520447,
+              "logdet_per_dimension": -0.10713628679513931
+            },
+            {
+              "index": 3,
+              "input_rms": 1.0032958984375,
+              "statistic_rms": 0.7890499234199524,
+              "value_rms": 1.0672190189361572,
+              "tanh_saturation": 0.01839192770421505,
+              "attention_entropy": 0.8413260579109192,
+              "strength": [
+                0.045402392745018005,
+                0.046578288078308105,
+                0.04835333302617073
+              ],
+              "system_offdiag_rms": 0.0016490683192387223,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.0652918815612793,
+              "wrong_context_response_rms": 0.029844258553102927,
+              "output_rms": 0.853096067905426,
+              "logdet_per_dimension": -0.16853852570056915
+            },
+            {
+              "index": 4,
+              "input_rms": 0.853096067905426,
+              "statistic_rms": 0.6655930280685425,
+              "value_rms": 0.9096822142601013,
+              "tanh_saturation": 0.013346354477107525,
+              "attention_entropy": 0.8566634058952332,
+              "strength": [
+                0.04742434248328209,
+                0.05109289288520813,
+                0.04226686805486679
+              ],
+              "system_offdiag_rms": 0.001453795121051371,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.0908515453338623,
+              "wrong_context_response_rms": 0.03544190988888368,
+              "output_rms": 0.7347330451011658,
+              "logdet_per_dimension": -0.12462494522333145
+            },
+            {
+              "index": 5,
+              "input_rms": 0.7347331047058105,
+              "statistic_rms": 0.5681257843971252,
+              "value_rms": 0.7834560871124268,
+              "tanh_saturation": 0.013671875,
+              "attention_entropy": 0.8540012836456299,
+              "strength": [
+                0.05566598102450371,
+                0.04915366321802139,
+                0.04708504304289818
+              ],
+              "system_offdiag_rms": 0.0016396620776504278,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.09423828125,
+              "wrong_context_response_rms": 0.04081849866694177,
+              "output_rms": 0.6415221691131592,
+              "logdet_per_dimension": -0.08916276693344116
+            },
+            {
+              "index": 6,
+              "input_rms": 0.7524406313896179,
+              "statistic_rms": 0.5584927797317505,
+              "value_rms": 0.8090090751647949,
+              "tanh_saturation": 0.02652994729578495,
+              "attention_entropy": 0.8079314231872559,
+              "strength": [
+                0.10344888269901276,
+                0.09676022827625275,
+                0.09770940244197845
+              ],
+              "system_offdiag_rms": 0.003609147621318698,
+              "system_singular_min": 0.9999996423721313,
+              "system_singular_max": 1.1400809288024902,
+              "wrong_context_response_rms": 0.0761889574977234,
+              "output_rms": 0.6653434634208679,
+              "logdet_per_dimension": -0.12349898368120193
+            },
+            {
+              "index": 7,
+              "input_rms": 0.6653434634208679,
+              "statistic_rms": 0.47895774245262146,
+              "value_rms": 0.7179566025733948,
+              "tanh_saturation": 0.013020833022892475,
+              "attention_entropy": 0.8234224915504456,
+              "strength": [
+                0.10615333914756775,
+                0.09816382080316544,
+                0.09325744956731796
+              ],
+              "system_offdiag_rms": 0.0032543311826884747,
+              "system_singular_min": 0.9999998211860657,
+              "system_singular_max": 1.1320747137069702,
+              "wrong_context_response_rms": 0.06684092600997583,
+              "output_rms": 0.5985008478164673,
+              "logdet_per_dimension": -0.09229212254285812
+            },
+            {
+              "index": 8,
+              "input_rms": 0.5985008478164673,
+              "statistic_rms": 0.4853048324584961,
+              "value_rms": 0.6322515606880188,
+              "tanh_saturation": 0.01741536520421505,
+              "attention_entropy": 0.8175774812698364,
+              "strength": [
+                0.10010926425457001,
+                0.09507548809051514,
+                0.09249797463417053
+              ],
+              "system_offdiag_rms": 0.0034730727784335613,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.1182118654251099,
+              "wrong_context_response_rms": 0.06972015158067169,
+              "output_rms": 0.5392298698425293,
+              "logdet_per_dimension": -0.04720167815685272
+            },
+            {
+              "index": 9,
+              "input_rms": 0.7478199601173401,
+              "statistic_rms": 0.5696105360984802,
+              "value_rms": 0.8032652735710144,
+              "tanh_saturation": 0.0050455727614462376,
+              "attention_entropy": 0.8357821106910706,
+              "strength": [
+                0.16361214220523834,
+                0.14606638252735138,
+                0.16642768681049347
+              ],
+              "system_offdiag_rms": 0.004867095500230789,
+              "system_singular_min": 0.9999996423721313,
+              "system_singular_max": 1.175152063369751,
+              "wrong_context_response_rms": 0.08059774920222565,
+              "output_rms": 0.6745040416717529,
+              "logdet_per_dimension": -0.06799807399511337
+            },
+            {
+              "index": 10,
+              "input_rms": 0.6745041012763977,
+              "statistic_rms": 0.4958328604698181,
+              "value_rms": 0.7265233397483826,
+              "tanh_saturation": 0.00830078125,
+              "attention_entropy": 0.8356335759162903,
+              "strength": [
+                0.17454686760902405,
+                0.1647738516330719,
+                0.1609196662902832
+              ],
+              "system_offdiag_rms": 0.005451133009046316,
+              "system_singular_min": 0.9999998211860657,
+              "system_singular_max": 1.1605355739593506,
+              "wrong_context_response_rms": 0.08345966097081156,
+              "output_rms": 0.6102799773216248,
+              "logdet_per_dimension": -0.04375060275197029
+            },
+            {
+              "index": 11,
+              "input_rms": 0.6102799773216248,
+              "statistic_rms": 0.4431648552417755,
+              "value_rms": 0.6565877795219421,
+              "tanh_saturation": 0.0042317709885537624,
+              "attention_entropy": 0.859508752822876,
+              "strength": [
+                0.18679161369800568,
+                0.19672901928424835,
+                0.20053395628929138
+              ],
+              "system_offdiag_rms": 0.005801449529826641,
+              "system_singular_min": 0.9999998211860657,
+              "system_singular_max": 1.1833664178848267,
+              "wrong_context_response_rms": 0.09059460734051307,
+              "output_rms": 0.5576945543289185,
+              "logdet_per_dimension": 0.03328191861510277
+            }
+          ],
+          "paired_minus_parent_bpd": {
+            "mean": -0.019025058252736923,
+            "standard_error": 0.00040164905670667057
+          }
+        },
         "energy": {
           "bpd": {
             "mean": 4.666728271495279,
@@ -1493,9 +2007,268 @@
             "mean": -0.1019695340655744,
             "standard_error": 0.003385449324113889
           }
+        },
+        "energy_minus_control_bpd": {
+          "mean": -0.08294447581283748,
+          "standard_error": 0.0033455143954790843
         }
       },
       "3000": {
+        "control": {
+          "bpd": {
+            "mean": 4.744776873707498,
+            "standard_error": 0.01995085120941419
+          },
+          "latent": {
+            "cross_token_corr_rms": 0.04865478126381194,
+            "within_token_feature_corr_rms": 0.05152377874649165,
+            "token_energy_corr_rms": 0.8924744129180908,
+            "coordinate_means_rms": 0.06898289918899536
+          },
+          "generated": {
+            "edge_rmse": 0.11200715601444244,
+            "seam_rmse": 0.1092139333486557,
+            "other_edge_rmse": 0.11230231076478958,
+            "coarse_image_std": 0.2451632171869278,
+            "sample_min": 1.980048751531549e-06,
+            "sample_max": 255.9999999880917,
+            "outside_open_domain": 0
+          },
+          "layers": [
+            {
+              "index": 0,
+              "input_rms": 1.2008233070373535,
+              "statistic_rms": 1.1783357858657837,
+              "value_rms": 1.2006882429122925,
+              "tanh_saturation": 0.01920572854578495,
+              "attention_entropy": 0.8790663480758667,
+              "strength": [
+                0.02454567141830921,
+                0.025880241766572,
+                0.027605339884757996
+              ],
+              "system_offdiag_rms": 0.0007502567023038864,
+              "system_singular_min": 0.9999992847442627,
+              "system_singular_max": 1.0465563535690308,
+              "wrong_context_response_rms": 0.019398259293515963,
+              "output_rms": 1.1726394891738892,
+              "logdet_per_dimension": 0.043920937925577164
+            },
+            {
+              "index": 1,
+              "input_rms": 1.1726394891738892,
+              "statistic_rms": 0.9725795984268188,
+              "value_rms": 1.2292364835739136,
+              "tanh_saturation": 0.01513671875,
+              "attention_entropy": 0.8790431618690491,
+              "strength": [
+                0.03128649294376373,
+                0.0293711107224226,
+                0.03345184773206711
+              ],
+              "system_offdiag_rms": 0.000802553491666913,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.0762356519699097,
+              "wrong_context_response_rms": 0.0240005432483063,
+              "output_rms": 1.0366528034210205,
+              "logdet_per_dimension": -0.06052456796169281
+            },
+            {
+              "index": 2,
+              "input_rms": 1.0366528034210205,
+              "statistic_rms": 0.8133523464202881,
+              "value_rms": 1.100027084350586,
+              "tanh_saturation": 0.0126953125,
+              "attention_entropy": 0.8634856939315796,
+              "strength": [
+                0.03544599935412407,
+                0.03692011907696724,
+                0.03454621136188507
+              ],
+              "system_offdiag_rms": 0.0010175325442105532,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.050440788269043,
+              "wrong_context_response_rms": 0.0243981389693592,
+              "output_rms": 0.8810452818870544,
+              "logdet_per_dimension": -0.11489146947860718
+            },
+            {
+              "index": 3,
+              "input_rms": 0.9900650382041931,
+              "statistic_rms": 0.7714488506317139,
+              "value_rms": 1.0549358129501343,
+              "tanh_saturation": 0.02067057229578495,
+              "attention_entropy": 0.8312987089157104,
+              "strength": [
+                0.04505279287695885,
+                0.04635966941714287,
+                0.0474117211997509
+              ],
+              "system_offdiag_rms": 0.0016871062107384205,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.0708894729614258,
+              "wrong_context_response_rms": 0.031932098014530404,
+              "output_rms": 0.8358782529830933,
+              "logdet_per_dimension": -0.17842571437358856
+            },
+            {
+              "index": 4,
+              "input_rms": 0.8358781933784485,
+              "statistic_rms": 0.647640585899353,
+              "value_rms": 0.8924086093902588,
+              "tanh_saturation": 0.013509114272892475,
+              "attention_entropy": 0.8563644886016846,
+              "strength": [
+                0.04488740116357803,
+                0.050278063863515854,
+                0.04178210720419884
+              ],
+              "system_offdiag_rms": 0.001434785546734929,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.0791218280792236,
+              "wrong_context_response_rms": 0.033236167117014465,
+              "output_rms": 0.7176159620285034,
+              "logdet_per_dimension": -0.12885552644729614
+            },
+            {
+              "index": 5,
+              "input_rms": 0.7176158428192139,
+              "statistic_rms": 0.5502444505691528,
+              "value_rms": 0.7663501501083374,
+              "tanh_saturation": 0.013509114272892475,
+              "attention_entropy": 0.8540000319480896,
+              "strength": [
+                0.05509282276034355,
+                0.047450222074985504,
+                0.04633570834994316
+              ],
+              "system_offdiag_rms": 0.0016345096519216895,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.0922574996948242,
+              "wrong_context_response_rms": 0.040727608673942164,
+              "output_rms": 0.6242581605911255,
+              "logdet_per_dimension": -0.08932232856750488
+            },
+            {
+              "index": 6,
+              "input_rms": 0.7338136434555054,
+              "statistic_rms": 0.537349283695221,
+              "value_rms": 0.7904815077781677,
+              "tanh_saturation": 0.02522786520421505,
+              "attention_entropy": 0.813395619392395,
+              "strength": [
+                0.10235333442687988,
+                0.09655459225177765,
+                0.09619686007499695
+              ],
+              "system_offdiag_rms": 0.0034530870616436005,
+              "system_singular_min": 0.9999998211860657,
+              "system_singular_max": 1.128857135772705,
+              "wrong_context_response_rms": 0.07207210404190775,
+              "output_rms": 0.6491197943687439,
+              "logdet_per_dimension": -0.12564165890216827
+            },
+            {
+              "index": 7,
+              "input_rms": 0.6491197943687439,
+              "statistic_rms": 0.46295660734176636,
+              "value_rms": 0.7014740109443665,
+              "tanh_saturation": 0.014811198227107525,
+              "attention_entropy": 0.8220027685165405,
+              "strength": [
+                0.10154010355472565,
+                0.09564325213432312,
+                0.09052792191505432
+              ],
+              "system_offdiag_rms": 0.003234327305108309,
+              "system_singular_min": 0.9999996423721313,
+              "system_singular_max": 1.13278329372406,
+              "wrong_context_response_rms": 0.06549691722532691,
+              "output_rms": 0.584799587726593,
+              "logdet_per_dimension": -0.0916053056716919
+            },
+            {
+              "index": 8,
+              "input_rms": 0.584799587726593,
+              "statistic_rms": 0.47119787335395813,
+              "value_rms": 0.6184098124504089,
+              "tanh_saturation": 0.01985677145421505,
+              "attention_entropy": 0.8138856887817383,
+              "strength": [
+                0.09682317078113556,
+                0.09215573966503143,
+                0.08932707458734512
+              ],
+              "system_offdiag_rms": 0.003371615894138813,
+              "system_singular_min": 0.9999998211860657,
+              "system_singular_max": 1.109584093093872,
+              "wrong_context_response_rms": 0.06917945277173104,
+              "output_rms": 0.5272953510284424,
+              "logdet_per_dimension": -0.04398062825202942
+            },
+            {
+              "index": 9,
+              "input_rms": 0.7390276789665222,
+              "statistic_rms": 0.5621045827865601,
+              "value_rms": 0.7942634224891663,
+              "tanh_saturation": 0.0050455727614462376,
+              "attention_entropy": 0.830976128578186,
+              "strength": [
+                0.1619161069393158,
+                0.1437876969575882,
+                0.16391345858573914
+              ],
+              "system_offdiag_rms": 0.004956457298249006,
+              "system_singular_min": 0.9999998211860657,
+              "system_singular_max": 1.170986294746399,
+              "wrong_context_response_rms": 0.08333310820155808,
+              "output_rms": 0.665822446346283,
+              "logdet_per_dimension": -0.06791456788778305
+            },
+            {
+              "index": 10,
+              "input_rms": 0.665822446346283,
+              "statistic_rms": 0.4866698384284973,
+              "value_rms": 0.7178577780723572,
+              "tanh_saturation": 0.008951823227107525,
+              "attention_entropy": 0.8347557187080383,
+              "strength": [
+                0.1720294952392578,
+                0.1605653017759323,
+                0.15761181712150574
+              ],
+              "system_offdiag_rms": 0.005519470665603876,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.1680066585540771,
+              "wrong_context_response_rms": 0.08220943413772647,
+              "output_rms": 0.6037238836288452,
+              "logdet_per_dimension": -0.04222223535180092
+            },
+            {
+              "index": 11,
+              "input_rms": 0.6037238836288452,
+              "statistic_rms": 0.4351200759410858,
+              "value_rms": 0.6504557728767395,
+              "tanh_saturation": 0.0047200522385537624,
+              "attention_entropy": 0.857060432434082,
+              "strength": [
+                0.18628478050231934,
+                0.19282986223697662,
+                0.19735443592071533
+              ],
+              "system_offdiag_rms": 0.005852131173014641,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.1788898706436157,
+              "wrong_context_response_rms": 0.09115148631836066,
+              "output_rms": 0.5543910264968872,
+              "logdet_per_dimension": 0.039181869477033615
+            }
+          ],
+          "paired_minus_parent_bpd": {
+            "mean": -0.02392093185335397,
+            "standard_error": 0.0005085208274198572
+          }
+        },
         "energy": {
           "bpd": {
             "mean": 4.660337746467169,
@@ -1786,6 +2559,562 @@
             "mean": -0.10836005909368394,
             "standard_error": 0.0035187283483005404
           }
+        },
+        "energy_minus_control_bpd": {
+          "mean": -0.08443912724032998,
+          "standard_error": 0.0035524701238690173
+        }
+      },
+      "5000": {
+        "control": {
+          "bpd": {
+            "mean": 4.740537838868524,
+            "standard_error": 0.019677858087277438
+          },
+          "latent": {
+            "cross_token_corr_rms": 0.048657633750152335,
+            "within_token_feature_corr_rms": 0.05154605553079383,
+            "token_energy_corr_rms": 0.8954927325248718,
+            "coordinate_means_rms": 0.0703861191868782
+          },
+          "generated": {
+            "edge_rmse": 0.1143064796924591,
+            "seam_rmse": 0.11122502386569977,
+            "other_edge_rmse": 0.11463172733783722,
+            "coarse_image_std": 0.24684660136699677,
+            "sample_min": 1.3066016275589454e-07,
+            "sample_max": 255.99999997421554,
+            "outside_open_domain": 0
+          },
+          "layers": [
+            {
+              "index": 0,
+              "input_rms": 1.2008233070373535,
+              "statistic_rms": 1.1797046661376953,
+              "value_rms": 1.2006882429122925,
+              "tanh_saturation": 0.01774088479578495,
+              "attention_entropy": 0.8804474472999573,
+              "strength": [
+                0.02423929236829281,
+                0.025238459929823875,
+                0.026614587754011154
+              ],
+              "system_offdiag_rms": 0.0006911067757755518,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.0393333435058594,
+              "wrong_context_response_rms": 0.017458731371690697,
+              "output_rms": 1.1723076105117798,
+              "logdet_per_dimension": 0.04115073010325432
+            },
+            {
+              "index": 1,
+              "input_rms": 1.1723077297210693,
+              "statistic_rms": 0.9683008193969727,
+              "value_rms": 1.2299635410308838,
+              "tanh_saturation": 0.01611328125,
+              "attention_entropy": 0.8803308606147766,
+              "strength": [
+                0.030664728954434395,
+                0.029049230739474297,
+                0.03192439302802086
+              ],
+              "system_offdiag_rms": 0.0007637576782144606,
+              "system_singular_min": 0.9999996423721313,
+              "system_singular_max": 1.0668526887893677,
+              "wrong_context_response_rms": 0.020910684868461735,
+              "output_rms": 1.0306687355041504,
+              "logdet_per_dimension": -0.06861112266778946
+            },
+            {
+              "index": 2,
+              "input_rms": 1.0306687355041504,
+              "statistic_rms": 0.8029911518096924,
+              "value_rms": 1.0952500104904175,
+              "tanh_saturation": 0.014485676772892475,
+              "attention_entropy": 0.8588679432868958,
+              "strength": [
+                0.03621407225728035,
+                0.037558186799287796,
+                0.03452470898628235
+              ],
+              "system_offdiag_rms": 0.001021642703562975,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.0490144491195679,
+              "wrong_context_response_rms": 0.02295897494379123,
+              "output_rms": 0.8689820170402527,
+              "logdet_per_dimension": -0.12432891875505447
+            },
+            {
+              "index": 3,
+              "input_rms": 0.9749736785888672,
+              "statistic_rms": 0.7490676641464233,
+              "value_rms": 1.0413851737976074,
+              "tanh_saturation": 0.02294921875,
+              "attention_entropy": 0.8285872340202332,
+              "strength": [
+                0.04530901834368706,
+                0.047692734748125076,
+                0.04867907986044884
+              ],
+              "system_offdiag_rms": 0.001760349259711802,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.0709065198898315,
+              "wrong_context_response_rms": 0.032726990957410516,
+              "output_rms": 0.815989077091217,
+              "logdet_per_dimension": -0.19001436233520508
+            },
+            {
+              "index": 4,
+              "input_rms": 0.8159890174865723,
+              "statistic_rms": 0.6252208352088928,
+              "value_rms": 0.8729677200317383,
+              "tanh_saturation": 0.013997395522892475,
+              "attention_entropy": 0.8498495817184448,
+              "strength": [
+                0.044562116265296936,
+                0.049144793301820755,
+                0.04088449850678444
+              ],
+              "system_offdiag_rms": 0.0014663784531876445,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.0664821863174438,
+              "wrong_context_response_rms": 0.03447229256202117,
+              "output_rms": 0.694826066493988,
+              "logdet_per_dimension": -0.1348598748445511
+            },
+            {
+              "index": 5,
+              "input_rms": 0.694826066493988,
+              "statistic_rms": 0.5265824198722839,
+              "value_rms": 0.7435670495033264,
+              "tanh_saturation": 0.012858073227107525,
+              "attention_entropy": 0.8533667325973511,
+              "strength": [
+                0.054824963212013245,
+                0.04671187698841095,
+                0.04590457305312157
+              ],
+              "system_offdiag_rms": 0.0016189233865588903,
+              "system_singular_min": 0.9999998211860657,
+              "system_singular_max": 1.0966129302978516,
+              "wrong_context_response_rms": 0.04084294991136262,
+              "output_rms": 0.601617693901062,
+              "logdet_per_dimension": -0.09051447361707687
+            },
+            {
+              "index": 6,
+              "input_rms": 0.7092339992523193,
+              "statistic_rms": 0.512358546257019,
+              "value_rms": 0.7654370665550232,
+              "tanh_saturation": 0.02408854104578495,
+              "attention_entropy": 0.8142361044883728,
+              "strength": [
+                0.10052857547998428,
+                0.09466476738452911,
+                0.09482285380363464
+              ],
+              "system_offdiag_rms": 0.003442806424573064,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.118764042854309,
+              "wrong_context_response_rms": 0.06932469432295198,
+              "output_rms": 0.6254512071609497,
+              "logdet_per_dimension": -0.13087153434753418
+            },
+            {
+              "index": 7,
+              "input_rms": 0.6254512667655945,
+              "statistic_rms": 0.44248485565185547,
+              "value_rms": 0.6766875982284546,
+              "tanh_saturation": 0.015299479477107525,
+              "attention_entropy": 0.824704647064209,
+              "strength": [
+                0.09877142310142517,
+                0.09310273081064224,
+                0.08877700567245483
+              ],
+              "system_offdiag_rms": 0.003119782079011202,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.1172431707382202,
+              "wrong_context_response_rms": 0.06242934095274402,
+              "output_rms": 0.5617250204086304,
+              "logdet_per_dimension": -0.09361662715673447
+            },
+            {
+              "index": 8,
+              "input_rms": 0.5617250800132751,
+              "statistic_rms": 0.4521962106227875,
+              "value_rms": 0.5942109227180481,
+              "tanh_saturation": 0.02099609375,
+              "attention_entropy": 0.8186548948287964,
+              "strength": [
+                0.09377820789813995,
+                0.09006792306900024,
+                0.0874323770403862
+              ],
+              "system_offdiag_rms": 0.003223737468943,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.108412504196167,
+              "wrong_context_response_rms": 0.06775214272351707,
+              "output_rms": 0.5096962451934814,
+              "logdet_per_dimension": -0.04156059771776199
+            },
+            {
+              "index": 9,
+              "input_rms": 0.7234813570976257,
+              "statistic_rms": 0.5511572360992432,
+              "value_rms": 0.7778488993644714,
+              "tanh_saturation": 0.0060221352614462376,
+              "attention_entropy": 0.8320199847221375,
+              "strength": [
+                0.15743614733219147,
+                0.13978618383407593,
+                0.16086946427822113
+              ],
+              "system_offdiag_rms": 0.004884190857410431,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.1611583232879639,
+              "wrong_context_response_rms": 0.08010032019582321,
+              "output_rms": 0.6500988602638245,
+              "logdet_per_dimension": -0.07038942724466324
+            },
+            {
+              "index": 10,
+              "input_rms": 0.6500988602638245,
+              "statistic_rms": 0.47336384654045105,
+              "value_rms": 0.7014842629432678,
+              "tanh_saturation": 0.008626301772892475,
+              "attention_entropy": 0.8357074856758118,
+              "strength": [
+                0.1724354773759842,
+                0.1606033891439438,
+                0.15691277384757996
+              ],
+              "system_offdiag_rms": 0.005431937985122204,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.1644692420959473,
+              "wrong_context_response_rms": 0.08195544242550717,
+              "output_rms": 0.588178813457489,
+              "logdet_per_dimension": -0.04475219175219536
+            },
+            {
+              "index": 11,
+              "input_rms": 0.588178813457489,
+              "statistic_rms": 0.41791683435440063,
+              "value_rms": 0.635201632976532,
+              "tanh_saturation": 0.0042317709885537624,
+              "attention_entropy": 0.8581727743148804,
+              "strength": [
+                0.18615643680095673,
+                0.19238784909248352,
+                0.19729384779930115
+              ],
+              "system_offdiag_rms": 0.005875942762941122,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.1988557577133179,
+              "wrong_context_response_rms": 0.09029640027156077,
+              "output_rms": 0.5410149097442627,
+              "logdet_per_dimension": 0.04267561063170433
+            }
+          ],
+          "paired_minus_parent_bpd": {
+            "mean": -0.02815996669232845,
+            "standard_error": 0.0005051392779703269
+          }
+        },
+        "energy": {
+          "bpd": {
+            "mean": 4.654408535312589,
+            "standard_error": 0.019906941368358903
+          },
+          "latent": {
+            "cross_token_corr_rms": 0.04467203986385932,
+            "within_token_feature_corr_rms": 0.047599717611245526,
+            "token_energy_corr_rms": 0.49224409461021423,
+            "coordinate_means_rms": 0.07117459177970886
+          },
+          "generated": {
+            "edge_rmse": 0.09550707787275314,
+            "seam_rmse": 0.0946010872721672,
+            "other_edge_rmse": 0.09560363739728928,
+            "coarse_image_std": 0.21589438617229462,
+            "sample_min": 8.452700349591308e-06,
+            "sample_max": 255.999986507172,
+            "outside_open_domain": 0
+          },
+          "layers": [
+            {
+              "index": 0,
+              "input_rms": 1.2008233070373535,
+              "statistic_rms": 1.1920932531356812,
+              "value_rms": 1.2006882429122925,
+              "tanh_saturation": 0.010579426772892475,
+              "attention_entropy": 0.9038537740707397,
+              "strength": [
+                0.01815471239387989,
+                0.021047361195087433,
+                0.02322090044617653
+              ],
+              "system_offdiag_rms": 0.00048680955660529435,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.0335705280303955,
+              "wrong_context_response_rms": 0.011823794550403227,
+              "head_logscale_rms": 0.029570577666163445,
+              "head_logscale_max": 0.06707187741994858,
+              "wrong_context_logscale_rms": 0.00039897768874652684,
+              "output_rms": 1.1884362697601318,
+              "logdet_per_dimension": 0.07030259817838669
+            },
+            {
+              "index": 1,
+              "input_rms": 1.1884362697601318,
+              "statistic_rms": 0.9931467175483704,
+              "value_rms": 1.2465611696243286,
+              "tanh_saturation": 0.008626301772892475,
+              "attention_entropy": 0.8897414207458496,
+              "strength": [
+                0.02413127012550831,
+                0.02333344705402851,
+                0.02470601163804531
+              ],
+              "system_offdiag_rms": 0.0005175460828468204,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.0203948020935059,
+              "wrong_context_response_rms": 0.011458271522149989,
+              "head_logscale_rms": 0.03409602865576744,
+              "head_logscale_max": 0.14771811664104462,
+              "wrong_context_logscale_rms": 0.0005720568005926907,
+              "output_rms": 1.0382591485977173,
+              "logdet_per_dimension": -0.05563461780548096
+            },
+            {
+              "index": 2,
+              "input_rms": 1.0382591485977173,
+              "statistic_rms": 0.8234893083572388,
+              "value_rms": 1.1019493341445923,
+              "tanh_saturation": 0.015299479477107525,
+              "attention_entropy": 0.8688057065010071,
+              "strength": [
+                0.032600607722997665,
+                0.0375710129737854,
+                0.026191100478172302
+              ],
+              "system_offdiag_rms": 0.0007749208016321063,
+              "system_singular_min": 0.9999998211860657,
+              "system_singular_max": 1.0263813734054565,
+              "wrong_context_response_rms": 0.01390647195569884,
+              "head_logscale_rms": 0.0375017486512661,
+              "head_logscale_max": 0.14314448833465576,
+              "wrong_context_logscale_rms": 0.0008316495222970843,
+              "output_rms": 0.8696504235267639,
+              "logdet_per_dimension": -0.10478746145963669
+            },
+            {
+              "index": 3,
+              "input_rms": 0.9489440321922302,
+              "statistic_rms": 0.7429535984992981,
+              "value_rms": 1.0113897323608398,
+              "tanh_saturation": 0.0166015625,
+              "attention_entropy": 0.8532199263572693,
+              "strength": [
+                0.03300250694155693,
+                0.027590962126851082,
+                0.030099036172032356
+              ],
+              "system_offdiag_rms": 0.000979105825535953,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.0416802167892456,
+              "wrong_context_response_rms": 0.017853093553132946,
+              "head_logscale_rms": 0.05471847578883171,
+              "head_logscale_max": 0.21115174889564514,
+              "wrong_context_logscale_rms": 0.0028916574083268642,
+              "output_rms": 0.7815781831741333,
+              "logdet_per_dimension": -0.16172127425670624
+            },
+            {
+              "index": 4,
+              "input_rms": 0.7815782427787781,
+              "statistic_rms": 0.6032882332801819,
+              "value_rms": 0.8364633917808533,
+              "tanh_saturation": 0.00830078125,
+              "attention_entropy": 0.8669126033782959,
+              "strength": [
+                0.03827861696481705,
+                0.04224675893783569,
+                0.037233609706163406
+              ],
+              "system_offdiag_rms": 0.0010333196260035038,
+              "system_singular_min": 0.9999998211860657,
+              "system_singular_max": 1.0308418273925781,
+              "wrong_context_response_rms": 0.016934691694040993,
+              "head_logscale_rms": 0.05118783935904503,
+              "head_logscale_max": 0.19290363788604736,
+              "wrong_context_logscale_rms": 0.001034380286000669,
+              "output_rms": 0.6590494513511658,
+              "logdet_per_dimension": -0.11041920632123947
+            },
+            {
+              "index": 5,
+              "input_rms": 0.659049391746521,
+              "statistic_rms": 0.5116133093833923,
+              "value_rms": 0.7036987543106079,
+              "tanh_saturation": 0.009765625,
+              "attention_entropy": 0.8641873598098755,
+              "strength": [
+                0.05492754653096199,
+                0.04120723530650139,
+                0.04640476405620575
+              ],
+              "system_offdiag_rms": 0.0012601763010025024,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.043030023574829,
+              "wrong_context_response_rms": 0.02384084663478373,
+              "head_logscale_rms": 0.05144578590989113,
+              "head_logscale_max": 0.10847458243370056,
+              "wrong_context_logscale_rms": 0.001099623623304069,
+              "output_rms": 0.5845810770988464,
+              "logdet_per_dimension": -0.05277257040143013
+            },
+            {
+              "index": 6,
+              "input_rms": 0.6699799299240112,
+              "statistic_rms": 0.4986640214920044,
+              "value_rms": 0.7201507687568665,
+              "tanh_saturation": 0.01416015625,
+              "attention_entropy": 0.863909900188446,
+              "strength": [
+                0.06038922443985939,
+                0.0555228553712368,
+                0.058488573879003525
+              ],
+              "system_offdiag_rms": 0.0016172918258234859,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.0573283433914185,
+              "wrong_context_response_rms": 0.029704051439626723,
+              "head_logscale_rms": 0.07791431993246078,
+              "head_logscale_max": 0.21449647843837738,
+              "wrong_context_logscale_rms": 0.008139335550367832,
+              "output_rms": 0.603083074092865,
+              "logdet_per_dimension": -0.07803508639335632
+            },
+            {
+              "index": 7,
+              "input_rms": 0.603083074092865,
+              "statistic_rms": 0.43267443776130676,
+              "value_rms": 0.6512656807899475,
+              "tanh_saturation": 0.0071614584885537624,
+              "attention_entropy": 0.877185583114624,
+              "strength": [
+                0.06465505808591843,
+                0.05826177820563316,
+                0.05783196538686752
+              ],
+              "system_offdiag_rms": 0.0014891993487253785,
+              "system_singular_min": 0.9999995827674866,
+              "system_singular_max": 1.0681366920471191,
+              "wrong_context_response_rms": 0.028405665622561818,
+              "head_logscale_rms": 0.06164778396487236,
+              "head_logscale_max": 0.1656586080789566,
+              "wrong_context_logscale_rms": 0.008547606877982616,
+              "output_rms": 0.5471835136413574,
+              "logdet_per_dimension": -0.055814772844314575
+            },
+            {
+              "index": 8,
+              "input_rms": 0.5471835136413574,
+              "statistic_rms": 0.44023197889328003,
+              "value_rms": 0.5792304873466492,
+              "tanh_saturation": 0.00927734375,
+              "attention_entropy": 0.8587395548820496,
+              "strength": [
+                0.06715354323387146,
+                0.05787890404462814,
+                0.058167073875665665
+              ],
+              "system_offdiag_rms": 0.0018643615767359734,
+              "system_singular_min": 0.9999997019767761,
+              "system_singular_max": 1.0863549709320068,
+              "wrong_context_response_rms": 0.034303779761521935,
+              "head_logscale_rms": 0.07087580114603043,
+              "head_logscale_max": 0.19013161957263947,
+              "wrong_context_logscale_rms": 0.009553336538374424,
+              "output_rms": 0.5022311210632324,
+              "logdet_per_dimension": -0.012989201582968235
+            },
+            {
+              "index": 9,
+              "input_rms": 0.7072025537490845,
+              "statistic_rms": 0.5611452460289001,
+              "value_rms": 0.7542626261711121,
+              "tanh_saturation": 0.0027669270057231188,
+              "attention_entropy": 0.9160962700843811,
+              "strength": [
+                0.13047154247760773,
+                0.1299157440662384,
+                0.13000163435935974
+              ],
+              "system_offdiag_rms": 0.0023696336429566145,
+              "system_singular_min": 0.9999998211860657,
+              "system_singular_max": 1.0816433429718018,
+              "wrong_context_response_rms": 0.033583279294273856,
+              "head_logscale_rms": 0.0812051072716713,
+              "head_logscale_max": 0.22079414129257202,
+              "wrong_context_logscale_rms": 0.007848397828638554,
+              "output_rms": 0.6616540551185608,
+              "logdet_per_dimension": -0.04175107553601265
+            },
+            {
+              "index": 10,
+              "input_rms": 0.6616540551185608,
+              "statistic_rms": 0.5012626051902771,
+              "value_rms": 0.7093929052352905,
+              "tanh_saturation": 0.005859375,
+              "attention_entropy": 0.8939844965934753,
+              "strength": [
+                0.13089348375797272,
+                0.1360217183828354,
+                0.12115898728370667
+              ],
+              "system_offdiag_rms": 0.0028925975784659386,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.1001816987991333,
+              "wrong_context_response_rms": 0.04314763753527036,
+              "head_logscale_rms": 0.11061005294322968,
+              "head_logscale_max": 0.2269277572631836,
+              "wrong_context_logscale_rms": 0.012616900727152824,
+              "output_rms": 0.5850371718406677,
+              "logdet_per_dimension": -0.06796284765005112
+            },
+            {
+              "index": 11,
+              "input_rms": 0.5850371718406677,
+              "statistic_rms": 0.42109593749046326,
+              "value_rms": 0.6312128305435181,
+              "tanh_saturation": 0.0030924479942768812,
+              "attention_entropy": 0.8954190015792847,
+              "strength": [
+                0.11698475480079651,
+                0.13245925307273865,
+                0.1293097585439682
+              ],
+              "system_offdiag_rms": 0.002860723063349724,
+              "system_singular_min": 0.9999997615814209,
+              "system_singular_max": 1.092613697052002,
+              "wrong_context_response_rms": 0.04214465619621692,
+              "head_logscale_rms": 0.08671747893095016,
+              "head_logscale_max": 0.2213917076587677,
+              "wrong_context_logscale_rms": 0.010940779000520706,
+              "output_rms": 0.5289472341537476,
+              "logdet_per_dimension": 0.019520597532391548
+            }
+          ],
+          "paired_minus_parent_bpd": {
+            "mean": -0.11428927024826406,
+            "standard_error": 0.003632183245580875
+          }
+        },
+        "energy_minus_control_bpd": {
+          "mean": -0.08612930355593562,
+          "standard_error": 0.003561459421407015
         }
       }
     }

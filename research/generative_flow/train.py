@@ -40,6 +40,8 @@ class Run:
         architecture="_energy" if self.model.energy_scale else ""
         if self.model.spatial_tokens:
             architecture+="_spatial"
+        if self.model.pyramid:
+            architecture+="_pyramid"
         if self.jitter_calibration:
             architecture+="_jitter_calibration"
         return name+architecture+("_fork" if self.parent else "")
@@ -82,21 +84,25 @@ def calibrate(model,images,indices,jitter=False):
 
 @torch.no_grad()
 def calibrate_features(model,images,indices,jitter):
-    moments=torch.zeros_like(model.mean,dtype=torch.float64)
-    power=torch.zeros_like(moments)
+    scales=(model,) if model.pyramid is None else (*model.pyramid.stages,model.pyramid.coarse)
+    moments=[torch.zeros_like(stage.mean,dtype=torch.float64) for stage in scales]
+    power=[torch.zeros_like(stage.mean,dtype=torch.float64) for stage in scales]
     rng=torch.Generator().manual_seed(43409)
     for ids in indices.split(256):
         data=noise_like(images[ids],rng,model.mean.device) if jitter else images[ids].to(model.mean)+.5
         prepared,_=model.pixel_chart(data)
-        patches=model.pixels_to_coefficients(prepared).double()
-        moments+=patches.sum(0)
-        power+=patches.square().sum(0)
-    mean=moments/len(indices)
-    var=power/len(indices)-mean.square()
-    if model.config.preprocessing=="linear_dct" and not jitter:
-        var=var+1/12
-    model.mean.copy_(mean)
-    model.std.copy_(var.clamp_min(0).sqrt().clamp_min(.08))
+        features=(model.pixels_to_coefficients(prepared),) if model.pyramid is None else model.pyramid.calibration_features(prepared)
+        for stage,patches in enumerate(features):
+            patches=patches.double()
+            moments[stage]+=patches.sum(0)
+            power[stage]+=patches.square().sum(0)
+    for stage,total,square in zip(scales,moments,power):
+        mean=total/len(indices)
+        var=square/len(indices)-mean.square()
+        if model.config.preprocessing=="linear_dct" and not jitter:
+            var=var+1/12
+        stage.mean.copy_(mean)
+        stage.std.copy_(var.clamp_min(0).sqrt().clamp_min(.08))
 
 
 @torch.no_grad()

@@ -11,8 +11,10 @@ from research.generative_flow.train import RUNS,restore_model
 
 ROOT=Path(__file__).resolve().parent
 OUTPUT=RUNS/"coarse_structure"
-CASES=("cifar_gram_d12_s612_logit_dct","cifar_directional_d12_s612_logit_dct",
-       "cifar_coupling_d12_s612_logit_dct","cifar_gram_d12_s612_logit_dct_energy_fork")
+CASES=(("cifar_gram_d12_s612_logit_dct",10000),("cifar_directional_d12_s612_logit_dct",10000),
+       ("cifar_coupling_d12_s612_logit_dct",10000),("cifar_gram_d12_s612_logit_dct_energy_fork",1500))
+MATCHED_FORKS=(("cifar_gram_d12_s612_logit_dct_energy_fork",5000),("cifar_gram_d12_s612_logit_dct_fork",5000))
+MATCHED=False
 COUNT=512
 SEED=942303
 
@@ -50,11 +52,8 @@ def main():
     del real
     grid(repeat_pixels(avg_pool2d(held[:64],4,4),4),OUTPUT/"validation_8px.png")
     report=dict(count=COUNT,gaussian_seed=SEED,held_validation=scale_record(held),generated={})
-    for folder in CASES:
-        paths=sorted((RUNS/folder).glob("[0-9]*.pt"))
-        if not paths:
-            continue
-        model,saved=restore_model(paths[-1],"cpu")
+    for folder,step in MATCHED_FORKS if MATCHED else CASES:
+        model,saved=restore_model(RUNS/folder/f"{step:06d}.pt","cpu")
         assert saved["source_sha256"]==source_sha
         noise=random_latents(COUNT,model,SEED)
         generated=torch.cat([model.decode(x)[0].floor().clamp(0,255) for x in noise.split(32)])
@@ -63,7 +62,8 @@ def main():
         grid(repeat_pixels(avg_pool2d(fixed_images,4,4),4),OUTPUT/f"{folder}_{saved['step']:06d}_8px.png")
         report["generated"][folder]=dict(step=saved["step"])|scale_record(generated)
         print(folder,report["generated"][folder]["band_rms"],flush=True)
-    (ROOT/"coarse_structure.json").write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
+    record="coarse_structure_matched.json" if MATCHED else "coarse_structure.json"
+    (ROOT/record).write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
 
 
 if __name__=="__main__":

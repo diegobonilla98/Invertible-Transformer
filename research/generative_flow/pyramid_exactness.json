@@ -1,0 +1,39 @@
+{
+  "data_cycle": 1.7763568394002505e-15,
+  "prior_cycle": 2.220446049250313e-15,
+  "data_logdet_cycle": 1.3322676295501878e-15,
+  "prior_logdet_cycle": 2.6645352591003757e-15,
+  "ambient_logdet": 1.9539925233402755e-14,
+  "mnist": {
+    "parameters": 5398,
+    "pixel_shape": [
+      4,
+      1,
+      28,
+      28
+    ],
+    "gaussian_cycle": 1.687538997430238e-14,
+    "logdet_cycle": 4.547473508864641e-13,
+    "latent_sizes": [
+      588,
+      147,
+      49
+    ]
+  },
+  "cifar": {
+    "parameters": 82362,
+    "pixel_shape": [
+      4,
+      3,
+      32,
+      32
+    ],
+    "gaussian_cycle": 1.7763568394002505e-14,
+    "logdet_cycle": 1.8189894035458565e-12,
+    "latent_sizes": [
+      2304,
+      576,
+      192
+    ]
+  }
+}

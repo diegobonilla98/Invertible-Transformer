@@ -1,0 +1,165 @@
+import math
+
+import torch
+from torch import nn
+
+from src.architectures.spline_transport import SplineTransport
+
+
+def haar(image):
+    a=image[...,::2,::2]
+    b=image[...,::2,1::2]
+    c=image[...,1::2,::2]
+    d=image[...,1::2,1::2]
+    low=(a+b+c+d)*.5
+    details=torch.cat((a-b+c-d,a+b-c-d,a-b-c+d),dim=1)*.5
+    return low,details
+
+
+def inverse_haar(low,details):
+    horizontal,vertical,diagonal=details.chunk(3,dim=1)
+    a=low+horizontal+vertical+diagonal
+    b=low-horizontal+vertical-diagonal
+    c=low+horizontal-vertical-diagonal
+    d=low-horizontal-vertical+diagonal
+    top=torch.stack((a,b),dim=-1).flatten(-2)
+    bottom=torch.stack((c,d),dim=-1).flatten(-2)
+    return torch.stack((top,bottom),dim=-2).flatten(-3,-2)*.5
+
+
+def position_grid(rows,columns):
+    row=2*math.pi*torch.arange(rows,dtype=torch.float64)/rows
+    column=2*math.pi*torch.arange(columns,dtype=torch.float64)/columns
+    position=torch.cartesian_prod(row,column)
+    return torch.cat((position.sin(),position.cos()),dim=-1).float()
+
+
+class TokenStage(nn.Module):
+    def __init__(self,side,grid,channels,address,depth,heads,block_factory,generator,transpose=False,bands=False):
+        super().__init__()
+        self.side=side
+        self.rows,self.columns=grid
+        if side%self.rows or side%self.columns or depth<1:
+            raise ValueError("The stage grid must divide its spatial resolution and have at least one layer.")
+        self.patch_width=side//self.columns
+        self.patch_height=side//self.rows
+        self.tokens=self.rows*self.columns
+        self.width=channels*self.patch_width*self.patch_height
+        self.address=address
+        self.transpose=transpose
+        if not 0<address<self.width or (self.width-address)%heads or (transpose and self.width!=self.tokens):
+            raise ValueError("The stage chart must leave complete attention heads and transpose a square token array.")
+        self.register_buffer("position",position_grid(*grid))
+        self.register_buffer("mean",torch.zeros(self.tokens,self.width))
+        self.register_buffer("std",torch.ones(self.tokens,self.width))
+        if bands:
+            permutations=[torch.cat((torch.randperm(address,generator=generator),
+                                      address+torch.randperm(self.width-address,generator=generator))) for _ in range(depth)]
+        else:
+            permutations=[torch.randperm(self.width,generator=generator) for _ in range(depth)]
+        order=torch.stack(permutations)
+        self.register_buffer("order",order)
+        self.register_buffer("reverse_order",order.argsort(-1))
+        self.blocks=nn.ModuleList(block_factory(self.width,address,heads,self.tokens) for _ in range(depth))
+        self.splines=nn.ModuleDict({str(i):SplineTransport(self.width,bins=6,bound=7.)
+            for i in range(depth) if (i+1)%3==0 or i==depth-1})
+
+    def pack(self,image):
+        shape=(-1,image.shape[1],self.rows,self.patch_height,self.columns,self.patch_width)
+        return image.reshape(shape).permute(0,2,4,1,3,5).reshape(len(image),self.tokens,-1)
+
+    def unpack(self,tokens):
+        shape=(-1,self.rows,self.columns,tokens.size(-1)//(self.patch_height*self.patch_width),
+               self.patch_height,self.patch_width)
+        return tokens.reshape(shape).permute(0,3,1,4,2,5).reshape(len(tokens),-1,self.side,self.side)
+
+    def forward(self,x,inverse=False,mismatch=False,static=False):
+        pos=self.position.expand(len(x),-1,-1)
+        total=x.new_zeros(len(x))
+        for index in reversed(range(len(self.blocks))) if inverse else range(len(self.blocks)):
+            key=str(index)
+            if self.transpose and index%2:
+                x=x.mT
+            if inverse and key in self.splines:
+                x,ld=self.splines[key].inverse(x)
+                total=total+ld
+            if not inverse:
+                x=x[...,self.order[index]]
+            x,ld=self.blocks[index](x,pos,inverse,mismatch,static)
+            total=total+ld
+            if inverse:
+                x=x[...,self.reverse_order[index]]
+            elif key in self.splines:
+                x,ld=self.splines[key](x)
+                total=total+ld
+            if self.transpose and index%2:
+                x=x.mT
+        return x,total
+
+
+class WaveletAttention(nn.Module):
+    def __init__(self,side,channels,grid,coarse_grid,depths,heads,block_factory,transpose=False):
+        super().__init__()
+        patch_area=(side//2//grid[0])*(side//2//grid[1])
+        address=channels*patch_area
+        generator=torch.Generator().manual_seed(88736)
+        self.stages=nn.ModuleList([
+            TokenStage(side//2,grid,4*channels,address,depths[0],heads,block_factory,generator,bands=True),
+            TokenStage(side//4,grid,4*channels,address//4,depths[1],heads,block_factory,generator,bands=True),
+        ])
+        coarse_width=channels*(side//4//coarse_grid[0])*(side//4//coarse_grid[1])
+        width_residue=coarse_width%heads
+        coarse_address=width_residue or heads
+        self.coarse=TokenStage(side//4,coarse_grid,channels,coarse_address,depths[2],heads,block_factory,generator,transpose)
+        self.channels=channels
+        self.latent_sizes=tuple(stage.tokens*(stage.width-stage.address) for stage in self.stages)+(self.coarse.tokens*self.coarse.width,)
+
+    def calibration_features(self,image):
+        features=[]
+        for stage in self.stages:
+            image,details=haar(image)
+            features.append(stage.pack(torch.cat((image,details),dim=1)))
+        return features+[self.coarse.pack(image)]
+
+    def encode(self,image,mismatch=False,static=False,use_blocks=True):
+        total=image.new_zeros(len(image))
+        leaves=[]
+        for stage in self.stages:
+            low,details=haar(image)
+            packed=stage.pack(torch.cat((low,details),dim=1))
+            x=(packed-stage.mean)/stage.std
+            total=total-stage.std[:,stage.address:].log().sum()
+            if use_blocks:
+                x,ld=stage(x,mismatch=mismatch,static=static)
+                total=total+ld
+            coarse,detail=x.split((stage.address,stage.width-stage.address),dim=-1)
+            leaves.append(detail.flatten(1))
+            image=stage.unpack(coarse*stage.std[:,:stage.address]+stage.mean[:,:stage.address])
+        x=self.coarse.pack(image)
+        top=(x-self.coarse.mean)/self.coarse.std
+        total=total-self.coarse.std.log().sum()
+        if use_blocks:
+            top,ld=self.coarse(top,mismatch=mismatch,static=static)
+            total=total+ld
+        return torch.cat(leaves+[top.flatten(1)],dim=-1),total
+
+    def decode(self,flat,mismatch=False,static=False,use_blocks=True):
+        *leaves,top=flat.split(self.latent_sizes,dim=-1)
+        top=top.unflatten(-1,(self.coarse.tokens,self.coarse.width))
+        total=flat.new_zeros(len(flat))+self.coarse.std.log().sum()
+        x=top
+        if use_blocks:
+            x,ld=self.coarse(top,inverse=True,mismatch=mismatch,static=static)
+            total=total+ld
+        image=self.coarse.unpack(x*self.coarse.std+self.coarse.mean)
+        for stage,leaf in zip(reversed(self.stages),reversed(leaves)):
+            detail=leaf.unflatten(-1,(stage.tokens,stage.width-stage.address))
+            coarse=(stage.pack(image)-stage.mean[:,:stage.address])/stage.std[:,:stage.address]
+            x=torch.cat((coarse,detail),dim=-1)
+            total=total+stage.std[:,stage.address:].log().sum()
+            if use_blocks:
+                x,ld=stage(x,inverse=True,mismatch=mismatch,static=static)
+                total=total+ld
+            low,details=stage.unpack(x*stage.std+stage.mean).split((self.channels,3*self.channels),dim=1)
+            image=inverse_haar(low,details)
+        return image,total

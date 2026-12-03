@@ -46,31 +46,48 @@ def baseline(model,images,path):
     for pixels in images[:CHECK_SAMPLE_COUNT].split(32):
         x=noise_like(pixels,rng,model.mean.device)
         z,ld=model.preprocess(x)
+        if model.pyramid is not None:
+            prior,pyramid_ld=model.pyramid.encode(model.unpack_patches(z),use_blocks=False)
+            z,ld=prior.reshape_as(z),ld+pyramid_ld
         scores.append(bits_per_dimension(z,ld).cpu())
     latent=random_latents(64,model,550702)
-    prior=torch.cat([model.unpreprocess(z)[0] for z in latent.split(16)])
-    grid(prior,path)
+    images=[]
+    for z in latent.split(16):
+        if model.pyramid is not None:
+            pixels,_=model.pyramid.decode(z.flatten(1),use_blocks=False)
+            z=model.pack_patches(pixels)
+        images.append(model.unpreprocess(z)[0])
+    grid(torch.cat(images),path)
     return float(torch.cat(scores).mean())+ENDPOINT_CORRECTION_BPD
 
 
 @torch.no_grad()
 def value_cut(model,image):
     x,_=model.preprocess(image)
-    x=x[...,model.permutation[0]]
-    block=model.blocks[0]
+    if model.pyramid is None:
+        x=x[...,model.permutation[0]]
+        block=model.blocks[0]
+        pos=model.pos
+    else:
+        stage=model.pyramid.stages[0]
+        coordinates=model.pyramid.calibration_features(model.unpack_patches(x))[0]
+        x=((coordinates-stage.mean)/stage.std)[...,stage.order[0]]
+        block=stage.blocks[0]
+        pos=stage.position
     if not hasattr(block,"transport"):
         return None
     raw,value=x.split((block.address,x.size(-1)-block.address),-1)
     statistic=raw+.3*block.chart(value).tanh()
     if model.config.arm=="static":
         statistic=torch.zeros_like(statistic)
-    context=torch.cat((statistic,model.pos.expand(len(x),-1,-1)),-1)
+    context=torch.cat((statistic,pos.expand(len(x),-1,-1)),-1)
     width=value.size(-1)
-    basis=torch.zeros(width,16,width,device=x.device,dtype=x.dtype)
-    basis[:,15]=torch.eye(width,device=x.device,dtype=x.dtype)
+    tokens=x.size(1)
+    basis=torch.zeros(width,tokens,width,device=x.device,dtype=x.dtype)
+    basis[:,-1]=torch.eye(width,device=x.device,dtype=x.dtype)
     operators=[]
     for s in context.split(1):
-        response=torch.cat([block.transport(s.expand(len(batch),-1,-1),batch)[0][:,:8] for batch in basis.split(24)])
+        response=torch.cat([block.transport(s.expand(len(batch),-1,-1),batch)[0][:,:tokens//2] for batch in basis.split(24)])
         operators.append(response.flatten(1))
     raw=[]
     changed=[]
@@ -119,8 +136,10 @@ def independent_diagnostics(rows):
             steps={latest} | {r["step"] for r in milestones if r["step"]==REFERENCE_UPDATES[dataset]}
             for step in sorted(steps):
                 model_path=RUNS/row["run"]/f"{step:06d}.pt"
-                model,_=restore_model(model_path,DEVICE)
-                kind=model.config.preprocessing
+                model,saved=restore_model(model_path,DEVICE)
+                layout="pyramid" if model.config.pyramid else ("spatial" if model.config.spatial_tokens else "global")
+                calibration="jitter" if saved["run"].get("jitter_calibration",False) else "midpoint"
+                kind=f"{model.config.preprocessing}_{layout}_{calibration}"
                 if kind not in seen:
                     name=f"{dataset}_{kind}_fixed.png"
                     seen[kind]=baseline(model,held,BASELINES/name)

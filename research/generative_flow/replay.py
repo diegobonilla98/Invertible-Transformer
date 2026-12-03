@@ -13,8 +13,9 @@ DEVICE="cuda"
 
 def accurate(model):
     model=model.double()
-    model.dct_inverse.copy_(torch.linalg.inv(model.dct))
-    model.frequency_ld.copy_(model.frequency_multiplicity*torch.linalg.slogdet(model.dct).logabsdet)
+    if model.pyramid is None:
+        model.dct_inverse.copy_(torch.linalg.inv(model.dct))
+        model.frequency_ld.copy_(model.frequency_multiplicity*torch.linalg.slogdet(model.dct).logabsdet)
     if model.config.preprocessing=="copula":
         model.color.copy_(torch.linalg.inv(model.whiten))
         model.copula_ld.copy_(torch.linalg.slogdet(model.whiten).logabsdet)

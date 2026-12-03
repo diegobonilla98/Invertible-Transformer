@@ -5,6 +5,7 @@ import torch
 from torch import nn
 from torch.nn.functional import scaled_dot_product_attention
 
+from research.generative_flow.pyramid import WaveletAttention
 from src.architectures.spline_transport import SplineTransport
 from src.candidates.directional_tiles import DirectionalTiles
 from src.candidates.headwise_tiles import HeadwiseTiles
@@ -22,6 +23,7 @@ class ModelConfig:
     preprocessing: str = "linear_dct"
     energy_scale: bool = False
     spatial_tokens: bool = False
+    pyramid: bool = False
 
 
 def geometry(dataset):
@@ -43,14 +45,14 @@ def positions():
 
 
 class AttentionBlock(nn.Module):
-    def __init__(self,width,address,heads,kind,energy_scale=False):
+    def __init__(self,width,address,heads,kind,energy_scale=False,radix=16):
         super().__init__()
         self.address=address
         self.chart=nn.Linear(width-address,address)
         self.location=nn.Linear(address+4,width-address)
         self.motion=nn.Parameter(torch.zeros(address))
         operator=DirectionalTiles if kind=="directional" else HeadwiseTiles
-        self.transport=operator(address+4,width-address,heads=heads,radix=16)
+        self.transport=operator(address+4,width-address,heads=heads,radix=radix)
         nn.init.normal_(self.location.weight,std=.006)
         nn.init.zeros_(self.location.bias)
         self.transport.strength.data.fill_(-2.2)
@@ -98,9 +100,9 @@ class AttentionBlock(nn.Module):
 
 
 class CouplingBlock(nn.Module):
-    def __init__(self,width,hidden):
+    def __init__(self,width,hidden,address=None):
         super().__init__()
-        self.fixed=width//2
+        self.fixed=width//2 if address is None else address
         active=width-self.fixed
         self.qkv=nn.Linear(self.fixed+4,3*hidden)
         self.hidden=nn.Linear(self.fixed+4+hidden,hidden)
@@ -132,15 +134,7 @@ class ImageGenerator(nn.Module):
         self.config=config
         self.side,self.channels,self.tile,address=geometry(config.dataset)
         self.width=self.tile**2*self.channels
-        basis_size=self.tile if config.spatial_tokens else self.side
-        basis=dct_basis(basis_size).float()
-        self.register_buffer("dct",basis)
-        self.register_buffer("dct_inverse",torch.linalg.inv(basis.double()).float())
-        self.frequency_multiplicity=2*basis_size*self.channels*(self.side//basis_size)**2
-        self.register_buffer("frequency_ld",(self.frequency_multiplicity*torch.linalg.slogdet(basis.double()).logabsdet).float())
-        self.register_buffer("pos",positions().float())
-        self.register_buffer("mean",torch.zeros(16,self.width))
-        self.register_buffer("std",torch.ones(16,self.width))
+        self.register_buffer("mean",torch.zeros(()) if config.pyramid else torch.zeros(16,self.width))
         if config.preprocessing=="copula":
             dimensions=self.side**2*self.channels
             cdf=torch.linspace(0,1,257,dtype=torch.float64).expand(dimensions,-1).clone()
@@ -149,6 +143,26 @@ class ImageGenerator(nn.Module):
             self.register_buffer("whiten",torch.eye(dimensions))
             self.register_buffer("color",torch.eye(dimensions))
             self.register_buffer("copula_ld",torch.tensor(0.))
+        self.pyramid=None
+        if config.pyramid:
+            if config.depth<3 or config.spatial_tokens or config.arm=="hybrid":
+                raise ValueError("The wavelet hierarchy needs at least three stages and one common attention family.")
+            finer=max(1,config.depth//4)
+            depths=(finer,finer,config.depth-2*finer)
+            mnist=config.dataset=="mnist"
+            grid=(7,7) if mnist else (4,4)
+            coarse_grid=(7,1) if mnist else grid
+            self.pyramid=WaveletAttention(self.side,self.channels,grid,coarse_grid,depths,config.heads,
+                                          self.pyramid_block,transpose=mnist)
+            return
+        basis_size=self.tile if config.spatial_tokens else self.side
+        basis=dct_basis(basis_size).float()
+        self.register_buffer("dct",basis)
+        self.register_buffer("dct_inverse",torch.linalg.inv(basis.double()).float())
+        self.frequency_multiplicity=2*basis_size*self.channels*(self.side//basis_size)**2
+        self.register_buffer("frequency_ld",(self.frequency_multiplicity*torch.linalg.slogdet(basis.double()).logabsdet).float())
+        self.register_buffer("pos",positions().float())
+        self.register_buffer("std",torch.ones(16,self.width))
         rng=torch.Generator().manual_seed(88736)
         order=torch.stack([torch.randperm(self.width,generator=rng) for _ in range(config.depth)])
         self.register_buffer("permutation",order)
@@ -168,6 +182,16 @@ class ImageGenerator(nn.Module):
         self.bias=nn.Parameter(torch.zeros(self.width))
         self.scale=nn.Parameter(torch.zeros(self.width))
 
+    def pyramid_block(self,width,address,heads,tokens):
+        config=self.config
+        kind="directional" if config.arm=="directional" else "gram"
+        block=AttentionBlock(width,address,heads,kind,config.energy_scale,radix=tokens)
+        if config.arm!="coupling":
+            return block
+        target=parameter_count(block)
+        hidden=min(range(1,90),key=lambda h:abs(parameter_count(CouplingBlock(width,h,address))-target))
+        return CouplingBlock(width,hidden,address)
+
     def pack_patches(self,pixels):
         shape=(-1,self.channels,4,self.tile,4,self.tile)
         return pixels.reshape(shape).permute(0,2,4,1,3,5).reshape(-1,16,self.width)
@@ -177,12 +201,16 @@ class ImageGenerator(nn.Module):
         return patches.reshape(shape).permute(0,3,1,4,2,5).reshape(-1,self.channels,self.side,self.side)
 
     def pixels_to_coefficients(self,pixels):
+        if self.pyramid is not None:
+            return self.pack_patches(pixels)
         if self.config.spatial_tokens:
             patches=self.pack_patches(pixels).unflatten(-1,(self.channels,self.tile,self.tile))
             return (self.dct@patches@self.dct.mT).flatten(2)
         return self.pack_patches(self.dct@pixels@self.dct.mT)
 
     def coefficients_to_pixels(self,coefficients):
+        if self.pyramid is not None:
+            return self.unpack_patches(coefficients)
         if self.config.spatial_tokens:
             patches=coefficients.unflatten(-1,(self.channels,self.tile,self.tile))
             return self.unpack_patches(self.dct_inverse@patches@self.dct_inverse.mT)
@@ -196,6 +224,8 @@ class ImageGenerator(nn.Module):
 
     def preprocess(self,pixels):
         prepared,pre_ld=self.pixel_chart(pixels)
+        if self.pyramid is not None:
+            return self.pack_patches(prepared),pre_ld
         x=(self.pixels_to_coefficients(prepared)-self.mean)/self.std
         return x,-self.std.log().sum()+self.frequency_ld+pre_ld
 
@@ -206,7 +236,12 @@ class ImageGenerator(nn.Module):
 
     def unpreprocess(self,x):
         ld=x.new_zeros(len(x))
-        state=self.coefficients_to_pixels(x*self.std+self.mean)
+        if self.pyramid is not None:
+            state=self.unpack_patches(x)
+            affine_ld=0.
+        else:
+            state=self.coefficients_to_pixels(x*self.std+self.mean)
+            affine_ld=self.std.log().sum()-self.frequency_ld
         if self.config.preprocessing=="copula":
             rank=(state.flatten(1)@self.color.mT+self.gaussian_center).double()
             distance=(.5*torch.special.erfc(rank.abs()/math.sqrt(2))).mT.contiguous()
@@ -222,13 +257,13 @@ class ImageGenerator(nn.Module):
             from_high=(distance-(1-higher))/mass
             pixels=torch.where(upper,left+1-from_high,left+from_low).mT.reshape_as(state)
             ld=ld-self.copula_ld+(-.5*rank.square()-.5*math.log(2*math.pi)-mass.mT.log()).sum(-1).to(ld)
-        elif self.config.preprocessing=="logit_dct":
+        elif self.config.preprocessing in ("logit","logit_dct"):
             pixels=256*state.double().sigmoid()
             slope=math.log(256)-torch.nn.functional.softplus(state)-torch.nn.functional.softplus(-state)
             ld=ld+slope.flatten(1).sum(-1)
         else:
             pixels=state
-        return pixels,ld+self.std.log().sum()-self.frequency_ld
+        return pixels,ld+affine_ld
 
     def pixel_chart(self,pixels):
         if self.config.preprocessing=="copula":
@@ -255,6 +290,13 @@ class ImageGenerator(nn.Module):
         return normal.to(self.mean),determinant.to(self.mean)
 
     def transform(self,x,inverse=False,mismatch=False):
+        if self.pyramid is not None:
+            static=self.config.arm=="static"
+            if inverse:
+                image,ld=self.pyramid.decode(x.flatten(1),mismatch,static)
+                return self.pack_patches(image),ld
+            z,ld=self.pyramid.encode(self.unpack_patches(x),mismatch,static)
+            return z.reshape_as(x),ld
         features=1.2*self.scale.tanh()
         pos=self.pos.expand(len(x),-1,-1)
         total=x.new_zeros(len(x))+16*features.sum()
