@@ -1,0 +1,10 @@
+{
+  "parent_lock_sha256": "09a8a90993357616633821770d3cee60aca5f8b456d6360583dd1002c1b8dce3",
+  "protocol_sha256": "175c9564a676c3bd94cd80a814b0447d11f395e5906827ca4b16a9a659729dd3",
+  "source_sha256_lf": "eaee1146e4177017da28d8edf21a870d20f853d255e794e82077bd1400bdc986",
+  "models": [
+    "pre_phase_wide",
+    "post_phase_wide",
+    "pre_temporal"
+  ]
+}
