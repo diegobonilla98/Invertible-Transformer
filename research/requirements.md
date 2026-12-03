@@ -10,6 +10,8 @@ The windowed mean-phase production layer supplies exact coherent mean changes wi
 
 The circular hybrid expands requirement 7 with compact \(C^s\) approximation of smooth one-plane angular diffeomorphisms simultaneously in radius. This uses unbounded depth and just two guarded harmonic families. Requirements 18 and 35 have evidence from an exact-capacity gain, a fixed-weight bypass and frozen external confirmation across 12 independent triad trials. The added earlier/later readouts remain globally contextual together and retain explicit inversion and a length-uniform single-layer derivative bound. A blocked kernel reduces intermediate storage and has a long-sequence CUDA gain, with short-sequence throughput trade-offs. A practical advantage over the stronger temporal comparator remains open. [Hybrid results and scope](coherent_phase_hybrid_results.md) · [Ordered and frozen external evidence](ordered_coherent_transfer_results.md)
 
+Balanced relative edges add a conditional joint-angle mechanism to requirements 7 and 16. The fixed-radius quotient result and graph light-cone limitation bound claims about depth and map expressivity. The positive equal-marginal teacher and worse matched natural-data development leave any practical joint-angle benefit unresolved. [Relative-detail closeout](relative_detail_closeout.md)
+
 | # | Requirement | Status and current evidence |
 |---:|---|---|
 | 1 | Global bijectivity for all admissible parameters | Proven for the seed, Cayley, fibre, angular and Lorentz actions, bounded spectral and moving Gram lifts, spline transports and their finite compositions. |

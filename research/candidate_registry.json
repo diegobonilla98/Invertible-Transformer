@@ -975,6 +975,18 @@
       "decision": "All three directional designs improve the circular control on development and frozen external trials. Neighbor alone has no active query/key attention. The strongest temporal comparator still leads, with evidence from conditional angle and sequence ordering."
     },
     {
+      "id": "coherent_relative_phase",
+      "parent": "coherent_phase_ordered",
+      "source": "src/candidates/coherent_relative_phase.py",
+      "definition": "Compose two-sided recovered context with balanced relative-angle edges between neighboring detail planes at fixed means and detail radii",
+      "inverse": "Recover the same mean signatures and radii, reverse the disjoint edge passes by negating their centers, then reverse the marginal chart actions",
+      "invariants": ["recoverable window weights", "exact pair equality", "per-edge detail radii", "weighted lift for the relative-only fixed-radius subfamily"],
+      "proof": "proofs/derivations/coherent_relative_phase_cpu.md",
+      "evidence": "experiments/results/stage_e_zebrafish_relative_detail_v1/summary.json",
+      "related_evidence": ["experiments/results/coherent_relative_phase_checks.json", "experiments/results/coherent_relative_circula_v1.json", "experiments/results/balanced_relative_quotient_checks_v1.json"],
+      "decision": "Keep the exact mechanism and scoped joint expressivity result. Both reallocation and sharing of marginal logits lose on reused natural development. The positive synthetic teacher isolates a limitation of product conditionals."
+    },
+    {
       "id": "temporal_bivariate",
       "source": "src/baselines/temporal_bivariate.py",
       "definition": "Alternate an explicit bipartite temporal conditioner with receiver rotations and independently invertible scalar splines",

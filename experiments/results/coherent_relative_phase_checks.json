@@ -1,0 +1,75 @@
+{
+  "primitive": {
+    "1": {
+      "closure": 6.853228547068867e-17,
+      "logdet_closure": 5.542233338928781e-13,
+      "independent_reference": 2.48368242641727e-15,
+      "independent_reference_logdet": 4.440892098500626e-13,
+      "full_ad_error": 1.1226575225009583e-12,
+      "jacobian_product": 2.551944766615577e-12
+    },
+    "2": {
+      "closure": 2.6469779601696886e-22,
+      "logdet_closure": 4.440892098500626e-16,
+      "independent_reference": 4.2351605038266914e-22,
+      "independent_reference_logdet": 4.440892098500626e-16,
+      "full_ad_error": 2.498001805406602e-16,
+      "jacobian_product": 4.440892098500626e-16
+    },
+    "existing_edge_agreement": {
+      "state_error": 0.0,
+      "logdet_error": 0.0
+    }
+  },
+  "full_flow": {
+    "marginal,(0, 1),1,prefix_neighbor,circular": {
+      "reconstruction": 2.220446049250313e-16,
+      "logdet_closure": 9.992007221626409e-16,
+      "separate_stage_reference": 0.0,
+      "reference_logdet": 0.0,
+      "full_ad_logdet": 1.1102230246251565e-15,
+      "inverse_jacobian_defect": 1.3322676295501878e-15
+    },
+    "relative,(0, 1),1,prefix_neighbor,circular": {
+      "reconstruction": 1.1102230246251565e-16,
+      "logdet_closure": 7.771561172376096e-16,
+      "separate_stage_reference": 2.220446049250313e-16,
+      "reference_logdet": 6.661338147750939e-16,
+      "full_ad_logdet": 1.2212453270876722e-15,
+      "inverse_jacobian_defect": 6.661338147750939e-16
+    },
+    "relative,(1, 0),2,prefix,circular": {
+      "reconstruction": 4.440892098500626e-16,
+      "logdet_closure": 3.1086244689504383e-15,
+      "separate_stage_reference": 4.440892098500626e-16,
+      "reference_logdet": 6.661338147750939e-16,
+      "full_ad_logdet": 1.7763568394002505e-15,
+      "inverse_jacobian_defect": 6.661338147750939e-16
+    },
+    "joint,(1,),1,neighbor,radial": {
+      "reconstruction": 2.220446049250313e-16,
+      "logdet_closure": 1.1102230246251565e-15,
+      "separate_stage_reference": 4.440892098500626e-16,
+      "reference_logdet": 8.881784197001252e-16,
+      "full_ad_logdet": 1.0269562977782698e-15,
+      "inverse_jacobian_defect": 9.506284648352903e-16
+    }
+  },
+  "wide_fp32": {
+    "both_state_closure": 4.470348358154297e-08,
+    "both_logdet_closure": 1.5497207641601562e-06,
+    "exact_identity_start": true
+  },
+  "synthetic_phase_dependence": {
+    "1": {
+      "relative_moment_magnitude": 0.31369674546746634,
+      "max_individual_moment_magnitude": 4.7754152077020884e-17,
+      "kl_to_best_independent_angular_density": 0.10359058082464047
+    },
+    "2": {
+      "relative_moment_magnitude": 0.10005514648823134,
+      "max_individual_moment_magnitude": 4.336808689942018e-17,
+      "kl_to_best_independent_angular_density": 0.010061479692140671
+    }
+  }
+}

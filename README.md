@@ -2,6 +2,8 @@
 
 This repository investigates exact contextual sequence diffeomorphisms on real-valued tokens. The starting map is the identity-value core of Zhang and Martens’ Orthogonal Self-Attention. The current program includes a full nonlinear determinant for that core, recoverable group actions, independently tested alternatives, and controlled experiments with exact density oracles.
 
+- [First-iteration manuscript](manuscript/recoverable_harmonic_transport.pdf) and [editable source](manuscript/recoverable_harmonic_transport.md)
+- [Complete first-iteration experiment handoff](research/EXPERIMENTS_FIRST_ITERATION.md)
 - [Research status and decisions](research/research_log.md)
 - [Live specification matrix](research/requirements.md)
 - [Theorems and dependency index](research/theorems.md)
@@ -9,7 +11,7 @@ This repository investigates exact contextual sequence diffeomorphisms on real-v
 - [Primary literature and priority assessment](research/novelty_assessment.md)
 - [Independent adversarial review](research/adversarial_review.md)
 - [Open mathematical and experimental work](research/next_experiments.md)
-- [Scientific report](manuscript/recoverable_attention.pdf) and [editable source](manuscript/recoverable_attention.md)
+- [Full technical record](manuscript/recoverable_attention.pdf) and [editable source](manuscript/recoverable_attention.md)
 - [Held-period NOAA wind study](research/noaa_ndbc_wind_results.md)
 - [Held-period electricity study](research/uci_electricity_results.md)
 
