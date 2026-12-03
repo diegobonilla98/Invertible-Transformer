@@ -15,7 +15,7 @@ from research.generative_flow.coarse_read_trial import plans
 from research.generative_flow.data import ROOT,partitions,source
 from research.generative_flow.paired import describe
 from research.generative_flow.samples import grid,random_latents
-from research.generative_flow.train import RUNS,restore_model
+from research.generative_flow.train import RUNS,noise_like,restore_model
 
 
 LABEL_COMPRESSED_SHA256="3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c"
@@ -34,6 +34,9 @@ SAMPLE_SEEDS=(942303,901784)
 SAMPLES_PER_SEED=1024
 CONFIDENCE=.9
 ROUTING_STEP=0
+ANCHOR_BANDS=False
+ANCHOR_COUNT=1024
+ANCHOR_NOISE_SEED=486191
 
 
 def load_labels():
@@ -192,6 +195,47 @@ def evaluate_routing(classifier,raw,labels,validation):
     return dict(real_accuracy=accuracy,checkpoint=str(path.relative_to(RUNS)).replace("\\","/"),sha256=digest),metrics,paired
 
 
+@torch.no_grad()
+def evaluate_bands(classifier,raw,labels,validation):
+    indices=validation[:ANCHOR_COUNT]
+    held=raw[indices]
+    targets=labels[indices]
+    held_features,held_probabilities=features_and_probabilities(classifier,held)
+    reference=feature_moments(held_features)
+    accuracy=float((held_probabilities.argmax(1)==targets).double().mean())
+    path=RUNS/CHECKPOINTS["wavelet"]
+    model,_=restore_model(path,"cpu")
+    continuous=noise_like(held,torch.Generator().manual_seed(ANCHOR_NOISE_SEED),"cpu")
+    encoded=torch.cat([model.encode(batch)[0] for batch in continuous.split(16)])
+    prior=random_latents(len(held),model,SAMPLE_SEEDS[0])
+    sizes=model.pyramid.latent_sizes
+    held_groups=encoded.flatten(1).split(sizes,dim=-1)
+    gaussian_groups=prior.flatten(1).split(sizes,dim=-1)
+    modes={"native":(),"top":(2,),"middle_only":(1,),"middle_and_top":(1,2),
+           "shuffled_middle_with_top":(1,2),"detail_only":(0,1),"all_held":(0,1,2)}
+    folder=path.parent/"samples"/"held_band_recognition"
+    folder.mkdir(parents=True,exist_ok=True)
+    results={}
+    correct={}
+    for mode,selection in modes.items():
+        groups=[held_groups[i] if i in selection else gaussian_groups[i] for i in range(len(sizes))]
+        if mode=="shuffled_middle_with_top":
+            groups[1]=groups[1].roll(1,dims=0)
+        z=torch.cat(groups,-1).reshape_as(prior)
+        images=torch.cat([model.decode(chunk)[0].floor().clamp(0,255).to(torch.uint8) for chunk in z.split(16)])
+        features,probabilities=features_and_probabilities(classifier,images)
+        correct[mode]=(probabilities.argmax(1)==targets).double()
+        results[mode]=record(reference,features,probabilities)|dict(held_label_accuracy=describe(correct[mode]))
+        print(mode,results[mode]["held_label_accuracy"],flush=True)
+        grid(images[:64],folder/f"{mode}.png")
+    with path.open("rb") as file:
+        digest=hashlib.file_digest(file,"sha256").hexdigest()
+    paired={mode:describe(score-correct["native"]) for mode,score in correct.items() if mode!="native"}
+    return dict(real_accuracy=accuracy,checkpoint=path.relative_to(RUNS).as_posix(),sha256=digest,
+                diagnostic_count=len(held),diagnostic_gaussian_seed=SAMPLE_SEEDS[0],
+                diagnostic_dequantization_seed=ANCHOR_NOISE_SEED),results,paired
+
+
 def main():
     torch.set_num_threads(3)
     data,source_sha=source("mnist")
@@ -200,8 +244,13 @@ def main():
     classifier,losses=fit(data,labels,split["train"])
     if ROUTING_STEP:
         references,models,paired=evaluate_routing(classifier,data,labels,split["validation"])
+        output=OUTPUT.with_name(f"mnist_routing_recognition_{ROUTING_STEP}.json")
+    elif ANCHOR_BANDS:
+        references,models,paired=evaluate_bands(classifier,data,labels,split["validation"])
+        output=OUTPUT.with_name("mnist_held_band_recognition.json")
     else:
         references,models,paired=evaluate(classifier,data,labels,split["validation"],checkpoints())
+        output=OUTPUT
     state=hashlib.sha256()
     for weight in classifier.state_dict().values():
         state.update(weight.numpy().tobytes())
@@ -209,7 +258,6 @@ def main():
               classifier_epochs=EPOCHS,training_cross_entropy=losses,classifier_parameters_sha256=state.hexdigest(),
               images_sha256=source_sha,labels_sha256=LABEL_COMPRESSED_SHA256,torch_version=str(torch.__version__),
               sample_seeds=SAMPLE_SEEDS,samples_per_seed=SAMPLES_PER_SEED,threshold=CONFIDENCE,pixel_bin="floor")
-    output=OUTPUT.with_name(f"mnist_routing_recognition_{ROUTING_STEP}.json") if ROUTING_STEP else OUTPUT
     partial=output.with_suffix(".pending")
     partial.write_text(json.dumps(dict(spec=spec,references=references,models=models,paired=paired),indent=2,allow_nan=False),encoding="utf-8")
     partial.replace(output)

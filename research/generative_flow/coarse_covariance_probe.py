@@ -28,22 +28,34 @@ BATCH=24
 REGULARIZATION=1e-4
 
 
-def encoded_top(model,raw,indices,seed):
+def encoded_tail(model,raw,indices,seed,size):
     generator=torch.Generator().manual_seed(seed)
-    size=model.pyramid.latent_sizes[-1]
     return torch.cat([model.encode(noise_like(raw[rows],generator,"cpu"))[0].flatten(1)[:,-size:].double()
                       for rows in indices.split(BATCH)])
 
 
-def factors(fit,tokens,width):
+def encoded_top(model,raw,indices,seed):
+    return encoded_tail(model,raw,indices,seed,model.pyramid.latent_sizes[-1])
+
+
+def grouped_factors(fit,locations):
     mean=fit.mean(0)
     center=fit-mean
     covariance=center.mT@center/(len(fit)-1)
     scale=covariance.diagonal().mean()*REGULARIZATION
     stable=covariance+scale*torch.eye(len(mean),dtype=covariance.dtype)
-    locations=torch.arange(tokens).repeat_interleave(width)
     local=stable*(locations[:,None]==locations[None,:])
     return mean,torch.linalg.cholesky(local),torch.linalg.cholesky(stable)
+
+
+def factors(fit,tokens,width):
+    return grouped_factors(fit,torch.arange(tokens).repeat_interleave(width))
+
+
+def affine_delta_bpd(held,center,lower,dimensions):
+    white=torch.linalg.solve_triangular(lower,(held-center).mT,upper=False).mT
+    correction=(.5*(white.square()-held.square()).sum(-1)+lower.diagonal().log().sum())/(dimensions*math.log(2))
+    return correction,white
 
 
 def color_top(gaussian,center,lower):
@@ -75,9 +87,7 @@ def report_arm(model,gaussian,held,center,lower,folder,name):
     size=held.size(-1)
     top=gaussian.flatten(1)[:,-size:].double()
     generated=torch.cat([model.decode(chunk)[0] for chunk in color_top(gaussian,center,lower).split(16)])
-    hold_white=torch.linalg.solve_triangular(lower,(held-center).mT,upper=False).mT
-    dims=gaussian[0].numel()
-    correction=(.5*(hold_white.square()-held.square()).sum(-1)+lower.diagonal().log().sum())/(dims*math.log(2))
+    correction,hold_white=affine_delta_bpd(held,center,lower,gaussian[0].numel())
     returned=torch.linalg.solve_triangular(lower,((top@lower.mT+center)-center).mT,upper=False).mT
     assert torch.allclose(returned,top,atol=2e-10,rtol=0)
     stage=model.pyramid.coarse

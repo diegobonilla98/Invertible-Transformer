@@ -11,7 +11,7 @@ from research.generative_flow.coarse_reblock_trial import CONFIG as REBLOCKED
 from research.generative_flow.coherence_probe import neighborhoods,phase_dependencies,rms
 from research.generative_flow.data import partitions,source
 from research.generative_flow.interface import ENDPOINT_CORRECTION_BPD
-from research.generative_flow.model import bits_per_dimension
+from research.generative_flow.model import ImageGenerator,bits_per_dimension
 from research.generative_flow.paired import describe
 from research.generative_flow.pyramid_trial import CIFAR_CONFIG
 from research.generative_flow.samples import random_latents
@@ -123,6 +123,29 @@ def gradients(blocks):
     return result
 
 
+def joint_learning(model,held,reference):
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(model.config.seed)
+        seed=ImageGenerator(model.config)
+    initial=dict(seed.named_parameters())
+    keys={name:weight for name,weight in model.named_parameters() if ".joint.query_key." in name}
+    gains={name:weight for name,weight in model.named_parameters() if name.endswith(".joint.strength")}
+    original={name:weight.clone() for name,weight in (keys|gains).items()}
+    updates=torch.cat([(original[name]-initial[name]).flatten() for name in keys])
+    original_scale=torch.cat([initial[name].flatten() for name in keys])
+    comparisons={}
+    for label,selected in (("reset_joint_query_key",keys),("disable_joint_factor",gains)):
+        try:
+            for name,weight in selected.items():
+                weight.copy_(initial[name])
+            comparisons[label]=describe(likelihood(model,held)-reference)
+        finally:
+            for name,weight in selected.items():
+                weight.copy_(original[name])
+    return dict(query_key_update_rms=rms(updates),query_key_initial_rms=rms(original_scale),
+                gain_value_rms=rms(torch.cat([value.flatten() for value in gains.values()])),interventions=comparisons)
+
+
 @torch.no_grad()
 def measure(model,blocks,held):
     result={}
@@ -156,6 +179,8 @@ def measure(model,blocks,held):
     shape=(coarse.tokens,coarse.width)
     result["top_dependencies"]={"validation":phase_dependencies(latents[:,-size:].unflatten(-1,shape)),
                                 "iid_gaussian":phase_dependencies(noise[:,-size:].unflatten(-1,shape))}
+    if any(block.joint is not None for block in blocks["top"]):
+        result["joint_learning"]=joint_learning(model,held,reference)
     return result
 
 
