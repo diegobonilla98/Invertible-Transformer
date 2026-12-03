@@ -1,0 +1,112 @@
+{
+  "count": 512,
+  "donors": 12,
+  "gaussian_count": 256,
+  "gaussian_seed": 942303,
+  "held_seed": 486191,
+  "gradient_count": 32,
+  "spectrum_count": 16,
+  "source_sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+  "step": 1500,
+  "mode": "content",
+  "sha256": "1b5ea8f75dd47027027b63970f4c4a966dea45f6f120b0a81729e8fa76e39c6f",
+  "results": {
+    "native_bpd": {
+      "mean": 1.8860964303349208,
+      "standard_error": 0.014315961745470751
+    },
+    "interventions": {
+      "zero_gram": {
+        "delta_bpd": {
+          "mean": 0.0029450086876749992,
+          "standard_error": 0.00021342858894135292
+        },
+        "unit_pixel_rmse": 0.0233345675450375
+      },
+      "position_routing": {
+        "delta_bpd": {
+          "mean": 0.002499323571100831,
+          "standard_error": 0.00019148377299327407
+        },
+        "unit_pixel_rmse": 0.020723159231279292
+      },
+      "identity_stack": {
+        "delta_bpd": {
+          "mean": 0.02146134036593139,
+          "standard_error": 0.000439137470347313
+        },
+        "unit_pixel_rmse": 0.09611284866058695
+      }
+    },
+    "band_energy_correlations": [
+      [
+        1.0,
+        0.49005905925589827,
+        0.35231647940735755
+      ],
+      [
+        0.49005905925589827,
+        1.0,
+        0.3032315092373684
+      ],
+      [
+        0.35231647940735755,
+        0.3032315092373684,
+        1.0
+      ]
+    ],
+    "parameter_statistics": {
+      "query_key": {
+        "update_rms": 0.12418294697999954,
+        "gradient_rms": 4.650706614484079e-05
+      },
+      "strength": {
+        "update_rms": 0.11273165792226791,
+        "gradient_rms": 0.0005411605234257877
+      },
+      "local_shift": {
+        "update_rms": 0.015462225303053856,
+        "gradient_rms": 0.0011860525701195002
+      },
+      "feature_scale": {
+        "update_rms": 0.018427284434437752,
+        "gradient_rms": 0.0023955015931278467
+      },
+      "chart": {
+        "update_rms": 0.1429576724767685,
+        "gradient_rms": 3.477834252407774e-05
+      },
+      "motion": {
+        "update_rms": 0.22270669043064117,
+        "gradient_rms": 0.00022180141240824014
+      }
+    },
+    "system_max_eigenvalue_deviation": {
+      "median": 0.012288158489297318,
+      "maximum": 0.08777601768641019,
+      "count": 576
+    },
+    "inverse_stack_transport": {
+      "native": {
+        "opposite_median_largest": 0.00406865792113642,
+        "top_to_middle_median_norm": 0.0029938206738236595
+      },
+      "zero_gram": {
+        "opposite_median_largest": 0.0008158503253513542,
+        "top_to_middle_median_norm": 0.0005251744226122784
+      },
+      "position_routing": {
+        "opposite_median_largest": 0.0009727898274036354,
+        "top_to_middle_median_norm": 0.0007588189847833709
+      },
+      "gram_difference": {
+        "opposite_median_largest": 0.003796596162842877,
+        "top_to_middle_median_norm": 0.0026680722002977693
+      },
+      "content_difference": {
+        "opposite_median_largest": 0.003588408690483684,
+        "top_to_middle_median_norm": 0.0027747073999799827
+      }
+    }
+  }
+}
