@@ -32,5 +32,54 @@
     ],
     "clipped_display_fraction": 0.0,
     "checkpoint_sha256": "9964d34abf7560a69b0ee934bd577b4000c3e06793019635a7aa4bdfa30ea0a9"
+  },
+  {
+    "step": 200,
+    "training_bpd": 1.8897775971889497,
+    "gradient_norm": 0.3613908588886261
+  },
+  {
+    "step": 300,
+    "training_bpd": 1.8940085554122925,
+    "gradient_norm": 0.3941768407821655
+  },
+  {
+    "step": 400,
+    "training_bpd": 1.8807066404819488,
+    "gradient_norm": 0.3935156762599945
+  },
+  {
+    "step": 500,
+    "training_bpd": 1.8782518637180328,
+    "gradient_norm": 0.5229756236076355
+  },
+  {
+    "step": 500,
+    "parameters": 14134,
+    "validation_bpd": 1.8720383644104004,
+    "validation_standard_error": 0.010046672075986862,
+    "samples": 1024,
+    "latent_mean": 0.005019362550228834,
+    "latent_std": 0.9958351254463196,
+    "latent_excess_kurtosis": 0.04653429985046387,
+    "latent_coordinate_mean_rms": 0.07639332115650177,
+    "latent_token_energy_corr_rms": 0.1456606686115265,
+    "pixel_reconstruction_max": 0.005081603024763126,
+    "latent_reconstruction_max": 4.7773122787475586e-05,
+    "latent_reconstruction_relative": 2.912590161940898e-06,
+    "valid_inverse_roundtrips": 16,
+    "inverse_roundtrip_examples": 16,
+    "inverse_logdet_max": 0.0009002685546875,
+    "forward_logdet_max": 0.0001678466796875,
+    "fixed_mismatched_address_bpd": 0.1418922394514084,
+    "sample_seed_fixed": 550702,
+    "sample_seed_checkpoint": 570600,
+    "images_per_unconditional_grid": 64,
+    "image_range_before_display": [
+      2.1056322782743555e-07,
+      255.9999999999995
+    ],
+    "clipped_display_fraction": 0.0,
+    "checkpoint_sha256": "8d4842542c9bba7ffd30913b72cfd69815d5a20230ac8b28f3479343b7b609d6"
   }
 ]
