@@ -1,0 +1,233 @@
+{
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.11.0+cu130",
+  "batch": 2,
+  "width": 16,
+  "precision": "FP32",
+  "timings": [
+    {
+      "tokens": 32,
+      "method": "ordered",
+      "mode": "forward",
+      "median_ms": 17.35900000494439,
+      "peak_allocated_MiB": 0.09912109375
+    },
+    {
+      "tokens": 32,
+      "method": "ordered",
+      "mode": "inverse",
+      "median_ms": 15.619999991031364,
+      "peak_allocated_MiB": 0.09912109375
+    },
+    {
+      "tokens": 32,
+      "method": "ordered",
+      "mode": "forward_backward",
+      "median_ms": 43.71030000038445,
+      "peak_allocated_MiB": 0.2412109375
+    },
+    {
+      "tokens": 32,
+      "method": "dense",
+      "mode": "forward",
+      "median_ms": 3.775300006964244,
+      "peak_allocated_MiB": 0.15771484375
+    },
+    {
+      "tokens": 32,
+      "method": "dense",
+      "mode": "inverse",
+      "median_ms": 2.765900004305877,
+      "peak_allocated_MiB": 0.15771484375
+    },
+    {
+      "tokens": 32,
+      "method": "dense",
+      "mode": "forward_backward",
+      "median_ms": 7.179000007454306,
+      "peak_allocated_MiB": 0.31298828125
+    },
+    {
+      "tokens": 32,
+      "method": "two_sdpa",
+      "mode": "forward",
+      "median_ms": 0.450699997600168,
+      "peak_allocated_MiB": 0.01611328125
+    },
+    {
+      "tokens": 32,
+      "method": "two_sdpa",
+      "mode": "forward_backward",
+      "median_ms": 2.3056000063661486,
+      "peak_allocated_MiB": 0.07373046875
+    },
+    {
+      "tokens": 128,
+      "method": "ordered",
+      "mode": "forward",
+      "median_ms": 25.467600004049018,
+      "peak_allocated_MiB": 0.5673828125
+    },
+    {
+      "tokens": 128,
+      "method": "ordered",
+      "mode": "inverse",
+      "median_ms": 22.020100004738197,
+      "peak_allocated_MiB": 0.5673828125
+    },
+    {
+      "tokens": 128,
+      "method": "ordered",
+      "mode": "forward_backward",
+      "median_ms": 82.68929999030661,
+      "peak_allocated_MiB": 1.20849609375
+    },
+    {
+      "tokens": 128,
+      "method": "dense",
+      "mode": "forward",
+      "median_ms": 12.029700010316446,
+      "peak_allocated_MiB": 2.35595703125
+    },
+    {
+      "tokens": 128,
+      "method": "dense",
+      "mode": "inverse",
+      "median_ms": 13.053700007731095,
+      "peak_allocated_MiB": 2.35595703125
+    },
+    {
+      "tokens": 128,
+      "method": "dense",
+      "mode": "forward_backward",
+      "median_ms": 16.930300000240095,
+      "peak_allocated_MiB": 4.70849609375
+    },
+    {
+      "tokens": 128,
+      "method": "two_sdpa",
+      "mode": "forward",
+      "median_ms": 0.4723999882116914,
+      "peak_allocated_MiB": 0.06298828125
+    },
+    {
+      "tokens": 128,
+      "method": "two_sdpa",
+      "mode": "forward_backward",
+      "median_ms": 1.7740000039339066,
+      "peak_allocated_MiB": 0.2236328125
+    },
+    {
+      "tokens": 512,
+      "method": "ordered",
+      "mode": "forward",
+      "median_ms": 36.563600006047636,
+      "peak_allocated_MiB": 3.10546875
+    },
+    {
+      "tokens": 512,
+      "method": "ordered",
+      "mode": "inverse",
+      "median_ms": 40.8748000045307,
+      "peak_allocated_MiB": 3.10546875
+    },
+    {
+      "tokens": 512,
+      "method": "ordered",
+      "mode": "forward_backward",
+      "median_ms": 114.16399999870919,
+      "peak_allocated_MiB": 6.16650390625
+    },
+    {
+      "tokens": 512,
+      "method": "dense",
+      "mode": "forward",
+      "median_ms": 89.82369999284856,
+      "peak_allocated_MiB": 36.42236328125
+    },
+    {
+      "tokens": 512,
+      "method": "dense",
+      "mode": "inverse",
+      "median_ms": 90.11489999829791,
+      "peak_allocated_MiB": 36.42236328125
+    },
+    {
+      "tokens": 512,
+      "method": "dense",
+      "mode": "forward_backward",
+      "median_ms": 86.56109998992179,
+      "peak_allocated_MiB": 74.32373046875
+    },
+    {
+      "tokens": 512,
+      "method": "two_sdpa",
+      "mode": "forward",
+      "median_ms": 0.47050000284798443,
+      "peak_allocated_MiB": 0.25048828125
+    },
+    {
+      "tokens": 512,
+      "method": "two_sdpa",
+      "mode": "forward_backward",
+      "median_ms": 2.7433000068413094,
+      "peak_allocated_MiB": 0.888671875
+    },
+    {
+      "tokens": 1024,
+      "method": "ordered",
+      "mode": "forward",
+      "median_ms": 43.45199999806937,
+      "peak_allocated_MiB": 7.14697265625
+    },
+    {
+      "tokens": 1024,
+      "method": "ordered",
+      "mode": "inverse",
+      "median_ms": 54.681599998730235,
+      "peak_allocated_MiB": 7.14697265625
+    },
+    {
+      "tokens": 1024,
+      "method": "ordered",
+      "mode": "forward_backward",
+      "median_ms": 144.57899999979418,
+      "peak_allocated_MiB": 13.89111328125
+    },
+    {
+      "tokens": 1024,
+      "method": "dense",
+      "mode": "forward",
+      "median_ms": 258.2006000011461,
+      "peak_allocated_MiB": 144.84423828125
+    },
+    {
+      "tokens": 1024,
+      "method": "dense",
+      "mode": "inverse",
+      "median_ms": 246.31079999380745,
+      "peak_allocated_MiB": 144.84423828125
+    },
+    {
+      "tokens": 1024,
+      "method": "dense",
+      "mode": "forward_backward",
+      "median_ms": 271.6413000016473,
+      "peak_allocated_MiB": 296.64404296875
+    },
+    {
+      "tokens": 1024,
+      "method": "two_sdpa",
+      "mode": "forward",
+      "median_ms": 0.4817000008188188,
+      "peak_allocated_MiB": 0.50048828125
+    },
+    {
+      "tokens": 1024,
+      "method": "two_sdpa",
+      "mode": "forward_backward",
+      "median_ms": 2.5049000105354935,
+      "peak_allocated_MiB": 1.775390625
+    }
+  ]
+}

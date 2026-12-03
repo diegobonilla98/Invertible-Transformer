@@ -1,0 +1,239 @@
+{
+  "seed": 880121,
+  "source_sha256": "88813beafa3a51c83112db5a705bcc04e99776d93c827196acf635697f0dd8c5",
+  "sorted_cuts": [
+    {
+      "numerator": 0.8,
+      "denominator": 0.2,
+      "state_error": 1.3322676295501878e-15,
+      "logdet_error": 3.552713678800501e-15,
+      "cuts": [
+        {
+          "prefix": 10,
+          "rank": 4,
+          "fifth_singular": 5.1889496508929444e-17
+        },
+        {
+          "prefix": 25,
+          "rank": 4,
+          "fifth_singular": 4.05621550564734e-17
+        },
+        {
+          "prefix": 30,
+          "rank": 4,
+          "fifth_singular": 3.9180842763858016e-17
+        },
+        {
+          "prefix": 42,
+          "rank": 4,
+          "fifth_singular": 3.658028564786577e-17
+        }
+      ]
+    },
+    {
+      "numerator": 0.0,
+      "denominator": 0.9,
+      "state_error": 1.3322676295501878e-15,
+      "logdet_error": 3.1086244689504383e-15,
+      "cuts": [
+        {
+          "prefix": 10,
+          "rank": 4,
+          "fifth_singular": 4.4757280036533395e-17
+        },
+        {
+          "prefix": 25,
+          "rank": 4,
+          "fifth_singular": 4.8456302214446635e-17
+        },
+        {
+          "prefix": 30,
+          "rank": 4,
+          "fifth_singular": 4.453153008581695e-17
+        },
+        {
+          "prefix": 42,
+          "rank": 4,
+          "fifth_singular": 3.906496511918084e-17
+        }
+      ]
+    },
+    {
+      "numerator": 0.7,
+      "denominator": 0.0,
+      "state_error": 4.440892098500626e-16,
+      "logdet_error": 1.4654943925052066e-14,
+      "cuts": [
+        {
+          "prefix": 10,
+          "rank": 4,
+          "fifth_singular": 3.5831456928951723e-17
+        },
+        {
+          "prefix": 25,
+          "rank": 4,
+          "fifth_singular": 3.45426640686045e-17
+        },
+        {
+          "prefix": 30,
+          "rank": 4,
+          "fifth_singular": 2.11521437538353e-17
+        },
+        {
+          "prefix": 42,
+          "rank": 4,
+          "fifth_singular": 3.362251931215462e-17
+        }
+      ]
+    },
+    {
+      "numerator": -0.25,
+      "denominator": 0.25,
+      "state_error": 1.3322676295501878e-15,
+      "logdet_error": 0.0,
+      "cuts": [
+        {
+          "prefix": 10,
+          "rank": 0,
+          "fifth_singular": 9.471161104010934e-19
+        },
+        {
+          "prefix": 25,
+          "rank": 0,
+          "fifth_singular": 1.1736225513221463e-18
+        },
+        {
+          "prefix": 30,
+          "rank": 0,
+          "fifth_singular": 1.1864214526988314e-18
+        },
+        {
+          "prefix": 42,
+          "rank": 0,
+          "fifth_singular": 6.677278950322754e-19
+        }
+      ]
+    }
+  ],
+  "guard": {
+    "origin": [
+      {
+        "inverse": false,
+        "origin_jacobian_error": 2.220446049250313e-16,
+        "abs_origin_logdet_gradient": 0.0,
+        "origin_logdet": 5.112851432978901,
+        "radial_gain_gradient": [
+          {
+            "zero_payload": true,
+            "radial_gain": 0.8,
+            "state_gradient_error": 0.0,
+            "logdet_gradient": 3.504980738613565,
+            "logdet_gradient_error": 0.0
+          },
+          {
+            "zero_payload": true,
+            "radial_gain": 0.0,
+            "state_gradient_error": 0.0,
+            "logdet_gradient": 9.600000000000001,
+            "logdet_gradient_error": 0.0
+          },
+          {
+            "zero_payload": false,
+            "radial_gain": 0.0,
+            "state_gradient_error": 1.3884962624111097e-11,
+            "logdet_gradient": 0.362328179502385,
+            "logdet_gradient_error": 5.551115123125783e-17
+          }
+        ]
+      },
+      {
+        "inverse": true,
+        "origin_jacobian_error": 1.1102230246251565e-16,
+        "abs_origin_logdet_gradient": 0.0,
+        "origin_logdet": -5.112851432978901,
+        "radial_gain_gradient": [
+          {
+            "zero_payload": true,
+            "radial_gain": 0.8,
+            "state_gradient_error": 0.0,
+            "logdet_gradient": -3.504980738613565,
+            "logdet_gradient_error": 0.0
+          },
+          {
+            "zero_payload": true,
+            "radial_gain": 0.0,
+            "state_gradient_error": 0.0,
+            "logdet_gradient": -9.600000000000001,
+            "logdet_gradient_error": 0.0
+          },
+          {
+            "zero_payload": false,
+            "radial_gain": 0.0,
+            "state_gradient_error": 2.4355944344689462e-11,
+            "logdet_gradient": -0.362328179502385,
+            "logdet_gradient_error": 5.551115123125783e-17
+          }
+        ]
+      }
+    ],
+    "range_probes": [
+      {
+        "dtype": "torch.float32",
+        "magnitude": 1000000.0,
+        "forward_finite": true,
+        "inverse_finite": true,
+        "relative_round_trip": 0.0
+      },
+      {
+        "dtype": "torch.float32",
+        "magnitude": 1e+20,
+        "forward_finite": true,
+        "inverse_finite": true,
+        "relative_round_trip": 0.0
+      },
+      {
+        "dtype": "torch.float32",
+        "magnitude": 1e+36,
+        "forward_finite": true,
+        "inverse_finite": true,
+        "relative_round_trip": 0.0
+      },
+      {
+        "dtype": "torch.float64",
+        "magnitude": 1e+140,
+        "forward_finite": true,
+        "inverse_finite": true,
+        "relative_round_trip": 0.0
+      },
+      {
+        "dtype": "torch.float64",
+        "magnitude": 1e+300,
+        "forward_finite": true,
+        "inverse_finite": true,
+        "relative_round_trip": 0.0
+      }
+    ]
+  },
+  "full_layer_address_shear": [
+    {
+      "address_magnitude": 1.0,
+      "cross_derivative": 0.019871897681630002,
+      "singular_max": 1.7076832062625382
+    },
+    {
+      "address_magnitude": 100.0,
+      "cross_derivative": 8.905892938849668,
+      "singular_max": 10.932365036689978
+    },
+    {
+      "address_magnitude": 10000.0,
+      "cross_derivative": 897.5079970556535,
+      "singular_max": 1092.59820136115
+    },
+    {
+      "address_magnitude": 1000000.0,
+      "cross_derivative": 89757.71840873604,
+      "singular_max": 109268.15122638718
+    }
+  ]
+}

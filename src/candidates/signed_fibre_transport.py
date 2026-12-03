@@ -8,7 +8,8 @@ from src.candidates.attention_kernel import two_harmonics
 
 
 def hyperbolic_scaling(x, time):
-    central = x.abs() <= 16
+    central_limit = 4 if x.dtype == torch.float16 else 16
+    central = x.abs() <= central_limit
     small = torch.where(central, x, 0)
     central_output = (time.exp() * small.sinh()).asinh()
     central_log_slope = time + torch.logaddexp(small, -small) - torch.logaddexp(central_output, -central_output)

@@ -1,0 +1,517 @@
+{
+  "torch": "2.11.0+cu130",
+  "steps": 240,
+  "batch": 32,
+  "rate": 0.01,
+  "seeds": [
+    31,
+    47,
+    59
+  ],
+  "test_size": 512,
+  "lengths": [
+    4,
+    8
+  ],
+  "centers": [
+    -21.0,
+    -15.0,
+    -9.0,
+    -3.0,
+    3.0,
+    9.0,
+    15.0,
+    21.0
+  ],
+  "oracle": {
+    "4": {
+      "forward_ratio": 0.0,
+      "inverse_ratio": 0.0,
+      "both_closures_max": 0.0,
+      "exact_identity_token_fraction": 0.0,
+      "axis_cosines": [
+        1.0,
+        1.0
+      ],
+      "axis_norms": [
+        1.0000001192092896,
+        1.0
+      ]
+    },
+    "8": {
+      "forward_ratio": 0.0,
+      "inverse_ratio": 0.0,
+      "both_closures_max": 0.0,
+      "exact_identity_token_fraction": 0.0,
+      "axis_cosines": [
+        1.0,
+        1.0
+      ],
+      "axis_norms": [
+        1.0000001192092896,
+        1.0
+      ]
+    }
+  },
+  "fits": [
+    {
+      "seed": 31,
+      "mode": "cold",
+      "seconds": 1.137965100002475,
+      "initial": {
+        "forward_ratio": 0.9853820204734802,
+        "inverse_ratio": 0.9842806458473206,
+        "both_closures_max": 8.940696716308594e-08,
+        "exact_identity_token_fraction": 0.92333984375,
+        "axis_cosines": [
+          -0.12175542861223221,
+          -0.6371029019355774
+        ],
+        "axis_norms": [
+          1.0,
+          0.9999999403953552
+        ]
+      },
+      "first_gradient_norm": 0.05359935015439987,
+      "zero_gradient_batches": 0,
+      "test": {
+        "4": {
+          "forward_ratio": 0.9866093993186951,
+          "inverse_ratio": 0.9864342212677002,
+          "both_closures_max": 5.960464477539063e-08,
+          "exact_identity_token_fraction": 0.9072265625,
+          "axis_cosines": [
+            0.002649604342877865,
+            -0.6375874280929565
+          ],
+          "axis_norms": [
+            1.1693731546401978,
+            0.9208114743232727
+          ]
+        },
+        "8": {
+          "forward_ratio": 0.9933786988258362,
+          "inverse_ratio": 0.9932039976119995,
+          "both_closures_max": 5.960464477539063e-08,
+          "exact_identity_token_fraction": 0.915283203125,
+          "axis_cosines": [
+            0.002649604342877865,
+            -0.6375874280929565
+          ],
+          "axis_norms": [
+            1.1693731546401978,
+            0.9208114743232727
+          ]
+        }
+      }
+    },
+    {
+      "seed": 31,
+      "mode": "warm",
+      "seconds": 1.0335078000061912,
+      "initial": {
+        "forward_ratio": 0.5991805791854858,
+        "inverse_ratio": 0.5991186499595642,
+        "both_closures_max": 8.940696716308594e-08,
+        "exact_identity_token_fraction": 0.51123046875,
+        "axis_cosines": [
+          0.9996246099472046,
+          0.9943786859512329
+        ],
+        "axis_norms": [
+          1.0,
+          1.0000001192092896
+        ]
+      },
+      "first_gradient_norm": 0.7726203203201294,
+      "zero_gradient_batches": 2,
+      "test": {
+        "4": {
+          "forward_ratio": 3.8464044394004304e-08,
+          "inverse_ratio": 3.481001087379809e-08,
+          "both_closures_max": 5.960464477539063e-08,
+          "exact_identity_token_fraction": 0.0,
+          "axis_cosines": [
+            0.9999986290931702,
+            0.9999749064445496
+          ],
+          "axis_norms": [
+            0.9929621815681458,
+            0.9928749799728394
+          ]
+        },
+        "8": {
+          "forward_ratio": 2.2923696718635256e-08,
+          "inverse_ratio": 2.214913585874001e-08,
+          "both_closures_max": 5.960464477539063e-08,
+          "exact_identity_token_fraction": 0.0,
+          "axis_cosines": [
+            0.9999986290931702,
+            0.9999749064445496
+          ],
+          "axis_norms": [
+            0.9929621815681458,
+            0.9928749799728394
+          ]
+        }
+      }
+    },
+    {
+      "seed": 31,
+      "mode": "collapsed",
+      "seconds": 1.1161859999992885,
+      "initial": {
+        "forward_ratio": 1.0,
+        "inverse_ratio": 1.0,
+        "both_closures_max": 0.0,
+        "exact_identity_token_fraction": 1.0,
+        "axis_cosines": [
+          -0.1217554360628128,
+          -0.6371028423309326
+        ],
+        "axis_norms": [
+          0.0010000000474974513,
+          0.0009999999310821295
+        ]
+      },
+      "first_gradient_norm": 0.0,
+      "zero_gradient_batches": 240,
+      "test": {
+        "4": {
+          "forward_ratio": 1.0,
+          "inverse_ratio": 1.0,
+          "both_closures_max": 0.0,
+          "exact_identity_token_fraction": 1.0,
+          "axis_cosines": [
+            -0.1217554360628128,
+            -0.6371028423309326
+          ],
+          "axis_norms": [
+            0.0010000000474974513,
+            0.0009999999310821295
+          ]
+        },
+        "8": {
+          "forward_ratio": 1.0,
+          "inverse_ratio": 1.0,
+          "both_closures_max": 0.0,
+          "exact_identity_token_fraction": 1.0,
+          "axis_cosines": [
+            -0.1217554360628128,
+            -0.6371028423309326
+          ],
+          "axis_norms": [
+            0.0010000000474974513,
+            0.0009999999310821295
+          ]
+        }
+      }
+    },
+    {
+      "seed": 47,
+      "mode": "cold",
+      "seconds": 1.2873865000001388,
+      "initial": {
+        "forward_ratio": 0.9816955327987671,
+        "inverse_ratio": 0.9828670024871826,
+        "both_closures_max": 5.960464477539063e-08,
+        "exact_identity_token_fraction": 0.90869140625,
+        "axis_cosines": [
+          0.03277909755706787,
+          -0.2807328999042511
+        ],
+        "axis_norms": [
+          1.0,
+          0.9999999403953552
+        ]
+      },
+      "first_gradient_norm": 0.084598109126091,
+      "zero_gradient_batches": 0,
+      "test": {
+        "4": {
+          "forward_ratio": 0.984681248664856,
+          "inverse_ratio": 0.9858260154724121,
+          "both_closures_max": 8.940696716308594e-08,
+          "exact_identity_token_fraction": 0.91455078125,
+          "axis_cosines": [
+            0.2197524905204773,
+            -0.4407251179218292
+          ],
+          "axis_norms": [
+            1.0279546976089478,
+            1.0422754287719727
+          ]
+        },
+        "8": {
+          "forward_ratio": 0.9946835041046143,
+          "inverse_ratio": 0.9961040616035461,
+          "both_closures_max": 5.960464477539063e-08,
+          "exact_identity_token_fraction": 0.9215087890625,
+          "axis_cosines": [
+            0.2197524905204773,
+            -0.4407251179218292
+          ],
+          "axis_norms": [
+            1.0279546976089478,
+            1.0422754287719727
+          ]
+        }
+      }
+    },
+    {
+      "seed": 47,
+      "mode": "warm",
+      "seconds": 1.0824219999922207,
+      "initial": {
+        "forward_ratio": 0.6447352170944214,
+        "inverse_ratio": 0.6433194875717163,
+        "both_closures_max": 8.940696716308594e-08,
+        "exact_identity_token_fraction": 0.54736328125,
+        "axis_cosines": [
+          -0.9960368871688843,
+          -0.9966307878494263
+        ],
+        "axis_norms": [
+          0.9999998807907104,
+          1.0000001192092896
+        ]
+      },
+      "first_gradient_norm": 0.5271530747413635,
+      "zero_gradient_batches": 1,
+      "test": {
+        "4": {
+          "forward_ratio": 8.370890469677761e-08,
+          "inverse_ratio": 8.395488038104304e-08,
+          "both_closures_max": 5.960464477539063e-08,
+          "exact_identity_token_fraction": 0.0,
+          "axis_cosines": [
+            -0.9999819397926331,
+            -0.9999909996986389
+          ],
+          "axis_norms": [
+            1.0035815238952637,
+            1.0044904947280884
+          ]
+        },
+        "8": {
+          "forward_ratio": 7.826285752798867e-08,
+          "inverse_ratio": 8.686414076919391e-08,
+          "both_closures_max": 5.960464477539063e-08,
+          "exact_identity_token_fraction": 0.0,
+          "axis_cosines": [
+            -0.9999819397926331,
+            -0.9999909996986389
+          ],
+          "axis_norms": [
+            1.0035815238952637,
+            1.0044904947280884
+          ]
+        }
+      }
+    },
+    {
+      "seed": 47,
+      "mode": "collapsed",
+      "seconds": 0.9582276000001002,
+      "initial": {
+        "forward_ratio": 1.0,
+        "inverse_ratio": 1.0,
+        "both_closures_max": 0.0,
+        "exact_identity_token_fraction": 1.0,
+        "axis_cosines": [
+          0.032779090106487274,
+          -0.2807328701019287
+        ],
+        "axis_norms": [
+          0.0010000000474974513,
+          0.0010000000474974513
+        ]
+      },
+      "first_gradient_norm": 0.0,
+      "zero_gradient_batches": 240,
+      "test": {
+        "4": {
+          "forward_ratio": 1.0,
+          "inverse_ratio": 1.0,
+          "both_closures_max": 0.0,
+          "exact_identity_token_fraction": 1.0,
+          "axis_cosines": [
+            0.032779090106487274,
+            -0.2807328701019287
+          ],
+          "axis_norms": [
+            0.0010000000474974513,
+            0.0010000000474974513
+          ]
+        },
+        "8": {
+          "forward_ratio": 1.0,
+          "inverse_ratio": 1.0,
+          "both_closures_max": 0.0,
+          "exact_identity_token_fraction": 1.0,
+          "axis_cosines": [
+            0.032779090106487274,
+            -0.2807328701019287
+          ],
+          "axis_norms": [
+            0.0010000000474974513,
+            0.0010000000474974513
+          ]
+        }
+      }
+    },
+    {
+      "seed": 59,
+      "mode": "cold",
+      "seconds": 0.9945884000044316,
+      "initial": {
+        "forward_ratio": 0.9888132810592651,
+        "inverse_ratio": 0.9847978949546814,
+        "both_closures_max": 5.960464477539063e-08,
+        "exact_identity_token_fraction": 0.90185546875,
+        "axis_cosines": [
+          0.21985696256160736,
+          -0.18980024755001068
+        ],
+        "axis_norms": [
+          1.0,
+          1.0
+        ]
+      },
+      "first_gradient_norm": 0.16986027359962463,
+      "zero_gradient_batches": 0,
+      "test": {
+        "4": {
+          "forward_ratio": 0.9890120029449463,
+          "inverse_ratio": 0.9884657263755798,
+          "both_closures_max": 8.940696716308594e-08,
+          "exact_identity_token_fraction": 0.91748046875,
+          "axis_cosines": [
+            0.48113417625427246,
+            -0.31730949878692627
+          ],
+          "axis_norms": [
+            1.0047144889831543,
+            1.1073511838912964
+          ]
+        },
+        "8": {
+          "forward_ratio": 0.9963542222976685,
+          "inverse_ratio": 0.9970031380653381,
+          "both_closures_max": 8.940696716308594e-08,
+          "exact_identity_token_fraction": 0.92138671875,
+          "axis_cosines": [
+            0.48113417625427246,
+            -0.31730949878692627
+          ],
+          "axis_norms": [
+            1.0047144889831543,
+            1.1073511838912964
+          ]
+        }
+      }
+    },
+    {
+      "seed": 59,
+      "mode": "warm",
+      "seconds": 0.7227980000025127,
+      "initial": {
+        "forward_ratio": 0.41804566979408264,
+        "inverse_ratio": 0.4161774218082428,
+        "both_closures_max": 8.940696716308594e-08,
+        "exact_identity_token_fraction": 0.30322265625,
+        "axis_cosines": [
+          -0.9999061822891235,
+          -0.9977885484695435
+        ],
+        "axis_norms": [
+          0.9999998807907104,
+          1.000000238418579
+        ]
+      },
+      "first_gradient_norm": 1.466627597808838,
+      "zero_gradient_batches": 0,
+      "test": {
+        "4": {
+          "forward_ratio": 1.3807722609726625e-07,
+          "inverse_ratio": 2.0161449754141358e-07,
+          "both_closures_max": 5.960464477539063e-08,
+          "exact_identity_token_fraction": 0.0,
+          "axis_cosines": [
+            -0.9999989867210388,
+            -0.9999808073043823
+          ],
+          "axis_norms": [
+            0.9948741793632507,
+            0.9984948635101318
+          ]
+        },
+        "8": {
+          "forward_ratio": 7.692300130202057e-08,
+          "inverse_ratio": 7.468035789770511e-08,
+          "both_closures_max": 5.960464477539063e-08,
+          "exact_identity_token_fraction": 0.0,
+          "axis_cosines": [
+            -0.9999989867210388,
+            -0.9999808073043823
+          ],
+          "axis_norms": [
+            0.9948741793632507,
+            0.9984948635101318
+          ]
+        }
+      }
+    },
+    {
+      "seed": 59,
+      "mode": "collapsed",
+      "seconds": 0.7943425999983447,
+      "initial": {
+        "forward_ratio": 1.0,
+        "inverse_ratio": 1.0,
+        "both_closures_max": 0.0,
+        "exact_identity_token_fraction": 1.0,
+        "axis_cosines": [
+          0.21985697746276855,
+          -0.18980026245117188
+        ],
+        "axis_norms": [
+          0.0010000000474974513,
+          0.0010000000474974513
+        ]
+      },
+      "first_gradient_norm": 0.0,
+      "zero_gradient_batches": 240,
+      "test": {
+        "4": {
+          "forward_ratio": 1.0,
+          "inverse_ratio": 1.0,
+          "both_closures_max": 0.0,
+          "exact_identity_token_fraction": 1.0,
+          "axis_cosines": [
+            0.21985697746276855,
+            -0.18980026245117188
+          ],
+          "axis_norms": [
+            0.0010000000474974513,
+            0.0010000000474974513
+          ]
+        },
+        "8": {
+          "forward_ratio": 1.0,
+          "inverse_ratio": 1.0,
+          "both_closures_max": 0.0,
+          "exact_identity_token_fraction": 1.0,
+          "axis_cosines": [
+            0.21985697746276855,
+            -0.18980026245117188
+          ],
+          "axis_norms": [
+            0.0010000000474974513,
+            0.0010000000474974513
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Live requirement matrix
 
+The [independent audit](independent_audit/README.md) records new evidence on genuine signed value exchange, exact parallel inversion, full nonlinear likelihood, learned head specialization, deep precision and comparisons at equal training time. It also gives a necessary address-separation bound for stable retrieval. The measured natural-image controls still lead.
+
 Status applies to the present candidate set. **Proven** means a stated mathematical result for the named model. **Supported** means measured evidence with limited scope. **Partial** records a material qualification. **Unresolved** records an open requirement. **Incompatible** applies under the assumption named in the justification.
 
 The guarded monomial fibre proves direct joint radial–angular transport, exact logdet, and parallel noncausal signed conditioning at fixed model width and declared matching. Its compact recovered window gives a length-uniform single-layer bound for requirement 9. A nonconstant nonlocal recipient of the unguarded polynomial invariant alone is incompatible with a global Lipschitz guarantee. The construction adds a restricted expressivity family to requirement 7. Fresh two-station NOAA evidence supports a joint radial and angular density advantage over matched single-motion controls. Wider transfer, learned head specialization and deep reduced-precision stability remain open. [Proof](../proofs/derivations/monomial_fibre.md) · [Held and hardware evidence](monomial_noaa_results.md)

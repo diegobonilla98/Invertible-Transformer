@@ -1,0 +1,158 @@
+{
+  "readouts_sha256": "51a50d999e7f5dd162e04f16fbd4aabc95b91e7906a45d7e8bc6f421cb56e29c",
+  "archived_180_and_240_metrics_exact_replay_all_seeds": true,
+  "nonzero_chart_and_volume_generator_seed": 3891,
+  "source_target_fixture_seeds": [
+    131,
+    132
+  ],
+  "seeds": {
+    "31": {
+      "held_complete_with_identity_extra_transforms": {
+        "4": {
+          "teacher_forward_ratio": 0.00012205001705922275,
+          "teacher_inverse_ratio": 0.00013858302439229126,
+          "roundtrip_max": 4.440892098500626e-16,
+          "ld_max": 0.0,
+          "raw_address_error": 4.440892098500626e-16
+        },
+        "8": {
+          "teacher_forward_ratio": 0.0001590127331426287,
+          "teacher_inverse_ratio": 0.0001567221652367196,
+          "roundtrip_max": 8.881784197001252e-16,
+          "ld_max": 0.0,
+          "raw_address_error": 4.440892098500626e-16
+        }
+      },
+      "max_supervised_ratio_difference_from_archive": 6.575719497181002e-10,
+      "active_complete": {
+        "forward_then_inverse": {
+          "dimension": 56,
+          "active_angle_fractions": [
+            0.15329405301631227,
+            0.9853961254505527
+          ],
+          "maximum_raw_address_motion": 0.2735633443066374,
+          "logdet": 0.5897492225606669,
+          "jacobian_sign": 1.0,
+          "full_matrix_logdet": 0.5897492225606693,
+          "roundtrip_max": 2.4980018054066022e-15,
+          "ld_closure_abs": 2.220446049250313e-16,
+          "ambient_ld_error": 2.4424906541753444e-15
+        },
+        "inverse_then_forward": {
+          "dimension": 56,
+          "active_angle_fractions": [
+            0.8451294442319826,
+            0.9504975532899451
+          ],
+          "maximum_raw_address_motion": 0.37398565750407275,
+          "logdet": -0.4058087485745746,
+          "jacobian_sign": 1.0,
+          "full_matrix_logdet": -0.4058087485745738,
+          "roundtrip_max": 4.440892098500626e-16,
+          "ld_closure_abs": 5.551115123125783e-17,
+          "ambient_ld_error": 8.326672684688674e-16
+        }
+      }
+    },
+    "47": {
+      "held_complete_with_identity_extra_transforms": {
+        "4": {
+          "teacher_forward_ratio": 0.0002018690082759302,
+          "teacher_inverse_ratio": 0.00018478075863799916,
+          "roundtrip_max": 4.440892098500626e-16,
+          "ld_max": 0.0,
+          "raw_address_error": 4.440892098500626e-16
+        },
+        "8": {
+          "teacher_forward_ratio": 0.00022582068243564188,
+          "teacher_inverse_ratio": 0.0002478689699508131,
+          "roundtrip_max": 8.881784197001252e-16,
+          "ld_max": 0.0,
+          "raw_address_error": 4.440892098500626e-16
+        }
+      },
+      "max_supervised_ratio_difference_from_archive": 2.009414148311864e-09,
+      "active_complete": {
+        "forward_then_inverse": {
+          "dimension": 56,
+          "active_angle_fractions": [
+            0.20248113412866026,
+            0.9849058896490382
+          ],
+          "maximum_raw_address_motion": 0.27834245426314075,
+          "logdet": 0.5420906227507568,
+          "jacobian_sign": 1.0,
+          "full_matrix_logdet": 0.5420906227507556,
+          "roundtrip_max": 4.440892098500626e-16,
+          "ld_closure_abs": 1.1102230246251565e-16,
+          "ambient_ld_error": 1.2212453270876722e-15
+        },
+        "inverse_then_forward": {
+          "dimension": 56,
+          "active_angle_fractions": [
+            0.832082138590091,
+            0.9511808239652197
+          ],
+          "maximum_raw_address_motion": 0.37692294498117285,
+          "logdet": -0.355312255937562,
+          "jacobian_sign": 1.0,
+          "full_matrix_logdet": -0.3553122559375636,
+          "roundtrip_max": 4.440892098500626e-16,
+          "ld_closure_abs": 0.0,
+          "ambient_ld_error": 1.609823385706477e-15
+        }
+      }
+    },
+    "59": {
+      "held_complete_with_identity_extra_transforms": {
+        "4": {
+          "teacher_forward_ratio": 2.6350991949996684e-05,
+          "teacher_inverse_ratio": 2.6778727091980364e-05,
+          "roundtrip_max": 4.440892098500626e-16,
+          "ld_max": 0.0,
+          "raw_address_error": 4.440892098500626e-16
+        },
+        "8": {
+          "teacher_forward_ratio": 8.022218397187454e-05,
+          "teacher_inverse_ratio": 8.776876186408876e-05,
+          "roundtrip_max": 8.881784197001252e-16,
+          "ld_max": 0.0,
+          "raw_address_error": 4.440892098500626e-16
+        }
+      },
+      "max_supervised_ratio_difference_from_archive": 4.802883827410495e-10,
+      "active_complete": {
+        "forward_then_inverse": {
+          "dimension": 56,
+          "active_angle_fractions": [
+            0.8560836979332682,
+            0.9081549656745196
+          ],
+          "maximum_raw_address_motion": 0.3399668027682241,
+          "logdet": 0.4882015493584651,
+          "jacobian_sign": 1.0,
+          "full_matrix_logdet": 0.48820154935846555,
+          "roundtrip_max": 9.992007221626409e-16,
+          "ld_closure_abs": 2.7755575615628914e-16,
+          "ambient_ld_error": 4.440892098500626e-16
+        },
+        "inverse_then_forward": {
+          "dimension": 56,
+          "active_angle_fractions": [
+            0.2530273850034516,
+            0.9017744668657329
+          ],
+          "maximum_raw_address_motion": 0.2827171659636406,
+          "logdet": -0.7070693603770255,
+          "jacobian_sign": 1.0,
+          "full_matrix_logdet": -0.7070693603770253,
+          "roundtrip_max": 4.440892098500626e-16,
+          "ld_closure_abs": 0.0,
+          "ambient_ld_error": 2.220446049250313e-16
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,513 @@
+{
+  "torch": "2.11.0+cu130",
+  "switch": 180,
+  "steps": 240,
+  "batch": 32,
+  "seeds": [
+    31,
+    47,
+    59
+  ],
+  "test_lengths": [
+    4,
+    8
+  ],
+  "rate": 0.01,
+  "test_size": 512,
+  "torch_cpu_threads": 1,
+  "fit_order_seed": 13917,
+  "runs": [
+    {
+      "seed": 31,
+      "arm": "continuation",
+      "checkpoints": {
+        "180": {
+          "4": {
+            "forward_ratio": 0.03047257661819458,
+            "inverse_ratio": 0.029462100937962532,
+            "both_closures_max": 8.940696716308594e-08,
+            "exact_identity_token_fraction": 0.00390625,
+            "axis_cosines": [
+              -0.9998409152030945,
+              -0.999797523021698
+            ],
+            "axis_norms": [
+              0.9425914883613586,
+              0.9425437450408936
+            ],
+            "soft_forward_ratio": 9.692872845334932e-05,
+            "soft_left_matching": 1.0,
+            "soft_right_matching": 1.0
+          },
+          "8": {
+            "forward_ratio": 0.03106660582125187,
+            "inverse_ratio": 0.03003557398915291,
+            "both_closures_max": 8.940696716308594e-08,
+            "exact_identity_token_fraction": 0.004638671875,
+            "axis_cosines": [
+              -0.9998409152030945,
+              -0.999797523021698
+            ],
+            "axis_norms": [
+              0.9425914883613586,
+              0.9425437450408936
+            ],
+            "soft_forward_ratio": 0.00025555145111866295,
+            "soft_left_matching": 1.0,
+            "soft_right_matching": 1.0
+          }
+        },
+        "240": {
+          "4": {
+            "forward_ratio": 0.00012205003440612927,
+            "inverse_ratio": 0.00013858298189006746,
+            "both_closures_max": 5.960464477539063e-08,
+            "exact_identity_token_fraction": 0.0,
+            "axis_cosines": [
+              -0.9999575018882751,
+              -0.9999434947967529
+            ],
+            "axis_norms": [
+              0.9418861865997314,
+              0.9414210915565491
+            ],
+            "soft_forward_ratio": 7.590826135128736e-05,
+            "soft_left_matching": 1.0,
+            "soft_right_matching": 1.0
+          },
+          "8": {
+            "forward_ratio": 0.00015901208098512143,
+            "inverse_ratio": 0.0001567215076647699,
+            "both_closures_max": 5.960464477539063e-08,
+            "exact_identity_token_fraction": 0.0,
+            "axis_cosines": [
+              -0.9999575018882751,
+              -0.9999434947967529
+            ],
+            "axis_norms": [
+              0.9418861865997314,
+              0.9414210915565491
+            ],
+            "soft_forward_ratio": 0.00020544545259326696,
+            "soft_left_matching": 1.0,
+            "soft_right_matching": 1.0
+          }
+        }
+      },
+      "training_seconds": [
+        0.3797003999934532,
+        0.3270938999921782
+      ]
+    },
+    {
+      "seed": 31,
+      "arm": "direct",
+      "checkpoints": {
+        "180": {
+          "4": {
+            "forward_ratio": 0.9812280535697937,
+            "inverse_ratio": 0.9809166193008423,
+            "both_closures_max": 5.960464477539063e-08,
+            "exact_identity_token_fraction": 0.89990234375,
+            "axis_cosines": [
+              -0.1354389488697052,
+              -0.657025933265686
+            ],
+            "axis_norms": [
+              1.0624734163284302,
+              0.9959456324577332
+            ],
+            "soft_forward_ratio": 0.6921593546867371,
+            "soft_left_matching": 0.2412109375,
+            "soft_right_matching": 0.2509765625
+          },
+          "8": {
+            "forward_ratio": 0.9941680431365967,
+            "inverse_ratio": 0.9956216216087341,
+            "both_closures_max": 8.940696716308594e-08,
+            "exact_identity_token_fraction": 0.9200439453125,
+            "axis_cosines": [
+              -0.1354389488697052,
+              -0.657025933265686
+            ],
+            "axis_norms": [
+              1.0624734163284302,
+              0.9959456324577332
+            ],
+            "soft_forward_ratio": 0.7376846671104431,
+            "soft_left_matching": 0.1337890625,
+            "soft_right_matching": 0.133544921875
+          }
+        },
+        "240": {
+          "4": {
+            "forward_ratio": 0.9850732684135437,
+            "inverse_ratio": 0.9852036237716675,
+            "both_closures_max": 5.960464477539063e-08,
+            "exact_identity_token_fraction": 0.9130859375,
+            "axis_cosines": [
+              -0.09728723764419556,
+              -0.7041774392127991
+            ],
+            "axis_norms": [
+              1.0732759237289429,
+              1.0217037200927734
+            ],
+            "soft_forward_ratio": 0.690334677696228,
+            "soft_left_matching": 0.244140625,
+            "soft_right_matching": 0.24658203125
+          },
+          "8": {
+            "forward_ratio": 0.9935725927352905,
+            "inverse_ratio": 0.9956064820289612,
+            "both_closures_max": 8.940696716308594e-08,
+            "exact_identity_token_fraction": 0.926513671875,
+            "axis_cosines": [
+              -0.09728723764419556,
+              -0.7041774392127991
+            ],
+            "axis_norms": [
+              1.0732759237289429,
+              1.0217037200927734
+            ],
+            "soft_forward_ratio": 0.7384752035140991,
+            "soft_left_matching": 0.1201171875,
+            "soft_right_matching": 0.124267578125
+          }
+        }
+      },
+      "training_seconds": [
+        0.8177277999930084,
+        0.18290600000182167
+      ]
+    },
+    {
+      "seed": 47,
+      "arm": "continuation",
+      "checkpoints": {
+        "180": {
+          "4": {
+            "forward_ratio": 0.18950214982032776,
+            "inverse_ratio": 0.1918037384748459,
+            "both_closures_max": 5.960464477539063e-08,
+            "exact_identity_token_fraction": 0.08935546875,
+            "axis_cosines": [
+              -0.9993213415145874,
+              -0.9995834827423096
+            ],
+            "axis_norms": [
+              0.8535338640213013,
+              0.8633154630661011
+            ],
+            "soft_forward_ratio": 0.00045193027472123504,
+            "soft_left_matching": 1.0,
+            "soft_right_matching": 1.0
+          },
+          "8": {
+            "forward_ratio": 0.1788051873445511,
+            "inverse_ratio": 0.1791517585515976,
+            "both_closures_max": 8.940696716308594e-08,
+            "exact_identity_token_fraction": 0.0828857421875,
+            "axis_cosines": [
+              -0.9993213415145874,
+              -0.9995834827423096
+            ],
+            "axis_norms": [
+              0.8535338640213013,
+              0.8633154630661011
+            ],
+            "soft_forward_ratio": 0.0011645269114524126,
+            "soft_left_matching": 1.0,
+            "soft_right_matching": 1.0
+          }
+        },
+        "240": {
+          "4": {
+            "forward_ratio": 0.00020187007612548769,
+            "inverse_ratio": 0.00018478154379408807,
+            "both_closures_max": 5.960464477539063e-08,
+            "exact_identity_token_fraction": 0.0,
+            "axis_cosines": [
+              -0.9999493360519409,
+              -0.999938428401947
+            ],
+            "axis_norms": [
+              0.8565356731414795,
+              0.8608184456825256
+            ],
+            "soft_forward_ratio": 0.00019783296738751233,
+            "soft_left_matching": 1.0,
+            "soft_right_matching": 1.0
+          },
+          "8": {
+            "forward_ratio": 0.00022582264500670135,
+            "inverse_ratio": 0.0002478709793649614,
+            "both_closures_max": 5.960464477539063e-08,
+            "exact_identity_token_fraction": 0.0,
+            "axis_cosines": [
+              -0.9999493360519409,
+              -0.999938428401947
+            ],
+            "axis_norms": [
+              0.8565356731414795,
+              0.8608184456825256
+            ],
+            "soft_forward_ratio": 0.0005337240872904658,
+            "soft_left_matching": 1.0,
+            "soft_right_matching": 1.0
+          }
+        }
+      },
+      "training_seconds": [
+        0.2688981999963289,
+        0.22218719999364112
+      ]
+    },
+    {
+      "seed": 47,
+      "arm": "direct",
+      "checkpoints": {
+        "180": {
+          "4": {
+            "forward_ratio": 0.9845337867736816,
+            "inverse_ratio": 0.98018479347229,
+            "both_closures_max": 8.940696716308594e-08,
+            "exact_identity_token_fraction": 0.91162109375,
+            "axis_cosines": [
+              -0.1556513011455536,
+              -0.22692246735095978
+            ],
+            "axis_norms": [
+              0.9651314616203308,
+              1.0990840196609497
+            ],
+            "soft_forward_ratio": 0.6683538556098938,
+            "soft_left_matching": 0.27099609375,
+            "soft_right_matching": 0.25830078125
+          },
+          "8": {
+            "forward_ratio": 0.9933759570121765,
+            "inverse_ratio": 0.992960512638092,
+            "both_closures_max": 8.940696716308594e-08,
+            "exact_identity_token_fraction": 0.919921875,
+            "axis_cosines": [
+              -0.1556513011455536,
+              -0.22692246735095978
+            ],
+            "axis_norms": [
+              0.9651314616203308,
+              1.0990840196609497
+            ],
+            "soft_forward_ratio": 0.7358671426773071,
+            "soft_left_matching": 0.122314453125,
+            "soft_right_matching": 0.12890625
+          }
+        },
+        "240": {
+          "4": {
+            "forward_ratio": 0.9846713542938232,
+            "inverse_ratio": 0.9818876385688782,
+            "both_closures_max": 5.960464477539063e-08,
+            "exact_identity_token_fraction": 0.9189453125,
+            "axis_cosines": [
+              -0.14429031312465668,
+              -0.18134135007858276
+            ],
+            "axis_norms": [
+              0.9467350840568542,
+              1.1490238904953003
+            ],
+            "soft_forward_ratio": 0.6749626398086548,
+            "soft_left_matching": 0.2578125,
+            "soft_right_matching": 0.25439453125
+          },
+          "8": {
+            "forward_ratio": 0.9927071332931519,
+            "inverse_ratio": 0.9938177466392517,
+            "both_closures_max": 5.960464477539063e-08,
+            "exact_identity_token_fraction": 0.92529296875,
+            "axis_cosines": [
+              -0.14429031312465668,
+              -0.18134135007858276
+            ],
+            "axis_norms": [
+              0.9467350840568542,
+              1.1490238904953003
+            ],
+            "soft_forward_ratio": 0.7385062575340271,
+            "soft_left_matching": 0.12255859375,
+            "soft_right_matching": 0.13330078125
+          }
+        }
+      },
+      "training_seconds": [
+        0.6646716999966884,
+        0.1734293999907095
+      ]
+    },
+    {
+      "seed": 59,
+      "arm": "continuation",
+      "checkpoints": {
+        "180": {
+          "4": {
+            "forward_ratio": 0.16158480942249298,
+            "inverse_ratio": 0.16084325313568115,
+            "both_closures_max": 8.940696716308594e-08,
+            "exact_identity_token_fraction": 0.0546875,
+            "axis_cosines": [
+              0.9988793730735779,
+              0.999531090259552
+            ],
+            "axis_norms": [
+              0.6744286417961121,
+              0.6674836277961731
+            ],
+            "soft_forward_ratio": 0.003120491513982415,
+            "soft_left_matching": 1.0,
+            "soft_right_matching": 1.0
+          },
+          "8": {
+            "forward_ratio": 0.1741262823343277,
+            "inverse_ratio": 0.17548702657222748,
+            "both_closures_max": 8.940696716308594e-08,
+            "exact_identity_token_fraction": 0.055908203125,
+            "axis_cosines": [
+              0.9988793730735779,
+              0.999531090259552
+            ],
+            "axis_norms": [
+              0.6744286417961121,
+              0.6674836277961731
+            ],
+            "soft_forward_ratio": 0.007552718743681908,
+            "soft_left_matching": 1.0,
+            "soft_right_matching": 1.0
+          }
+        },
+        "240": {
+          "4": {
+            "forward_ratio": 2.635077544255182e-05,
+            "inverse_ratio": 2.6778528990689665e-05,
+            "both_closures_max": 5.960464477539063e-08,
+            "exact_identity_token_fraction": 0.0,
+            "axis_cosines": [
+              0.9999089241027832,
+              0.9999195337295532
+            ],
+            "axis_norms": [
+              0.6949679851531982,
+              0.6953325867652893
+            ],
+            "soft_forward_ratio": 0.0012495890259742737,
+            "soft_left_matching": 1.0,
+            "soft_right_matching": 1.0
+          },
+          "8": {
+            "forward_ratio": 8.02217036834918e-05,
+            "inverse_ratio": 8.776832692092285e-05,
+            "both_closures_max": 5.960464477539063e-08,
+            "exact_identity_token_fraction": 0.0,
+            "axis_cosines": [
+              0.9999089241027832,
+              0.9999195337295532
+            ],
+            "axis_norms": [
+              0.6949679851531982,
+              0.6953325867652893
+            ],
+            "soft_forward_ratio": 0.003340312046930194,
+            "soft_left_matching": 1.0,
+            "soft_right_matching": 1.0
+          }
+        }
+      },
+      "training_seconds": [
+        0.24081680001108907,
+        0.1883108999900287
+      ]
+    },
+    {
+      "seed": 59,
+      "arm": "direct",
+      "checkpoints": {
+        "180": {
+          "4": {
+            "forward_ratio": 0.9911876916885376,
+            "inverse_ratio": 0.9909027814865112,
+            "both_closures_max": 5.960464477539063e-08,
+            "exact_identity_token_fraction": 0.92578125,
+            "axis_cosines": [
+              0.4035691022872925,
+              -0.3287573456764221
+            ],
+            "axis_norms": [
+              1.0124212503433228,
+              1.0658847093582153
+            ],
+            "soft_forward_ratio": 0.7144250273704529,
+            "soft_left_matching": 0.22021484375,
+            "soft_right_matching": 0.21875
+          },
+          "8": {
+            "forward_ratio": 0.996086597442627,
+            "inverse_ratio": 0.9962379932403564,
+            "both_closures_max": 8.940696716308594e-08,
+            "exact_identity_token_fraction": 0.919921875,
+            "axis_cosines": [
+              0.4035691022872925,
+              -0.3287573456764221
+            ],
+            "axis_norms": [
+              1.0124212503433228,
+              1.0658847093582153
+            ],
+            "soft_forward_ratio": 0.7552557587623596,
+            "soft_left_matching": 0.11865234375,
+            "soft_right_matching": 0.11279296875
+          }
+        },
+        "240": {
+          "4": {
+            "forward_ratio": 0.9906070828437805,
+            "inverse_ratio": 0.9924846887588501,
+            "both_closures_max": 8.940696716308594e-08,
+            "exact_identity_token_fraction": 0.923828125,
+            "axis_cosines": [
+              0.45811375975608826,
+              -0.4304651916027069
+            ],
+            "axis_norms": [
+              1.054621696472168,
+              1.0390770435333252
+            ],
+            "soft_forward_ratio": 0.7264904975891113,
+            "soft_left_matching": 0.2080078125,
+            "soft_right_matching": 0.21435546875
+          },
+          "8": {
+            "forward_ratio": 0.9933755397796631,
+            "inverse_ratio": 0.9943689107894897,
+            "both_closures_max": 5.960464477539063e-08,
+            "exact_identity_token_fraction": 0.921630859375,
+            "axis_cosines": [
+              0.45811375975608826,
+              -0.4304651916027069
+            ],
+            "axis_norms": [
+              1.054621696472168,
+              1.0390770435333252
+            ],
+            "soft_forward_ratio": 0.7589520215988159,
+            "soft_left_matching": 0.1083984375,
+            "soft_right_matching": 0.10888671875
+          }
+        }
+      },
+      "training_seconds": [
+        0.688202099991031,
+        0.18954179999127518
+      ]
+    }
+  ]
+}

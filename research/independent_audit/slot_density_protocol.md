@@ -1,0 +1,5 @@
+# Development follow-up on optical digits
+
+The original digit evaluation has been inspected. This follow-up compares mechanisms on that same observed split. Do not treat it as confirmation or use it to select a held population claim.
+
+Use the original digit protocol, corrected common rotation determinants and actual inverse matrices, same split, preprocessing, base shell, fixed rotations, optimizers, minibatch seeds, 160-step and six-second budgets. Fit three-block StableSlotFlow (reach 3) with eight public slot centers spaced at six (separated-address teacher scale) or one (standardized image scale). Fit an equal-size softmax affine coupling control by adding a dense, near-identity learned 4×4 value readout to each earlier coupling block. Each new complete arm has 251 trainable scalars. Report both spacing choices, paired per-seed NLLs, resource use and closure. An architecture must beat coupling in both seeds at both budgets to advance. No additional tuning on this split. Replay the original frozen digit weights with the corrected volume convention.
