@@ -4,8 +4,8 @@ from research.generative_flow.model import ModelConfig
 from research.generative_flow.train import Run,train
 
 
-UPDATES=2000
-CHECKPOINTS=(100,400,1000,2000)
+UPDATES=5000
+CHECKPOINTS=(100,400,1000,2000,3500,5000)
 
 
 if __name__=="__main__":

@@ -78,6 +78,10 @@
         "gram_d3": {
           "mean": 5.238342080589111,
           "standard_error": 0.021050303933823
+        },
+        "static_d12": {
+          "mean": 4.943761947655777,
+          "standard_error": 0.01999844069546175
         }
       },
       "mismatched_routing_bpd": {
@@ -92,6 +96,10 @@
         "gram_d3": {
           "mean": 0.09421450272202492,
           "standard_error": 0.009761796781394995
+        },
+        "static_d12": {
+          "mean": 0.0,
+          "standard_error": 0.0
         }
       },
       "paired_minus_gram": {
@@ -106,6 +114,58 @@
         "gram_d3": {
           "mean": 0.2931611533276737,
           "standard_error": 0.005538709955722257
+        },
+        "static_d12": {
+          "mean": -0.001418979605659846,
+          "standard_error": 0.0012413972290371623
+        }
+      }
+    },
+    "5000": {
+      "scores": {
+        "gram_d12": {
+          "mean": 4.825115624440561,
+          "standard_error": 0.01999960101751624
+        },
+        "directional_d12": {
+          "mean": 4.867921625122155,
+          "standard_error": 0.020048150777153672
+        },
+        "coupling_d12": {
+          "mean": 4.849850104281406,
+          "standard_error": 0.021028888222966773
+        },
+        "static_d12": {
+          "mean": 4.839940956651891,
+          "standard_error": 0.019972376883308978
+        }
+      },
+      "mismatched_routing_bpd": {
+        "gram_d12": {
+          "mean": 0.11245074868202208,
+          "standard_error": 0.010268015606287501
+        },
+        "directional_d12": {
+          "mean": 0.1384794870391488,
+          "standard_error": 0.015196606926742072
+        },
+        "static_d12": {
+          "mean": 0.0,
+          "standard_error": 0.0
+        }
+      },
+      "paired_minus_gram": {
+        "directional_d12": {
+          "mean": 0.042806000681594014,
+          "standard_error": 0.001121062914201945
+        },
+        "coupling_d12": {
+          "mean": 0.024734479840844883,
+          "standard_error": 0.005959086367353768
+        },
+        "static_d12": {
+          "mean": 0.014825332211330533,
+          "standard_error": 0.0012174138654516917
         }
       }
     }

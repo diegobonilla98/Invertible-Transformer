@@ -1,0 +1,25 @@
+{
+  "continue_all": true,
+  "observations": {
+    "gram": {
+      "bpd_gain": 0.12006568908691406,
+      "latent_closure": 4.182242719252827e-06,
+      "pixel_closure": 0.0005635880943088978
+    },
+    "directional": {
+      "bpd_gain": 0.16705846786499023,
+      "latent_closure": 3.5419386676949216e-06,
+      "pixel_closure": 0.0003946109457331204
+    },
+    "coupling": {
+      "bpd_gain": 0.04030179977416992,
+      "latent_closure": 2.2674300907965517e-06,
+      "pixel_closure": 0.0001840067537983714
+    }
+  },
+  "minimum_bpd_gain": 0.015,
+  "conditioning_limits": {
+    "relative_latent": 0.01,
+    "absolute_pixels": 0.05
+  }
+}

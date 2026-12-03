@@ -1,0 +1,90 @@
+{
+  "seal": {
+    "dataset": "cifar",
+    "models": [
+      {
+        "run": "cifar_gram_d12_s612_logit_dct",
+        "file": "005000.pt",
+        "sha256": "7a18627b8930027958dcc14596ce2dee79d3583908495f5aced2c37639f50d23"
+      },
+      {
+        "run": "cifar_directional_d12_s612_logit_dct",
+        "file": "005000.pt",
+        "sha256": "c730d0aeb14173238449a8f21a0a9740dab4b8ef92e74f5ad5425bad00975230"
+      },
+      {
+        "run": "cifar_coupling_d12_s612_logit_dct",
+        "file": "005000.pt",
+        "sha256": "c443cc99236359732f758b4ba21ba71e12f161097b6fe214435925fd6c58c86e"
+      }
+    ],
+    "test_ids_sha256": "3ff14c0f1d8afb76b3ca8cac8295ae04082a72634ca2427ccb5b1d2c0a9a5cf6",
+    "draws": 1,
+    "size": 2048
+  },
+  "test_source_sha256": "841389e6f2d64f28bf17310e430aebac20ec3ba611a3c5e231dc93c645ce84de",
+  "results": [
+    {
+      "run": "cifar_gram_d12_s612_logit_dct",
+      "weights": "005000.pt",
+      "scores": {
+        "validation_standard_error": 0.013467228971421719,
+        "samples": 2048,
+        "latent_mean": 0.003601490519940853,
+        "latent_std": 1.0050157308578491,
+        "latent_excess_kurtosis": 0.15877270698547363,
+        "latent_coordinate_mean_rms": 0.07989190518856049,
+        "pixel_reconstruction_max": 0.00041894910799555873,
+        "latent_reconstruction_max": 5.666911602020264e-05,
+        "latent_reconstruction_relative": 4.182242719252827e-06,
+        "valid_inverse_roundtrips": 16,
+        "inverse_roundtrip_examples": 16,
+        "inverse_logdet_max": 0.00341796875,
+        "forward_logdet_max": 0.002197265625,
+        "fixed_mismatched_address_bpd": 0.03971296548843384,
+        "test_bpd": 4.817966304111953
+      }
+    },
+    {
+      "run": "cifar_directional_d12_s612_logit_dct",
+      "weights": "005000.pt",
+      "scores": {
+        "validation_standard_error": 0.013550769537687302,
+        "samples": 2048,
+        "latent_mean": 0.000950976915191859,
+        "latent_std": 1.0069527626037598,
+        "latent_excess_kurtosis": 0.3760204315185547,
+        "latent_coordinate_mean_rms": 0.10045302659273148,
+        "pixel_reconstruction_max": 0.0004095599916951187,
+        "latent_reconstruction_max": 6.680190563201904e-05,
+        "latent_reconstruction_relative": 3.5419386676949216e-06,
+        "valid_inverse_roundtrips": 16,
+        "inverse_roundtrip_examples": 16,
+        "inverse_logdet_max": 0.0029296875,
+        "forward_logdet_max": 0.00244140625,
+        "fixed_mismatched_address_bpd": 0.04258343577384949,
+        "test_bpd": 4.862802348423476
+      }
+    },
+    {
+      "run": "cifar_coupling_d12_s612_logit_dct",
+      "weights": "005000.pt",
+      "scores": {
+        "validation_standard_error": 0.014329329133033752,
+        "samples": 2048,
+        "latent_mean": -0.007492866367101669,
+        "latent_std": 1.0206080675125122,
+        "latent_excess_kurtosis": -0.0008175373077392578,
+        "latent_coordinate_mean_rms": 0.07582591474056244,
+        "pixel_reconstruction_max": 0.00013944111947239435,
+        "latent_reconstruction_max": 4.076957702636719e-05,
+        "latent_reconstruction_relative": 2.2674300907965517e-06,
+        "valid_inverse_roundtrips": 16,
+        "inverse_roundtrip_examples": 16,
+        "inverse_logdet_max": 0.00146484375,
+        "forward_logdet_max": 0.001953125,
+        "test_bpd": 4.854485354710097
+      }
+    }
+  ]
+}
