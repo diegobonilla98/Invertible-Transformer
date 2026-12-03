@@ -1,0 +1,106 @@
+{
+  "curve_learned": {
+    "torch.float16_rounded_weights_fp32_state_4_blocks": {
+      "physical_max_abs_m_s": 1.363034179568956e-05,
+      "latent_max_abs": 2.384185791015625e-06,
+      "observed_logdet_max_abs": 3.7670135498046875e-05,
+      "latent_logdet_max_abs": 3.1948089599609375e-05
+    },
+    "torch.float16_rounded_weights_fp32_state_16_blocks": {
+      "physical_max_abs_m_s": 4.019947205158303e-05,
+      "latent_max_abs": 4.76837158203125e-06,
+      "observed_logdet_max_abs": 0.0001201629638671875,
+      "latent_logdet_max_abs": 0.00011754035949707031
+    },
+    "torch.bfloat16_rounded_weights_fp32_state_4_blocks": {
+      "physical_max_abs_m_s": 9.011185608365224e-06,
+      "latent_max_abs": 1.9073486328125e-06,
+      "observed_logdet_max_abs": 4.76837158203125e-05,
+      "latent_logdet_max_abs": 2.765655517578125e-05
+    },
+    "torch.bfloat16_rounded_weights_fp32_state_16_blocks": {
+      "physical_max_abs_m_s": 3.819192603948807e-05,
+      "latent_max_abs": 3.0994415283203125e-06,
+      "observed_logdet_max_abs": 0.0001049041748046875,
+      "latent_logdet_max_abs": 5.125999450683594e-05
+    }
+  },
+  "curve_flat": {
+    "torch.float16_rounded_weights_fp32_state_4_blocks": {
+      "physical_max_abs_m_s": 1.1360825389772344e-05,
+      "latent_max_abs": 1.9073486328125e-06,
+      "observed_logdet_max_abs": 3.910064697265625e-05,
+      "latent_logdet_max_abs": 3.886222839355469e-05
+    },
+    "torch.float16_rounded_weights_fp32_state_16_blocks": {
+      "physical_max_abs_m_s": 6.804939799920362e-05,
+      "latent_max_abs": 5.7220458984375e-06,
+      "observed_logdet_max_abs": 0.00013971328735351562,
+      "latent_logdet_max_abs": 0.00017070770263671875
+    },
+    "torch.bfloat16_rounded_weights_fp32_state_4_blocks": {
+      "physical_max_abs_m_s": 9.67183864730714e-06,
+      "latent_max_abs": 1.9073486328125e-06,
+      "observed_logdet_max_abs": 3.4332275390625e-05,
+      "latent_logdet_max_abs": 3.0517578125e-05
+    },
+    "torch.bfloat16_rounded_weights_fp32_state_16_blocks": {
+      "physical_max_abs_m_s": 6.098215187400058e-05,
+      "latent_max_abs": 3.933906555175781e-06,
+      "observed_logdet_max_abs": 5.2928924560546875e-05,
+      "latent_logdet_max_abs": 0.00017762184143066406
+    }
+  },
+  "signed_fused": {
+    "torch.float16_rounded_weights_fp32_state_4_blocks": {
+      "physical_max_abs_m_s": 1.3294440790900808e-05,
+      "latent_max_abs": 2.1457672119140625e-06,
+      "observed_logdet_max_abs": 4.291534423828125e-05,
+      "latent_logdet_max_abs": 3.62396240234375e-05
+    },
+    "torch.float16_rounded_weights_fp32_state_16_blocks": {
+      "physical_max_abs_m_s": 7.013493478069677e-05,
+      "latent_max_abs": 6.67572021484375e-06,
+      "observed_logdet_max_abs": 0.00037288665771484375,
+      "latent_logdet_max_abs": 0.00011730194091796875
+    },
+    "torch.bfloat16_rounded_weights_fp32_state_4_blocks": {
+      "physical_max_abs_m_s": 1.3071819777721316e-05,
+      "latent_max_abs": 1.430511474609375e-06,
+      "observed_logdet_max_abs": 4.57763671875e-05,
+      "latent_logdet_max_abs": 4.100799560546875e-05
+    },
+    "torch.bfloat16_rounded_weights_fp32_state_16_blocks": {
+      "physical_max_abs_m_s": 0.000138287626379352,
+      "latent_max_abs": 3.337860107421875e-06,
+      "observed_logdet_max_abs": 0.00024127960205078125,
+      "latent_logdet_max_abs": 0.00012493133544921875
+    }
+  },
+  "shared_linear_affine": {
+    "torch.float16_rounded_weights_fp32_state_4_blocks": {
+      "physical_max_abs_m_s": 2.550341663720701e-05,
+      "latent_max_abs": 3.337860107421875e-06,
+      "observed_logdet_max_abs": 8.678436279296875e-05,
+      "latent_logdet_max_abs": 4.863739013671875e-05
+    },
+    "torch.float16_rounded_weights_fp32_state_16_blocks": {
+      "physical_max_abs_m_s": 4.272136675598226e-05,
+      "latent_max_abs": 9.5367431640625e-06,
+      "observed_logdet_max_abs": 0.00013875961303710938,
+      "latent_logdet_max_abs": 0.0001964569091796875
+    },
+    "torch.bfloat16_rounded_weights_fp32_state_4_blocks": {
+      "physical_max_abs_m_s": 1.1887687950462578e-05,
+      "latent_max_abs": 1.9073486328125e-06,
+      "observed_logdet_max_abs": 5.14984130859375e-05,
+      "latent_logdet_max_abs": 4.9591064453125e-05
+    },
+    "torch.bfloat16_rounded_weights_fp32_state_16_blocks": {
+      "physical_max_abs_m_s": 5.361673455084315e-05,
+      "latent_max_abs": 5.4836273193359375e-06,
+      "observed_logdet_max_abs": 0.00012302398681640625,
+      "latent_logdet_max_abs": 0.0001583099365234375
+    }
+  }
+}
