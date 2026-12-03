@@ -1,0 +1,355 @@
+{
+  "spec": {
+    "training_examples": 57952,
+    "validation_examples": 2048,
+    "classifier_seed": 917512,
+    "classifier_epochs": 4,
+    "training_cross_entropy": [
+      0.34393310546875,
+      0.08481763303279877,
+      0.058983214199543,
+      0.04661892354488373
+    ],
+    "classifier_parameters_sha256": "efe9a41a4c8e0a44a07ca1da7db133790363889aa600f6d8988e04d1c4eee169",
+    "images_sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+    "labels_sha256": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c",
+    "torch_version": "2.11.0+cu130",
+    "sample_seeds": [
+      942303,
+      901784
+    ],
+    "samples_per_seed": 1024,
+    "threshold": 0.9,
+    "pixel_bin": "floor"
+  },
+  "references": {
+    "real": {
+      "count": 2048,
+      "mean_peak_probability": {
+        "mean": 0.9819342148985015,
+        "standard_error": 0.0014971632006884163
+      },
+      "confident_fraction": {
+        "mean": 0.95068359375,
+        "standard_error": 0.004785802685005621
+      },
+      "predicted_digit_counts": [
+        196,
+        244,
+        213,
+        185,
+        208,
+        200,
+        234,
+        188,
+        181,
+        199
+      ],
+      "effective_predicted_classes": 9.955283808226556,
+      "feature_distance": 0.0,
+      "accuracy": 0.97900390625,
+      "split_half_feature_distance": 9.77193112050145
+    },
+    "pixel_shuffle": {
+      "count": 2048,
+      "mean_peak_probability": {
+        "mean": 0.5475732790291659,
+        "standard_error": 0.004067636347582897
+      },
+      "confident_fraction": {
+        "mean": 0.03515625,
+        "standard_error": 0.004070716379781349
+      },
+      "predicted_digit_counts": [
+        0,
+        24,
+        713,
+        228,
+        31,
+        611,
+        0,
+        5,
+        424,
+        12
+      ],
+      "effective_predicted_classes": 4.301555817541677,
+      "feature_distance": 1049.4010733039602
+    },
+    "blank": {
+      "count": 2048,
+      "mean_peak_probability": {
+        "mean": 0.12982676923274994,
+        "standard_error": 0.0
+      },
+      "confident_fraction": {
+        "mean": 0.0,
+        "standard_error": 0.0
+      },
+      "predicted_digit_counts": [
+        0,
+        2048,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "effective_predicted_classes": 1.0,
+      "feature_distance": 2073.7161304491424
+    }
+  },
+  "models": {
+    "wavelet": {
+      "count": 2048,
+      "mean_peak_probability": {
+        "mean": 0.7094959341193317,
+        "standard_error": 0.004417578361212952
+      },
+      "confident_fraction": {
+        "mean": 0.2373046875,
+        "standard_error": 0.009403072307911394
+      },
+      "predicted_digit_counts": [
+        67,
+        14,
+        218,
+        353,
+        371,
+        273,
+        28,
+        113,
+        565,
+        46
+      ],
+      "effective_predicted_classes": 6.852665363914452,
+      "feature_distance": 373.0528241827586,
+      "checkpoint": "mnist_gram_d18_s612_logit_pyramid_jitter_calibration/005000.pt",
+      "sha256": "94715f80e7bf9eb516ae30c3dbc84d932c27fb02f206630a138cf175022dd252",
+      "seed_confident_fraction": [
+        0.24609375,
+        0.228515625
+      ]
+    },
+    "flat": {
+      "count": 2048,
+      "mean_peak_probability": {
+        "mean": 0.6718170961976284,
+        "standard_error": 0.004479170835041211
+      },
+      "confident_fraction": {
+        "mean": 0.1806640625,
+        "standard_error": 0.008503700709411737
+      },
+      "predicted_digit_counts": [
+        71,
+        26,
+        314,
+        326,
+        292,
+        329,
+        20,
+        177,
+        444,
+        49
+      ],
+      "effective_predicted_classes": 7.396880081265174,
+      "feature_distance": 420.9404802256713,
+      "checkpoint": "mnist_gram_d3_s612_logit_dct_jitter_calibration/005000.pt",
+      "sha256": "984b8f0193e24ecfce599c66cbf836d4dbc57c561f877b25558ff3c28b311a83",
+      "seed_confident_fraction": [
+        0.1875,
+        0.173828125
+      ]
+    },
+    "copula": {
+      "count": 2048,
+      "mean_peak_probability": {
+        "mean": 0.7398382188475807,
+        "standard_error": 0.0044840094190871016
+      },
+      "confident_fraction": {
+        "mean": 0.31494140625,
+        "standard_error": 0.01026643871972974
+      },
+      "predicted_digit_counts": [
+        213,
+        27,
+        218,
+        382,
+        257,
+        228,
+        45,
+        84,
+        554,
+        40
+      ],
+      "effective_predicted_classes": 7.347860716094613,
+      "feature_distance": 257.2731654380091,
+      "checkpoint": "mnist_gram_d6_s612_copula/005000.pt",
+      "sha256": "c2fa76fcc49fb056ade33cd174469c5944fe285e7e0105223d4a22943673b40e",
+      "seed_confident_fraction": [
+        0.3154296875,
+        0.314453125
+      ]
+    },
+    "copula_continuation": {
+      "count": 2048,
+      "mean_peak_probability": {
+        "mean": 0.7326966083201114,
+        "standard_error": 0.004439957542757899
+      },
+      "confident_fraction": {
+        "mean": 0.29541015625,
+        "standard_error": 0.010083747893761002
+      },
+      "predicted_digit_counts": [
+        210,
+        28,
+        213,
+        341,
+        243,
+        228,
+        44,
+        107,
+        589,
+        45
+      ],
+      "effective_predicted_classes": 7.407130926861069,
+      "feature_distance": 269.2102447941352,
+      "checkpoint": "mnist_gram_d6_s612_copula_fork/004000.pt",
+      "sha256": "4f7f809f64719bcd6ef0a1a639cae42ec4e02b904a26ab219e5b401aaaaa08fb",
+      "seed_confident_fraction": [
+        0.30078125,
+        0.2900390625
+      ]
+    },
+    "copula_energy": {
+      "count": 2048,
+      "mean_peak_probability": {
+        "mean": 0.7288530470686965,
+        "standard_error": 0.004502142293550856
+      },
+      "confident_fraction": {
+        "mean": 0.291015625,
+        "standard_error": 0.010039626689154165
+      },
+      "predicted_digit_counts": [
+        204,
+        27,
+        197,
+        365,
+        256,
+        238,
+        50,
+        101,
+        566,
+        44
+      ],
+      "effective_predicted_classes": 7.436976958102849,
+      "feature_distance": 275.57679770431355,
+      "checkpoint": "mnist_gram_d6_s612_copula_energy_fork/004000.pt",
+      "sha256": "21ede0a082df5ce72c4e94d1106a581c7574e45a430a59cc6a0652e3d31ef55a",
+      "seed_confident_fraction": [
+        0.296875,
+        0.28515625
+      ]
+    },
+    "wavelet_attention_500": {
+      "count": 2048,
+      "mean_peak_probability": {
+        "mean": 0.7132848657856812,
+        "standard_error": 0.004453853753875557
+      },
+      "confident_fraction": {
+        "mean": 0.24951171875,
+        "standard_error": 0.009564417164640897
+      },
+      "predicted_digit_counts": [
+        64,
+        18,
+        228,
+        363,
+        362,
+        258,
+        30,
+        90,
+        587,
+        48
+      ],
+      "effective_predicted_classes": 6.777436633346679,
+      "feature_distance": 359.52805306273194,
+      "checkpoint": "mnist_gram_d18_s612_logit_pyramid_coarse_attention_32_jitter_calibration_fork/000500.pt",
+      "sha256": "8d02c73e3fd63971ae91ac4c0c3425d6fd524a6be087ed48afc77e1268a65843",
+      "seed_confident_fraction": [
+        0.2568359375,
+        0.2421875
+      ]
+    },
+    "wavelet_local_500": {
+      "count": 2048,
+      "mean_peak_probability": {
+        "mean": 0.7197247490694281,
+        "standard_error": 0.004416698249801613
+      },
+      "confident_fraction": {
+        "mean": 0.2529296875,
+        "standard_error": 0.009607750613543886
+      },
+      "predicted_digit_counts": [
+        61,
+        17,
+        236,
+        385,
+        351,
+        234,
+        29,
+        109,
+        578,
+        48
+      ],
+      "effective_predicted_classes": 6.815391446809069,
+      "feature_distance": 357.77409630900297,
+      "checkpoint": "mnist_gram_d18_s612_logit_pyramid_coarse_local_32_jitter_calibration_fork/000500.pt",
+      "sha256": "eef4f3f58fb9d66a8967e45d1e6f6bd19ae3d557bdf1e1f813d380a4f247a28f",
+      "seed_confident_fraction": [
+        0.2587890625,
+        0.2470703125
+      ]
+    }
+  },
+  "paired": {
+    "wavelet_minus_flat": {
+      "peak_probability": {
+        "mean": 0.037678837921703234,
+        "standard_error": 0.006353028508314598
+      },
+      "confident_fraction": {
+        "mean": 0.056640625,
+        "standard_error": 0.012617661223195693
+      }
+    },
+    "copula_energy_minus_copula_continuation": {
+      "peak_probability": {
+        "mean": -0.0038435612514149398,
+        "standard_error": 0.0019422110331654152
+      },
+      "confident_fraction": {
+        "mean": -0.00439453125,
+        "standard_error": 0.005960896610012442
+      }
+    },
+    "wavelet_attention_500_minus_wavelet_local_500": {
+      "peak_probability": {
+        "mean": -0.0064398832837468944,
+        "standard_error": 0.0031153463994223855
+      },
+      "confident_fraction": {
+        "mean": -0.00341796875,
+        "standard_error": 0.007706459669322356
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+import hashlib
+import json
+from contextlib import contextmanager
+from pathlib import Path
+
+import torch
+
+from research.generative_flow.coarse_reblock_trial import CONFIG as REBLOCKED
+from research.generative_flow.coherence_probe import neighborhoods,phase_dependencies,rms
+from research.generative_flow.data import partitions,source
+from research.generative_flow.interface import ENDPOINT_CORRECTION_BPD
+from research.generative_flow.model import bits_per_dimension
+from research.generative_flow.paired import describe
+from research.generative_flow.pyramid_trial import CIFAR_CONFIG
+from research.generative_flow.samples import random_latents
+from research.generative_flow.train import RUNS,Run,noise_like,restore_model
+
+
+ROOT=Path(__file__).resolve().parent
+COUNT=512
+GAUSSIAN_COUNT=256
+GAUSSIAN_SEED=942303
+STEPS=(1500,5000)
+STAGES=("fine","middle","top")
+
+
+def stage_blocks(model):
+    stages=(*model.pyramid.stages,model.pyramid.coarse)
+    return {name:stage.blocks for name,stage in zip(STAGES,stages,strict=True)}
+
+
+@contextmanager
+def position_routes(blocks):
+    handles=[block.register_forward_pre_hook(lambda module,args: (*args[:4],True)) for block in blocks]
+    try:
+        yield
+    finally:
+        for handle in handles:
+            handle.remove()
+
+
+def likelihood(model,held):
+    return torch.cat([bits_per_dimension(*model.encode(batch)) for batch in held.split(32)]).double()+ENDPOINT_CORRECTION_BPD
+
+
+def samples(model,z):
+    return torch.cat([model.decode(chunk)[0] for chunk in z.split(16)])
+
+
+def signed_probe(block,x,pos):
+    raw,value=x.split((block.address,x.size(-1)-block.address),-1)
+    statistic=raw+.3*block.chart(value).tanh()
+    live=torch.cat((statistic,pos),-1)
+    frozen=torch.cat((torch.zeros_like(statistic),pos),-1)
+    operator=block.transport
+    b,n,width=value.shape
+    support=value.new_zeros(b,width,n,width)
+    support[:,:,0]=torch.eye(width,device=x.device,dtype=x.dtype)
+    support=support.flatten(0,1)
+    dynamic=operator(live.repeat_interleave(width,0),support)[0].unflatten(0,(b,width)).permute(0,2,3,1)
+    position=operator(frozen.repeat_interleave(width,0),support)[0].unflatten(0,(b,width)).permute(0,2,3,1)
+    result={}
+    for label,matrix in (("dynamic",dynamic),("position",position),("dynamic_minus_position",dynamic-position)):
+        singular=torch.linalg.svdvals(matrix)
+        result[label]=dict(donor_to_neighbor_median_largest=float(singular[:,[1,4],0].median()),
+                           donor_to_opposite_median_largest=float(singular[:,-1,0].median()),
+                           donor_to_opposite_fraction_above_005=float((singular[:,-1]>.05).double().mean()),
+                           donor_to_other_rms=rms(matrix[:,1:]))
+    w=next(operator.attention_tiles(live))[-1]
+    w0=next(operator.attention_tiles(frozen))[-1]
+    result["attention_weight_rms_change"]=rms(w-w0)
+    return result
+
+
+def gradients(blocks):
+    result={}
+    for name,layers in blocks.items():
+        groups={"query_key":[p for layer in layers for p in layer.transport.query_key.parameters()],
+                "strength":[layer.transport.strength for layer in layers],
+                "moving_chart":[p for layer in layers for p in layer.chart.parameters()],
+                "location":[p for layer in layers for p in layer.location.parameters()]}
+        result[name]={label:rms(torch.cat([p.grad.flatten() for p in params])) for label,params in groups.items()}
+    return result
+
+
+@torch.no_grad()
+def measure(model,blocks,held):
+    result={}
+    first_top=blocks["top"][0]
+    def observe(module,args):
+        result["first_top_signed_transport"]=signed_probe(module,*args[:2])
+    handle=first_top.register_forward_pre_hook(observe)
+    try:
+        model.encode(held[:8])
+    finally:
+        handle.remove()
+    z=random_latents(GAUSSIAN_COUNT,model,GAUSSIAN_SEED)
+    reference=likelihood(model,held)
+    result["native"]=dict(bpd=describe(reference),samples=neighborhoods(samples(model,z),8))
+    result["position_routing_interventions"]={}
+    selections={name:list(layers) for name,layers in blocks.items()}
+    selections["all"]=[block for layers in blocks.values() for block in layers]
+    for name,layers in selections.items():
+        with position_routes(layers):
+            result["position_routing_interventions"][name]=dict(delta_bpd=describe(likelihood(model,held)-reference),
+                       samples=neighborhoods(samples(model,z),8))
+    latents=torch.cat([model.encode(batch)[0] for batch in held.split(32)]).flatten(1)
+    noise=random_latents(len(held),model,GAUSSIAN_SEED).flatten(1)
+    coarse=model.pyramid.coarse
+    size=coarse.tokens*coarse.width
+    shape=(coarse.tokens,coarse.width)
+    result["top_dependencies"]={"validation":phase_dependencies(latents[:,-size:].unflatten(-1,shape)),
+                                "iid_gaussian":phase_dependencies(noise[:,-size:].unflatten(-1,shape))}
+    return result
+
+
+def main():
+    torch.set_num_threads(2)
+    raw,digest=source("cifar")
+    held=raw[partitions("cifar")["validation"][:COUNT]]
+    held=noise_like(held,torch.Generator().manual_seed(486191),"cpu")
+    del raw
+    cases={name:RUNS/Run(config,0,24,(),jitter_calibration=True).name
+           for name,config in (("original",CIFAR_CONFIG),("reblocked",REBLOCKED))}
+    report=dict(count=COUNT,gaussian_count=GAUSSIAN_COUNT,gaussian_seed=GAUSSIAN_SEED,source_sha256=digest,results={})
+    for step in STEPS:
+        for name,folder in cases.items():
+            path=folder/f"{step:06d}.pt"
+            if not path.is_file():
+                continue
+            model,saved=restore_model(path,"cpu")
+            if saved["source_sha256"]!=digest:
+                raise ValueError(f"Source mismatch for {path}.")
+            blocks=stage_blocks(model)
+            result=measure(model,blocks,held)
+            bits_per_dimension(*model.encode(held[:32])).mean().backward()
+            result["gradient_rms"]=gradients(blocks)
+            with path.open("rb") as file:
+                result["checkpoint_sha256"]=hashlib.file_digest(file,"sha256").hexdigest()
+            report["results"][f"{name}_{step:06d}"]=result
+            print(name,step,{key:row["delta_bpd"]["mean"] for key,row in result["position_routing_interventions"].items()},flush=True)
+    (ROOT/"pyramid_context.json").write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
+
+
+if __name__=="__main__":
+    main()

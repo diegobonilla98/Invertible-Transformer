@@ -78,5 +78,45 @@
       "kernel_inception_distance_mean": 0.19325961072322317,
       "kernel_inception_distance_std": 0.002632056765291169
     }
+  },
+  "cifar_gram_d18_s612_logit_pyramid_jitter_calibration/005000": {
+    "step": 5000,
+    "checkpoint_sha256": "7c18d154b86f73bbfaab9f7312a48433d79aa349a729902e7c4c58e4ad0162d8",
+    "reference_sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883",
+    "reference_set": "CIFAR-10 official training images",
+    "reference_count": 50000,
+    "generated_count": 50000,
+    "gaussian_seed": 89171,
+    "feature_batch": 32,
+    "feature_chunk": 1024,
+    "feature_extractor": "torch-fidelity Inception v3 2048",
+    "feature_extractor_sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+    "kid_subsets": 100,
+    "kid_subset_size": 1000,
+    "metrics": {
+      "frechet_inception_distance": 226.52554075510574,
+      "kernel_inception_distance_mean": 0.2536741262187187,
+      "kernel_inception_distance_std": 0.0024063280873849306
+    }
+  },
+  "cifar_gram_d5_s612_logit_dct_jitter_calibration/005000": {
+    "step": 5000,
+    "checkpoint_sha256": "e6d7e5f1ac0c7ef3b6af3c96618ee6665e202f811462aedf0446305e492f27da",
+    "reference_sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883",
+    "reference_set": "CIFAR-10 official training images",
+    "reference_count": 50000,
+    "generated_count": 50000,
+    "gaussian_seed": 89171,
+    "feature_batch": 32,
+    "feature_chunk": 1024,
+    "feature_extractor": "torch-fidelity Inception v3 2048",
+    "feature_extractor_sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+    "kid_subsets": 100,
+    "kid_subset_size": 1000,
+    "metrics": {
+      "frechet_inception_distance": 224.29992309350385,
+      "kernel_inception_distance_mean": 0.2321195905855856,
+      "kernel_inception_distance_std": 0.003478965629759964
+    }
   }
 }

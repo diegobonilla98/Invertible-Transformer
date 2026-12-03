@@ -1,0 +1,72 @@
+{
+  "count": 128,
+  "seed": 65339,
+  "source_sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883",
+  "step": 5000,
+  "results": {
+    "gaussian": {
+      "edge_rmse": 0.16053366661071777,
+      "seam_rmse": 0.32789018750190735,
+      "other_edge_rmse": 0.1304342895746231,
+      "coarse_image_std": 0.2087434083223343,
+      "sample_min": 1.118670173417763e-30,
+      "sample_max": 256.0,
+      "outside_open_domain": 51
+    },
+    "encoded_top": {
+      "edge_rmse": 0.13058696687221527,
+      "seam_rmse": 0.21307693421840668,
+      "other_edge_rmse": 0.11838744580745697,
+      "coarse_image_std": 0.23164035379886627,
+      "sample_min": 0.0005858581866582509,
+      "sample_max": 255.9999088089269,
+      "outside_open_domain": 0
+    },
+    "shuffled_encoded_top": {
+      "edge_rmse": 0.16806234419345856,
+      "seam_rmse": 0.34594500064849854,
+      "other_edge_rmse": 0.1358254849910736,
+      "coarse_image_std": 0.21938858926296234,
+      "sample_min": 5.463827760170288e-17,
+      "sample_max": 256.0,
+      "outside_open_domain": 8
+    },
+    "encoded_top_direction": {
+      "edge_rmse": 0.1325230449438095,
+      "seam_rmse": 0.23157943785190582,
+      "other_edge_rmse": 0.11703874915838242,
+      "coarse_image_std": 0.24203206598758698,
+      "sample_min": 2.0768397858364525e-13,
+      "sample_max": 255.99999999999977,
+      "outside_open_domain": 0
+    },
+    "encoded_top_energy": {
+      "edge_rmse": 0.16703294217586517,
+      "seam_rmse": 0.34063011407852173,
+      "other_edge_rmse": 0.13585884869098663,
+      "coarse_image_std": 0.21121329069137573,
+      "sample_min": 1.3618609551107006e-17,
+      "sample_max": 256.0,
+      "outside_open_domain": 3
+    },
+    "encoded_global_energy": {
+      "edge_rmse": 0.16653276979923248,
+      "seam_rmse": 0.33830440044403076,
+      "other_edge_rmse": 0.13580164313316345,
+      "coarse_image_std": 0.21245624125003815,
+      "sample_min": 4.289319791236849e-28,
+      "sample_max": 256.0,
+      "outside_open_domain": 66
+    },
+    "encoded_detail": {
+      "edge_rmse": 0.16087549924850464,
+      "seam_rmse": 0.3197958767414093,
+      "other_edge_rmse": 0.13302798569202423,
+      "coarse_image_std": 0.210230752825737,
+      "sample_min": 2.311155643792005e-41,
+      "sample_max": 256.0,
+      "outside_open_domain": 58
+    }
+  },
+  "checkpoint_sha256": "7c18d154b86f73bbfaab9f7312a48433d79aa349a729902e7c4c58e4ad0162d8"
+}

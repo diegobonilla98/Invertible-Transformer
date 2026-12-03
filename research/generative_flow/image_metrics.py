@@ -12,11 +12,14 @@ from torch_fidelity.metric_fid import fid_statistics_to_metric
 from torch_fidelity.metric_kid import kid_features_to_metric
 
 from research.generative_flow.data import source
-from research.generative_flow.train import RUNS,restore_model
+from research.generative_flow.pyramid_trial import CIFAR_CONFIG,matched_control
+from research.generative_flow.train import RUNS,Run,restore_model
 
 
-CHECKPOINTS=tuple(RUNS/f"cifar_{arm}_d12_s612_logit_dct"/"010000.pt" for arm in ("gram","coupling"))
+CHECKPOINTS=tuple(RUNS/f"cifar_{arm}_d12_s612_logit_dct"/"010000.pt" for arm in ("gram","coupling","directional"))
 FORKS=tuple(RUNS/f"cifar_gram_d12_s612_logit_dct{suffix}_fork"/"005000.pt" for suffix in ("_energy",""))
+PYRAMIDS=tuple(RUNS/Run(config,0,24,(),jitter_calibration=True).name/"005000.pt"
+               for config in (CIFAR_CONFIG,matched_control(CIFAR_CONFIG)))
 OUTPUT=RUNS/"cifar_inception_metrics.json"
 CACHE=Path(tempfile.gettempdir())/"invertible-transformer-fidelity"
 SAMPLES=50000
@@ -143,7 +146,7 @@ def main():
     del raw
     reference_stats=fid_statistics(reference)
     data=json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
-    paths=CHECKPOINTS+(FORKS if all(path.exists() for path in FORKS) else ())
+    paths=CHECKPOINTS+tuple(path for pair in (FORKS,PYRAMIDS) if all(file.is_file() for file in pair) for path in pair)
     for path in paths:
         key=f"{path.parent.name}/{path.stem}"
         previous=data.get(key,{})

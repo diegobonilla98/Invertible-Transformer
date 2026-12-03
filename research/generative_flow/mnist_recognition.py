@@ -1,0 +1,183 @@
+import gzip
+import hashlib
+import json
+import struct
+import urllib.request
+from pathlib import Path
+
+import torch
+from torch import nn
+from torch.nn.functional import cross_entropy
+
+from research.generative_flow.coarse_read_trial import plans
+from research.generative_flow.data import ROOT,partitions,source
+from research.generative_flow.paired import describe
+from research.generative_flow.samples import random_latents
+from research.generative_flow.train import RUNS,restore_model
+
+
+LABEL_COMPRESSED_SHA256="3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c"
+CHECKPOINTS={
+    "wavelet":"mnist_gram_d18_s612_logit_pyramid_jitter_calibration/005000.pt",
+    "flat":"mnist_gram_d3_s612_logit_dct_jitter_calibration/005000.pt",
+    "copula":"mnist_gram_d6_s612_copula/005000.pt",
+    "copula_continuation":"mnist_gram_d6_s612_copula_fork/004000.pt",
+    "copula_energy":"mnist_gram_d6_s612_copula_energy_fork/004000.pt",
+}
+OUTPUT=Path(__file__).with_name("mnist_recognition.json")
+CLASSIFIER_SEED=917512
+EPOCHS=4
+BATCH=128
+SAMPLE_SEEDS=(942303,901784)
+SAMPLES_PER_SEED=1024
+CONFIDENCE=.9
+
+
+def load_labels():
+    file=ROOT/".cache"/"mnist"/"train-labels-idx1-ubyte.gz"
+    if file.exists():
+        compressed=file.read_bytes()
+    else:
+        with urllib.request.urlopen(f"https://ossci-datasets.s3.amazonaws.com/mnist/{file.name}",timeout=60) as response:
+            compressed=response.read()
+    if hashlib.sha256(compressed).hexdigest()!=LABEL_COMPRESSED_SHA256:
+        raise ValueError("MNIST training-label checksum mismatch.")
+    if not file.exists():
+        partial=file.with_suffix(".pending")
+        partial.write_bytes(compressed)
+        partial.replace(file)
+    raw=gzip.decompress(compressed)
+    magic,count=struct.unpack_from(">II",raw)
+    if magic!=2049 or count!=60000 or len(raw)!=count+8:
+        raise ValueError("Invalid MNIST training-label file.")
+    return torch.frombuffer(bytearray(raw[8:]),dtype=torch.uint8).long()
+
+
+class DigitClassifier(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.features=nn.Sequential(nn.Conv2d(1,16,5,padding=2),nn.ReLU(),nn.MaxPool2d(2),
+                                    nn.Conv2d(16,32,3,padding=1),nn.ReLU(),nn.MaxPool2d(2),
+                                    nn.Flatten(),nn.Linear(32*7*7,64),nn.ReLU())
+        self.head=nn.Linear(64,10)
+
+    def forward(self,x):
+        features=self.features(x.float()/255)
+        return features,self.head(features)
+
+
+def fit(raw,labels,train):
+    torch.manual_seed(CLASSIFIER_SEED)
+    generator=torch.Generator().manual_seed(CLASSIFIER_SEED)
+    classifier=DigitClassifier()
+    optimizer=torch.optim.AdamW(classifier.parameters(),lr=.001)
+    losses=[]
+    for epoch in range(EPOCHS):
+        losses_in_epoch=[]
+        for indices in train[torch.randperm(len(train),generator=generator)].split(BATCH):
+            optimizer.zero_grad(set_to_none=True)
+            loss=cross_entropy(classifier(raw[indices])[1],labels[indices])
+            loss.backward()
+            optimizer.step()
+            losses_in_epoch.append(loss.detach())
+        losses.append(float(torch.stack(losses_in_epoch).mean()))
+        print("classifier epoch",epoch+1,losses[-1],flush=True)
+    return classifier.eval(),losses
+
+
+def features_and_probabilities(classifier,images):
+    outputs=[classifier(x) for x in images.split(BATCH)]
+    features,logits=(torch.cat(values) for values in zip(*outputs,strict=True))
+    return features.double(),logits.softmax(1).double()
+
+
+def feature_moments(features):
+    return features.mean(0),torch.cov(features.T)
+
+
+def feature_distance(reference,features):
+    reference_mean,reference_cov=reference
+    mean,cov=feature_moments(features)
+    values,vectors=torch.linalg.eigh(reference_cov)
+    root=(vectors*values.clamp_min(0).sqrt())@vectors.T
+    overlap=root@cov@root
+    overlap=(overlap+overlap.T)/2
+    distance=(reference_mean-mean).square().sum()+reference_cov.trace()+cov.trace()
+    distance-=2*torch.linalg.eigvalsh(overlap).clamp_min(0).sqrt().sum()
+    return float(distance.clamp_min(0))
+
+
+def record(reference,features,probabilities):
+    peak,label=probabilities.max(1)
+    histogram=label.bincount(minlength=10)
+    class_mass=histogram.double()/len(label)
+    return dict(count=len(label),mean_peak_probability=describe(peak),
+                confident_fraction=describe((peak>=CONFIDENCE).double()),predicted_digit_counts=histogram.tolist(),
+                effective_predicted_classes=float((-torch.special.xlogy(class_mass,class_mass).sum()).exp()),
+                feature_distance=feature_distance(reference,features))
+
+
+def checkpoints():
+    files={label:RUNS/path for label,path in CHECKPOINTS.items()}
+    pair=plans()
+    for step in (500,1500,3000,4000):
+        paths={f"wavelet_{label}_{step}":RUNS/run.name/f"{step:06d}.pt" for label,run in pair}
+        if all(path.is_file() for path in paths.values()):
+            files.update(paths)
+    return files
+
+
+@torch.no_grad()
+def evaluate(classifier,raw,labels,validation,files):
+    held=raw[validation]
+    generator=torch.Generator().manual_seed(CLASSIFIER_SEED+1)
+    permuted=held.flatten(1)[:,torch.randperm(28*28,generator=generator)].reshape_as(held)
+    held_features,held_probabilities=features_and_probabilities(classifier,held)
+    reference=feature_moments(held_features)
+    comparison={"real":record(reference,held_features,held_probabilities)}
+    comparison["real"]["accuracy"]=float((held_probabilities.argmax(1)==labels[validation]).double().mean())
+    for name,pixels in (("pixel_shuffle",permuted),("blank",torch.zeros_like(held))):
+        comparison[name]=record(reference,*features_and_probabilities(classifier,pixels))
+    half=len(held)//2
+    comparison["real"]["split_half_feature_distance"]=feature_distance(feature_moments(held_features[:half]),held_features[half:])
+    scores={}
+    report={}
+    for name,path in files.items():
+        with path.open("rb") as file:
+            digest=hashlib.file_digest(file,"sha256").hexdigest()
+        model,_=restore_model(path,"cpu")
+        batches=[chunk for seed in SAMPLE_SEEDS for chunk in random_latents(SAMPLES_PER_SEED,model,seed).split(16)]
+        pixels=torch.cat([model.decode(chunk)[0].floor().clamp(0,255).to(torch.uint8) for chunk in batches])
+        features,probabilities=features_and_probabilities(classifier,pixels)
+        scores[name]=probabilities.max(1).values
+        report[name]=record(reference,features,probabilities)|dict(checkpoint=str(path.relative_to(RUNS)).replace("\\","/"),
+                      sha256=digest,seed_confident_fraction=[float((p>=CONFIDENCE).double().mean()) for p in scores[name].split(SAMPLES_PER_SEED)])
+        print(name,report[name],flush=True)
+    pairs=[("wavelet","flat"),("copula_energy","copula_continuation")]
+    pairs.extend((f"wavelet_attention_{step}",f"wavelet_local_{step}") for step in (500,1500,3000,4000))
+    paired={f"{a}_minus_{b}":dict(peak_probability=describe(scores[a]-scores[b]),confident_fraction=describe(
+        (scores[a]>=CONFIDENCE).double()-(scores[b]>=CONFIDENCE).double())) for a,b in pairs if a in scores and b in scores}
+    return comparison,report,paired
+
+
+def main():
+    torch.set_num_threads(3)
+    data,source_sha=source("mnist")
+    labels=load_labels()
+    split=partitions("mnist")
+    classifier,losses=fit(data,labels,split["train"])
+    references,models,paired=evaluate(classifier,data,labels,split["validation"],checkpoints())
+    state=hashlib.sha256()
+    for weight in classifier.state_dict().values():
+        state.update(weight.numpy().tobytes())
+    spec=dict(training_examples=len(split["train"]),validation_examples=len(split["validation"]),classifier_seed=CLASSIFIER_SEED,
+              classifier_epochs=EPOCHS,training_cross_entropy=losses,classifier_parameters_sha256=state.hexdigest(),
+              images_sha256=source_sha,labels_sha256=LABEL_COMPRESSED_SHA256,torch_version=str(torch.__version__),
+              sample_seeds=SAMPLE_SEEDS,samples_per_seed=SAMPLES_PER_SEED,threshold=CONFIDENCE,pixel_bin="floor")
+    partial=OUTPUT.with_suffix(".pending")
+    partial.write_text(json.dumps(dict(spec=spec,references=references,models=models,paired=paired),indent=2,allow_nan=False),encoding="utf-8")
+    partial.replace(OUTPUT)
+
+
+if __name__=="__main__":
+    main()
