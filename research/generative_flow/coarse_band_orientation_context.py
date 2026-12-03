@@ -8,7 +8,7 @@ import torch
 from research.generative_flow.coarse_band_attention_context import COUNT,DONOR_COUNT,GAUSSIAN_COUNT,GAUSSIAN_SEED
 from research.generative_flow.coarse_band_attention_context import GRADIENT_COUNT,HELD_SEED,corner_jacobian,inverse_inputs
 from research.generative_flow.coarse_band_orientation_trial import plans
-from research.generative_flow.coarse_covariance_checkpoint import sha256
+from research.generative_flow.coarse_covariance_checkpoint import held_images,numerical_check,sha256
 from research.generative_flow.data import partitions,source
 from research.generative_flow.mnist_band_polar import centered_coarse,distribution_gap
 from research.generative_flow.mnist_recognition import CLASSIFIER_SEED,CONFIDENCE,EPOCHS,LABEL_COMPRESSED_SHA256
@@ -192,6 +192,44 @@ def measure_sample_quality():
     output=ROOT/f"mnist_coarse_band_orientation_sample_quality_{MODE}_{STEP}.json"
     output.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print(STEP,scores["native_minus_ablation"],flush=True)
+
+
+@torch.no_grad()
+def held_cycle(model,held):
+    x=held.to(model.mean)
+    prelogit,pld=model.preprocess(x)
+    z,ld=model.transform(prelogit)
+    reversed_prelogit,ild=model.transform(z,inverse=True)
+    pixels,sl=model.unpreprocess(reversed_prelogit)
+    chart_only,cld=model.unpreprocess(prelogit)
+    errors=(pixels-x).abs()
+    worst=torch.unravel_index(errors.argmax(),x.shape)
+    return dict(held_raw_pixel_max=float(errors.max()),held_exact_pixel_value=float(x[worst]),
+                held_returned_pixel_value=float(pixels[worst]),pixel_chart_only_max=float((chart_only-x).abs().max()),
+                held_prelogit_max=float((reversed_prelogit-prelogit).abs().max()),
+                held_flow_logdet_max=float((ld+ild).abs().max()),held_chart_logdet_cycle_max=float((pld+cld).abs().max()),
+                held_full_logdet_cycle_max=float((ld+pld+ild+sl).abs().max()))
+
+
+def measure_numerical_replay():
+    torch.set_num_threads(2)
+    raw,digest=source("mnist")
+    held=held_images(raw,"mnist")
+    path=RUNS/dict(plans())[MODE].name/f"{STEP:06d}.pt"
+    model,saved=restore_model(path,"cpu")
+    if saved["source_sha256"]!=digest:
+        raise ValueError(f"Source mismatch for {path}.")
+    scores={}
+    for precision in (torch.float32,torch.float64):
+        model.to(dtype=precision)
+        scores[f"{precision}_native"]=held_cycle(model,held)
+        with zero_orientation(model.coarse_band_attention.blocks):
+            scores[f"{precision}_zero_orientation"]=held_cycle(model,held)
+    scores["fp64_independent_and_held"]=numerical_check(model,held)
+    report=dict(checkpoint_sha256=sha256(path),source_sha256=digest,step=saved["step"],results=scores)
+    output=ROOT/f"mnist_coarse_band_orientation_numerics_{STEP}.json"
+    output.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+    print(STEP,scores,flush=True)
 
 
 if __name__=="__main__":

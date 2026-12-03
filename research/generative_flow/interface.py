@@ -9,7 +9,7 @@ from PIL import Image
 
 from research.generative_flow.data import partitions,source
 from research.generative_flow.samples import grid,random_latents,write_samples
-from research.generative_flow.train import RUNS,evaluate,noise_like,restore_model
+from research.generative_flow.train import RUNS,evaluate,restore_model
 
 
 MODE="generate"
@@ -20,6 +20,7 @@ INPUT_IMAGES=()
 LATENT_FILE=RUNS/"interface"/"latents.pt"
 DESTINATION=RUNS/"interface"
 DEVICE="cpu"
+DTYPE=torch.float32
 SEED=550702
 COUNT=64
 ENDPOINT_CORRECTION_BPD=-float(np.log2(1-2**-14))
@@ -61,6 +62,7 @@ def main():
     DESTINATION.mkdir(parents=True,exist_ok=True)
     acquire()
     model,saved=restore_model(CHECKPOINT,DEVICE)
+    model=model.to(dtype=DTYPE)
     if MODE=="generate":
         values=random_latents(COUNT,model,SEED)
         pictures=torch.cat([model.decode(v)[0] for v in values.split(16)])
@@ -74,7 +76,7 @@ def main():
         grid(result,DESTINATION/"decoded.png")
     elif MODE=="interpolate":
         first,second=model.encode(inputs(model))[0].unbind()
-        weights=torch.linspace(0,1,COUNT,device=model.mean.device)[:,None,None]
+        weights=torch.linspace(0,1,COUNT,device=first.device,dtype=first.dtype)[:,None,None]
         grid(model.decode(first+(second-first)*weights)[0],DESTINATION/"interpolated.png")
     elif MODE=="evaluate":
         images,sha=source(model.config.dataset)

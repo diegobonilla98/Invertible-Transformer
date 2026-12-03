@@ -81,5 +81,84 @@
     ],
     "clipped_display_fraction": 0.0,
     "checkpoint_sha256": "8d4842542c9bba7ffd30913b72cfd69815d5a20230ac8b28f3479343b7b609d6"
+  },
+  {
+    "step": 600,
+    "training_bpd": 1.8892120969295503,
+    "gradient_norm": 0.38526687026023865
+  },
+  {
+    "step": 700,
+    "training_bpd": 1.8873012828826905,
+    "gradient_norm": 0.3677748441696167
+  },
+  {
+    "step": 800,
+    "training_bpd": 1.8813222575187682,
+    "gradient_norm": 0.38400453329086304
+  },
+  {
+    "step": 900,
+    "training_bpd": 1.8872186076641082,
+    "gradient_norm": 0.29327020049095154
+  },
+  {
+    "step": 1000,
+    "training_bpd": 1.8838867008686067,
+    "gradient_norm": 0.30390670895576477
+  },
+  {
+    "step": 1100,
+    "training_bpd": 1.8817478477954865,
+    "gradient_norm": 0.4372269809246063
+  },
+  {
+    "step": 1200,
+    "training_bpd": 1.8789606618881225,
+    "gradient_norm": 0.2835913896560669
+  },
+  {
+    "step": 1300,
+    "training_bpd": 1.8878886270523072,
+    "gradient_norm": 0.36746230721473694
+  },
+  {
+    "step": 1400,
+    "training_bpd": 1.8878905045986176,
+    "gradient_norm": 0.4337138831615448
+  },
+  {
+    "step": 1500,
+    "training_bpd": 1.8774882781505584,
+    "gradient_norm": 0.36751729249954224
+  },
+  {
+    "step": 1500,
+    "parameters": 14134,
+    "validation_bpd": 1.8682693243026733,
+    "validation_standard_error": 0.010049870237708092,
+    "samples": 1024,
+    "latent_mean": -0.003772918600589037,
+    "latent_std": 1.0019416809082031,
+    "latent_excess_kurtosis": 0.037384986877441406,
+    "latent_coordinate_mean_rms": 0.07592015713453293,
+    "latent_token_energy_corr_rms": 0.14427140355110168,
+    "pixel_reconstruction_max": 0.013514497015634674,
+    "latent_reconstruction_max": 5.8434903621673584e-05,
+    "latent_reconstruction_relative": 3.0631551908300025e-06,
+    "valid_inverse_roundtrips": 16,
+    "inverse_roundtrip_examples": 16,
+    "inverse_logdet_max": 0.0006256103515625,
+    "forward_logdet_max": 0.0001678466796875,
+    "fixed_mismatched_address_bpd": 0.14303123950958252,
+    "sample_seed_fixed": 550702,
+    "sample_seed_checkpoint": 571600,
+    "images_per_unconditional_grid": 64,
+    "image_range_before_display": [
+      1.6580372859749205e-07,
+      255.99999999999994
+    ],
+    "clipped_display_fraction": 0.0,
+    "checkpoint_sha256": "6b567ee217271b4a306c407997b752dcd7a3743c3a04db6390f2e4a249b955b3"
   }
 ]

@@ -190,12 +190,12 @@ def evaluate(model,held,device=DEVICE,count=2048):
     scores=[]
     all_z=[]
     for block in held[:count].split(32):
-        x=noise_like(block,generator,device)
+        x=noise_like(block,generator,device).to(model.mean)
         z,ld=model.encode(x)
         scores.append(bits_per_dimension(z,ld).cpu())
         all_z.append(z.cpu())
     pooled=torch.cat(all_z)
-    probe=noise_like(held[:16],torch.Generator().manual_seed(1943),device)
+    probe=noise_like(held[:16],torch.Generator().manual_seed(1943),device).to(model.mean)
     z,ld=model.encode(probe)
     reconstructed,ild=model.decode(z)
     noise=random_latents(16,model,395100)
