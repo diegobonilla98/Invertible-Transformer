@@ -1,0 +1,208 @@
+{
+  "configuration": {
+    "validation_start": 1024,
+    "validation_count": 1024,
+    "held_dequantization_seed": 486191,
+    "gaussian_seed": 942303,
+    "classifier_seed": 917512,
+    "classifier_epochs": 4,
+    "source_sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+    "labels_sha256": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c"
+  },
+  "models": {
+    "calibrated_parent": {
+      "checkpoint": "mnist_gram_d18_s612_logit_pyramid_coarse_affine_bands2_jitter_calibration/005000.pt",
+      "sha256": "b8d99d28a2c04c1450ef13f5a9c8a66bf82c7a1f06096bb6fa74d5bf5fc7ac25",
+      "cases": {
+        "native": {
+          "count": 1024,
+          "mean_peak_probability": {
+            "mean": 0.7282549037336139,
+            "standard_error": 0.006547381563439159
+          },
+          "confident_fraction": {
+            "mean": 0.306640625,
+            "standard_error": 0.014416380119074399
+          },
+          "predicted_digit_counts": [
+            65,
+            11,
+            131,
+            181,
+            178,
+            130,
+            18,
+            85,
+            195,
+            30
+          ],
+          "effective_predicted_classes": 7.815659563920068,
+          "feature_distance": 285.4951174781818,
+          "held_label_accuracy": {
+            "mean": 0.1015625,
+            "standard_error": 0.009444366016639555
+          }
+        },
+        "joint_radii": {
+          "count": 1024,
+          "mean_peak_probability": {
+            "mean": 0.725567323534051,
+            "standard_error": 0.00640599626009505
+          },
+          "confident_fraction": {
+            "mean": 0.2841796875,
+            "standard_error": 0.014101350528154772
+          },
+          "predicted_digit_counts": [
+            57,
+            14,
+            132,
+            195,
+            186,
+            133,
+            21,
+            75,
+            186,
+            25
+          ],
+          "effective_predicted_classes": 7.736475748415359,
+          "feature_distance": 299.2273181531925,
+          "held_label_accuracy": {
+            "mean": 0.1142578125,
+            "standard_error": 0.009946236942111155
+          }
+        },
+        "shuffled_radii": {
+          "count": 1024,
+          "mean_peak_probability": {
+            "mean": 0.7224258332862519,
+            "standard_error": 0.0065434440739459195
+          },
+          "confident_fraction": {
+            "mean": 0.287109375,
+            "standard_error": 0.01414481663098027
+          },
+          "predicted_digit_counts": [
+            51,
+            10,
+            126,
+            182,
+            188,
+            131,
+            21,
+            80,
+            206,
+            29
+          ],
+          "effective_predicted_classes": 7.660808321438496,
+          "feature_distance": 295.23172382444227,
+          "held_label_accuracy": {
+            "mean": 0.1005859375,
+            "standard_error": 0.00940395741851657
+          }
+        },
+        "joint_directions": {
+          "count": 1024,
+          "mean_peak_probability": {
+            "mean": 0.8964307339047082,
+            "standard_error": 0.004880908671603281
+          },
+          "confident_fraction": {
+            "mean": 0.697265625,
+            "standard_error": 0.014364555092458011
+          },
+          "predicted_digit_counts": [
+            94,
+            115,
+            102,
+            96,
+            117,
+            109,
+            120,
+            95,
+            98,
+            78
+          ],
+          "effective_predicted_classes": 9.927216857983142,
+          "feature_distance": 94.77510196292428,
+          "held_label_accuracy": {
+            "mean": 0.873046875,
+            "standard_error": 0.010408847891147715
+          }
+        },
+        "shuffled_directions": {
+          "count": 1024,
+          "mean_peak_probability": {
+            "mean": 0.7087389850057662,
+            "standard_error": 0.006307005438988609
+          },
+          "confident_fraction": {
+            "mean": 0.2490234375,
+            "standard_error": 0.013520585119378717
+          },
+          "predicted_digit_counts": [
+            34,
+            10,
+            145,
+            171,
+            166,
+            128,
+            18,
+            57,
+            273,
+            22
+          ],
+          "effective_predicted_classes": 7.068162544972922,
+          "feature_distance": 371.63837809520555,
+          "held_label_accuracy": {
+            "mean": 0.10546875,
+            "standard_error": 0.009603329740513027
+          }
+        },
+        "both_joint": {
+          "count": 1024,
+          "mean_peak_probability": {
+            "mean": 0.9628434612532146,
+            "standard_error": 0.003000955717684007
+          },
+          "confident_fraction": {
+            "mean": 0.89453125,
+            "standard_error": 0.009603329740513027
+          },
+          "predicted_digit_counts": [
+            100,
+            121,
+            115,
+            89,
+            99,
+            97,
+            126,
+            98,
+            85,
+            94
+          ],
+          "effective_predicted_classes": 9.92178461392556,
+          "feature_distance": 26.024025265084674,
+          "held_label_accuracy": {
+            "mean": 0.9609375,
+            "standard_error": 0.006057449070458814
+          }
+        }
+      },
+      "paired": {
+        "joint_directions_minus_shuffled": {
+          "mean": 0.767578125,
+          "standard_error": 0.013909819770309991
+        },
+        "joint_radii_minus_shuffled": {
+          "mean": 0.013671875,
+          "standard_error": 0.009761041813076209
+        },
+        "joint_directions_minus_joint_radii": {
+          "mean": 0.7587890625,
+          "standard_error": 0.014139114584098226
+        }
+      }
+    }
+  }
+}
