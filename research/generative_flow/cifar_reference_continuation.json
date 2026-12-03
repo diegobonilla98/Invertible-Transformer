@@ -22,5 +22,14 @@
     25000
   ],
   "train_source_sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883",
-  "torch": "2.11.0+cu130"
+  "torch": "2.11.0+cu130",
+  "confirmation": {
+    "update": 25000,
+    "cohort": 1,
+    "count": 2048,
+    "excluded_previously_observed": 4096,
+    "ids_sha256": "11906e4b386098c6315cad2c2a935c86ca29cd53f8d3d20e025d171b60cffd39",
+    "dequantization_draws": 1,
+    "dequantization_seed": 486191
+  }
 }

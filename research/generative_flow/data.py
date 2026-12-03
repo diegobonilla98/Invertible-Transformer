@@ -23,16 +23,25 @@ MNIST_SHA256={
 
 
 def partitions(dataset):
-    count,held=(60000,10000) if dataset=="mnist" else (50000,10000)
+    count=60000 if dataset=="mnist" else 50000
     indices=torch.randperm(count,generator=torch.Generator().manual_seed(VALIDATION_SEED))
-    rest=torch.randperm(held,generator=torch.Generator().manual_seed(CONFIRMATION_SEED))
+    return dict(train=indices[2048:],validation=indices[:2048],test=confirmation_ids(dataset))
+
+
+def confirmation_ids(dataset,cohort=0):
+    rest=torch.randperm(10000,generator=torch.Generator().manual_seed(CONFIRMATION_SEED))
     if dataset=="cifar":
         observed_a,observed_b=fresh_ids()
         rest=rest[~torch.isin(rest,torch.cat((observed_a,observed_b)))]
-    return dict(train=indices[2048:],validation=indices[:2048],test=rest[:2048])
+    start=cohort*2048
+    if start<0 or start+2048>len(rest):
+        raise ValueError(f"No full confirmation cohort {cohort} for {dataset}.")
+    return rest[start:start+2048]
 
 
-def source(dataset,test=False):
+def source(dataset,test=False,test_ids=None):
+    if test_ids is not None and not test:
+        raise ValueError("Test indices require the official test split.")
     split="test" if test else "train"
     if dataset=="mnist":
         label="t10k" if test else "train"
@@ -52,12 +61,14 @@ def source(dataset,test=False):
         if digest!=MNIST_SHA256[label]:
             raise ValueError(f"Dataset checksum changed for {path.name}.")
         pixels=np.frombuffer(gzip.decompress(compressed),dtype=np.uint8,offset=16).copy()
-        return torch.from_numpy(pixels).reshape(-1,1,28,28),digest
+        decoded=torch.from_numpy(pixels).reshape(-1,1,28,28)
+        return (decoded if test_ids is None else decoded[test_ids]),digest
     path,digest=acquire(split)
     table=pq.ParquetFile(path)
     entries=table.read(columns=["img"]).column(0)
     if test:
-        entries=entries.take(partitions(dataset)["test"].numpy())
+        ids=confirmation_ids(dataset) if test_ids is None else test_ids
+        entries=entries.take(ids.numpy())
     pixels=np.empty((len(entries),3,32,32),dtype=np.uint8)
     for i,entry in enumerate(entries):
         record=entry.as_py()
