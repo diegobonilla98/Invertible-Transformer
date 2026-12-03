@@ -1,0 +1,53 @@
+{
+  "pinned_files_canonical_lf_sha256": {
+    "src/candidates/coherent_independent_phase.py": "5f9f41ea4aeeb35462245c1b699f62588985784c6c8fb4ed34be04370f6b2c2d",
+    "research/zebrafish_independent_phase_protocol.md": "bae1bb1b179bd0bf25acfd26747fb764304189b282101bbb4c4dfe7a727b1ed7",
+    "experiments/zebrafish_independent_phase_development.py": "eb618c35c4e27ddfb38b618465416a09125ce180c5dca9a62c3732394f19cb86",
+    "experiments/results/stage_e_zebrafish_ordered_v1/runs.jsonl": "c95d8c43db7f61f4a20381d6acffad7bbf3aa62a93baf209931da89656835015",
+    "src/candidates/coherent_relative_phase.py": "ce986bed39a7e75538c3cf9bede46d8d06e8474ae4935e6344edc1e81d55ca67",
+    "src/candidates/coherent_phase_ordered.py": "df63a6bf3e973a33a5b724b16b90da2c41e998e4d883aed62ca68f2a60f04108"
+  },
+  "primary_lock_sha256": "09a8a90993357616633821770d3cee60aca5f8b456d6360583dd1002c1b8dce3",
+  "capacity_lock_sha256": "86d9bd747bf8b3f1611e733955db0ffa91ad9632667131486c9810f4f025e30f",
+  "width": 19,
+  "addon_context_width_per_head": 9,
+  "parameters": 2176,
+  "trainable_arms": [
+    "relative_addon",
+    "marginal_addon"
+  ],
+  "archived_controls": [
+    "pre_temporal",
+    "post_temporal",
+    "prefix_neighbor"
+  ],
+  "edge_offsets": [
+    0,
+    1
+  ],
+  "detail_scale": 0.01,
+  "neighbor_weight": 0.5,
+  "edge_guard": "original",
+  "addon_center_limit": 1.6,
+  "addon_harmonic_orders": {
+    "relative": 1,
+    "marginal": 2
+  },
+  "seeds": [
+    4511,
+    4517,
+    4523
+  ],
+  "budgets": [
+    "updates",
+    "wall_time"
+  ],
+  "fixed_updates": 600,
+  "fixed_optimizer_seconds": 6.0,
+  "batch_size": 96,
+  "learning_rate": 0.0015,
+  "initialization_seed_offset": 81173,
+  "development_order_sha256": "5ded05f500091c45f911ff3277bfbb1e1cb1dbd0ea1cb6e50ef919a1304931c0",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.11.0+cu130"
+}
