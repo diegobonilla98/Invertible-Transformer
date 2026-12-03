@@ -1,5 +1,7 @@
 # Live requirement matrix
 
+The [next research iteration](attention_discovery/README.md) records requirement-by-requirement results for positive-definite overlapping attention and its full-width variant, including fresh natural-image comparisons and deep precision failures.
+
 The [independent audit](independent_audit/README.md) records new evidence on genuine signed value exchange, exact parallel inversion, full nonlinear likelihood, learned head specialization, deep precision and comparisons at equal training time. It also gives a necessary address-separation bound for stable retrieval. The measured natural-image controls still lead.
 
 Status applies to the present candidate set. **Proven** means a stated mathematical result for the named model. **Supported** means measured evidence with limited scope. **Partial** records a material qualification. **Unresolved** records an open requirement. **Incompatible** applies under the assumption named in the justification.

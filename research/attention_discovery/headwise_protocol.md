@@ -1,0 +1,3 @@
+# Full-width synthetic extension
+
+Reuse the registered dense overlapping-donor teacher law, training sequences, two objectives, seeds, metrics and stopping rule. Use new evaluation draws at seeds 75108 and 75113. Compare dynamic and retrained static two-head resolvents with four channels per head and radix four. Compared with the prior tiled experiment, this construction has no fixed rank-three feature subspace at each block. Evaluate the original synthetic advancement criterion. Report both directions, covariance KL, and the same cut metrics. Use a separate trained high-width natural-data test under its frozen protocol.
