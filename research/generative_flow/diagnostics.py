@@ -21,6 +21,7 @@ BASELINES=RUNS/"calibration"
 CHECK_SAMPLE_COUNT=512
 VISUAL_STAT_COUNT=256
 RUN_CALIBRATION=True
+REFERENCE_UPDATES={"cifar":5000,"mnist":2000}
 DEVICE="cuda"
 
 
@@ -114,16 +115,19 @@ def independent_diagnostics(rows):
             milestones=[r for r in row["history"] if "validation_bpd" in r]
             if not milestones:
                 continue
-            current=milestones[-1]
-            model_path=RUNS/row["run"]/f"{current['step']:06d}.pt"
-            model,_=restore_model(model_path,DEVICE)
-            kind=model.config.preprocessing
-            if kind not in seen:
-                name=f"{dataset}_{kind}_fixed.png"
-                seen[kind]=baseline(model,held,BASELINES/name)
-            cut=value_cut(model,noise_like(held[:8],torch.Generator().manual_seed(1943),DEVICE))
-            result[row["run"]]=dict(shared_calibration_bpd=seen[kind],calibration_samples=CHECK_SAMPLE_COUNT,
-                                    signed_value_cut=cut,update=current["step"],visual_statistics=early_visual_stats(model,held))
+            latest=milestones[-1]["step"]
+            steps={latest} | {r["step"] for r in milestones if r["step"]==REFERENCE_UPDATES[dataset]}
+            for step in sorted(steps):
+                model_path=RUNS/row["run"]/f"{step:06d}.pt"
+                model,_=restore_model(model_path,DEVICE)
+                kind=model.config.preprocessing
+                if kind not in seen:
+                    name=f"{dataset}_{kind}_fixed.png"
+                    seen[kind]=baseline(model,held,BASELINES/name)
+                cut=value_cut(model,noise_like(held[:8],torch.Generator().manual_seed(1943),DEVICE))
+                name=row["run"] if step==latest else f"{row['run']}_{step:06d}"
+                result[name]=dict(shared_calibration_bpd=seen[kind],calibration_samples=CHECK_SAMPLE_COUNT,
+                                  signed_value_cut=cut,update=step,visual_statistics=early_visual_stats(model,held))
     return result
 
 

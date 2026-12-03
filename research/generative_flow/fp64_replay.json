@@ -21,13 +21,13 @@
   },
   {
     "run": "cifar_gram_d12_s612_logit_dct",
-    "step": 5000,
-    "pixel_roundtrip": 6.551204023708124e-12,
-    "latent_roundtrip": 1.4218515254071917e-11,
+    "step": 7500,
+    "pixel_roundtrip": 4.234834705130197e-12,
+    "latent_roundtrip": 9.453993143893058e-12,
     "gaussian_examples": 16,
     "gaussian_roundtrip_inside_domain": 16,
-    "input_ld_cycle": 9.094947017729282e-12,
-    "latent_ld_cycle": 2.000888343900442e-11
+    "input_ld_cycle": 7.275957614183426e-12,
+    "latent_ld_cycle": 8.36735125631094e-11
   },
   {
     "run": "cifar_gram_d3_s612_logit_dct",
@@ -51,13 +51,13 @@
   },
   {
     "run": "mnist_gram_d6_s612_copula",
-    "step": 2000,
-    "pixel_roundtrip": 1.268887217520387e-10,
-    "latent_roundtrip": 8.220758084986901e-05,
+    "step": 5000,
+    "pixel_roundtrip": 1.07775122160092e-10,
+    "latent_roundtrip": 3.13329184820077e-09,
     "gaussian_examples": 16,
     "gaussian_roundtrip_inside_domain": 16,
-    "input_ld_cycle": 1.2732925824820995e-11,
-    "latent_ld_cycle": 0.0023381082540936404
+    "input_ld_cycle": 1.3642420526593924e-11,
+    "latent_ld_cycle": 7.095025011949474e-08
   },
   {
     "run": "mnist_gram_d6_s612_logit_dct",
