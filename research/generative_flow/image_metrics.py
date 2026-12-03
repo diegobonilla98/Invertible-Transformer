@@ -46,14 +46,14 @@ def write_json(path,record):
     temp.replace(path)
 
 
-def inception():
+def inception(device=None):
     weights=Path(torch.hub.get_dir())/"checkpoints"/URL_INCEPTION_V3.rsplit("/",1)[-1]
     if not weights.exists():
         weights.parent.mkdir(parents=True,exist_ok=True)
         torch.hub.download_url_to_file(URL_INCEPTION_V3,str(weights),hash_prefix=INCEPTION_SHA256,progress=False)
     if sha256(weights)!=INCEPTION_SHA256:
         raise ValueError(f"Inception weights do not match the recorded SHA-256 at {weights}.")
-    return FeatureExtractorInceptionV3("inception-v3-compat",[str(FEATURES)],str(weights)).eval().to(DEVICE)
+    return FeatureExtractorInceptionV3("inception-v3-compat",[str(FEATURES)],str(weights)).eval().to(DEVICE if device is None else device)
 
 
 @contextmanager

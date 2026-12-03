@@ -1,0 +1,123 @@
+{
+  "step": 12500,
+  "checkpoint_sha256": "a592f98f19038093c354d9246f6fcaada8406c47b70c6b6e2017bdef95139fa5",
+  "source_sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883",
+  "validation_ids_sha256": "65ddcb411a1c1b93da60964101e236856524cfb98331f7d9ccdbc2c1f6d1e059",
+  "validation_start": 1024,
+  "count": 256,
+  "low_frequency_side": 8,
+  "low_frequency_values": 192,
+  "low_frequency_by_token": [
+    192,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "latent_seed": 942303,
+  "held_seed": 486192,
+  "shuffle_seed": 904729,
+  "inception_sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+  "pixel_bin": "floor",
+  "results": {
+    "gaussian": {
+      "matched_cosine": {
+        "mean": 0.5277648495815261,
+        "standard_error": 0.0036248999611449167
+      },
+      "wrong_image_cosine": {
+        "mean": 0.5284448716984901,
+        "standard_error": 0.0033513825459162627
+      },
+      "matched_minus_wrong_image": {
+        "mean": -0.0006800221169639801,
+        "standard_error": 0.0036950129553800348
+      }
+    },
+    "held_low": {
+      "matched_cosine": {
+        "mean": 0.5651503468750931,
+        "standard_error": 0.004401226765743483
+      },
+      "wrong_image_cosine": {
+        "mean": 0.5167251685945213,
+        "standard_error": 0.003969663155931581
+      },
+      "matched_minus_wrong_image": {
+        "mean": 0.048425178280571676,
+        "standard_error": 0.004929063287462172
+      }
+    },
+    "held_high": {
+      "matched_cosine": {
+        "mean": 0.6277450478605138,
+        "standard_error": 0.004134846013375544
+      },
+      "wrong_image_cosine": {
+        "mean": 0.5853153883942119,
+        "standard_error": 0.0035118458038324142
+      },
+      "matched_minus_wrong_image": {
+        "mean": 0.042429659466301804,
+        "standard_error": 0.004462569606033082
+      }
+    },
+    "held_dc": {
+      "matched_cosine": {
+        "mean": 0.5451919947465582,
+        "standard_error": 0.00410400485551093
+      },
+      "wrong_image_cosine": {
+        "mean": 0.5327761114740974,
+        "standard_error": 0.0035311170285891036
+      },
+      "matched_minus_wrong_image": {
+        "mean": 0.012415883272460838,
+        "standard_error": 0.004107911061296017
+      }
+    },
+    "held_dc_shuffled_low": {
+      "matched_cosine": {
+        "mean": 0.5312654681061428,
+        "standard_error": 0.004101484403689151
+      },
+      "wrong_image_cosine": {
+        "mean": 0.5171514671826912,
+        "standard_error": 0.003835161208973258
+      },
+      "matched_minus_wrong_image": {
+        "mean": 0.014114000923451638,
+        "standard_error": 0.004525245027293673
+      }
+    }
+  },
+  "held_low_minus": {
+    "gaussian": {
+      "mean": 0.04910520039753566,
+      "standard_error": 0.004170223262664592
+    },
+    "held_high": {
+      "mean": 0.00599551881426987,
+      "standard_error": 0.005501784929143657
+    },
+    "held_dc": {
+      "mean": 0.03600929500811084,
+      "standard_error": 0.003548177039589432
+    },
+    "held_dc_shuffled_low": {
+      "mean": 0.03431117735712004,
+      "standard_error": 0.0032875093671030447
+    }
+  }
+}
