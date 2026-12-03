@@ -435,7 +435,13 @@
       "objective": "Conditional angular shapes beyond a single Poisson kernel",
       "candidate": "coherent_phase_hybrid",
       "evidence": "experiments/results/stage_e_zebrafish_hybrid_capacity_v1/summary.json",
-      "limit": "The circular variant leads equal-parameter phase on development and supports compact annular angular approximation. Raw temporal remains ahead and the improved variant awaits independent held evidence."
+      "limit": "The circular variant leads equal-parameter phase on development and in frozen external transfer, and supports compact annular angular approximation. Raw temporal remains ahead."
+    },
+    {
+      "objective": "Ordered two-sided contextual transport with parallel inverse and bounded length conditioning",
+      "candidate": "coherent_phase_ordered",
+      "evidence": "experiments/results/stage_e_zebrafish_departures_v1/external_results.json",
+      "limit": "Directional readouts improve matched circular controls in independent triad data. A blocked kernel lowers memory at matched algebra. The raw bivariate temporal baseline still leads, and complete blocked-flow throughput remains unmeasured."
     },
     {
       "objective": "Exact expressive conditional temporal transport with matched model capacity",
