@@ -67,8 +67,9 @@ def main():
             raise ValueError(f"{path} must use a single global logit-DCT.")
         if saved["step"]!=STEP:
             raise ValueError(f"{path} does not contain step {STEP}.")
-        runs[config.arm]=dict(checkpoint_sha256=sha256(path),source_sha256=saved["source_sha256"])|interventions(model)
-        print(config.arm,runs[config.arm]["token_redraw"]["0"],runs[config.arm]["redraw_except_token_zero"],flush=True)
+        name=f"{config.arm}_reblocked" if config.coarse_frequency_reblock else config.arm
+        runs[name]=dict(checkpoint_sha256=sha256(path),source_sha256=saved["source_sha256"])|interventions(model)
+        print(name,runs[name]["token_redraw"]["0"],runs[name]["redraw_except_token_zero"],flush=True)
     record=dict(step=STEP,count=COUNT,seeds=SEEDS,low_frequency_side=LOW_SIDE,runs=runs)
     (ROOT/f"cifar_latent_bands_{STEP}.json").write_text(json.dumps(record,indent=2,allow_nan=False)+"\n",encoding="utf-8")
 

@@ -1,0 +1,81 @@
+[
+  {
+    "step": 100,
+    "training_bpd": 5.859698300361633,
+    "gradient_norm": 0.3580297827720642
+  },
+  {
+    "step": 200,
+    "training_bpd": 5.421883459091187,
+    "gradient_norm": 0.35316598415374756
+  },
+  {
+    "step": 300,
+    "training_bpd": 5.28345558643341,
+    "gradient_norm": 0.2980937659740448
+  },
+  {
+    "step": 400,
+    "training_bpd": 5.231824922561645,
+    "gradient_norm": 0.2913227379322052
+  },
+  {
+    "step": 500,
+    "training_bpd": 5.190396327972412,
+    "gradient_norm": 0.29208922386169434
+  },
+  {
+    "step": 600,
+    "training_bpd": 5.179140877723694,
+    "gradient_norm": 0.6163816452026367
+  },
+  {
+    "step": 700,
+    "training_bpd": 5.183173179626465,
+    "gradient_norm": 0.3648730516433716
+  },
+  {
+    "step": 800,
+    "training_bpd": 5.151820025444031,
+    "gradient_norm": 0.3360566198825836
+  },
+  {
+    "step": 900,
+    "training_bpd": 5.141192808151245,
+    "gradient_norm": 0.38617417216300964
+  },
+  {
+    "step": 1000,
+    "training_bpd": 5.112136855125427,
+    "gradient_norm": 0.3122204840183258
+  },
+  {
+    "step": 1000,
+    "parameters": 206148,
+    "validation_bpd": 5.113722801208496,
+    "validation_standard_error": 0.020722607150673866,
+    "samples": 1024,
+    "latent_mean": -0.0037542860954999924,
+    "latent_std": 1.0241535902023315,
+    "latent_excess_kurtosis": 0.32569098472595215,
+    "latent_coordinate_mean_rms": 0.07877107709646225,
+    "latent_token_energy_corr_rms": 0.8849282264709473,
+    "pixel_reconstruction_max": 0.0006240307715756899,
+    "latent_reconstruction_max": 6.632506847381592e-05,
+    "latent_reconstruction_relative": 2.846900770236971e-06,
+    "valid_inverse_roundtrips": 16,
+    "inverse_roundtrip_examples": 16,
+    "inverse_logdet_max": 0.0048828125,
+    "forward_logdet_max": 0.00146484375,
+    "fixed_mismatched_address_bpd": 0.21679526567459106,
+    "sample_seed_fixed": 550702,
+    "sample_seed_checkpoint": 571100,
+    "images_per_unconditional_grid": 64,
+    "image_range_before_display": [
+      0.004409747389881469,
+      255.9048255309445
+    ],
+    "clipped_display_fraction": 0.0,
+    "checkpoint_sha256": "82b56694bde8d59c76db6afa4b67ff3c8d47b8637e75e03da9b4dd1d6c382c3f"
+  }
+]
