@@ -24,7 +24,8 @@ def _geometry(values, inner, outer, softener):
     normalized = safe / outer[..., None]
     squared = normalized.square().sum(dim=-1)
     ramp = ((1 - squared) / (1 - (inner / outer).square())).clamp(0, 1)
-    profile = (ramp.square() * (3 - 2 * ramp)).prod(dim=-1) * eligible[..., 0, 0]
+    profile = ramp.square() * (3 - 2 * ramp)
+    profile = profile[..., 0] * profile[..., 1] * eligible[..., 0, 0]
     directions = normalized * (squared + softener**2).rsqrt()[..., None]
     return safe, directions, profile
 
