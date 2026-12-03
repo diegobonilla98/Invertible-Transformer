@@ -1,0 +1,7 @@
+# Equal-angle transport with two recoverable centers
+
+Use the matched anisotropic tail, optimizer, split, noise, sample-order seeds, pairing shifts and block depth of the companion-character image study. Train three seeds for 1,200 updates and ten synchronized optimizer seconds. Refit the scalar aligned anchor as the same-day practical control. The official archive stays sealed.
+
+The two active arms share the same 15,152 trainable parameters, four coefficient channels, softened character powers, radial activity, fixed characters ((2,5)) and ((3,4)), scalar and feature layers and initial weights. The tested equal-angle action adds the two complex contributions before taking one circle update and rotates both companion planes together. The independent quotients arm applies the two corresponding circle updates independently in character coordinates. Both retain an explicit inverse and tractable full determinant. The pointwise motion budget and angular volume range differ as consequences of the update law. This experiment evaluates those two full laws.
+
+Prioritize the paired equal-angle minus independent-quotient contrast at each budget. Retain the scalar anchor comparison, counts, timing, held likelihoods, backend parity, both inverse directions and fixed-weight branch interventions. Treat all image results as development evidence. The conditional phase-law separation is verified on independent normalized synthetic densities and can survive a negative image comparison.
