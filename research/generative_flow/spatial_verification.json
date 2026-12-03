@@ -1,0 +1,5 @@
+{
+  "scipy_patch_dct_max": 1.3863791448187612e-07,
+  "pixel_reconstruction_max": 1.5543122344752192e-15,
+  "logdet_discrepancy": 1.2434497875801753e-14
+}

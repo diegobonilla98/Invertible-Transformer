@@ -16,7 +16,7 @@ from research.generative_flow.train import RUNS,Run,noise_like,restore_model
 
 
 ROOT=Path(__file__).resolve().parent
-DEVICE="cuda"
+DEVICE="cpu"
 VALIDATION_COUNT=1024
 SAMPLE_COUNT=512
 SAMPLE_SEED=942303

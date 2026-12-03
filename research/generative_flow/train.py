@@ -37,6 +37,8 @@ class Run:
     def name(self):
         name=f"{self.model.dataset}_{self.model.arm}_d{self.model.depth}_s{self.model.seed}_{self.model.preprocessing}"
         architecture="_energy" if self.model.energy_scale else ""
+        if self.model.spatial_tokens:
+            architecture+="_spatial"
         return name+architecture+("_fork" if self.parent else "")
 
 

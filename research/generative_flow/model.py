@@ -21,6 +21,7 @@ class ModelConfig:
     spline_every: int = 3
     preprocessing: str = "linear_dct"
     energy_scale: bool = False
+    spatial_tokens: bool = False
 
 
 def geometry(dataset):
@@ -131,10 +132,12 @@ class ImageGenerator(nn.Module):
         self.config=config
         self.side,self.channels,self.tile,address=geometry(config.dataset)
         self.width=self.tile**2*self.channels
-        basis=dct_basis(self.side).float()
+        basis_size=self.tile if config.spatial_tokens else self.side
+        basis=dct_basis(basis_size).float()
         self.register_buffer("dct",basis)
         self.register_buffer("dct_inverse",torch.linalg.inv(basis.double()).float())
-        self.register_buffer("frequency_ld",(2*self.side*self.channels*torch.linalg.slogdet(basis.double()).logabsdet).float())
+        self.frequency_multiplicity=2*basis_size*self.channels*(self.side//basis_size)**2
+        self.register_buffer("frequency_ld",(self.frequency_multiplicity*torch.linalg.slogdet(basis.double()).logabsdet).float())
         self.register_buffer("pos",positions().float())
         self.register_buffer("mean",torch.zeros(16,self.width))
         self.register_buffer("std",torch.ones(16,self.width))
@@ -165,14 +168,25 @@ class ImageGenerator(nn.Module):
         self.bias=nn.Parameter(torch.zeros(self.width))
         self.scale=nn.Parameter(torch.zeros(self.width))
 
-    def pixels_to_coefficients(self,pixels):
-        coefficients=self.dct@pixels@self.dct.mT
+    def pack_patches(self,pixels):
         shape=(-1,self.channels,4,self.tile,4,self.tile)
-        return coefficients.reshape(shape).permute(0,2,4,1,3,5).reshape(-1,16,self.width)
+        return pixels.reshape(shape).permute(0,2,4,1,3,5).reshape(-1,16,self.width)
+
+    def unpack_patches(self,patches):
+        shape=(-1,4,4,self.channels,self.tile,self.tile)
+        return patches.reshape(shape).permute(0,3,1,4,2,5).reshape(-1,self.channels,self.side,self.side)
+
+    def pixels_to_coefficients(self,pixels):
+        if self.config.spatial_tokens:
+            patches=self.pack_patches(pixels).unflatten(-1,(self.channels,self.tile,self.tile))
+            return (self.dct@patches@self.dct.mT).flatten(2)
+        return self.pack_patches(self.dct@pixels@self.dct.mT)
 
     def coefficients_to_pixels(self,coefficients):
-        shape=(-1,4,4,self.channels,self.tile,self.tile)
-        x=coefficients.reshape(shape).permute(0,3,1,4,2,5).reshape(-1,self.channels,self.side,self.side)
+        if self.config.spatial_tokens:
+            patches=coefficients.unflatten(-1,(self.channels,self.tile,self.tile))
+            return self.unpack_patches(self.dct_inverse@patches@self.dct_inverse.mT)
+        x=self.unpack_patches(coefficients)
         return self.dct_inverse@x@self.dct_inverse.mT
 
     def encode(self,pixels,mismatch=False):
